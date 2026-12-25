@@ -1,0 +1,411 @@
+{
+ "lightsaber": {
+  "name": "Lightsaber",
+  "kind": "Weapon",
+  "value": "Priceless and illegal",
+  "damage": "5D, no strength bonus",
+  "skill": "melee combat",
+  "special": "Failure by 10 or more injures the user. Deflecting bolts needs the Metaphysics attribute"
+ },
+ "training-saber": {
+  "name": "Practice Blade",
+  "kind": "Weapon",
+  "value": "Illegal, about 3,000 credits",
+  "damage": "3D stun",
+  "skill": "melee combat"
+ },
+ "holdout-blaster": {
+  "name": "Hold-out Blaster",
+  "kind": "Weapon",
+  "cost": 275,
+  "value": "275 credits",
+  "damage": "3D",
+  "skill": "firearms",
+  "range": "4/8/12",
+  "ammo": "6",
+  "special": "+1D to hide it"
+ },
+ "blaster-pistol": {
+  "name": "Blaster Pistol",
+  "kind": "Weapon",
+  "cost": 500,
+  "value": "500 credits",
+  "damage": "4D",
+  "skill": "firearms",
+  "range": "10/30/120",
+  "ammo": "100"
+ },
+ "heavy-blaster-pistol": {
+  "name": "Heavy Blaster Pistol",
+  "kind": "Weapon",
+  "cost": 750,
+  "value": "750 credits",
+  "damage": "5D",
+  "skill": "firearms",
+  "range": "7/25/50",
+  "ammo": "25"
+ },
+ "blaster-carbine": {
+  "name": "Blaster Carbine",
+  "kind": "Weapon",
+  "cost": 900,
+  "value": "900 credits",
+  "damage": "5D",
+  "skill": "firearms",
+  "range": "25/50/250",
+  "ammo": "100"
+ },
+ "blaster-rifle": {
+  "name": "Blaster Rifle",
+  "kind": "Weapon",
+  "cost": 1000,
+  "value": "1,000 credits",
+  "damage": "5D+1",
+  "skill": "firearms",
+  "range": "30/100/300",
+  "ammo": "100"
+ },
+ "sniper-rifle": {
+  "name": "Long-range Blaster Rifle",
+  "kind": "Weapon",
+  "cost": 2000,
+  "value": "2,000 credits",
+  "damage": "5D+2",
+  "skill": "firearms",
+  "range": "75/250/600",
+  "ammo": "20",
+  "special": "Aim for a round to get the full +1D bonus"
+ },
+ "repeating-blaster": {
+  "name": "Repeating Blaster",
+  "kind": "Weapon",
+  "cost": 3000,
+  "value": "3,000 credits",
+  "damage": "7D",
+  "skill": "firearms",
+  "range": "50/120/400",
+  "ammo": "500",
+  "special": "Needs Strength 4D or a mount"
+ },
+ "bowcaster": {
+  "name": "Bowcaster",
+  "kind": "Weapon",
+  "cost": 900,
+  "value": "900 credits, rarely sold",
+  "damage": "5D+2",
+  "skill": "missile weapons",
+  "range": "10/30/50",
+  "ammo": "6",
+  "special": "Needs Strength 4D to reload in one round"
+ },
+ "flamethrower": {
+  "name": "Flame Projector",
+  "kind": "Weapon",
+  "cost": 1200,
+  "value": "1,200 credits",
+  "damage": "5D, then 2D each round while burning",
+  "skill": "firearms",
+  "range": "3/6/10",
+  "ammo": "10"
+ },
+ "ion-blaster": {
+  "name": "Ion Gun",
+  "kind": "Weapon",
+  "cost": 400,
+  "value": "400 credits",
+  "damage": "4D ion, droids and machines only",
+  "skill": "firearms",
+  "range": "3/7/12",
+  "ammo": "20"
+ },
+ "slugthrower": {
+  "name": "Slugthrower",
+  "kind": "Weapon",
+  "cost": 300,
+  "value": "300 credits",
+  "damage": "4D+1",
+  "skill": "firearms",
+  "range": "10/50/150",
+  "ammo": "10"
+ },
+ "thermal-detonator": {
+  "name": "Thermal Detonator",
+  "kind": "Weapon",
+  "cost": 2000,
+  "value": "2,000 credits, illegal",
+  "damage": "10D within 2 m, 8D to 8 m, 5D to 12 m",
+  "skill": "throwing",
+  "range": "3/7/12"
+ },
+ "stun-grenade": {
+  "name": "Stun Grenade",
+  "kind": "Weapon",
+  "cost": 150,
+  "value": "150 credits",
+  "damage": "5D stun within 4 m",
+  "skill": "throwing",
+  "range": "5/15/30"
+ },
+ "vibroblade": {
+  "name": "Vibroblade",
+  "kind": "Weapon",
+  "cost": 250,
+  "value": "250 credits",
+  "damage": "Strength Damage +3D",
+  "skill": "melee combat"
+ },
+ "electrostaff": {
+  "name": "Electrostaff",
+  "kind": "Weapon",
+  "cost": 2500,
+  "value": "2,500 credits",
+  "damage": "Strength Damage +2D+2, or 5D stun",
+  "skill": "melee combat"
+ },
+ "stun-baton": {
+  "name": "Stun Baton",
+  "kind": "Weapon",
+  "cost": 150,
+  "value": "150 credits",
+  "damage": "4D stun",
+  "skill": "melee combat"
+ },
+ "beskar-armor": {
+  "name": "Beskar Armour",
+  "kind": "Armour",
+  "value": "Not for sale",
+  "armor": 12,
+  "special": "Resists lightsabers as a normal weapon. Agility -1"
+ },
+ "plastoid-armor": {
+  "name": "Trooper Armour",
+  "kind": "Armour",
+  "cost": 2500,
+  "value": "2,500 credits, illegal",
+  "armor": 6,
+  "special": "Agility -1D. Helmet gives +1D to search in poor light"
+ },
+ "blast-vest": {
+  "name": "Blast Vest",
+  "kind": "Armour",
+  "cost": 300,
+  "value": "300 credits",
+  "armor": 3,
+  "special": "Torso only"
+ },
+ "jetpack": {
+  "name": "Jetpack",
+  "kind": "Gear",
+  "cost": 1800,
+  "value": "1,800 credits",
+  "skill": "flying/0-g",
+  "ammo": "20 bursts",
+  "text": "Move 60"
+ },
+ "medpac": {
+  "name": "Medpac",
+  "kind": "Medicine",
+  "cost": 100,
+  "value": "100 credits",
+  "special": "Permits a medicine roll without penalty, single use"
+ },
+ "bacta-patch": {
+  "name": "Bacta Patch",
+  "kind": "Medicine",
+  "cost": 50,
+  "value": "50 credits",
+  "special": "+1D to the next natural healing roll"
+ },
+ "comlink": {
+  "name": "Comlink",
+  "kind": "Tool",
+  "cost": 25,
+  "value": "25 credits",
+  "range": "Up to 50 km"
+ },
+ "holocron-jedi": {
+  "name": "Jedi Holocron",
+  "kind": "Relic",
+  "value": "Priceless",
+  "special": "Counts as a teacher for Metaphysics skills up to 7D"
+ },
+ "holocron-sith": {
+  "name": "Sith Holocron",
+  "kind": "Relic",
+  "value": "Priceless and cursed",
+  "special": "Counts as a teacher up to 8D. Each lesson needs a willpower roll against 15 or the student gains a dark side mark"
+ },
+ "macrobinoculars": {
+  "name": "Macrobinoculars",
+  "kind": "Tool",
+  "cost": 100,
+  "value": "100 credits",
+  "special": "+3D to search at long distance"
+ },
+ "scomp-link": {
+  "name": "Slicer Kit",
+  "kind": "Tool",
+  "cost": 1000,
+  "value": "1,000 credits",
+  "special": "+1D to computer interface/repair when bypassing security"
+ },
+ "landspeeder": {
+  "name": "Landspeeder",
+  "kind": "Vehicle",
+  "cost": 10000,
+  "value": "10,000 credits new",
+  "scale": 6,
+  "text": "Move 80. Maneuverability 1D. Toughness 2D. Crew 1. Passengers 3"
+ },
+ "speeder-bike": {
+  "name": "Speeder Bike",
+  "kind": "Vehicle",
+  "cost": 6800,
+  "value": "6,800 credits",
+  "scale": 3,
+  "text": "Move 175. Maneuverability 3D. Toughness 1D+2. Weapons Light blaster cannon 3D. Crew 1. Passengers 1"
+ },
+ "sandcrawler": {
+  "name": "Sandcrawler",
+  "kind": "Vehicle",
+  "scale": 15,
+  "text": "Move 10. Maneuverability 0D. Toughness 5D. Crew 20. Passengers 300"
+ },
+ "at-st": {
+  "name": "AT-ST",
+  "kind": "Vehicle",
+  "scale": 10,
+  "text": "Move 30. Maneuverability 1D. Toughness 3D. Weapons Twin blaster cannon 4D;Grenade launcher 3D. Crew 2"
+ },
+ "at-at": {
+  "name": "AT-AT",
+  "kind": "Vehicle",
+  "scale": 20,
+  "text": "Move 20. Maneuverability 0D. Toughness 6D. Weapons Heavy laser cannons 6D;Medium blasters 3D. Crew 5. Passengers 40"
+ },
+ "tie-fighter": {
+  "name": "TIE Fighter",
+  "kind": "Starship",
+  "cost": 60000,
+  "value": "60,000 credits",
+  "scale": 12,
+  "text": "Space 10. Maneuverability 2D. Toughness 2D. Shields none. Hyperdrive none. Weapons 2 laser cannons, linked 5D. Crew 1"
+ },
+ "x-wing": {
+  "name": "X-wing",
+  "kind": "Starship",
+  "cost": 150000,
+  "value": "150,000 credits",
+  "scale": 13,
+  "text": "Space 8. Maneuverability 3D. Toughness 4D. Shields +1D. Hyperdrive 1.0. Weapons 4 laser cannons, linked 6D;Torpedoes 9D. Crew 1"
+ },
+ "y-wing": {
+  "name": "Y-wing",
+  "kind": "Starship",
+  "cost": 65000,
+  "value": "65,000 credits used",
+  "scale": 14,
+  "text": "Space 7. Maneuverability 2D. Toughness 4D. Shields +1D+2. Hyperdrive 1.0. Weapons 2 laser cannons 5D;Ion turret 4D ion;Torpedoes 9D. Crew 2"
+ },
+ "light-freighter": {
+  "name": "Corellian Light Freighter",
+  "kind": "Starship",
+  "cost": 100000,
+  "value": "100,000 credits new, 25,000 used",
+  "scale": 20,
+  "text": "Space 5. Maneuverability 1D. Toughness 4D. Shields +1D. Hyperdrive 0.5. Weapons 1 laser turret 4D. Crew 2. Passengers 6. Cargo 100 tons"
+ },
+ "millennium-falcon": {
+  "name": "Millennium Falcon",
+  "kind": "Starship",
+  "scale": 20,
+  "text": "Space 8. Maneuverability 2D. Toughness 6D. Shields +3D. Hyperdrive 2.0. Weapons 2 quad laser turrets 6D;Missiles 9D. Crew 2. Passengers 6. Cargo 100 tons"
+ },
+ "patient-sparrow": {
+  "name": "The Patient Sparrow",
+  "kind": "Starship",
+  "scale": 19,
+  "text": "Space 5. Maneuverability 1D+1. Toughness 4D. Shields +1D. Hyperdrive 0.6. Weapons 1 laser turret 4D. Crew 2. Passengers 5. Cargo 80 tons"
+ },
+ "second-helping": {
+  "name": "The Second Helping",
+  "kind": "Starship",
+  "scale": 22,
+  "text": "Space 6. Maneuverability 1D+2. Toughness 4D+2. Shields +1D+1. Hyperdrive 0.7. Weapons 3 laser cannons 5D;Ion cannon 4D ion;Boarding clamps. Crew 12. Passengers 20"
+ },
+ "corellian-corvette": {
+  "name": "Corellian Corvette",
+  "kind": "Starship",
+  "cost": 3500000,
+  "value": "3,500,000 credits",
+  "scale": 35,
+  "text": "Space 6. Maneuverability 2D. Toughness 4D. Shields +2D. Hyperdrive 0.5. Weapons 6 turbolasers 5D. Crew 100. Passengers 400"
+ },
+ "star-destroyer": {
+  "name": "Imperial Star Destroyer",
+  "kind": "Starship",
+  "scale": 60,
+  "text": "Space 6. Maneuverability 1D. Toughness 7D. Shields +3D. Hyperdrive 0.5. Weapons 60 turbolasers 8D;60 ion cannons 6D ion;10 tractor beams 6D. Crew 37000. Passengers 9700"
+ },
+ "customs-cutter": {
+  "name": "Imperial Customs Cutter",
+  "kind": "Starship",
+  "scale": 24,
+  "text": "Space 7. Maneuverability 1D+2. Toughness 4D. Shields +2D. Hyperdrive 0.7. Weapons 4 laser cannons 5D;Tractor beam 3D. Crew 16. Passengers 12"
+ },
+ "imperial-shuttle": {
+  "name": "Imperial Shuttle",
+  "kind": "Starship",
+  "scale": 20,
+  "text": "Space 5. Maneuverability 1D. Toughness 5D. Shields +1D+2. Hyperdrive 1.0. Weapons Laser cannons 4D. Crew 2. Passengers 20"
+ },
+ "swoop": {
+  "name": "Swoop Bike",
+  "kind": "Vehicle",
+  "cost": 8000,
+  "value": "8,000 credits",
+  "scale": 3,
+  "text": "Move 220. Maneuverability 2D. Toughness 1D. Crew 1"
+ },
+ "escape-pod": {
+  "name": "Escape Pod",
+  "kind": "Starship",
+  "scale": 10,
+  "text": "Space 1. Toughness 2D. Crew 0. Passengers 4"
+ },
+ "astromech": {
+  "name": "Astromech Droid",
+  "kind": "Droid",
+  "cost": 5000,
+  "value": "5,000 credits",
+  "text": "Attributes technical 4D, mechanical 3D, others 1D. Skills flight systems repair 5D, navigation 5D"
+ },
+ "protocol-droid": {
+  "name": "Protocol Droid",
+  "kind": "Droid",
+  "cost": 3000,
+  "value": "3,000 credits",
+  "text": "Attributes knowledge 4D, perception 3D, others 1D. Skills languages 9D, cultures 5D"
+ },
+ "medical-droid": {
+  "name": "Medical Droid",
+  "kind": "Droid",
+  "cost": 4500,
+  "value": "4,500 credits",
+  "text": "Attributes technical 4D, knowledge 3D. Skills medicine 7D"
+ },
+ "probe-droid": {
+  "name": "Probe Droid",
+  "kind": "Droid",
+  "damage": "4D",
+  "text": "Attributes perception 4D, agility 3D. Skills search 6D, sensors 6D, firearms 4D"
+ },
+ "battle-droid": {
+  "name": "Battle Droid",
+  "kind": "Droid",
+  "cost": 900,
+  "value": "900 credits, illegal when armed",
+  "armor": 3,
+  "text": "Attributes agility 2D, strength 2D. Skills firearms 3D+1"
+ }
+}

@@ -1,0 +1,100 @@
+[
+ {
+  "id": "photo",
+  "label": "Photography",
+  "about": "Like a real photo",
+  "picture": "Professional photograph, natural light, true-to-life skin and fabric texture, shallow depth of field.",
+  "video": "Live-action footage, natural light, true-to-life skin and fabric texture."
+ },
+ {
+  "id": "cinema",
+  "label": "Film still",
+  "about": "Like a frame from a big film",
+  "picture": "Cinematic film still, anamorphic lens, dramatic key light, subtle film grain, rich color grading.",
+  "video": "Live-action cinema, anamorphic lens, dramatic key light, subtle film grain, rich color grading."
+ },
+ {
+  "id": "noir",
+  "label": "Film noir",
+  "about": "Black and white, hard shadows",
+  "picture": "Black-and-white film noir photograph, hard side light, deep black shadows, smoke and haze, high contrast.",
+  "video": "Black-and-white film noir footage, hard side light, deep black shadows, smoke and haze, high contrast."
+ },
+ {
+  "id": "comic",
+  "label": "Comic",
+  "about": "Bold outlines, flat colors",
+  "picture": "Comic book illustration, bold ink outlines, flat saturated colors, halftone shading, dynamic composition, no speech bubbles or lettering.",
+  "video": "2D animated comic book, bold ink outlines, flat saturated colors, halftone shading, no speech bubbles or lettering."
+ },
+ {
+  "id": "anime",
+  "label": "Anime",
+  "about": "Clean lines, vivid colors",
+  "picture": "Anime illustration, clean line art, cel shading, expressive eyes, vivid colors, detailed painted background.",
+  "video": "2D anime animation, clean line art, cel shading, vivid colors, detailed painted background."
+ },
+ {
+  "id": "manga",
+  "label": "Manga",
+  "about": "Black and white, screentone",
+  "picture": "Black-and-white manga illustration, crisp ink lines, screentone shading, strong contrast, no text.",
+  "video": "Black-and-white 2D manga animation, crisp ink lines, screentone shading, strong contrast, no text."
+ },
+ {
+  "id": "painting",
+  "label": "Digital painting",
+  "about": "Rich colors, dramatic light",
+  "picture": "Detailed digital painting, visible brushwork, rich colors, dramatic light, atmospheric depth.",
+  "video": "Animated digital painting, visible brushwork, rich colors, dramatic light, atmospheric depth."
+ },
+ {
+  "id": "oil",
+  "label": "Oil painting",
+  "about": "Like an old master",
+  "picture": "Classical oil painting on canvas, thick layered brush strokes, warm glazes, soft light emerging from a dark background.",
+  "video": "Living oil painting, thick layered brush strokes, warm glazes, soft light emerging from a dark background."
+ },
+ {
+  "id": "watercolor",
+  "label": "Watercolor",
+  "about": "Soft washes on paper",
+  "picture": "Watercolor painting on textured paper, soft translucent washes, bleeding edges, light pencil lines, white paper showing through.",
+  "video": "Animated watercolor painting, soft translucent washes, bleeding edges, light pencil lines, paper texture."
+ },
+ {
+  "id": "ink",
+  "label": "Ink drawing",
+  "about": "Fine lines, one color",
+  "picture": "Monochrome ink drawing, fine pen linework, cross-hatching, off-white paper.",
+  "video": "Animated monochrome ink drawing, fine pen linework, cross-hatching, off-white paper."
+ },
+ {
+  "id": "storybook",
+  "label": "Storybook",
+  "about": "Warm, like a children's book for grown-ups",
+  "picture": "Storybook illustration, gouache and colored pencil, rounded shapes, warm gentle light, decorative details.",
+  "video": "Animated storybook illustration, gouache and colored pencil texture, rounded shapes, warm gentle light."
+ },
+ {
+  "id": "stylized",
+  "label": "Stylized 3D",
+  "about": "Like an animated film",
+  "picture": "Stylized 3D animated film render, appealing exaggerated proportions, smooth materials, soft global illumination, vibrant colors.",
+  "video": "Stylized 3D computer animation, appealing exaggerated proportions, smooth materials, soft global illumination, vibrant colors."
+ },
+ {
+  "id": "clay",
+  "label": "Clay figures",
+  "about": "Handmade stop-motion",
+  "picture": "Stop-motion clay figures on a miniature set, visible fingerprints, handmade textures, soft studio light.",
+  "video": "Stop-motion animation with clay figures on a miniature set, slightly stepped movement, visible fingerprints, soft studio light."
+ },
+ {
+  "id": "pixel",
+  "label": "Pixel art",
+  "about": "Like a 16-bit game",
+  "picture": "Pixel art, 16-bit video game scene, limited color palette, crisp square pixels, no anti-aliasing.",
+  "video": "Animated pixel art, 16-bit video game scene, limited color palette, crisp square pixels."
+ }
+]

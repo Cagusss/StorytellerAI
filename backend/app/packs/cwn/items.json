@@ -1,0 +1,2401 @@
+{
+ "advanced-big-sword": {
+  "name": "Advanced Big Sword",
+  "kind": "Weapon",
+  "cost": 2500,
+  "enc": 2,
+  "damage": "2d8",
+  "skill": "stab",
+  "attribute": "str",
+  "shock": 4,
+  "shock_ac": 15,
+  "trauma_die": "1d8",
+  "trauma": 3,
+  "tags": [
+   "melee",
+   "two-handed"
+  ],
+  "text": "Advanced weapons employ modern polymers, sophisticated metallurgy, fractal edges, electro-stun tech, and a small legion of marketers to sell products that are distinctly superior to the plain steel edges of a prior age."
+ },
+ "advanced-bow": {
+  "name": "Advanced Bow",
+  "kind": "Weapon",
+  "cost": 500,
+  "enc": 2,
+  "damage": "1d8",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 30,
+  "long": 200,
+  "magazine": 1,
+  "trauma_die": "1d8+1",
+  "trauma": 3,
+  "tags": [
+   "firearm",
+   "quick-reload",
+   "two-handed"
+  ],
+  "text": "Advanced bows are used by a few specialists who prefer the near-silence that modern composites provide or the massive blood loss induced by a modern fractal broadhead carried on a fifty-gram arrow."
+ },
+ "advanced-club": {
+  "name": "Advanced Club",
+  "kind": "Weapon",
+  "cost": 500,
+  "enc": 1,
+  "damage": "1d8",
+  "skill": "stab",
+  "attribute": "str",
+  "shock": 2,
+  "shock_ac": 18,
+  "trauma_die": "1d8",
+  "trauma": 3,
+  "tags": [
+   "melee",
+   "nonlethal"
+  ],
+  "text": "Advanced weapons employ modern polymers, sophisticated metallurgy, fractal edges, electro-stun tech, and a small legion of marketers to sell products that are distinctly superior to the plain steel edges of a prior age."
+ },
+ "advanced-knife": {
+  "name": "Advanced Knife",
+  "kind": "Weapon",
+  "cost": 200,
+  "enc": 1,
+  "damage": "1d6",
+  "skill": "stab",
+  "attribute": "str-dex",
+  "range": 10,
+  "long": 20,
+  "shock": 2,
+  "shock_ac": 15,
+  "trauma_die": "1d8",
+  "trauma": 3,
+  "tags": [
+   "melee"
+  ],
+  "text": "Advanced weapons employ modern polymers, sophisticated metallurgy, fractal edges, electro-stun tech, and a small legion of marketers to sell products that are distinctly superior to the plain steel edges of a prior age."
+ },
+ "advanced-sword": {
+  "name": "Advanced Sword",
+  "kind": "Weapon",
+  "cost": 1000,
+  "enc": 1,
+  "damage": "1d10",
+  "skill": "stab",
+  "attribute": "str-dex",
+  "shock": 3,
+  "shock_ac": 15,
+  "trauma_die": "1d8",
+  "trauma": 3,
+  "tags": [
+   "melee"
+  ],
+  "text": "Advanced weapons employ modern polymers, sophisticated metallurgy, fractal edges, electro-stun tech, and a small legion of marketers to sell products that are distinctly superior to the plain steel edges of a prior age."
+ },
+ "anti-materiel-rifle": {
+  "name": "Anti-Materiel Rifle",
+  "kind": "Weapon",
+  "cost": 8000,
+  "enc": 3,
+  "damage": "3d8",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 1000,
+  "long": 2000,
+  "magazine": 5,
+  "trauma_die": "1d12",
+  "trauma": 3,
+  "tags": [
+   "heavy",
+   "braced",
+   "anti-vehicle",
+   "restricted",
+   "two-handed"
+  ],
+  "text": "Anti-materiel rifles have encountered something of a renaissance with the ubiquity of armored drones and heavily cybered combatants. While not suitable for downing tanks or other heavily armored vehicles, their 20mm rounds are more than sufficient to punch through lighter armor plating, concrete walls, and full body conversion cyborgs. Use of a secure firing rest is recommended for best results."
+ },
+ "automatic-rifle": {
+  "name": "Automatic Rifle",
+  "kind": "Weapon",
+  "cost": 10000,
+  "enc": 4,
+  "damage": "2d8",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 200,
+  "long": 400,
+  "magazine": 10,
+  "trauma_die": "1d10",
+  "trauma": 3,
+  "tags": [
+   "firearm",
+   "suppress",
+   "restricted",
+   "two-handed"
+  ],
+  "text": "Automatic rifles include a large range of barely man-portable firearms designed to hurl vast amounts of lead through the air, and unlike smaller firearms, they can use suppressive fire if properly braced. Ammunition for these guns comes in belts or boxes. The mag rating reflects how many rounds the weapon can fire before needing a refill, with each \"round\" costing $50 worth of ammunition. The compactness of their loaded magazines still only counts as one item, however."
+ },
+ "big-club": {
+  "name": "Big Club",
+  "kind": "Weapon",
+  "cost": 100,
+  "enc": 2,
+  "damage": "1d10",
+  "skill": "stab",
+  "attribute": "str",
+  "shock": 2,
+  "shock_ac": 18,
+  "trauma_die": "1d8",
+  "trauma": 3,
+  "tags": [
+   "melee",
+   "nonlethal",
+   "two-handed"
+  ],
+  "text": "Knives, clubs, swords, and other simple melee weapons are available almost anywhere on the street. Particularly impoverished gangers sometimes fashion makeshift machetes and improvised shivs when better can't be obtained. Such weapons are effectively free, but have a -1 penalty to hit and damage rolls due to their ungainly make."
+ },
+ "big-sword": {
+  "name": "Big Sword",
+  "kind": "Weapon",
+  "cost": 500,
+  "enc": 2,
+  "damage": "2d6",
+  "skill": "stab",
+  "attribute": "str",
+  "shock": 2,
+  "shock_ac": 15,
+  "trauma_die": "1d8",
+  "trauma": 3,
+  "tags": [
+   "melee",
+   "two-handed"
+  ],
+  "text": "Knives, clubs, swords, and other simple melee weapons are available almost anywhere on the street. Particularly impoverished gangers sometimes fashion makeshift machetes and improvised shivs when better can't be obtained. Such weapons are effectively free, but have a -1 penalty to hit and damage rolls due to their ungainly make."
+ },
+ "club": {
+  "name": "Club",
+  "kind": "Weapon",
+  "cost": 0,
+  "enc": 1,
+  "damage": "1d4",
+  "skill": "stab",
+  "attribute": "str",
+  "range": 10,
+  "long": 20,
+  "shock": 1,
+  "shock_ac": 18,
+  "trauma_die": "1d6",
+  "trauma": 2,
+  "tags": [
+   "melee",
+   "nonlethal"
+  ],
+  "text": "Knives, clubs, swords, and other simple melee weapons are available almost anywhere on the street. Particularly impoverished gangers sometimes fashion makeshift machetes and improvised shivs when better can't be obtained. Such weapons are effectively free, but have a -1 penalty to hit and damage rolls due to their ungainly make."
+ },
+ "combat-rifle": {
+  "name": "Combat Rifle",
+  "kind": "Weapon",
+  "cost": 2500,
+  "enc": 2,
+  "damage": "1d12",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 100,
+  "long": 300,
+  "magazine": 30,
+  "trauma_die": "1d8",
+  "trauma": 3,
+  "tags": [
+   "firearm",
+   "burst",
+   "restricted",
+   "two-handed"
+  ],
+  "text": "Rifles and combat rifles are similar semi-automatic tech, though the latter is equipped with a burst-fire selector and usually trades the range of a heavier caliber for the ability to carry more ammunition."
+ },
+ "combat-shotgun": {
+  "name": "Combat Shotgun",
+  "kind": "Weapon",
+  "cost": 3000,
+  "enc": 2,
+  "damage": "3d4",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 30,
+  "magazine": 12,
+  "trauma_die": "1d10",
+  "trauma": 3,
+  "tags": [
+   "firearm",
+   "burst",
+   "restricted",
+   "two-handed"
+  ],
+  "text": "Shotguns of various stripes can be found under the counter of practically every bar and shop in a slum. Simple double-barrel models can be made by any home gunsmith with a pulse, but the finer tolerances and more elaborate machining of a burst-fire capable combat shotgun leaves them as a more selective product. Ranges and damages given are for shot shells; slugs double their normal and extreme ranges but apply a -1 penalty to hit rolls."
+ },
+ "demo-charge": {
+  "name": "Demo Charge",
+  "kind": "Weapon",
+  "cost": 1000,
+  "enc": 1,
+  "damage": "3d10",
+  "skill": "shoot",
+  "attribute": "none",
+  "range": 20,
+  "long": 20,
+  "trauma_die": "1d10",
+  "trauma": 3,
+  "tags": [
+   "heavy",
+   "anti-vehicle",
+   "restricted",
+   "trap"
+  ],
+  "text": "Demo charges are shaped explosive charges usually meant to knock human-sized holes in anything short of fortified defensive walls. While ineffective as thrown weapons, when used as part of a trap or ambush they inflict their listed damage in a cone out to normal range, with an Evasion save for half damage. If applied carefully to a vehicle target, the following explosion will inevitably destroy it. Like frag grenades, use of demo charges tends to be very exciting to security forces and can provoke more heat than many operators like to draw."
+ },
+ "drone-cannon": {
+  "name": "Drone Cannon",
+  "kind": "Weapon",
+  "cost": 5000,
+  "damage": "2d8",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 200,
+  "long": 1000,
+  "magazine": 10,
+  "trauma_die": "1d10",
+  "trauma": 3,
+  "tags": [
+   "heavy",
+   "vehicle-mounted",
+   "anti-vehicle",
+   "restricted"
+  ],
+  "text": "Drone cannons are heavy semi-automatic weapons too bulky for human portability. A round of firing costs $100 worth of ammunition."
+ },
+ "eye-flechette": {
+  "name": "Eye Flechette",
+  "kind": "Weapon",
+  "damage": "1d6",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 10,
+  "magazine": 1,
+  "trauma_die": "1d8",
+  "trauma": 2,
+  "tags": [
+   "firearm",
+   "implant"
+  ],
+  "text": ""
+ },
+ "flash-grenade": {
+  "name": "Flash Grenade",
+  "kind": "Weapon",
+  "cost": 50,
+  "enc": 1,
+  "damage": "0",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 30,
+  "tags": [
+   "grenade",
+   "thrown",
+   "special"
+  ],
+  "text": "Flash grenades force victims without eye and ear protection to make a Physical save; on a failure, the victim loses their next Main Action and takes a -2 penalty to hit rolls and AC for the next 1d6 rounds. Flashbang effects don't stack, and a target who makes their save cannot be flashbanged again that same round.\n\nGrenades may be thrown at a point within range and always target AC 10. On a miss, the grenade bounces 1d10 meters in a random direction before exploding. Most grenades have a 5-meter radius of effect."
+ },
+ "frag-grenade": {
+  "name": "Frag Grenade",
+  "kind": "Weapon",
+  "cost": 100,
+  "enc": 1,
+  "damage": "2d6",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 30,
+  "trauma_die": "1d8",
+  "trauma": 2,
+  "tags": [
+   "grenade",
+   "thrown",
+   "restricted"
+  ],
+  "text": "Frag grenades inflict 2d6 damage on all victims in range, plus the chance for a Traumatic Hit. An Evasion save can halve a frag grenade's damage, and each point of melee AC the target has above 14 reduces the final damage total by one point, possibly down to zero.\n\nGrenades may be thrown at a point within range and always target AC 10. On a miss, the grenade bounces 1d10 meters in a random direction before exploding. Most grenades have a 5-meter radius of effect."
+ },
+ "gas-grenade": {
+  "name": "Gas Grenade",
+  "kind": "Weapon",
+  "cost": 50,
+  "enc": 1,
+  "damage": "1d10",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 30,
+  "tags": [
+   "grenade",
+   "thrown",
+   "nonlethal"
+  ],
+  "text": "Gas grenades create a 10-meter-diameter cloud of opaque, choking, irritating gas that disperses in one round. They inflict non-lethal damage, halved on a successful Physical save, and are useless against targets with breathing protection. They provide full concealment for those within the gas. Smoke grenades are harmless, but provide the same 10-meter dome of concealment where it's necessary. Gas and smoke aren't enough to defeat IR or augmented visuals.\n\nGrenades may be thrown at a point within range and always target AC 10. On a miss, the grenade bounces 1d10 meters in a random direction before exploding. Most grenades have a 5-meter radius of effect."
+ },
+ "grenade-launcher": {
+  "name": "Grenade Launcher",
+  "kind": "Weapon",
+  "cost": 3000,
+  "enc": 1,
+  "damage": "0",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 150,
+  "long": 350,
+  "magazine": 3,
+  "tags": [
+   "heavy",
+   "launcher",
+   "restricted"
+  ],
+  "text": "Grenade launchers are accessories that are mounted on rifle-sized firearms, adding 1 Encumbrance to their bulk. These weapons can launch specially-designed grenades to the listed range, targeting them as if they were thrown normally. These special grenades cost and function the same as their regular equivalents but cannot be thrown by hand. When attacking, the user can choose whether to fire the grenade launcher or the weapon it's mounted to, but both cannot be fired in the same round.\n\nStand-alone grenade launcher models are available for vehicle or drone mounting, counting as 2 Encumbrance but otherwise having the same cost and statistics."
+ },
+ "headshot-pod": {
+  "name": "Headshot Pod",
+  "kind": "Weapon",
+  "cost": 20000,
+  "damage": "4d6",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 1000,
+  "long": 2000,
+  "magazine": 1,
+  "trauma_die": "1d20",
+  "trauma": 4,
+  "tags": [
+   "heavy",
+   "vehicle-mounted",
+   "anti-vehicle",
+   "restricted"
+  ],
+  "text": "Headshot pods are a family of guided missiles meant for mounted deployment on vehicles or large drones. They always target AC 10 to hit, but require two full consecutive rounds of aiming at a visible target to get a target lock on them and prime for firing on the third round. Any bystanders within 5 meters of the impact take damage as if from a frag grenade. A headshot pod missile costs $2,000."
+ },
+ "heavy-machine-gun": {
+  "name": "Heavy Machine Gun",
+  "kind": "Weapon",
+  "cost": 10000,
+  "enc": 3,
+  "damage": "3d6",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 500,
+  "long": 2000,
+  "magazine": 10,
+  "trauma_die": "1d12",
+  "trauma": 3,
+  "tags": [
+   "heavy",
+   "braced",
+   "suppress",
+   "anti-vehicle",
+   "restricted",
+   "two-handed"
+  ],
+  "text": "Heavy machine guns are old tech, but reliable. Without a fixed firing position or vehicle mount, however, their recoil makes them almost uncontrollable. Due to the mass of lead involved in firing an HMG, each \"round\" of its ammunition costs $100 and counts as a full item of encumbrance."
+ },
+ "heavy-pistol": {
+  "name": "Heavy Pistol",
+  "kind": "Weapon",
+  "cost": 200,
+  "enc": 1,
+  "damage": "1d8",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 100,
+  "magazine": 8,
+  "trauma_die": "1d6",
+  "trauma": 3,
+  "tags": [
+   "firearm"
+  ],
+  "text": "Light and heavy pistols are categorized by the caliber of the bullet they fire. Some operators prefer the low recoil and high mag capacity possible with a low-caliber round, while others like to have a little more certainty in dropping the targets they hit."
+ },
+ "knife": {
+  "name": "Knife",
+  "kind": "Weapon",
+  "cost": 20,
+  "enc": 1,
+  "damage": "1d4",
+  "skill": "stab",
+  "attribute": "str-dex",
+  "range": 10,
+  "long": 20,
+  "shock": 1,
+  "shock_ac": 15,
+  "trauma_die": "1d6",
+  "trauma": 3,
+  "tags": [
+   "melee"
+  ],
+  "text": "Knives, clubs, swords, and other simple melee weapons are available almost anywhere on the street. Particularly impoverished gangers sometimes fashion makeshift machetes and improvised shivs when better can't be obtained. Such weapons are effectively free, but have a -1 penalty to hit and damage rolls due to their ungainly make."
+ },
+ "land-mine-anti-personnel": {
+  "name": "Land Mine, Anti-Personnel",
+  "kind": "Weapon",
+  "cost": 150,
+  "enc": 1,
+  "damage": "1d8",
+  "skill": "shoot",
+  "attribute": "none",
+  "trauma_die": "1d10",
+  "trauma": 3,
+  "tags": [
+   "heavy",
+   "restricted",
+   "trap"
+  ],
+  "text": "Land mines come in anti-personnel and anti-vehicle flavors. The first activates on any human-sized approach within 1 meter, inflicting damage in a 2-meter radius with an Evasion save for half. Anti-vehicle mines can only be activated by vehicular levels of ground pressure or vehicle-sized proximate metal masses, but do their damage in a 5-meter radius. Humans get an Evasion save for half damage in either case."
+ },
+ "land-mine-anti-vehicle": {
+  "name": "Land Mine, Anti-Vehicle",
+  "kind": "Weapon",
+  "cost": 1000,
+  "enc": 2,
+  "damage": "3d8",
+  "skill": "shoot",
+  "attribute": "none",
+  "trauma_die": "1d20",
+  "trauma": 3,
+  "tags": [
+   "heavy",
+   "anti-vehicle",
+   "restricted",
+   "trap"
+  ],
+  "text": "Land mines come in anti-personnel and anti-vehicle flavors. The first activates on any human-sized approach within 1 meter, inflicting damage in a 2-meter radius with an Evasion save for half. Anti-vehicle mines can only be activated by vehicular levels of ground pressure or vehicle-sized proximate metal masses, but do their damage in a 5-meter radius. Humans get an Evasion save for half damage in either case."
+ },
+ "light-pistol": {
+  "name": "Light Pistol",
+  "kind": "Weapon",
+  "cost": 200,
+  "enc": 1,
+  "damage": "1d6",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 80,
+  "magazine": 15,
+  "trauma_die": "1d8",
+  "trauma": 2,
+  "tags": [
+   "firearm"
+  ],
+  "text": "Light and heavy pistols are categorized by the caliber of the bullet they fire. Some operators prefer the low recoil and high mag capacity possible with a low-caliber round, while others like to have a little more certainty in dropping the targets they hit."
+ },
+ "main-tank-gun": {
+  "name": "Main Tank Gun",
+  "kind": "Weapon",
+  "cost": 100000,
+  "damage": "4d12",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 1000,
+  "long": 3000,
+  "magazine": 1,
+  "trauma_die": "1d20",
+  "trauma": 4,
+  "tags": [
+   "heavy",
+   "vehicle-mounted",
+   "anti-vehicle",
+   "restricted"
+  ],
+  "text": "Main Tank Gun        4d12!        1,000/3,000        $100,000@        1        Dex        N/A        1d20        x4"
+ },
+ "mortar": {
+  "name": "Mortar",
+  "kind": "Weapon",
+  "cost": 5000,
+  "enc": 3,
+  "damage": "3d6",
+  "skill": "shoot",
+  "attribute": "wis",
+  "range": 1000,
+  "long": 2000,
+  "magazine": 1,
+  "trauma_die": "1d12",
+  "trauma": 3,
+  "tags": [
+   "heavy",
+   "restricted",
+   "indirect"
+  ],
+  "text": "Mortars are rare, but have their uses amid the tall buildings of an urban sprawl. They have a minimum range of 20 meters, but can lob indirect fire over buildings and obstacles. Mortars always target AC 20 at first, but each round of fire at the same target grants a +1 hit bonus if there's a forward spotter to adjust the aim. Mortar rounds act as frag grenades on the target point, but do 3d6 damage at base with a 10-meter radius. Armor doesn't lessen harm from mortar rounds.\n\nRelatively simple as they are, a mortar round costs $50 and counts as one item of encumbrance."
+ },
+ "mounted-autogun": {
+  "name": "Mounted Autogun",
+  "kind": "Weapon",
+  "cost": 15000,
+  "damage": "3d8",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 500,
+  "long": 2000,
+  "magazine": 10,
+  "trauma_die": "1d12",
+  "trauma": 2,
+  "tags": [
+   "heavy",
+   "vehicle-mounted",
+   "suppress",
+   "anti-vehicle",
+   "restricted"
+  ],
+  "text": "Mounted autoguns are a drone cannon's big brother, for larger platforms. Each round of firing costs $100."
+ },
+ "rifle": {
+  "name": "Rifle",
+  "kind": "Weapon",
+  "cost": 1000,
+  "enc": 2,
+  "damage": "1d10+2",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 200,
+  "long": 400,
+  "magazine": 6,
+  "trauma_die": "1d8",
+  "trauma": 3,
+  "tags": [
+   "firearm",
+   "two-handed"
+  ],
+  "text": "Rifles and combat rifles are similar semi-automatic tech, though the latter is equipped with a burst-fire selector and usually trades the range of a heavier caliber for the ability to carry more ammunition."
+ },
+ "rocket-launcher": {
+  "name": "Rocket Launcher",
+  "kind": "Weapon",
+  "cost": 5000,
+  "enc": 2,
+  "damage": "3d10",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 2000,
+  "long": 4000,
+  "trauma_die": "1d10",
+  "trauma": 3,
+  "tags": [
+   "heavy",
+   "anti-vehicle",
+   "restricted",
+   "two-handed"
+  ],
+  "text": "Rocket launchers include a wide variety of single-shot disposable launchers. Their general imprecision forces a -4 hit penalty against human-sized targets, but they inflict frag grenade damage on any target within 5 meters of the rocket's landing point. Specialized anti-armor warheads lose this frag grenade bonus, but do double damage to vehicles or obstacles. Operators who intend to take down enemy vehicles favor them for their effectiveness in that role."
+ },
+ "semi-auto-shotgun": {
+  "name": "Semi-Auto Shotgun",
+  "kind": "Weapon",
+  "cost": 1000,
+  "enc": 2,
+  "damage": "3d4",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 30,
+  "magazine": 6,
+  "trauma_die": "1d10",
+  "trauma": 3,
+  "tags": [
+   "firearm",
+   "two-handed"
+  ],
+  "text": "Shotguns of various stripes can be found under the counter of practically every bar and shop in a slum. Simple double-barrel models can be made by any home gunsmith with a pulse, but the finer tolerances and more elaborate machining of a burst-fire capable combat shotgun leaves them as a more selective product. Ranges and damages given are for shot shells; slugs double their normal and extreme ranges but apply a -1 penalty to hit rolls."
+ },
+ "shotgun": {
+  "name": "Shotgun",
+  "kind": "Weapon",
+  "cost": 200,
+  "enc": 2,
+  "damage": "3d4",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 30,
+  "magazine": 2,
+  "trauma_die": "1d10",
+  "trauma": 3,
+  "tags": [
+   "firearm",
+   "two-handed"
+  ],
+  "text": "Shotguns of various stripes can be found under the counter of practically every bar and shop in a slum. Simple double-barrel models can be made by any home gunsmith with a pulse, but the finer tolerances and more elaborate machining of a burst-fire capable combat shotgun leaves them as a more selective product. Ranges and damages given are for shot shells; slugs double their normal and extreme ranges but apply a -1 penalty to hit rolls."
+ },
+ "shrieker-gun": {
+  "name": "Shrieker Gun",
+  "kind": "Weapon",
+  "cost": 10000,
+  "damage": "2d6",
+  "skill": "shoot",
+  "attribute": "none",
+  "range": 100,
+  "long": 400,
+  "tags": [
+   "heavy",
+   "vehicle-mounted",
+   "suppress",
+   "nonlethal",
+   "restricted"
+  ],
+  "text": "Shrieker guns are sonic cannons used for crowd control and non-lethal suppression. While highly effective against unprotected targets, military-grade ear protection or the integral dampers in cyber-ears are sufficient to render the weapon useless."
+ },
+ "smoke-grenade": {
+  "name": "Smoke Grenade",
+  "kind": "Weapon",
+  "cost": 25,
+  "enc": 1,
+  "damage": "0",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 30,
+  "tags": [
+   "grenade",
+   "thrown",
+   "special"
+  ],
+  "text": "Gas grenades create a 10-meter-diameter cloud of opaque, choking, irritating gas that disperses in one round. They inflict non-lethal damage, halved on a successful Physical save, and are useless against targets with breathing protection. They provide full concealment for those within the gas. Smoke grenades are harmless, but provide the same 10-meter dome of concealment where it's necessary. Gas and smoke aren't enough to defeat IR or augmented visuals.\n\nGrenades may be thrown at a point within range and always target AC 10. On a miss, the grenade bounces 1d10 meters in a random direction before exploding. Most grenades have a 5-meter radius of effect."
+ },
+ "sniper-rifle": {
+  "name": "Sniper Rifle",
+  "kind": "Weapon",
+  "cost": 3000,
+  "enc": 2,
+  "damage": "2d8",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 1000,
+  "long": 2000,
+  "magazine": 1,
+  "trauma_die": "1d10",
+  "trauma": 4,
+  "tags": [
+   "firearm",
+   "quick-reload",
+   "braced",
+   "two-handed"
+  ],
+  "text": "Sniper rifles are often nothing more than bolt-action rifles with expensive tuning and optics. If not fired from a rest in a prepared position, a sniper rifle's statistics are the same as a normal rifle."
+ },
+ "spear": {
+  "name": "Spear",
+  "kind": "Weapon",
+  "cost": 50,
+  "enc": 1,
+  "damage": "1d6",
+  "skill": "stab",
+  "attribute": "str-dex",
+  "range": 10,
+  "long": 20,
+  "shock": 2,
+  "shock_ac": 13,
+  "trauma_die": "1d8",
+  "trauma": 3,
+  "tags": [
+   "melee"
+  ],
+  "text": "Knives, clubs, swords, and other simple melee weapons are available almost anywhere on the street. Particularly impoverished gangers sometimes fashion makeshift machetes and improvised shivs when better can't be obtained. Such weapons are effectively free, but have a -1 penalty to hit and damage rolls due to their ungainly make."
+ },
+ "submachine-gun": {
+  "name": "Submachine Gun",
+  "kind": "Weapon",
+  "cost": 2000,
+  "enc": 1,
+  "damage": "1d8",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 30,
+  "long": 100,
+  "magazine": 20,
+  "trauma_die": "1d6",
+  "trauma": 2,
+  "tags": [
+   "firearm",
+   "burst",
+   "restricted"
+  ],
+  "text": "Submachine guns are popular for their small form factor and convenient burst fire, though like other burst-fire weaponry the corps frown heavily on civilian possession."
+ },
+ "sword": {
+  "name": "Sword",
+  "kind": "Weapon",
+  "cost": 200,
+  "enc": 1,
+  "damage": "1d8",
+  "skill": "stab",
+  "attribute": "str-dex",
+  "shock": 2,
+  "shock_ac": 13,
+  "trauma_die": "1d8",
+  "trauma": 2,
+  "tags": [
+   "melee"
+  ],
+  "text": "Knives, clubs, swords, and other simple melee weapons are available almost anywhere on the street. Particularly impoverished gangers sometimes fashion makeshift machetes and improvised shivs when better can't be obtained. Such weapons are effectively free, but have a -1 penalty to hit and damage rolls due to their ungainly make."
+ },
+ "taser-pistol": {
+  "name": "Taser Pistol",
+  "kind": "Weapon",
+  "cost": 500,
+  "enc": 1,
+  "damage": "1d8",
+  "skill": "shoot",
+  "attribute": "dex",
+  "range": 10,
+  "long": 15,
+  "magazine": 2,
+  "tags": [
+   "firearm",
+   "nonlethal"
+  ],
+  "text": "Taser pistols cover a family of ranged non-lethal weapons small and light enough to carry concealed. Most rely on tried-and-true electrical shocks to drop a target; they inflict non-lethal hit point damage and cannot make Traumatic Hits."
+ },
+ "unarmed": {
+  "name": "Unarmed Attack",
+  "kind": "Weapon",
+  "damage": "1d2",
+  "skill": "punch",
+  "attribute": "str-dex",
+  "trauma_die": "1d6",
+  "trauma": 1,
+  "tags": [
+   "standard",
+   "unarmed",
+   "melee",
+   "nonlethal"
+  ],
+  "text": "If you are making a purely unarmed attack you may add your Punch skill to the damage. You may not add the skill to the damage done by Body Blade cyber or other artificial weaponry that uses the Punch skill."
+ },
+ "armored-clothing": {
+  "name": "Armored Clothing",
+  "kind": "Armor",
+  "cost": 1000,
+  "enc": 2,
+  "ranged_ac": 16,
+  "melee_ac": 14,
+  "soak": 5,
+  "trauma_mod": 1,
+  "text": "The bulky plates and heavy ballistic weaves of this outfit are disguised as drapes and fashion elements."
+ },
+ "heavy-armored-suit": {
+  "name": "Heavy Armored Suit",
+  "kind": "Armor",
+  "cost": 20000,
+  "enc": 3,
+  "ranged_ac": 20,
+  "melee_ac": 18,
+  "soak": 15,
+  "trauma_mod": 3,
+  "tags": [
+   "restricted"
+  ],
+  "text": "A head-to-toe suit of interlocking plates and impact absorption units, these suits are reserved for high-end response teams and military operations."
+ },
+ "impact-jacket": {
+  "name": "Impact Jacket",
+  "kind": "Armor",
+  "cost": 1000,
+  "enc": 1,
+  "ranged_ac": 12,
+  "melee_ac": 14,
+  "soak": 8,
+  "trauma_mod": 1,
+  "text": "Built to absorb the impact of various contact sports, extreme athletic pursuits, and unguided vehicle races, these jackets usually come as part of a full-body protective outfit."
+ },
+ "light-armored-suit": {
+  "name": "Light Armored Suit",
+  "kind": "Armor",
+  "cost": 5000,
+  "enc": 2,
+  "ranged_ac": 16,
+  "melee_ac": 13,
+  "soak": 5,
+  "trauma_mod": 2,
+  "tags": [
+   "restricted"
+  ],
+  "text": "Ordinary law enforcement and security guards will be wearing suits like this, usually brightly emblazoned with their corporate affiliation."
+ },
+ "medium-armored-suit": {
+  "name": "Medium Armored Suit",
+  "kind": "Armor",
+  "cost": 10000,
+  "enc": 3,
+  "ranged_ac": 18,
+  "melee_ac": 14,
+  "soak": 10,
+  "trauma_mod": 2,
+  "tags": [
+   "restricted"
+  ],
+  "text": "Heavy security usually sports armor on this level, including police rapid response teams."
+ },
+ "ordinary-clothing": {
+  "name": "Ordinary Clothing",
+  "kind": "Armor",
+  "cost": 25,
+  "enc": 0,
+  "ranged_ac": 10,
+  "melee_ac": 10,
+  "text": "Some bold, impoverished, or highly fashionable people still insist on wearing clothing that has no functional use as armor."
+ },
+ "plated-longcoat": {
+  "name": "Plated Longcoat",
+  "kind": "Armor",
+  "cost": 2000,
+  "enc": 3,
+  "ranged_ac": 17,
+  "melee_ac": 15,
+  "soak": 5,
+  "trauma_mod": 1,
+  "text": "An ankle-length coat, robe, or mantle is used as a substrate for numerous reinforced plates and swaths of ballistic weave. It's heavy, bulky, and blatant, but it can absorb a lot of punishment."
+ },
+ "reinforced-clothing": {
+  "name": "Reinforced Clothing",
+  "kind": "Armor",
+  "cost": 100,
+  "enc": 0,
+  "ranged_ac": 13,
+  "melee_ac": 10,
+  "soak": 2,
+  "text": "Subtle polymer sheets and reinforced weaves are used to provide a modicum of protection in this clothing without sacrificing taste."
+ },
+ "reinforced-longcoat": {
+  "name": "Reinforced Longcoat",
+  "kind": "Armor",
+  "cost": 500,
+  "enc": 1,
+  "ranged_ac": 15,
+  "melee_ac": 13,
+  "soak": 5,
+  "trauma_mod": 1,
+  "text": "Long, draping clothing is bolstered with advanced fabrics and discreetly-placed absorption plates, the whole remaining deniable as armor."
+ },
+ "riot-shield": {
+  "name": "Riot Shield",
+  "kind": "Armor",
+  "cost": 1000,
+  "enc": 2,
+  "ranged_ac": 2,
+  "melee_ac": 4,
+  "shield": true,
+  "text": "These bulky, transparent shields are most effective in fending off melee attackers. They must be Readied in one hand; users with multiple cyberarms can benefit from only one shield at a time. A shield negates the first melee Shock damage a bearer takes in a round."
+ },
+ "street-leathers": {
+  "name": "Street Leathers",
+  "kind": "Armor",
+  "cost": 250,
+  "enc": 0,
+  "ranged_ac": 13,
+  "melee_ac": 12,
+  "soak": 3,
+  "text": "Fashionable, aggressive, and often mismatched, \"street leathers\" seldom have any non-synthetic leather in their makeup, but are light and comfortable enough to wear as a habit."
+ },
+ "war-harness": {
+  "name": "War Harness",
+  "kind": "Armor",
+  "cost": 200,
+  "enc": 1,
+  "ranged_ac": 13,
+  "melee_ac": 14,
+  "soak": 5,
+  "text": "An upgraded form of street leathers, these outfits have sacrificed all discretion for whatever spare ballistic plates and advanced polymer weaves its owner can sew or bolt on. It's usually the best armor that local gangs or common thugs can afford."
+ },
+ "active-hearing-protection": {
+  "name": "Active Hearing Protection",
+  "kind": "Gear",
+  "cost": 250,
+  "enc": 1,
+  "text": "This headset protects the wearer from disorientation due to loud noises. It passes along conversational-level speech without difficulty."
+ },
+ "ammunition": {
+  "name": "Ammunition",
+  "kind": "Gear",
+  "cost": 1,
+  "text": "Individual rounds are loaded into empty magazines that are specific to individual firearms."
+ },
+ "anti-flash-goggles": {
+  "name": "Anti-Flash Goggles",
+  "kind": "Gear",
+  "cost": 100,
+  "enc": 1,
+  "text": "Basic anti-flash goggles defuse the visual threat of flashbangs and similar dazzlers. IR goggles include anti-flash tech, but also give the user effective IR vision out to 50 meters in most environments."
+ },
+ "backpack": {
+  "name": "Backpack",
+  "kind": "Gear",
+  "cost": 25,
+  "enc": 1,
+  "tags": [
+   "worn"
+  ],
+  "text": "Backpacks, gear harnesses, and other such kit may add some bulk to an operator's burden, but without them the GM is perfectly justified in asking how a PC is fitting their entire loadout in their jacket pockets."
+ },
+ "basic-smartphone": {
+  "name": "Basic Smartphone",
+  "kind": "Gear",
+  "cost": 50,
+  "text": "Corp-approved media devices are cheap and ubiquitous, but few operators trust them with sensitive information."
+ },
+ "binoculars": {
+  "name": "Binoculars",
+  "kind": "Gear",
+  "cost": 100,
+  "enc": 1,
+  "text": "Most modern binocs have low-light functionality and magnification sufficient to bring targets as much as a kilometer distant into view."
+ },
+ "bus-pass-monthly": {
+  "name": "Bus Pass, Monthly",
+  "kind": "Gear",
+  "cost": 50,
+  "text": "A critical mobility resource for the first mission of many operators."
+ },
+ "cheap-vr-crown": {
+  "name": "Cheap VR Crown",
+  "kind": "Gear",
+  "cost": 50,
+  "enc": 1,
+  "tags": [
+   "vr-crown"
+  ],
+  "text": "A cheap headset for a VR addict or a hacker too poor for a cranial jack."
+ },
+ "climbing-kit": {
+  "name": "Climbing Kit",
+  "kind": "Gear",
+  "cost": 150,
+  "enc": 2,
+  "text": "Ultralight cord, a grapnel, some grip handholds, and a fast-acting, ultra-strong wall adhesive make up this kit."
+ },
+ "empty-magazine": {
+  "name": "Empty Magazine",
+  "kind": "Gear",
+  "cost": 10,
+  "enc": 1,
+  "text": "Individual rounds are loaded into empty magazines that are specific to individual firearms."
+ },
+ "fashionable-clothing": {
+  "name": "Fashionable Clothing",
+  "kind": "Gear",
+  "cost": 500,
+  "enc": 1,
+  "tags": [
+   "worn"
+  ],
+  "text": "Clothing has no Encumbrance when worn, but it's sometimes prudent to have a spare outfit in your pack."
+ },
+ "fashionable-smartphone": {
+  "name": "Fashionable Smartphone",
+  "kind": "Gear",
+  "cost": 2000,
+  "text": "Corp-approved media devices are cheap and ubiquitous, but few operators trust them with sensitive information."
+ },
+ "gas-mask": {
+  "name": "Gas Mask",
+  "kind": "Gear",
+  "cost": 1000,
+  "enc": 1,
+  "text": "Bulky and uncomfortable, but once Readied it leaves the user immune to most inhaled gases, including tear gas grenades."
+ },
+ "handheld-radio": {
+  "name": "Handheld Radio",
+  "kind": "Gear",
+  "cost": 50,
+  "enc": 1,
+  "text": "Both conventional handheld radios and ultra-convenient headset or collar-tab radios can be had. Ranges are one kilometer in the city and six in an open, flat area."
+ },
+ "haute-couture-clothing": {
+  "name": "Haute Couture Clothing",
+  "kind": "Gear",
+  "cost": 10000,
+  "enc": 1,
+  "tags": [
+   "worn"
+  ],
+  "text": "Clothing has no Encumbrance when worn, but it's sometimes prudent to have a spare outfit in your pack."
+ },
+ "ir-goggles": {
+  "name": "IR Goggles",
+  "kind": "Gear",
+  "cost": 1000,
+  "enc": 1,
+  "text": "Basic anti-flash goggles defuse the visual threat of flashbangs and similar dazzlers. IR goggles include anti-flash tech, but also give the user effective IR vision out to 50 meters in most environments."
+ },
+ "kit-basic-tools": {
+  "name": "Basic Tools Kit",
+  "kind": "Gear",
+  "cost": 100,
+  "enc": 2,
+  "text": "These bundles of gear are carefully packed for minimal weight. Toolkits give a tech the gear they need for basic repairs and construction, while medical kits provide first aid implements. Cyberdoc kits contain everything medical kits do, as well as gear for cyber maintenance or even emergency implantation. Survival kits are for badlands operations, with water filtration, firemaking tools, and other such gear for extended wilderness stays."
+ },
+ "kit-cyberdoc": {
+  "name": "Cyberdoc Kit",
+  "kind": "Gear",
+  "cost": 500,
+  "enc": 2,
+  "text": "These bundles of gear are carefully packed for minimal weight. Toolkits give a tech the gear they need for basic repairs and construction, while medical kits provide first aid implements. Cyberdoc kits contain everything medical kits do, as well as gear for cyber maintenance or even emergency implantation. Survival kits are for badlands operations, with water filtration, firemaking tools, and other such gear for extended wilderness stays."
+ },
+ "kit-medkit": {
+  "name": "Medkit",
+  "kind": "Gear",
+  "cost": 100,
+  "enc": 1,
+  "text": "These bundles of gear are carefully packed for minimal weight. Toolkits give a tech the gear they need for basic repairs and construction, while medical kits provide first aid implements. Cyberdoc kits contain everything medical kits do, as well as gear for cyber maintenance or even emergency implantation. Survival kits are for badlands operations, with water filtration, firemaking tools, and other such gear for extended wilderness stays."
+ },
+ "kit-survival": {
+  "name": "Survival Kit",
+  "kind": "Gear",
+  "cost": 100,
+  "enc": 2,
+  "text": "These bundles of gear are carefully packed for minimal weight. Toolkits give a tech the gear they need for basic repairs and construction, while medical kits provide first aid implements. Cyberdoc kits contain everything medical kits do, as well as gear for cyber maintenance or even emergency implantation. Survival kits are for badlands operations, with water filtration, firemaking tools, and other such gear for extended wilderness stays."
+ },
+ "lockpicks": {
+  "name": "Lockpicks",
+  "kind": "Gear",
+  "cost": 100,
+  "enc": 1,
+  "text": "Both manual lockpicks and a selection of useful electronic shims sufficient to threaten most modern locks."
+ },
+ "maintenance-supplies": {
+  "name": "Maintenance Supplies",
+  "kind": "Gear",
+  "cost": 0,
+  "enc": 1,
+  "text": "A collection of consumable parts, lubricants, medications, faked subscription keys, and pirated firmware updates. Any reasonable dollar value of supplies can be carried as 1 point of Encumbrance."
+ },
+ "manufacturers-installation-kit": {
+  "name": "Manufacturer’s Installation Kit",
+  "kind": "Gear",
+  "cost": 10000,
+  "enc": 1,
+  "text": "These tools and technical resources are usually restricted to licensed installation vendors of a given cyberware company. They grant a +1 skill check bonus when installing or removing cyberware made by that manufacturer. They are closely tracked, and it can be difficult to find a corp doc willing to sell them under the table."
+ },
+ "military-ration": {
+  "name": "Military Ration",
+  "kind": "Gear",
+  "cost": 20,
+  "enc": 1,
+  "text": "This food brick is unappetizing but contains the nutrition necessary for a day of heavy activity. Water can be included for an extra point of Encumbrance per day."
+ },
+ "ordinary-clothes": {
+  "name": "Ordinary Clothes",
+  "kind": "Gear",
+  "cost": 25,
+  "enc": 1,
+  "tags": [
+   "worn"
+  ],
+  "text": "Clothing has no Encumbrance when worn, but it's sometimes prudent to have a spare outfit in your pack."
+ },
+ "portable-video-camera": {
+  "name": "Portable Video Camera",
+  "kind": "Gear",
+  "cost": 300,
+  "enc": 1,
+  "text": "Palm-sized and discreet, this camera can record up to twelve hours of high-def video before its internal memory is filled."
+ },
+ "smartphone-service-plan": {
+  "name": "Smartphone Service Plan",
+  "kind": "Gear",
+  "cost": 10,
+  "text": "Corp-approved media devices are cheap and ubiquitous, but few operators trust them with sensitive information."
+ },
+ "surgical-theater-tools-level-1": {
+  "name": "Surgical Theater Tools, Level 1",
+  "kind": "Gear",
+  "cost": 10000,
+  "enc": 10,
+  "text": "A basic collection of medical tools, pharmaceuticals, scanners, technical manuals, and software subscriptions. Most ordinary street docs command this level of hardware. Laying it out for use requires at least a semi-clean room's worth of working space."
+ },
+ "surgical-theater-tools-level-2": {
+  "name": "Surgical Theater Tools, Level 2",
+  "kind": "Gear",
+  "cost": 500000,
+  "text": "A more sophisticated, extensive, and advanced operating theater than the level 1 version. High-grade street docs and standard corporate employee clinics would use this tech, which requires the same amount of space as the level 1 array."
+ },
+ "surgical-theater-tools-level-3": {
+  "name": "Surgical Theater Tools, Level 3",
+  "kind": "Gear",
+  "cost": 5000000,
+  "text": "Some of the most advanced medical tech commonly available on the market, this grade of surgical assistance is usually found only in corporate clinics for high-level employees or in the private clinics of top-end street docs. It requires a half-dozen rooms to support all its functionality."
+ },
+ "ultralight-tab-radio": {
+  "name": "Ultralight Tab Radio",
+  "kind": "Gear",
+  "cost": 500,
+  "enc": 0,
+  "text": "Both conventional handheld radios and ultra-convenient headset or collar-tab radios can be had. Ranges are one kilometer in the city and six in an open, flat area."
+ },
+ "wearable-light": {
+  "name": "Wearable Light",
+  "kind": "Gear",
+  "cost": 25,
+  "enc": 1,
+  "tags": [
+   "worn"
+  ],
+  "text": "These clip-on lights can illuminate up to 30 meters ahead of the wearer."
+ },
+ "avalanche": {
+  "name": "Avalanche",
+  "kind": "Drug",
+  "cost": 100,
+  "min_heal": 0,
+  "text": "A somewhat pricey combat drug favored by shock troops and those first out of the trenches, Avalanche numbs sensations of pain or exhaustion for one hour, granting the user an effective +10 to their current hit points, even if it takes them above their maximum. This numbness tends to make it harder to notice serious harms, however, and the d12 roll for any Major Injury suffered while under its effects takes a -1 penalty."
+ },
+ "boneshaker": {
+  "name": "Boneshaker",
+  "kind": "Drug",
+  "cost": 10,
+  "strain": 2,
+  "text": "A filthy mix of jailbroken corp industrial chems and amphetamine scrapings, Boneshaker is a popular combat drug among the most impoverished or savage street gangs. On application, the subject is filled with blind aggression, gaining a +2 Morale bonus and a +2 bonus to hit rolls, damage, and Shock. The recklessness induced by Boneshaker leaves them wide open, however, and all attacks against them add +2 to any Trauma Die rolls. Boneshaker lasts for one scene and adds 2 System Strain at the end of it."
+ },
+ "chokeout": {
+  "name": "Chokeout",
+  "kind": "Drug",
+  "cost": 50,
+  "text": "A chem that briefly induces severe swelling of the mucous membranes, Chokeout is odorless and tasteless, but must be consumed in food or drink and naturally degrades after twelve hours. A subject who consumes a dose of Chokeout must make a Physical save; on a failure, they are strangled to unconsciousness for an hour, waking up with one hit point at the end. On a success, they take 1d10 non-lethal damage as they struggle to breathe. On a natural saving throw of 1, the victim chokes to death."
+ },
+ "control-delete": {
+  "name": "Control-Delete",
+  "kind": "Drug",
+  "cost": 25,
+  "text": "A chemical that temporarily destroys a person's ability to form long-term memories, Control-Delete must be ingested in food or drink. Toxin-filtering cyber can fend it off, but it otherwise grants no saving throw. Once affected, the target will continue to act normally, but anything that happens to them between then and their next sleep or unconsciousness will be completely forgotten by the time they awake."
+ },
+ "hellbender": {
+  "name": "Hellbender",
+  "kind": "Drug",
+  "cost": 100,
+  "text": "A watery black toxin that must be administered through food or direct injection, Hellbender causes the victim to convulse with bone-cracking force shortly after consumption. A dose of Hellbender has a distinct acrid taste, but if the victim consumes it they must make a Physical saving throw or begin convulsing helplessly for 1d6 rounds, suffering 1d10 damage each round unless restrained by at least two associates. This damage can kill an unfortunate victim."
+ },
+ "lurch": {
+  "name": "Lurch",
+  "kind": "Drug",
+  "cost": 25,
+  "strain": 1,
+  "min_heal": 0,
+  "text": "An emergency stimulant meant to shock a downed ally back into mobility, Lurch heals 1d10 damage plus the physician's Heal skill on application, adding one System Strain to the target. Each dose of Lurch after the first each day increases the required Heal skill by one, so the third dose requires Heal-2 to successfully administer. Lurch only works on conscious and stabilized targets; the shock will kill a Mortally Wounded subject that hasn't been made stable."
+ },
+ "madeleine": {
+  "name": "Madeleine",
+  "kind": "Drug",
+  "cost": 100,
+  "text": "A chem that intensely stimulates a subject's memory centers, Madeleine has its dangers. Users normally focus on a particular memory before injecting the drug; for the next 1d6 hours, they relive some portion of that memory with perfect fidelity while remaining oblivious to their physical surroundings. Psychological addiction is a considerable risk for long-term users, as well as choosing a less pleasant memory to recall."
+ },
+ "medical-prescription": {
+  "name": "Medical Prescription",
+  "kind": "Drug",
+  "cost": 20,
+  "text": "One of a thousand different medical drugs, a prescription like this is often necessary to treat some chronic condition or keep a medical problem from growing worse. Corp employees get their drugs for a pittance, but less fortunate souls need to source their drugs from extortionate corp pharmacies or street docs. Lucky users only need a dose a few times a week, but others must have a daily supply or suffer potentially lethal complications."
+ },
+ "olympus": {
+  "name": "Olympus",
+  "kind": "Drug",
+  "cost": 100,
+  "strain": 1,
+  "min_heal": 0,
+  "text": "A \"respectable\" combat chem used by certain units of corporate security, Olympus numbs pain, sharpens mental focus, and slows down instinctive panic or rush instincts, allowing a calm observation of the battlefield. Users can reroll their first failed Morale check in a fight and gain a +2 bonus to hit rolls. One dose of Olympus lasts for one scene, and adds one System Strain at its end."
+ },
+ "panacea": {
+  "name": "Panacea",
+  "kind": "Drug",
+  "cost": 200,
+  "min_heal": 1,
+  "text": "Not so much a single drug as a pharmaceutical suite in a single injection system, this chem requires a skilled physician to adjust its mix. When used as part of a first aid attempt, this drug doubles the amount of hit points recovered by the attempt, with a minimum healing rate of 6 HP. Rumors of a drastically increased rate of bone cancers among regular users are, of course, mere slander against its manufacturer."
+ },
+ "pillow": {
+  "name": "Pillow",
+  "kind": "Drug",
+  "cost": 10,
+  "min_heal": 0,
+  "text": "A powerful sedative that requires medical expertise to administer properly, Pillow must be injected into a restrained or helpless subject, as vigorous physical action can disrupt the effects. Once injected, the subject falls into a torpor indistinguishable from death that lasts for 24 hours. They require only trace amounts of oxygen while in their trance, and can be identified as alive only through careful medical examination. If Pillow is administered with less than a 24-hour gap between doses, the victim must make a Physical save or die sometime before the dose ends."
+ },
+ "psycho": {
+  "name": "Psycho",
+  "kind": "Drug",
+  "cost": 10,
+  "text": "Ingesting one of these small pills rapidly flattens a user's capacity for emotional distress while heavily increasing their aggressiveness. For roughly one hour, users gain a +2 bonus to Morale checks and experience no immediate emotional trauma from performing even the most heinous and violent actions. The drug is a favorite pre-fight dose among gangers, and used as self-medication among many of them who would otherwise be incapacitated by the emotional scars of what they've done."
+ },
+ "reset": {
+  "name": "Reset",
+  "kind": "Drug",
+  "cost": 1000,
+  "tags": [
+   "restricted"
+  ],
+  "text": "A rare drug of desperation, Reset is a combination injector patch and wireless cyber override key. When applied to a willing subject with at least one Body or Nerve cyber system, it deluges the user's system with safety override commands and neurotransmitter stimulants. They lose all accumulated System Strain in excess of their permanent minimum. Five minutes later, their System Strain is maximized and they must make a Physical saving throw at a penalty equal to the number of System Strain they've gained since the drug was taken. On a success, they drop to 1 hit point. On a failure, they become Mortally Wounded. If their adjusted roll is 1 or less, they must make a second modified Physical save or instantly and unavoidably die. Using Reset more than once a week is invariably fatal."
+ },
+ "sand": {
+  "name": "Sand",
+  "kind": "Drug",
+  "cost": 2,
+  "text": "A gritty powder trafficked to those addicts too poor to afford anything better, a snorted dose of Sand will put its user into a euphoric haze for as long as an hour, depending on tolerance. Beautiful visions and dreamy contentment give way to shooting pains and intense light sensitivity afterwards, with most heavy users dying within six to twelve months of picking up the habit."
+ },
+ "trauma-patch": {
+  "name": "Trauma Patch",
+  "kind": "Drug",
+  "cost": 50,
+  "text": "A theoretically foolproof cocktail of coagulants, stimulants, and painkillers, a trauma patch can be applied to a Mortally Wounded ally to stabilize them on a successful Int or Dex/Heal skill check against difficulty 6, with a +1 difficulty penalty for each full round since the subject went down. The patch is useless after six rounds.\n\nTrauma patches cannot revive victims downed by poisons or diseases, or those dismembered by explosives or heavy weapons."
+ },
+ "window": {
+  "name": "Window",
+  "kind": "Drug",
+  "cost": 200,
+  "min_heal": 1,
+  "text": "A neurobooster favored among hackers and knowledge workers, Window augments the user's focus and mental reaction speed at the cost of distracting them from their terrestrial surroundings. A Window user can trade their Move action to gain a bonus Main Action that can only be used for cyberspace actions. Each time this is done in a scene, however, the user gains one System Strain. One dose lasts for one scene."
+ },
+ "active-sense-processor": {
+  "name": "Active Sense Processor",
+  "kind": "Cyberware",
+  "cost": 50000,
+  "strain": 1,
+  "part": "sensory",
+  "text": "Augmented sensory processing grants a +1 Wisdom modifier for all skill checks involving sensing or noticing things, up to a +2 modifier maximum."
+ },
+ "aesthetic-augmentation-suite": {
+  "name": "Aesthetic Augmentation Suite",
+  "kind": "Cyberware",
+  "cost": 50000,
+  "strain": 2,
+  "part": "body",
+  "text": "Any standard fleshmod can supply beauty, but an aesthetic augmentation suite provides not only a fleshmod's versatility, but tailored pheromones, vocal harmonizers, social cue triggers, and an absolutely inhuman visual perfection. Subjects gain a Charisma score of 14, or a +2 score bonus if already 14 or greater, up to a maximum of 18."
+ },
+ "assisted-glide-system": {
+  "name": "Assisted Glide System",
+  "kind": "Cyberware",
+  "cost": 50000,
+  "strain": 2,
+  "part": "body",
+  "text": "Retractable nanofiber wings and integral boost jets allow a limited degree of flight for the user of this implant. When leaping from a high place, they gain a flight Move speed of 30m for up to two kilometers before being forced to land. Gaining altitude requires a Dex/Exert skill check against difficulty 10, however, with failure forcing a landing, and the wings can't carry them more than twice as high as the height they jumped from. By deploying the boost jets and wings as an Instant action, the user can ignore up to a hundred meters of falling damage."
+ },
+ "banshee-module": {
+  "name": "Banshee Module",
+  "kind": "Cyberware",
+  "cost": 30000,
+  "strain": 1,
+  "part": "body",
+  "text": "Resonant cavities are designed into the user's torso, along with an advanced amplification system. They can reproduce any sound or voice they have heard before, and at maximum volume can be heard clearly up to five hundred meters away. Once per day, as a Main Action, this sound can be used to shatter normal glass in a ten-meter line in front of the user; creatures without ear protection in this area must make a Physical save or take 2d6 non-lethal damage."
+ },
+ "body-blades-i": {
+  "name": "Body Blades I",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 1,
+  "part": "limb",
+  "tags": [
+   "blade"
+  ],
+  "text": "Assorted retractable blades and spikes are implanted in the user's limbs. Their unarmed attacks do 1d8 damage, Shock of 2/15, Trauma Die 1d8/x3 and can be rolled with either Stab or Punch as the relevant combat skill. The Punch skill does not add damage to Body Blades attacks. When not in use, the blades are perceptible only to a medical scan."
+ },
+ "body-blades-ii": {
+  "name": "Body Blades II",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 2,
+  "part": "limb",
+  "tags": [
+   "blade"
+  ],
+  "text": "As level one, but the user's body armament includes not only conventional blades, but assorted improvements such as monomolecular edges, cutting vibrations, or thermal augmentation. Their unarmed attacks do 2d6 damage with a Shock of 4/15, and a Trauma Die 1d10/x3. Anyone who sees or touches their arms can detect signs of the cyber, however."
+ },
+ "coordination-augment-i": {
+  "name": "Coordination Augment I",
+  "kind": "Cyberware",
+  "cost": 50000,
+  "strain": 2,
+  "part": "nerve",
+  "text": "The user's natural mind-body interface is tightened. The subject gains a Dexterity score of 14, or +2 if already 14 or higher."
+ },
+ "coordination-augment-ii": {
+  "name": "Coordination Augment II",
+  "kind": "Cyberware",
+  "cost": 200000,
+  "strain": 3,
+  "part": "nerve",
+  "text": "As Coordination Augment I, but the subject gains a Dexterity score of 18, and their base Move rate is increased by 10 meters."
+ },
+ "courier-memory": {
+  "name": "Courier Memory",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.25,
+  "part": "head",
+  "text": "One unit of cranial Memory is installed with a subdermal upload pad. The person uploading the data can set a passphrase; while the implant user can erase the data, they can't download it again without the passphrase, which is usually told only to the data's intended recipient. Courier memory is exceptionally well-hidden and even medical scans take a -2 penalty to find it."
+ },
+ "cranial-jack": {
+  "name": "Cranial Jack",
+  "kind": "Cyberware",
+  "cost": 1000,
+  "strain": 0.25,
+  "part": "head",
+  "tags": [
+   "cranial-jack"
+  ],
+  "text": "A discreetly-placed plug socket in the user's head or neck allows interfacing with cyberdecks and gear equipped with a jack line. Cranial jacks can be modded with cyberdeck mods."
+ },
+ "cyberears": {
+  "name": "Cyberears (pair)",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.25,
+  "part": "sensory",
+  "tags": [
+   "cyberears"
+  ],
+  "text": "While normal in appearance, touch reveals the synthetic nature of these ears. Some owners prefer to style them in fanciful or unnatural ways. While the base model provides only normal human hearing, all are equipped with ear protection against loud noises. A pair of cyberears or synthears halves the System Strain cost of ear implants."
+ },
+ "cybereyes": {
+  "name": "Cybereyes (pair)",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.25,
+  "part": "sensory",
+  "tags": [
+   "cybereyes"
+  ],
+  "text": "While a single cybernetic eye can be implanted, it is recommended that both be replaced at the same time to improve neural adaptation. These cybereyes are clearly artificial, though most are styled in attractive or striking fashions. They all have perfect 20/20 vision and integral flash protectors, but additional functionality must be implanted separately. A user with a pair of cybereyes or syntheyes halves the System Strain cost of cybernetic eye implants."
+ },
+ "cyberlimb": {
+  "name": "Cyberlimb",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.5,
+  "part": "limb",
+  "text": "A standard medical-grade cyberlimb, albeit one Encumbrance worth of non-weapon equipment or storage can be implanted in each limb and remain Readied without counting against the character's Encumbrance. Add the equipment cost to the limb. The limb provides power to any electronic equipment implanted."
+ },
+ "cybernetic-infrastructure-baseline": {
+  "name": "Cybernetic Infrastructure Baseline",
+  "kind": "Cyberware",
+  "cost": 20000,
+  "part": "body",
+  "text": "A set of standardized support implants provide a baseline degree of cyber-compatibility to a subject. They can ignore System Strain from cyber implants equal to 12 minus their Constitution score- so a PC with a Constitution of 9 could ignore three points worth of System Strain from cyber implants. PCs with a Con of 12 or more have no use for this system."
+ },
+ "deadman-circuit": {
+  "name": "Deadman Circuit",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.25,
+  "part": "body",
+  "text": "A common corporate implant to discourage kidnapping and warelegging. Any attempt to remove any of the user's cyber without the right access codes will fry that hardware unless a difficulty 13 Int/Heal skill check is made."
+ },
+ "dermal-armor-i": {
+  "name": "Dermal Armor I",
+  "kind": "Cyberware",
+  "cost": 40000,
+  "trauma_mod": 1,
+  "strain": 1,
+  "base_ac": 16,
+  "part": "skin",
+  "tags": [
+   "dermal-armor"
+  ],
+  "text": "Subtle dermal weave reinforcement grants a base ranged and melee AC of 16 and a +1 bonus to the user's Trauma Target."
+ },
+ "dermal-armor-ii": {
+  "name": "Dermal Armor II",
+  "kind": "Cyberware",
+  "cost": 80000,
+  "trauma_mod": 1,
+  "strain": 2,
+  "base_ac": 18,
+  "part": "skin",
+  "tags": [
+   "dermal-armor"
+  ],
+  "text": "Heavier subcutaneous plating acts as Dermal Armor I with a base ranged and melee AC of 18. In addition, the user can ignore the first instance of Shock in a round."
+ },
+ "dermal-armor-iii": {
+  "name": "Dermal Armor III",
+  "kind": "Cyberware",
+  "cost": 200000,
+  "trauma_mod": 2,
+  "strain": 3,
+  "base_ac": 20,
+  "part": "skin",
+  "tags": [
+   "dermal-armor"
+  ],
+  "text": "Overt ceramic body plating and double-mesh joint reinforcement acts as Dermal Armor II, but with a base ranged and melee AC of 20 and +2 to the user's Trauma Target."
+ },
+ "dermal-armor-trauma-shielding": {
+  "name": "Dermal Armor/Trauma Shielding",
+  "kind": "Cyberware",
+  "cost": 100000,
+  "trauma_mod": 1,
+  "strain": 1,
+  "part": "body",
+  "text": "A system that can only be installed on a user with at least one level of Dermal Armor, the trauma shielding addition adds +1 to the user's Trauma Target. This benefit stacks with any existing Dermal Armor bonus to the roll."
+ },
+ "discretion-insurance-unit": {
+  "name": "Discretion Insurance Unit",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.5,
+  "part": "head",
+  "text": "A small cranial bomb that can be keyed go off when it receives- or does not receive- certain codes or transmissions. Its unfortunate tendency to misfire its anti-removal protocols makes it an unpopular choice for use in anyone but the most disposable subjects. Removing this cyber is done at a +2 difficulty, and failure causes the death of the subject and a Physical save to avoid the death of the physician, with 5d6 damage taken on success."
+ },
+ "ear-mod-filter": {
+  "name": "Ear Mod/Filter",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.5,
+  "part": "sensory",
+  "text": "The user's sense of hearing is sharpened remarkably, allowing them to follow individual conversations in a noisy crowd, eavesdrop on whispers up to twenty meters distant, and gain a +2 bonus on all hearing-related Notice checks."
+ },
+ "ear-mod-positional-detection": {
+  "name": "Ear Mod/Positional Detection",
+  "kind": "Cyberware",
+  "cost": 15000,
+  "strain": 0.5,
+  "part": "sensory",
+  "text": "This ear mod constructs a spatial map of significant surrounding sounds, allowing the user to know the exact location of anything making audible noise. The precise location of distant shooters, the location of targets in visual concealment, and the positions of moving creatures in darkness are all clear."
+ },
+ "ear-mod-sonar": {
+  "name": "Ear Mod/Sonar",
+  "kind": "Cyberware",
+  "cost": 20000,
+  "strain": 0.5,
+  "part": "sensory",
+  "text": "The user can navigate even in darkness or while blinded by means of ultrasonic sensors, being able to construct a crude map of people and obstacles in front of them out to 20 meters. This sense is the equivalent of vision, though it can't discern details more subtle than faces."
+ },
+ "ear-mod-tracer": {
+  "name": "Ear Mod/Tracer",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.5,
+  "part": "sensory",
+  "text": "As an On Turn action, the user can nominate a target within 20 meters. Until they get more than 100 meters away from the user or pass behind a solid barrier, the implant's hyper-specific hearing can track their motions perfectly and overhear anything they say or that is said to them. The user can listen to one such target at a time."
+ },
+ "emergency-stabilization-factor": {
+  "name": "Emergency Stabilization Factor",
+  "kind": "Cyberware",
+  "cost": 30000,
+  "strain": 1,
+  "part": "body",
+  "text": "When brought to zero hit points by an injury that does not instantly kill them, the user automatically stabilizes, gaining one System Strain, and will regain consciousness at the end of the scene with 1 hit point. If they are already at maximum strain, this cyberware does not function."
+ },
+ "enhanced-reflexes-i": {
+  "name": "Enhanced Reflexes I",
+  "kind": "Cyberware",
+  "cost": 100000,
+  "strain": 2,
+  "part": "nerve",
+  "text": "Neural acceleration matrices can be deployed to briefly boost the user's reaction speed. Once per scene, as an On Turn action, the user gets a bonus non-cyberspace Main Action."
+ },
+ "enhanced-reflexes-ii": {
+  "name": "Enhanced Reflexes II",
+  "kind": "Cyberware",
+  "cost": 250000,
+  "strain": 3,
+  "trigger": 1,
+  "part": "nerve",
+  "text": "Once per scene, as an On Turn action, the user gains a bonus non-cyberspace Main Action and Move action. By accepting one System Strain, this ability can be used as an Instant action, potentially interrupting incoming attacks if the user moves out of reach."
+ },
+ "enhanced-reflexes-iii": {
+  "name": "Enhanced Reflexes III",
+  "kind": "Cyberware",
+  "cost": 750000,
+  "strain": 4,
+  "trigger": 1,
+  "part": "nerve",
+  "text": "Twice per scene, as an On Turn action up to once per round, the user gains a bonus non-cyberspace Main Action and bonus Move Action. By accepting one System Strain, this ability can be used as an Instant action."
+ },
+ "eye-mod-dazzler": {
+  "name": "Eye Mod/Dazzler",
+  "kind": "Cyberware",
+  "cost": 15000,
+  "strain": 0.5,
+  "trigger": 1,
+  "part": "head",
+  "text": "This mod can emit a dazzling strobe of intense light, dazing and disorienting those standing up to five meters in front of the user. The strobe is triggered up to once per round as an On Turn action and adds one System Strain. Victims without eye protection must make a Physical saving throw or take a -4 penalty to their AC and hit rolls for the next 1d6 rounds. A victim can be targeted by this dazzling only once per scene."
+ },
+ "eye-mod-flechette-launcher": {
+  "name": "Eye Mod/Flechette Launcher",
+  "kind": "Cyberware",
+  "cost": 20000,
+  "strain": 0.5,
+  "part": "head",
+  "text": "A holdout weapon designed for surprise short-ranged attacks, this eye has been loaded with a small explosive flechette. It has the statistics of a light pistol, has a range of 10 meters, and requires a Main Action to reload its single-round magazine. If used against a target in melee range who does not suspect its existence, a normal hit roll is made; on a miss, it does full normal damage anyway, and on a hit, the damage is doubled. It can be used for Execution Attacks."
+ },
+ "eye-mod-impostor": {
+  "name": "Eye Mod/Impostor",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 1,
+  "part": "sensory",
+  "text": "Aside from allowing free alteration of eye color, this mod allows the user to copy another person's retinal patterns. Provided they are within two meters, they need only meet the user's gaze for a few moments to get a good imprint. The eye can store up to a dozen imprints, but it takes a Main Action to shift from one to another. Note that it is a relatively simple procedure to alter a person's retinal pattern, so an important target alerted to the imposture may end up changing their imprint."
+ },
+ "eye-mod-infrared-vision": {
+  "name": "Eye Mod/Infrared Vision",
+  "kind": "Cyberware",
+  "cost": 5000,
+  "strain": 0.5,
+  "part": "sensory",
+  "text": "The infrared vision this mod allows permits basic navigation in dark areas and makes the presence of heat sources such as humans, engines, and infrared tripwires very obvious. The user gains a +1 bonus on any Notice checks to detect the presence of thermally-unshielded living creatures."
+ },
+ "eye-mod-low-light-vision": {
+  "name": "Eye Mod/Low Light Vision",
+  "kind": "Cyberware",
+  "cost": 5000,
+  "strain": 0.5,
+  "part": "sensory",
+  "text": "This mod grants low-light vision, allowing clear sight to normal distances in any light condition better than pitch blackness."
+ },
+ "eye-mod-tactical-view": {
+  "name": "Eye Mod/Tactical View",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.5,
+  "part": "sensory",
+  "text": "These eyes can receive text or video transmissions and play them on an inset in the user's normal vision. Outline and pattern discrimination is enhanced; when specifically looking for things or keeping watch, gain a +1 bonus to any relevant Notice check."
+ },
+ "eye-mod-zoom": {
+  "name": "Eye Mod/Zoom",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.5,
+  "part": "sensory",
+  "text": "The user's vision can zoom in on distant targets. The user can see objects within 500 meters as if they were standing next to them. The hit penalty for a ranged weapon's long range is eliminated."
+ },
+ "fleshmod": {
+  "name": "Fleshmod",
+  "kind": "Cyberware",
+  "cost": 20000,
+  "strain": 1,
+  "part": "body",
+  "text": "Careful surgery and support implants allow for a complete physical remolding within generally humanoid lines, including alterations of sex, height, cosmetic limbs such as tails or decorative ears, and overall weight. Reproductive ability is not conferred, but rumors persist of experimental mods that can grant even that."
+ },
+ "full-body-conversion": {
+  "name": "Full Body Conversion",
+  "kind": "Cyberware",
+  "cost": 6000000,
+  "trauma_mod": 6,
+  "part": "body",
+  "text": "The user's brain and central nervous system are transplanted into a cutting-edge synthetic shell at a cost and difficulty as if this cyber took 4 System Strain. Once converted, the subject has an effective Constitution of 20 for System Strain purpose, but cannot be healed by conventional first aid or medical drugs, requiring ten minutes of repair work with a toolkit to repair any amount of damage, and $250 worth of parts for each hit point to be restored. A full conversion borg no longer requires food, water, air, or sleep, but each day without the latter adds one System Strain due to the mental stress. The conversion requires twelve hours of maintenance every two weeks, and missing it will result in the user's death in 2d6 days unless the omitted maintenance is performed. Current full-body conversion tech is unstable; after 1d4 years, the subject has a cumulative 5% death chance each year. Borgs do not take Major Injuries and gain a +6 bonus to their Trauma Target that stacks with existing bonuses."
+ },
+ "funes-complex": {
+  "name": "Funes Complex",
+  "kind": "Cyberware",
+  "cost": 40000,
+  "strain": 1,
+  "part": "head",
+  "text": "A synthetic eidetic memory is granted by this implant, with formalized bodies of knowledge easily cross-referenced and recollected. Once per day, as an Instant action, reroll any failed Int-based skill check. This memory can be difficult to control, however, and unwanted allusions can overwhelm the desired datum. If the user rolls a natural 2 on any Int skill check, it automatically fails and cannot be recovered by any rerolling ability."
+ },
+ "gunlink": {
+  "name": "Gunlink",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 1,
+  "part": "sensory",
+  "tags": [
+   "gunlink"
+  ],
+  "text": "Hardwired control points interface with the onboard targeting systems of most modern firearms. When using a modern firearm, the PC ignores range penalties and negates up to 2 points of hit penalties for cover, concealment, or prone targets. Once per scene, as an Instant action, they can reroll a missed attack roll with a gun."
+ },
+ "headcomm": {
+  "name": "Headcomm",
+  "kind": "Cyberware",
+  "cost": 1000,
+  "strain": 0.25,
+  "part": "sensory",
+  "text": "An implanted phone/short-range radio that can directly communicate within 100 meters or use the phone grid, if it's available. For cranial security reasons, only text and voice can be transmitted, but conversations can be held without audible vocalization."
+ },
+ "hemosynthetic-filter-system": {
+  "name": "Hemosynthetic Filter System",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 1,
+  "part": "body",
+  "text": "A wide-spectrum array of blood scrubbers, intake filters, and microbial barriers grants the user effective immunity to most natural diseases and non-synthetic toxins. Weaponized toxins and certain exotic natural afflictions can still affect the user, but they get a +2 bonus on all saving throws against them. The system automatically alerts the user if they have been exposed to a recognized disease or toxin, whether or not it affects them."
+ },
+ "holdout-cavity": {
+  "name": "Holdout Cavity",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 1,
+  "part": "body",
+  "text": "A biosculpted torso pocket allows for the air-tight, climate-controlled concealment of 2 Encumbrance worth of items inside the user's body and their easy access with a Main Action. Any given object stored can't be larger than a pistol or a tightly-folded suit of clothing, and the pocket's contents don't count against the user's Encumbrance limit. The pocket's signature is disguised against conventional scanning technology, and it cannot be detected without a manual strip search by a trained examiner."
+ },
+ "iron-hand-aegis": {
+  "name": "Iron Hand Aegis",
+  "kind": "Cyberware",
+  "cost": 40000,
+  "strain": 1,
+  "part": "limb",
+  "text": "Absorption plates and kinetic ablation units are implanted in the user's arms and linked with a reactive ballistic calculator. Once per scene, as an Instant action, the user can deflect a successful ranged bullet, arrow, or thrown weapon attack, including burst or suppressive fire. Surprise attacks cannot be deflected this way, nor can melee attacks or explosives."
+ },
+ "limbgun": {
+  "name": "Limbgun",
+  "kind": "Cyberware",
+  "cost": 30000,
+  "strain": 1,
+  "part": "limb",
+  "text": "A ranged weapon is implanted into an arm, tail, or other significant limb, along with space for two magazines worth of ammunition. A full reload of this space can be accomplished as a Main Action. Limbguns can be used with Gunlink cyber, count as Readied at all times, and can be used even while both hands are occupied, but can be bound up in melee as normal guns can. Limbguns have an intrinsic +1 hit bonus, in addition to whatever bonus the implanted weapon may have. The maximum size of the gun is Encumbrance 1 for legs or neolimb tails, or Encumbrance 2 for arms. The buyer must supply the gun. Different guns can be swapped in as desired during the system's monthly maintenance, but once implanted, a gun is useless for later conventional use."
+ },
+ "medical-support-readout": {
+  "name": "Medical Support Readout",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.25,
+  "part": "body",
+  "text": "A diagnostic system is interfaced with the user's biological processes, allowing a realtime analysis of their current health and any significant injuries. Aside from immediately alerting the user when they are poisoned, diseased, or injured, it grants any healing or medical support skill check a +2 bonus thanks to the diagnostic information and increases first aid or drug healing by +2 HP per application."
+ },
+ "medusa-implant": {
+  "name": "Medusa Implant",
+  "kind": "Cyberware",
+  "cost": 20000,
+  "strain": 0.5,
+  "part": "head",
+  "text": "These prehensile cranial tendrils take multiple forms, from thick armored cables to bundles of brightly-colored articulated polymer fibers not unlike normal hair. The tendrils are shoulder-length under most circumstances, but can extend to manipulate objects up to three meters distant with the agility of a human hand. The bundles are not very strong, however, and cannot lift more than ten kilograms. Like other extra limbs, they do not grant extra actions, but can hold and use items as any other limb could."
+ },
+ "muscle-fiber-replacement-i": {
+  "name": "Muscle Fiber Replacement I",
+  "kind": "Cyberware",
+  "cost": 50000,
+  "strain": 1,
+  "part": "limb",
+  "text": "Artificial muscle fibers are implanted as replacements for the user's own flesh. The subject gains a Strength score of 14, or +2 if already 14 or higher."
+ },
+ "muscle-fiber-replacement-ii": {
+  "name": "Muscle Fiber Replacement II",
+  "kind": "Cyberware",
+  "cost": 200000,
+  "strain": 2,
+  "part": "limb",
+  "text": "The subject gains a Strength score of 18, and can smash through standard interior doors or equivalent barriers as a Move action."
+ },
+ "neolimb": {
+  "name": "Neolimb",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 1,
+  "part": "limb",
+  "text": "The user gains an additional limb that normal humans lack. Usual choices involve an additional pair of arms or manipulatory mechano-tentacles, though functional prehensile tails are popular too. One installation of the cyber covers paired limbs or a single tail or body-mounted tendril up to 3 meters long. Neolimbs can support up to one Encumbrance point of non-weaponry built-in tech and add two items to the user's Readied encumbrance allowance. Neolimbs can hold or grip objects, but cannot employ additional shields or grant extra actions."
+ },
+ "neural-buffer": {
+  "name": "Neural Buffer",
+  "kind": "Cyberware",
+  "cost": 40000,
+  "strain": 1,
+  "part": "head",
+  "text": "A system favored by hackers, a Neural Buffer rearranges the user's brain topography, making it more difficult to harm the user with neural feedback. The user gains an additional 3 hit points per level that can only absorb cyberspace damage from Stun or Kill Verbs. These phantom hit points refresh completely each hour."
+ },
+ "omnihand": {
+  "name": "Omnihand",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.25,
+  "part": "limb",
+  "text": "A full array of small mechanical and electronic tools are folded into this cybernetic hand. The user is never without the tools for relevant skill checks, and once per day as an Instant action can gain +1 on any skill check involving the omnihand's tool use. As an improvised weapon, the tools do damage as a knife."
+ },
+ "poseidon-implants": {
+  "name": "Poseidon Implants",
+  "kind": "Cyberware",
+  "cost": 30000,
+  "strain": 1,
+  "part": "skin",
+  "text": "These implants allow the user to function normally while submerged for an indefinite period, drawing any necessary oxygen or drinking water from the surrounding salt or freshwater. Normal temperature extremes are managed without difficulty, and pressure can be handled down to depths of one kilometer. Visual augments and pressure gradient sensors allow the equivalent of normal sight up to 30 meters even in lightless water, and miniaturized support jets allow three-dimensional movement at twice the user's normal Move rating."
+ },
+ "prosthetic-cyber-i": {
+  "name": "Prosthetic Cyber I",
+  "kind": "Cyberware",
+  "cost": 5000,
+  "strain": 1,
+  "part": "medical",
+  "text": "One of an array of minimally-adequate and very obvious organ replacements, eye prosthetics, neural patches, and other medical cyber. Prosthetic cyber grants no benefits over ordinary flesh, but can mitigate a Major Injury as Major Injuries explain. Patients who've lost an arm or leg don't need this cyber; they need a serviceable new limb system such as a Cyberlimb or Synthlimb."
+ },
+ "prosthetic-cyber-ii": {
+  "name": "Prosthetic Cyber II",
+  "kind": "Cyberware",
+  "cost": 15000,
+  "strain": 0.25,
+  "part": "medical",
+  "text": "A more sophisticated and expensive version of basic prosthetic cyber, inobvious to anything but a medical scan and far less burdensome on the user's system."
+ },
+ "reaction-booster-i": {
+  "name": "Reaction Booster I",
+  "kind": "Cyberware",
+  "cost": 50000,
+  "strain": 1,
+  "part": "nerve",
+  "text": "These implants grant a +2 bonus to your Initiative, perhaps making you act before the rest of your team. Once per scene, as an Instant action, ignore Snap Attack hit penalties."
+ },
+ "reaction-booster-ii": {
+  "name": "Reaction Booster II",
+  "kind": "Cyberware",
+  "cost": 100000,
+  "strain": 2,
+  "part": "nerve",
+  "text": "As level one, but the user automatically wins initiative against targets that don't also automatically win initiative; if both have this ability, initiative is rolled without modifications. The user can act normally during surprise rounds."
+ },
+ "recovery-support-unit": {
+  "name": "Recovery Support Unit",
+  "kind": "Cyberware",
+  "cost": 30000,
+  "strain": 1,
+  "part": "body",
+  "text": "A number of support systems and blood purification filters are installed. The user can absorb up to four points of System Strain incurred from healing or wound stabilization effects; this is a separate pool that recovers one point every night at the same time as the user's natural System Strain recovers."
+ },
+ "redundant-systems": {
+  "name": "Redundant Systems",
+  "kind": "Cyberware",
+  "cost": 15000,
+  "strain": 1,
+  "part": "body",
+  "text": "Several pieces of prosthetic support cyber are preemptively installed to mitigate future trauma. When the user takes a Major Injury, they may instead choose to have the Redundant Systems critically damaged instead of accepting the major injury roll result. Redundant Systems can be installed more than once, but the System Strain inflicted increases by one point each time."
+ },
+ "regulated-anagathic-substrate": {
+  "name": "Regulated Anagathic Substrate",
+  "kind": "Cyberware",
+  "cost": 200000,
+  "strain": 1,
+  "part": "medical",
+  "text": "This whole-body network of chem regulators can prolong human lifespans by up to 1d4+2 decades. Maintenance on this cyber costs $50,000 a month, however, and interruptions have catastrophic consequences. Rumors persist of even more effective models existing among the megacorp ultra-elite."
+ },
+ "remote-control-unit": {
+  "name": "Remote Control Unit",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 2,
+  "trigger": 1,
+  "part": "nerve",
+  "text": "A neurally-integrated control link allows for near-range control of drones or remote-rigged vehicles, as per the drone control rules."
+ },
+ "retribution-shield": {
+  "name": "Retribution Shield",
+  "kind": "Cyberware",
+  "cost": 50000,
+  "strain": 1,
+  "trigger": 1,
+  "part": "body",
+  "text": "Numerous small projectile launchers are embedded under synthetic skin. When triggered as an On Turn action, the user gains one System Strain to launch a cloud of shrapnel around them, acting as ground zero of a frag grenade explosion. The user has enough targeting control to avoid hitting allies in range. If grappling or grappled at the time, their opponent automatically takes maximum damage. Reloading the Retribution Shield takes five minutes, and the system will not function if the user is wearing suit-grade armor. Lesser armor can usually be tailored to expose adequate amounts of skin."
+ },
+ "sealed-systems-implant": {
+  "name": "Sealed Systems Implant",
+  "kind": "Cyberware",
+  "cost": 15000,
+  "strain": 1,
+  "part": "skin",
+  "text": "When triggered as an Instant action, implanted shields deploy and skinweaves energize to seal the user off from hostile external environments. For the next six hours, the user can operate as if wearing a vacuum suit, ignoring vacuum, contact poisons, non-immediately-lethal levels of radiation, toxic gases, low or high-pressure atmospheres, and environmental temperature hazards short of open flame. After deployment, the implant needs an equal time of recovery before it can be deployed again."
+ },
+ "sensory-recorder": {
+  "name": "Sensory Recorder",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.5,
+  "part": "sensory",
+  "text": "The user can record up to 180 minutes of sensory input. If they have a jack line into a transmitter or cyberware capable of transmitting data, they can share these recordings in real time or afterwards."
+ },
+ "sharkskin-electrodes": {
+  "name": "Sharkskin Electrodes",
+  "kind": "Cyberware",
+  "cost": 20000,
+  "strain": 1,
+  "part": "skin",
+  "text": "An implanted mesh of electrodes beneath the user's skin allows them to deliver debilitating shocks while grappling a target, even if both are heavily clothed. At the end of each round of grappling, the user inflicts 2d6 non-lethal electrical damage on anyone they grapple or who is grappling them. The shielding built into the cyber automatically negates non-lethal electrical damage for the user and halves lethal shocks."
+ },
+ "shock-fists": {
+  "name": "Shock Fists",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 1,
+  "trigger": 1,
+  "part": "limb",
+  "text": "The user's hands are implanted with subdermal electrical webbing. As an Instant action, accept one System Strain; for the rest of the scene, the user's unarmed attacks do an additional 1d8 electrical damage on a successful hit. Unarmed attacks augmented with this mod are non-lethal if desired. This system does not stack with Body Blades."
+ },
+ "skillplug-jack-i": {
+  "name": "Skillplug Jack I",
+  "kind": "Cyberware",
+  "cost": 10000,
+  "strain": 0.25,
+  "part": "head",
+  "text": "A discreet head-mounted plug port allows use of an intellectual skillplug for a skill requiring minimal physical ability, up to level-1. Once slotted, a skillplug takes fifteen minutes to boot up and integrate properly."
+ },
+ "skillplug-jack-ii": {
+  "name": "Skillplug Jack II",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 0.5,
+  "part": "head",
+  "text": "This improved plug jack allows use of either an intellectual skillplug or one requiring physical expertise, up to level-1."
+ },
+ "skillplug-wiring": {
+  "name": "Skillplug Wiring",
+  "kind": "Cyberware",
+  "cost": 50000,
+  "strain": 1,
+  "part": "nerve",
+  "text": "A neural wiring connection improves a skillplug jack's limits to allow up to level-3 skill usage. One set of wires can support any number of jacks, but at least one is needed."
+ },
+ "skinmod": {
+  "name": "Skinmod",
+  "kind": "Cyberware",
+  "cost": 250,
+  "part": "skin",
+  "text": "Various neon tattoos, skin texture and color changes, and other superficial physical mods can be performed with no real systemic burden beyond the usual need for regular maintenance."
+ },
+ "skull-citadel": {
+  "name": "Skull Citadel",
+  "kind": "Cyberware",
+  "cost": 100000,
+  "strain": 2,
+  "part": "head",
+  "text": "The user's head is augmented with independent blood oxygenation pumps, armor plating, and trauma buffers designed to keep the brain intact even after the rest of the body is critically damaged. Barring dismemberment or the use of high-powered ammunition directly on the target's head, the subject ignores head-affecting Major Injuries and can be stabilized even as long as ten minutes after their technical \"death\". Each such delayed revivification permanently reduces a randomly-chosen attribute by 2 points, however. This ability damage cannot be undone."
+ },
+ "skyborn-shielding": {
+  "name": "Skyborn Shielding",
+  "kind": "Cyberware",
+  "cost": 40000,
+  "strain": 2,
+  "part": "skin",
+  "text": "A set of implants and skin treatments meant for those who spend extended periods in hard vacuum, this implant can be triggered as an Instant action. When deployed, the user gains the benefits of a Sealed Systems Implant and low-G microjets that allow 30m/round flight in microgravity conditions. Skyborn Shielding can operate for up to 72 hours before needing an hour of downtime to regenerate."
+ },
+ "stick-pads": {
+  "name": "Stick Pads",
+  "kind": "Cyberware",
+  "cost": 15000,
+  "strain": 0.5,
+  "part": "limb",
+  "text": "Macroscale van der Waals generators allow the user's hands and feet to stick to vertical or overhanging surfaces, their full weight supported by one arm. They can climb such surfaces at their full movement rate with one free hand."
+ },
+ "synthears": {
+  "name": "Synthears (pair)",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 0.25,
+  "part": "sensory",
+  "tags": [
+   "cyberears"
+  ],
+  "text": "This model of artificial ear is designed to be indistinguishable from normal ears, though they have all the properties of a normal pair of cyberears."
+ },
+ "syntheyes": {
+  "name": "Syntheyes (pair)",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 0.25,
+  "part": "sensory",
+  "tags": [
+   "cybereyes"
+  ],
+  "text": "These high-end cybereyes are designed to be indistinguishable from normal eyes under anything short of a medical examination. Any additional mods made to the eyes share this subtlety"
+ },
+ "synthlimb": {
+  "name": "Synthlimb",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 0.5,
+  "part": "limb",
+  "text": "A high-grade cyberlimb that's indistinguishable from an organic body part by anything short of a medical examination. It functions as a Cyberlimb for purposes of implanted equipment."
+ },
+ "therapeutic-control-dampers": {
+  "name": "Therapeutic Control Dampers",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 1,
+  "part": "body",
+  "text": "A set of customized medical and therapeutic implants are used to control the side-effects of a partially-successful cyberware implant. For each implantation of this system, the user can choose to ignore one implant side-effect they currently suffer. The skill check to implant this system can fail, but it never induces any side effects on its own."
+ },
+ "titan-gun-system": {
+  "name": "Titan Gun System",
+  "kind": "Cyberware",
+  "cost": 100000,
+  "strain": 1,
+  "part": "body",
+  "text": "Usable only by full body conversion cyborgs or subjects with a Strength score of 18, this mount allows the installation of any man-portable Heavy weapon such as those given in the Weapons section. The user counts as a stable firing rest, and the weapon has two integral magazines of ammo, though it can be loaded by hand as well. The specific weapon mounted can be swapped during maintenance."
+ },
+ "trajectory-optimization-node": {
+  "name": "Trajectory Optimization Node",
+  "kind": "Cyberware",
+  "cost": 50000,
+  "strain": 1,
+  "part": "nerve",
+  "text": "This cyber can calculate the optimal path for bypassing defenses and striking a target. Once per scene, as an Instant action, turn a missed hit roll into a success. Melee and unarmed attacks can be used as-is, but using this unit with a ranged attack requires an active Gunlink with the weapon."
+ },
+ "viper-sting": {
+  "name": "Viper Sting",
+  "kind": "Cyberware",
+  "cost": 25000,
+  "strain": 0.5,
+  "part": "body",
+  "text": "A tool of assassins, a Viper Sting is a fang, fingernail needle, palm injector, or more exotic implement for injecting an unsuspecting target with a drug of the user's choice. A Viper Sting can be loaded with up to four doses of pharmaceuticals, dispensed as the user wishes. If loaded with a toxin, it does 1d12 damage with a 1d10/x3 Trauma Die. If a tranquilizer is used, the damage is the same, but unconsciousness will result instead of death. A Viper Sting can only be effectively used as part of an Execution Attack, as an alert opponent can avoid it easily. This cyber inflicts a -2 penalty on any check to detect its presence."
+ },
+ "zombie-wires": {
+  "name": "Zombie Wires",
+  "kind": "Cyberware",
+  "cost": 60000,
+  "strain": 2,
+  "trigger": 2,
+  "part": "nerve",
+  "text": "Functioning only for a user with at least one Body cybersystem to serve as a motor substrate, \"zombie wires\" allow a user to keep functioning even at zero hit points. As an Instant action at zero hit points, the user can give their body a one-sentence command involving physical action. Their insensate flesh will blindly carry out that action for up to six rounds until it is complete or they take up to one quarter of their maximum hit points in further damage, which will kill them instantly. Time spent under Zombie Wires counts against a user's stabilization time limit. Triggering this cyber adds 2 System Strain."
+ },
+ "beowulf": {
+  "name": "Beowulf",
+  "kind": "Deck",
+  "cost": 60000,
+  "enc": 1,
+  "access": 2,
+  "memory": 13,
+  "cpu": 4,
+  "text": ""
+ },
+ "icepick": {
+  "name": "Icepick",
+  "kind": "Deck",
+  "cost": 15000,
+  "enc": 1,
+  "access": 2,
+  "memory": 10,
+  "cpu": 3,
+  "text": ""
+ },
+ "scrap-deck": {
+  "name": "Scrap Deck",
+  "kind": "Deck",
+  "cost": 500,
+  "enc": 1,
+  "access": 1,
+  "memory": 8,
+  "cpu": 2,
+  "text": "These laptop-sized computers range from scrap-built makeshifts to cutting edge hardware stolen from the very best corps. All of them have certain important qualities.\n\nBonus Access reflects the onboard intrusion hardware integral to the deck. It augments the user's base Access score, which is equal to their Intelligence modifier plus their Program skill plus this bonus Access.\n\nMemory is the number of memory units standard to the deck. Most programs and paydata files take up one unit of memory. Erasing a program from memory is an Instant action, but loading it off a program chip takes fifteen minutes to complete all its linkages.\n\nShielding is the amount of buffer circuitry and hardwired signal damping the deck can use to lessen incoming damage to the user. Hit point losses inflicted by the Stun or Kill program Verbs deplete the deck's Shielding before affecting the user. Shielding regenerates after fifteen minutes of calm.\n\nCPU indicates the number of programs the deck can run at once. Some programs are Immediate, and self-terminate right after executing, while others are Ongoing, and take up a CPU slot until terminated as an Instant action."
+ },
+ "synapse": {
+  "name": "Synapse",
+  "kind": "Deck",
+  "cost": 30000,
+  "enc": 1,
+  "access": 2,
+  "memory": 11,
+  "cpu": 4,
+  "text": ""
+ },
+ "taifu": {
+  "name": "Taifu",
+  "kind": "Deck",
+  "cost": 250000,
+  "enc": 1,
+  "access": 3,
+  "memory": 13,
+  "cpu": 6,
+  "text": ""
+ },
+ "tanto": {
+  "name": "Tanto",
+  "kind": "Deck",
+  "cost": 5000,
+  "enc": 1,
+  "access": 1,
+  "memory": 10,
+  "cpu": 3,
+  "text": ""
+ },
+ "tizona": {
+  "name": "Tizona",
+  "kind": "Deck",
+  "cost": 100000,
+  "enc": 1,
+  "access": 3,
+  "memory": 11,
+  "cpu": 5,
+  "text": ""
+ },
+ "avatar": {
+  "name": "Avatar",
+  "kind": "Subject",
+  "cost": 500,
+  "subject": "avatar",
+  "text": "A cyberspace avatar, whether one adopted by a hacker who's jacked into the network or a Demon program standing guard there."
+ },
+ "barrier": {
+  "name": "Barrier",
+  "kind": "Subject",
+  "cost": 1000,
+  "subject": "data",
+  "text": "A network node barrier that blocks avatars from passing through a network connection."
+ },
+ "camera": {
+  "name": "Camera",
+  "kind": "Subject",
+  "cost": 500,
+  "subject": "device",
+  "text": "Any device that transmits audiovisual information. Some defensive hardware has its own onboard camera, which is susceptible to this target, while others rely on a separate device's input."
+ },
+ "cyber": {
+  "name": "Cyber",
+  "kind": "Subject",
+  "cost": 1000,
+  "subject": "cyber",
+  "text": "A cybernetic system in a visible subject within 30 meters with no significant obstacles to line of sight. Unlike most Subjects, it's not necessary for a hacker to manifest an avatar inside the target node to affect cyber systems; they can launch their program directly at it, and the system itself need not be visible on the target's body. Given the difficulty of affecting cyber wirelessly, many hackers prefer to use more specific Subjects for a +1 bonus, such as Nerve Cyber or Limb Cyber."
+ },
+ "datafile": {
+  "name": "Datafile",
+  "kind": "Subject",
+  "cost": 500,
+  "subject": "data",
+  "text": "A datafile stored within a cyberspace location. While individual files may have very little actual data in them, the autoencryption functions and anti-tamper code they're wrapped in almost always take up a full unit of Memory per file ."
+ },
+ "door": {
+  "name": "Door",
+  "kind": "Subject",
+  "cost": 500,
+  "subject": "device",
+  "text": "A physical door, shutter, hatch, or other barrier with an electronic lock or opening mechanism."
+ },
+ "drone": {
+  "name": "Drone",
+  "kind": "Subject",
+  "cost": 1000,
+  "subject": "device",
+  "text": "A remote-controlled drone. The base difficulty is equal to 7 plus the operator's level or HD/3, rounded up, or 8 if it's not actively controlled. Like the Cyber Subject, it is not necessary to manifest in a drone's node to hack it wirelessly."
+ },
+ "machine": {
+  "name": "Machine",
+  "kind": "Subject",
+  "cost": 500,
+  "subject": "device",
+  "text": "Security panels, factory machinery, electronic minefields, or any other hackable device not covered under an existing Subject. Its generality applies a +1 penalty to the security difficulty."
+ },
+ "program": {
+  "name": "Program",
+  "kind": "Subject",
+  "cost": 500,
+  "subject": "program",
+  "text": "A hostile program, used most often with the Terminate verb to end the effects of an enemy hacker's programs prematurely."
+ },
+ "sensor": {
+  "name": "Sensor",
+  "kind": "Subject",
+  "cost": 500,
+  "subject": "device",
+  "text": "Similar to the Camera element, this code block handles sensors of any kind, regardless of what they are intended to detect. The generality of the element decreases its efficiency, however, and it applies a +1 security difficulty penalty."
+ },
+ "transmission": {
+  "name": "Transmission",
+  "kind": "Subject",
+  "cost": 1000,
+  "subject": "data",
+  "text": "Ambient radio transmissions can be affected with this element, most often for the purpose of tampering with local comms. A hacker need not be jacked into a cyberspace node to target local radio transmissions, but the usual -2 check penalty for wireless hacking applies."
+ },
+ "turret": {
+  "name": "Turret",
+  "kind": "Subject",
+  "cost": 1000,
+  "subject": "device",
+  "text": "A security turret, emplaced gun, or other fixed automated weapon."
+ },
+ "activate": {
+  "name": "Activate",
+  "kind": "Verb",
+  "cost": 1000,
+  "access_cost": 1,
+  "mod": 1,
+  "targets": [
+   "device",
+   "cyber"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Turn a device or piece of cyberware on. You can't control it or direct its function, but if it's programmed to do something when activated, such as grant a bonus action in exchange for System Strain, it does it for one round or one action. The spasmodic activation of cyber outside of the wearer's turn is unlikely to do anything useful, but it eats System Strain as usual if relevant."
+ },
+ "analyze": {
+  "name": "Analyze",
+  "kind": "Verb",
+  "cost": 500,
+  "access_cost": 0,
+  "mod": 1,
+  "targets": [
+   "device",
+   "data"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Identify the specific functionality of a device or the general topics of local datafiles. Hackers get a general idea of what kind of device a cyberspace node represents, but Analyze is needed to give specific details of where a device is in reality."
+ },
+ "append": {
+  "name": "Append",
+  "kind": "Verb",
+  "cost": 500,
+  "access_cost": 1,
+  "targets": [
+   "data"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Add a new entry or new data into a file. These new entries can't overwrite or erase any existing data, however."
+ },
+ "blind": {
+  "name": "Blind",
+  "kind": "Verb",
+  "cost": 2000,
+  "access_cost": 1,
+  "targets": [
+   "device",
+   "cyber"
+  ],
+  "text": "Deactivate a device's sensory input or make cyberware temporarily unable to get any input from anything but the wearer's nervous system. Cybereyes are blind, cameras sense nothing, and laser tripwires don't register the beam. Blind characters can't effectively attack at range, their movement rate is halved, and they suffer a -4 penalty to both AC and melee hit rolls."
+ },
+ "deactivate": {
+  "name": "Deactivate",
+  "kind": "Verb",
+  "cost": 2000,
+  "access_cost": 1,
+  "mod": 1,
+  "targets": [
+   "device",
+   "cyber"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Turn a device or piece of cyberware off. Most devices and cyber can be rebooted by the network or the user, but it'll take a Main Action and a round to do so. If a network alert hasn't been issued, the network may not notice a deactivated device until someone spots the problem."
+ },
+ "decrypt": {
+  "name": "Decrypt",
+  "kind": "Verb",
+  "cost": 1000,
+  "access_cost": 1,
+  "targets": [
+   "data"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Decrypt a data file or radio transmission. This is often automatic for civilian encoding, though some files take Int/Program checks."
+ },
+ "defend": {
+  "name": "Defend",
+  "kind": "Verb",
+  "cost": 1000,
+  "access_cost": 0,
+  "targets": [
+   "device",
+   "cyber"
+  ],
+  "text": "A special Verb that can only be targeted at a friendly device or allied cyberware user within range, and costs no Access to use. While the program remains running, any hostile hacking attempts aimed at that device or any of the target's cyber systems must first beat the user in an opposed Int/Program skill check before they can attempt their hack. This Verb cannot negate programs that are already running on the target."
+ },
+ "delude": {
+  "name": "Delude",
+  "kind": "Verb",
+  "cost": 5000,
+  "access_cost": 1,
+  "mod": -1,
+  "targets": [
+   "device"
+  ],
+  "text": "Spoof a device with false sensor input. A camera can be made to record nonexistent scenes, a minefield can be made to see phantom intrusions, a drone can feed the operator false visuals, and a turret can be made to mistake friends for foes. This Verb can't control a device directly, however, and must rely on feeding it false sensor data."
+ },
+ "erase": {
+  "name": "Erase",
+  "kind": "Verb",
+  "cost": 500,
+  "access_cost": 1,
+  "mod": 1,
+  "targets": [
+   "data"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Erase a data file. This Verb is extremely thorough, and any on-site backups can be expected to be nuked as well, either immediately or as soon as the automatic backup protocols expose them."
+ },
+ "frisk": {
+  "name": "Frisk",
+  "kind": "Verb",
+  "cost": 500,
+  "access_cost": 0,
+  "mod": 1,
+  "targets": [
+   "cyber"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "A Frisk Cyber program can give a list of all the cyber implanted in a specific human target within 30 meters, assuming the hacker's skill check beats the cyber user's security difficulty."
+ },
+ "ghost": {
+  "name": "Ghost",
+  "kind": "Verb",
+  "cost": 2000,
+  "access_cost": 1,
+  "targets": [
+   "avatar"
+  ],
+  "text": "Renders the targeted friendly avatar or Demon \"invisible\" until they take some cyberspace action other than Move Nodes. Observers in a node get an automatic opposed Int/Program check to detect a ghosted avatar's presence, ending the program."
+ },
+ "glitch": {
+  "name": "Glitch",
+  "kind": "Verb",
+  "cost": 1000,
+  "access_cost": 0,
+  "mod": 2,
+  "targets": [
+   "device",
+   "cyber"
+  ],
+  "text": "Temporarily deactivate a device or cyberware system while the program remains running, for no more than one round per Program skill level plus two. A device can be targeted by a particular hacker's Glitch only once a day, successful or not."
+ },
+ "hijack": {
+  "name": "Hijack",
+  "kind": "Verb",
+  "cost": 5000,
+  "access_cost": 1,
+  "mod": -1,
+  "targets": [
+   "device"
+  ],
+  "text": "Seize control of a device, operating it as you wish within the limits of its functionality for as long as the program remains running. One command is free with the program's successful execution; others take a Main Action to issue."
+ },
+ "kill": {
+  "name": "Kill",
+  "kind": "Verb",
+  "cost": 5000,
+  "access_cost": 1,
+  "targets": [
+   "avatar"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Through forced autonomic feedback and out-of-bounds electrical current parameters, inflict lethal damage to an enemy avatar equal to 1d10 per Program skill level, to a minimum of 1d10{has_self_damage, select, true { (now {self_damage})} other {}} on a successful opposed Int/Program skill check. This damage has a Trauma Die of 1d8 and a x3 Trauma Rating. The victim's Trauma Target is not modified by armor, but it is by cyber or other modifiers. Unconscious hackers cannot resist this Verb and will be instantly killed by it. This Verb has no effect on Demons."
+ },
+ "lock": {
+  "name": "Lock",
+  "kind": "Verb",
+  "cost": 1000,
+  "access_cost": 1,
+  "mod": 1,
+  "targets": [
+   "device",
+   "data"
+  ],
+  "text": "Lock a physical device that has some sort of electronic locking mechanism or a currently-unlocked cyberspace node barrier."
+ },
+ "paralyze": {
+  "name": "Paralyze",
+  "kind": "Verb",
+  "cost": 2000,
+  "access_cost": 1,
+  "mod": -1,
+  "targets": [
+   "avatar"
+  ],
+  "text": "On a successful opposed Int/Program skill check against the target, render a Demon or avatar incapable of moving out of a node or using the Alert the Network or Send Message actions while the program is running. Other cyberspace actions can be taken normally. Human hackers are also physically paralyzed while the program runs, incapable of moving in meatspace until the connection is cut or the program ends."
+ },
+ "replace": {
+  "name": "Replace",
+  "kind": "Verb",
+  "cost": 1000,
+  "access_cost": 1,
+  "targets": [
+   "data"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Edit a data file, changing one piece of data in it into another of the hacker's choice. It cannot erase or add data outright, only alter it."
+ },
+ "sabotage": {
+  "name": "Sabotage",
+  "kind": "Verb",
+  "cost": 2000,
+  "access_cost": 1,
+  "mod": -1,
+  "targets": [
+   "device",
+   "cyber"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Cause a physical device or cyberware system to damage itself through violent movement or self-destructive current surges. Devices smaller than a car will usually be disabled until repaired. Cyberware users do not take damage, but must make two Physical saves to resist the effect; if they fail both, the targeted system is disabled until the next maintenance, and if they fail one, it's frozen for one round. A device or cyber can be targeted by this Verb only once per scene."
+ },
+ "sense": {
+  "name": "Sense",
+  "kind": "Verb",
+  "cost": 1000,
+  "access_cost": 0,
+  "targets": [
+   "device",
+   "cyber"
+  ],
+  "text": "Piggyback on the sensory feed of a device or piece of cyber. Anything the device senses or records, the hacker can sense. Swapping focus from cyberspace to reality is an On Turn action."
+ },
+ "siege": {
+  "name": "Siege",
+  "kind": "Verb",
+  "cost": 2500,
+  "access_cost": 1,
+  "mod": -2,
+  "targets": [
+   "device"
+  ],
+  "text": "If a Device is successfully Sieged, its network connections are severed for everyone but the hacker, blocking transit, data, or drone control. Defenders can run Terminate Program against it from any adjacent node."
+ },
+ "silence": {
+  "name": "Silence",
+  "kind": "Verb",
+  "cost": 1000,
+  "access_cost": 1,
+  "mod": 1,
+  "targets": [
+   "avatar"
+  ],
+  "text": "The affected avatar or Demon is unable to use the Send Message cyberspace action while this program runs. Alert the Network can still be done."
+ },
+ "stun": {
+  "name": "Stun",
+  "kind": "Verb",
+  "cost": 1000,
+  "access_cost": 0,
+  "mod": 1,
+  "targets": [
+   "avatar"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Disrupt an avatar or Demon with sensory glitching, non-lethal current surges, and code corruption. Make an Int/Program skill check; beat an opposed Int/Program check for a human target, or a static 8+skill bonus target for a Demon. The target takes 1d10 non-lethal damage per Program level, to a minimum of 1d10{has_self_damage, select, true { (now {self_damage})} other {}}."
+ },
+ "terminate": {
+  "name": "Terminate",
+  "kind": "Verb",
+  "cost": 500,
+  "access_cost": 1,
+  "targets": [
+   "program"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Prematurely end an undesired program. Any damage or changes the program already inflicted are unaffected."
+ },
+ "unlock": {
+  "name": "Unlock",
+  "kind": "Verb",
+  "cost": 500,
+  "access_cost": 1,
+  "mod": 1,
+  "targets": [
+   "device",
+   "data"
+  ],
+  "tags": [
+   "self-terminating"
+  ],
+  "text": "Unlock a physical device with an electronic lock or a network's cyberspace node barrier."
+ }
+}

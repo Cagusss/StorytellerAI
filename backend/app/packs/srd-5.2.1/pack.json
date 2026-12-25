@@ -1,0 +1,52 @@
+{
+ "format": 1,
+ "id": "srd-5.2.1",
+ "version": "1",
+ "system": "dnd5e",
+ "name": "D&D 5e (2024 rules)",
+ "licence": "CC-BY-4.0",
+ "credit": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+ "files": [
+  "classes",
+  "subclasses",
+  "features",
+  "species",
+  "backgrounds",
+  "feats",
+  "invocations",
+  "metamagic",
+  "spells",
+  "equipment",
+  "monsters",
+  "items",
+  "conditions",
+  "masteries"
+ ],
+ "languages": [
+  "Common",
+  "Common Sign Language",
+  "Draconic",
+  "Dwarvish",
+  "Elvish",
+  "Giant",
+  "Gnomish",
+  "Goblin",
+  "Halfling",
+  "Orc",
+  "Abyssal",
+  "Celestial",
+  "Deep Speech",
+  "Druidic",
+  "Infernal",
+  "Primordial",
+  "Sylvan",
+  "Thieves' Cant",
+  "Undercommon"
+ ],
+ "potions": {
+  "potion of healing": "2d4+2",
+  "potion of greater healing": "4d4+4",
+  "potion of superior healing": "8d4+8",
+  "potion of supreme healing": "10d4+20"
+ }
+}

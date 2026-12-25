@@ -1,0 +1,1494 @@
+{
+  "format": "storyteller-world",
+  "format_version": 1,
+  "world": {
+    "id": "drowned-coast",
+    "name": "The Drowned Coast",
+    "version": "1.2",
+    "language": "en",
+    "summary": "A rain-soaked coast of salvagers and tide laws. Two centuries ago the sea swallowed the capital in one night. At each spring tide its streets come up for a few hours, and people go down for treasure, answers or their dead.",
+    "genre": "Low fantasy mystery",
+    "tone": "Melancholy, warm between people, dangerous near water",
+    "themes": [
+      "What the past costs",
+      "Loyalty against law"
+    ],
+    "narrator_rules": [
+      "The tide always comes back on time",
+      "Magic is rare and has a price",
+      "Never explain the source of the flood unless the player has found evidence"
+    ],
+    "avoid": [
+      "Modern slang"
+    ],
+    "picture_style": "muted watercolour, blue-grey palette, soft light",
+    "suggested_rules": "dnd5e",
+    "calendar": {
+      "year": "200 after the Long Night",
+      "months": [
+        "Ice",
+        "Thaw",
+        "Seed",
+        "Rain",
+        "Glass",
+        "Sun",
+        "Harvest",
+        "Fog",
+        "Storm",
+        "Dark"
+      ],
+      "days_per_week": 7,
+      "note": "Spring tides at every new and full moon"
+    }
+  },
+  "cards": [
+    {
+      "type": "location",
+      "id": "location.drowned-coast",
+      "name": "The Drowned Coast",
+      "summary": "A rainy coast of salt marshes and half-sunken towns, where each spring tide uncovers the ruins of an older kingdom.",
+      "description": "Two hundred years ago the sea rose in one night and stayed. What is left is a ragged shore of marsh, shingle and stone causeways. People live on the high ground and work the low ground when the tide lets them. Every settlement keeps a tide bell, and everyone stops talking when it rings.",
+      "looks": "wide grey salt marsh, broken towers standing in shallow water, stone causeway, low clouds",
+      "use": "always",
+      "origin": "author",
+      "data": {
+        "kind": "region",
+        "terrain": "Mud, reeds and shingle. Slow going away from the causeways.",
+        "climate": "Mild and wet, with autumn storms and winter fog.",
+        "usual_conditions": {
+          "weather": "drizzle",
+          "temperature": "cool",
+          "light": "grey"
+        },
+        "hazards": [
+          "Fast tides",
+          "Sinking mud",
+          "Fog"
+        ],
+        "population": "About 9,000 in eleven settlements"
+      }
+    },
+    {
+      "type": "location",
+      "id": "location.lanternhithe",
+      "name": "Lanternhithe",
+      "summary": "A crowded harbour town on a rock, known for its blue-glass lanterns and its strict tide laws.",
+      "description": "Lanternhithe climbs a single steep rock above the marsh. Fishing boats and salvage barges crowd the harbour, workshops fill the middle streets, and the Tide Court sits at the top. Blue lanterns burn on every corner after dark, because the townsfolk believe the drowned do not cross blue light.",
+      "aliases": [
+        "the harbour town"
+      ],
+      "looks": "steep harbour town on a single rock, blue glass lanterns, wet cobblestones, fishing boats, evening",
+      "origin": "author",
+      "data": {
+        "kind": "settlement",
+        "parent": "location.drowned-coast",
+        "terrain": "Steep wet cobbles and stairs. Good cover, bad footing in rain.",
+        "usual_conditions": {
+          "weather": "drizzle",
+          "temperature": "cool",
+          "light": "blue lantern light after dark"
+        },
+        "hazards": [
+          "Slippery stairs"
+        ],
+        "population": "About 2,400",
+        "activity": "Salvage auctions in the morning, fish market at noon, singing in the taverns at night.",
+        "exits": [
+          {
+            "to": "location.bell-stair",
+            "direction": "down from the west gate",
+            "travel_minutes": 40,
+            "note": "Passable only at low tide"
+          }
+        ],
+        "ruled_by": "faction.tide-court",
+        "services": [
+          "Inn",
+          "Smith",
+          "Healer",
+          "Glassworks"
+        ],
+        "map": {
+          "x": 42,
+          "y": 55
+        }
+      }
+    },
+    {
+      "type": "location",
+      "id": "location.gull-and-anchor",
+      "name": "The Gull and Anchor",
+      "summary": "A warm, low-beamed harbour inn where salvagers trade maps, lies and work.",
+      "aliases": [
+        "the Gull",
+        "the harbour inn"
+      ],
+      "looks": "low beamed tavern interior, stone hearth, nets on the ceiling, blue lantern in the window",
+      "origin": "author",
+      "data": {
+        "kind": "building",
+        "parent": "location.lanternhithe",
+        "terrain": "Tight tables and a narrow stair. Hard to swing anything long.",
+        "usual_conditions": {
+          "temperature": "warm",
+          "light": "firelight"
+        },
+        "activity": "Salvagers hire crews at the long table before each spring tide.",
+        "services": [
+          "Beds",
+          "Food",
+          "Rumours"
+        ]
+      }
+    },
+    {
+      "type": "location",
+      "id": "location.bell-stair",
+      "name": "The Bell Stair",
+      "summary": "A flooded bell tower whose spiral stair leads down into the drowned city and is dry for about two hours at spring tide.",
+      "description": "The top of the tower stands a few metres above the mud. Inside, a wide spiral stair goes down past barnacled walls into streets nobody has mapped to the end. The great bell still hangs there. It has no rope, yet some nights it rings.",
+      "looks": "ruined bell tower rising from tidal mud, spiral stone stair, barnacles, dark water",
+      "secrets": [
+        {
+          "text": "The bell rings when someone below speaks the name of the last king.",
+          "known_by": [
+            "character.oren-vay"
+          ],
+          "reveal_when": "Someone says the name inside the tower"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "kind": "dungeon",
+        "parent": "location.drowned-coast",
+        "terrain": "Weed-covered steps, waist-deep pools, loose stone.",
+        "usual_conditions": {
+          "temperature": "cold",
+          "light": "dark"
+        },
+        "hazards": [
+          "Returning tide",
+          "Falling stone",
+          "Bell eels"
+        ],
+        "exits": [
+          {
+            "to": "location.lanternhithe",
+            "direction": "east along the causeway",
+            "travel_minutes": 40,
+            "note": "Passable only at low tide"
+          }
+        ],
+        "map": {
+          "x": 30,
+          "y": 61
+        }
+      }
+    },
+    {
+      "type": "character",
+      "id": "character.marta-kell",
+      "name": "Marta Kell",
+      "summary": "The blunt, generous owner of the Gull and Anchor, who knows every salvager and what they owe.",
+      "description": "Marta took over the inn when her husband did not come back from the Bell Stair nine years ago. She feeds anyone who works and throws out anyone who lies to her twice.",
+      "aliases": [
+        "the innkeeper"
+      ],
+      "looks": "woman in her late forties, broad shoulders, grey-streaked brown hair in a knot, rolled sleeves, leather apron",
+      "secrets": [
+        {
+          "text": "She pays salvagers to look for her husband and hides it from the Tide Court, because he went down without a permit.",
+          "known_by": [],
+          "reveal_when": "Earn her trust, or find the payments in her ledger"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "age": 47,
+        "role": "innkeeper",
+        "race": "race.human",
+        "culture": "culture.hithefolk",
+        "pronouns": "she",
+        "home": "location.gull-and-anchor",
+        "personality": "Blunt, observant, kind in practical ways.",
+        "goals": "To learn what happened to her husband.",
+        "fears": "The tide bell at night.",
+        "voice": "Short sentences. \"Eat first. Then tell me what you broke.\"",
+        "skills": [
+          "Reading people",
+          "Haggling"
+        ],
+        "belongings": [
+          "Ring of cellar keys"
+        ],
+        "attitude_to_player": 10,
+        "alive": true,
+        "threat": "ordinary"
+      },
+      "links": [
+        {
+          "to": "character.pim-tarrow",
+          "relation": "feeds, and worries about"
+        },
+        {
+          "to": "character.oren-vay",
+          "relation": "has no kind word for"
+        },
+        {
+          "to": "character.corvin-lathe",
+          "relation": "gets her barrels, late, from"
+        },
+        {
+          "to": "character.dorrit-hask",
+          "relation": "respects, across the bar"
+        },
+        {
+          "to": "character.jessamy-reed",
+          "relation": "asks every year for one more reading of a name by"
+        }
+      ]
+    },
+    {
+      "type": "character",
+      "id": "character.oren-vay",
+      "name": "Oren Vay",
+      "summary": "A soft-spoken Tide Court judge who bans deep salvage while secretly running his own.",
+      "description": "Oren is respected for never raising his voice and never changing a sentence. He lost two fingers to frost and gives each person who asks a different story about it.",
+      "aliases": [
+        "the judge"
+      ],
+      "looks": "thin man in his late fifties, pale grey eyes, webbed left hand missing two fingers, dark blue robe",
+      "secrets": [
+        {
+          "text": "He sends unlicensed crews down the Bell Stair and lets the court punish them if they are caught.",
+          "known_by": [],
+          "reveal_when": "Compare the court records with the salvage lists"
+        },
+        {
+          "text": "Corvin Lathe carries his unlicensed crews, and Oren holds the debt on the barge.",
+          "reveal_when": "The player follows the payments for the barge"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "age": 58,
+        "role": "judge of the Tide Court",
+        "race": "race.marshborn",
+        "culture": "culture.hithefolk",
+        "pronouns": "he",
+        "home": "location.lanternhithe",
+        "factions": [
+          "faction.tide-court"
+        ],
+        "personality": "Patient, courteous, unforgiving.",
+        "goals": "To find the crown of the last king before anyone else.",
+        "fears": "Being pitied.",
+        "voice": "Polite and exact. \"You will find I have already considered that.\"",
+        "skills": [
+          "Law",
+          "Old writing"
+        ],
+        "belongings": [
+          "Silver tide-watch"
+        ],
+        "attitude_to_player": 0,
+        "alive": true,
+        "threat": "trained"
+      },
+      "links": [
+        {
+          "to": "character.marta-kell",
+          "relation": "smiles, and keeps a file, on"
+        },
+        {
+          "to": "character.dorrit-hask",
+          "relation": "superior of"
+        },
+        {
+          "to": "character.ilsa-venn",
+          "relation": "blames the dark lanterns on"
+        }
+      ]
+    },
+    {
+      "type": "character",
+      "id": "character.pim-tarrow",
+      "name": "Pim Tarrow",
+      "summary": "A cheerful young salvager with the best map of the drowned streets and very bad luck.",
+      "looks": "lean young adult in their early twenties, short sandy hair, sunburnt nose, patched oilskin coat, coil of rope",
+      "origin": "author",
+      "data": {
+        "age": 22,
+        "role": "salvager and guide",
+        "race": "race.human",
+        "pronouns": "they",
+        "home": "location.gull-and-anchor",
+        "factions": [
+          "faction.salvagers-guild"
+        ],
+        "personality": "Optimistic, talkative, brave a little too early.",
+        "goals": "To buy a boat of their own.",
+        "voice": "Fast, with many half-finished plans.",
+        "skills": [
+          "Climbing",
+          "Swimming",
+          "Drowned streets"
+        ],
+        "belongings": [
+          "Hand-drawn map",
+          "40 metres of rope"
+        ],
+        "attitude_to_player": 20,
+        "alive": true,
+        "threat": "ordinary"
+      },
+      "links": [
+        {
+          "to": "character.marta-kell",
+          "relation": "owes three weeks of rent to"
+        },
+        {
+          "to": "character.corvin-lathe",
+          "relation": "gets cheap rides from"
+        },
+        {
+          "to": "character.wen-marrow",
+          "relation": "makes laugh, and is drawn on the slate by"
+        },
+        {
+          "to": "character.dorrit-hask",
+          "relation": "has eleven warnings from"
+        }
+      ]
+    },
+    {
+      "type": "race",
+      "id": "race.human",
+      "name": "Humans",
+      "summary": "The most numerous people of the coast, living in every settlement.",
+      "origin": "author",
+      "data": {
+        "playable": true,
+        "adult_age": 18,
+        "lifespan": "About 75 years",
+        "size": "medium",
+        "traits": [
+          "Adaptable: learn trades quickly"
+        ],
+        "homelands": [
+          "location.drowned-coast"
+        ],
+        "rules": {
+          "dnd5e": {
+            "species": "human"
+          }
+        }
+      }
+    },
+    {
+      "type": "race",
+      "id": "race.marshborn",
+      "name": "Marshborn",
+      "summary": "A people with webbed hands and pale eyes who descend from families that stayed when the sea rose.",
+      "description": "Marshborn see well in dim light and can hold their breath for several minutes. Many humans trust them on the water and distrust them in court.",
+      "looks": "people with webbed fingers, pale grey eyes and slightly blue-tinted skin",
+      "origin": "author",
+      "data": {
+        "playable": true,
+        "adult_age": 18,
+        "lifespan": "About 90 years",
+        "size": "medium",
+        "traits": [
+          "Hold their breath for up to ten minutes",
+          "See in dim light as if it were bright",
+          "Skin cracks and aches after a week without water"
+        ],
+        "temperament": "Often quiet with strangers and very direct with friends.",
+        "relations": "Old mistrust with inland humans, close ties with salvagers.",
+        "homelands": [
+          "location.drowned-coast"
+        ]
+      }
+    },
+    {
+      "type": "culture",
+      "id": "culture.hithefolk",
+      "name": "Hithefolk",
+      "summary": "Townspeople shaped by the tide, who value punctuality, shared food and plain speech.",
+      "origin": "author",
+      "data": {
+        "values": "Being on time, keeping promises, feeding guests.",
+        "customs": [
+          "Touch the door frame before leaving for the marsh",
+          "Share the first catch with a neighbour"
+        ],
+        "taboos": [
+          "Whistling after dark",
+          "Promising anything while the bell rings"
+        ],
+        "clothing": "Waxed coats, thick wool, blue glass beads",
+        "names": {
+          "pattern": "Short first name and a short family name",
+          "examples": [
+            "Marta Kell",
+            "Pim Tarrow",
+            "Jory Sand"
+          ]
+        },
+        "regions": [
+          "location.lanternhithe"
+        ]
+      }
+    },
+    {
+      "type": "faction",
+      "id": "faction.tide-court",
+      "name": "The Tide Court",
+      "summary": "The seven judges who rule Lanternhithe, control the salvage permits and keep the tide tables.",
+      "origin": "author",
+      "data": {
+        "kind": "ruling court",
+        "goals": "Order in the town and control of everything brought up from below.",
+        "methods": "Permits, fines, a small watch in blue cloaks.",
+        "leader": "character.oren-vay",
+        "base": "location.lanternhithe",
+        "resources": "Taxes, 40 watchmen, the only accurate tide tables",
+        "enemies": [
+          "faction.salvagers-guild"
+        ],
+        "ranks": [
+          "Watchman",
+          "Clerk",
+          "Judge"
+        ],
+        "standing": 0
+      }
+    },
+    {
+      "type": "faction",
+      "id": "faction.salvagers-guild",
+      "name": "The Salvagers' Guild",
+      "summary": "A loose brotherhood of crews who dive the drowned city and hate the permit fees.",
+      "origin": "author",
+      "data": {
+        "kind": "guild",
+        "goals": "Free access to the ruins.",
+        "methods": "Strikes, smuggling, stubbornness.",
+        "base": "location.gull-and-anchor",
+        "resources": "About 60 crews and their boats",
+        "enemies": [
+          "faction.tide-court"
+        ],
+        "ranks": [
+          "Mudfoot",
+          "Diver",
+          "Crewmaster"
+        ],
+        "standing": 0
+      }
+    },
+    {
+      "type": "law",
+      "id": "law.bell-law",
+      "name": "The Bell Law",
+      "summary": "Nobody may be below the tide line after the tide bell has rung.",
+      "origin": "author",
+      "data": {
+        "rule": "Everyone must be above the tide line when the bell rings.",
+        "applies_in": [
+          "location.lanternhithe",
+          "location.bell-stair"
+        ],
+        "applies_to": "Everyone",
+        "exceptions": [
+          "Rescue crews sent by the court"
+        ],
+        "penalty": "First offence: 20 silver. Again: loss of the salvage permit and a month of dike work.",
+        "enforced_by": "faction.tide-court",
+        "strictness": "strict",
+        "known_to_player": true
+      }
+    },
+    {
+      "type": "law",
+      "id": "law.finders-tithe",
+      "name": "The Finder's Tithe",
+      "summary": "A third of everything salvaged belongs to the Tide Court, and objects with writing must be handed over whole.",
+      "origin": "author",
+      "data": {
+        "rule": "Declare all salvage at the court; pay a third, surrender anything with writing.",
+        "applies_in": [
+          "location.lanternhithe"
+        ],
+        "applies_to": "Salvagers and buyers",
+        "penalty": "The find is taken and the finder is fined its value.",
+        "enforced_by": "faction.tide-court",
+        "strictness": "normal",
+        "known_to_player": false
+      }
+    },
+    {
+      "type": "religion",
+      "id": "religion.the-quiet-below",
+      "name": "The Quiet Below",
+      "summary": "A calm local faith that honours the drowned and asks them to stay asleep.",
+      "origin": "author",
+      "data": {
+        "deities": [
+          {
+            "name": "The Sleeper",
+            "domain": "The sea, memory and rest",
+            "symbol": "A closed eye above a wave"
+          }
+        ],
+        "beliefs": "The dead of the old city dream, and the tide is their breathing.",
+        "practices": [
+          "Leave a blue light burning",
+          "Speak the names of the lost once a year"
+        ],
+        "clergy": "Lamp-keepers, usually older volunteers",
+        "holy_places": [
+          "location.bell-stair"
+        ],
+        "divine_magic": "Prayers calm the restless dead. They never raise them."
+      }
+    },
+    {
+      "type": "language",
+      "id": "language.old-tidal",
+      "name": "Old Tidal",
+      "summary": "The language of the drowned kingdom, found on walls and salvaged tablets.",
+      "origin": "author",
+      "data": {
+        "speakers": "A few scholars, and the drowned",
+        "script": "Flowing lines read from the bottom up",
+        "sound": "Long vowels, like someone speaking under water",
+        "phrases": [
+          {
+            "phrase": "Ael oru men",
+            "meaning": "The sea remembers"
+          }
+        ]
+      }
+    },
+    {
+      "type": "history",
+      "id": "history.the-long-night",
+      "name": "The Long Night",
+      "summary": "The night two hundred years ago when the sea rose and covered the capital.",
+      "secrets": [
+        {
+          "text": "The last king caused the flood himself, to stop something under the city.",
+          "known_by": [
+            "character.oren-vay"
+          ],
+          "reveal_when": "Read the tablets in the throne hall"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "date": "200 years before the start",
+        "order": 1,
+        "outcome": "The kingdom ended and the coast took its present shape.",
+        "effects_today": "Every town keeps a tide bell, and nobody trusts a calm sea.",
+        "involved": [
+          "location.bell-stair",
+          "language.old-tidal"
+        ]
+      }
+    },
+    {
+      "type": "magic",
+      "id": "magic.tide-singing",
+      "name": "Tide-singing",
+      "summary": "The rare art of moving water and calming the dead with the voice.",
+      "origin": "author",
+      "data": {
+        "source": "The dreaming of the drowned",
+        "can": [
+          "Hold back or call small amounts of water",
+          "Calm a restless spirit",
+          "Hear old memories in seawater"
+        ],
+        "cannot": [
+          "Raise the dead",
+          "Work far from the sea",
+          "Work in silence"
+        ],
+        "cost": "The singer loses their voice for as many hours as the song had verses.",
+        "users": "About one person in a thousand, more often marshborn",
+        "public_view": "Respected at sea, feared in town."
+      }
+    },
+    {
+      "type": "technology",
+      "id": "technology.coast-technology",
+      "name": "What people can make",
+      "summary": "Sailing ships, crossbows and fine glass, but no gunpowder and no engines.",
+      "use": "always",
+      "origin": "author",
+      "data": {
+        "level": "Around the year 1450",
+        "available": [
+          "Sailing ships",
+          "Crossbows",
+          "Lenses and blue glass",
+          "Water mills"
+        ],
+        "absent": [
+          "Gunpowder",
+          "Printing",
+          "Engines"
+        ]
+      }
+    },
+    {
+      "type": "economy",
+      "id": "economy.coast-trade",
+      "name": "Money and trade",
+      "summary": "Silver marks and copper bits; salvage and glass pay for grain from inland.",
+      "origin": "author",
+      "data": {
+        "currency": [
+          {
+            "name": "copper bit",
+            "value": 1
+          },
+          {
+            "name": "silver mark",
+            "value": 20
+          }
+        ],
+        "prices": [
+          {
+            "item": "Meal and ale",
+            "price": "6 bits"
+          },
+          {
+            "item": "Bed for a night",
+            "price": "1 mark"
+          },
+          {
+            "item": "Salvage permit for one tide",
+            "price": "8 marks"
+          }
+        ],
+        "trade": "Glass and salvage go out. Grain, timber and iron come in.",
+        "scarce": [
+          "Timber",
+          "Iron",
+          "Dry firewood"
+        ]
+      }
+    },
+    {
+      "type": "creature",
+      "id": "creature.bell-eel",
+      "name": "Bell eel",
+      "summary": "A pale eel as long as a boat that hunts by sound in flooded ruins.",
+      "looks": "very long pale eel, eyeless head, translucent fins, dark flooded stone hall",
+      "origin": "author",
+      "data": {
+        "habitat": [
+          "location.bell-stair"
+        ],
+        "behaviour": "Lies still until it hears metal or voices, then strikes from below.",
+        "diet": "Fish, seals and careless divers",
+        "abilities": [
+          "Feels sound through water",
+          "Stunning bite"
+        ],
+        "weaknesses": [
+          "Blind",
+          "Flees from loud, steady ringing"
+        ],
+        "threat": "dangerous",
+        "intelligent": false
+      }
+    },
+    {
+      "type": "item",
+      "id": "item.kells-tide-watch",
+      "name": "Kell's tide-watch",
+      "summary": "A brass watch that shows the tide instead of the hour, lost with Marta's husband.",
+      "looks": "tarnished brass pocket watch with a wave-shaped hand and an engraved gull",
+      "links": [
+        {
+          "to": "character.marta-kell",
+          "relation": "belonged to the husband of"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "kind": "tool",
+        "location": "location.bell-stair",
+        "effects": [
+          "Shows the exact time until the tide returns"
+        ],
+        "value": "60 marks, far more to Marta",
+        "unique": true
+      }
+    },
+    {
+      "type": "quest",
+      "id": "quest.the-ninth-year",
+      "name": "The Ninth Year",
+      "summary": "Marta wants proof of what happened to her husband in the Bell Stair.",
+      "origin": "author",
+      "data": {
+        "giver": "character.marta-kell",
+        "start_location": "location.gull-and-anchor",
+        "objectives": [
+          "Hear Marta out",
+          "Reach the Bell Stair at low tide",
+          "Find a trace of Tam Kell",
+          "Bring it back before the bell"
+        ],
+        "reward": "A free room for life and the name of the person who hired him",
+        "deadline": "The spring tide ends on day 4",
+        "if_ignored": "Pim goes alone and does not return by the evening of day 4.",
+        "status": "available"
+      }
+    },
+    {
+      "type": "event",
+      "id": "event.night-bell",
+      "name": "The bell at night",
+      "summary": "The tide bell rings by itself on the third night.",
+      "use": "relevant",
+      "origin": "author",
+      "data": {
+        "when": "It is the night of day 3 and the player is in Lanternhithe",
+        "then": "The bell in the ruined tower rings once. Every lantern in town flickers, and people come out to count their families.",
+        "day": 3,
+        "location": "location.lanternhithe",
+        "once": true
+      }
+    },
+    {
+      "type": "lore",
+      "id": "lore.eel-pie-rumour",
+      "name": "The eel pie rumour",
+      "summary": "People say that eel pie from the Gull lets you hear the bell in your sleep.",
+      "extra": {
+        "Who tells it": "Children and drunk sailors"
+      },
+      "origin": "author",
+      "data": {
+        "topic": "rumour",
+        "true_or_rumour": "unknown"
+      }
+    },
+    {
+      "type": "location",
+      "id": "location.tide-court-hall",
+      "name": "Tide Court Hall",
+      "summary": "The stone hall at the top of Lanternhithe where permits are sold and sentences are read.",
+      "description": "Petitioners wait on a bench polished by two centuries of nerves. A water clock taller than a man drips in the middle of the hall, and nobody speaks above its sound. Clerks sell permits on the left, judges sit on the right, and the cells below have small windows that look straight out to sea.",
+      "looks": "tall stone court hall, giant water clock, blue cloaks, grey light from high windows",
+      "origin": "author",
+      "data": {
+        "kind": "building",
+        "parent": "location.lanternhithe",
+        "ruled_by": "faction.tide-court",
+        "services": [
+          "Permits",
+          "Tide tables",
+          "Cells"
+        ],
+        "activity": "Permits before noon, judgements after."
+      }
+    },
+    {
+      "type": "location",
+      "id": "location.blue-kiln",
+      "name": "The Blue Kiln",
+      "summary": "The oldest glassworks in Lanternhithe, where the blue lantern glass is made.",
+      "description": "The furnace has not gone out in ninety years. Racks of blue panes stand along the walls and turn the whole workshop into the bottom of a clear sea. The recipe is known to one family and written nowhere. On cold days neighbours find reasons to visit, and nobody minds as long as they keep their sleeves away from the benches.",
+      "looks": "glass workshop with glowing furnace, racks of blue glass panes, blue light on brick walls",
+      "origin": "author",
+      "data": {
+        "kind": "building",
+        "parent": "location.lanternhithe",
+        "services": [
+          "Glass",
+          "Lantern repair"
+        ],
+        "usual_conditions": {
+          "temperature": "hot",
+          "light": "furnace glow and blue glass"
+        },
+        "hazards": [
+          "Hot glass"
+        ]
+      }
+    },
+    {
+      "type": "location",
+      "id": "location.salters-rest",
+      "name": "Salter's Rest",
+      "summary": "A marshborn village on stilts, half an hour by boat from Lanternhithe.",
+      "description": "Forty houses stand on black posts above the reeds, joined by walkways that creak in a different note at every step. People boil salt, mend nets and judge visitors by how they sit in a boat. At high tide the children fish through holes in the kitchen floor. Every family keeps one empty chair for somebody the sea has not given back.",
+      "looks": "village of wooden houses on stilts above reeds, rope walkways, salt pans, smoke, soft rain",
+      "origin": "author",
+      "data": {
+        "kind": "settlement",
+        "parent": "location.drowned-coast",
+        "population": "About 300",
+        "services": [
+          "Boats",
+          "Salt",
+          "Food"
+        ],
+        "activity": "Salt boiling, fishing, singing at dusk."
+      }
+    },
+    {
+      "type": "location",
+      "id": "location.low-market",
+      "name": "The Low Market",
+      "summary": "A drowned market square at the foot of the Bell Stair, dry for less than two hours at spring tide.",
+      "description": "Stone stalls stand in rows under a ceiling of hanging weed. Bronze scales still lean on their counters, and fish lie in the gutters where the water left them. Salvagers have cleared the nearest stalls down to the floor. Farther in, doors are still shut. Every crew paints an arrow on the wall to show the way out, and there are more arrows than crews.",
+      "looks": "drowned underground market square, stone stalls covered in barnacles and weed, lantern light, wet floor",
+      "secrets": [
+        {
+          "text": "Some of the arrows were painted by the Tide Court to lead unlicensed crews away from the throne hall.",
+          "reveal_when": "Somebody compares the paint"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "kind": "dungeon",
+        "parent": "location.bell-stair",
+        "terrain": "Slippery paving, deep gutters, fallen stalls.",
+        "usual_conditions": {
+          "temperature": "cold",
+          "light": "dark"
+        },
+        "hazards": [
+          "Returning tide",
+          "Bell eels",
+          "Misleading arrows"
+        ]
+      }
+    },
+    {
+      "type": "location",
+      "id": "location.harbour-steps",
+      "name": "The Harbour Steps",
+      "summary": "The busy quay of Lanternhithe, where barges land salvage, fish and news.",
+      "description": "Forty wet steps lead from the water to the first street, and by tradition a bargain made on them is binding. Barges tie up three deep. Gulls, porters and buyers all shout at the same time in the morning. In the evening families come down with lanterns to count the boats, and somebody always stays longer than the others.",
+      "looks": "wet stone harbour steps, barges and fishing boats, gulls, blue lanterns, crowd in oilskins",
+      "origin": "author",
+      "data": {
+        "kind": "district",
+        "parent": "location.lanternhithe",
+        "services": [
+          "Boats for hire",
+          "Fish market",
+          "Porters"
+        ],
+        "hazards": [
+          "Slippery steps",
+          "Pickpockets"
+        ]
+      }
+    },
+    {
+      "type": "character",
+      "id": "character.ilsa-venn",
+      "name": "Ilsa Venn",
+      "summary": "The master glassmaker of the Blue Kiln, precise, proud and short of sleep.",
+      "description": "Ilsa can tell a pane is flawed by the sound of a fingernail. She talks to the furnace, forgets meals and answers questions with other questions. Since her father died she has run the workshop alone and has not taken a day off. She laughs rarely, suddenly and very loudly.",
+      "looks": "woman in her mid thirties, burn-scarred forearms, black hair under a blue scarf, leather apron, glass dust",
+      "secrets": [
+        {
+          "text": "Her father died without telling her the last step of the recipe, and her new lanterns are not truly blue.",
+          "reveal_when": "She trusts the player, or a lantern is tested against an old one"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "age": 36,
+        "role": "glassmaker",
+        "race": "race.human",
+        "culture": "culture.hithefolk",
+        "pronouns": "she",
+        "home": "location.blue-kiln",
+        "personality": "Exact, stubborn, warmer than she sounds.",
+        "goals": "To keep the furnace burning and her name clean.",
+        "skills": [
+          "Glassmaking",
+          "Chemistry"
+        ],
+        "attitude_to_player": 5,
+        "alive": true,
+        "threat": "ordinary",
+        "party": {
+          "can_join": true,
+          "join_at": 45,
+          "objects_to": [
+            "Careless work",
+            "Letting others take the blame"
+          ],
+          "leaves_over": "Selling the blue glass recipe"
+        }
+      },
+      "links": [
+        {
+          "to": "character.oren-vay",
+          "relation": "expects no mercy from"
+        },
+        {
+          "to": "character.jessamy-reed",
+          "relation": "makes the lamp glass for"
+        },
+        {
+          "to": "character.corvin-lathe",
+          "relation": "buys sand from"
+        }
+      ]
+    },
+    {
+      "type": "character",
+      "id": "character.dorrit-hask",
+      "name": "Sergeant Dorrit Hask",
+      "summary": "The senior watch sergeant of Lanternhithe, who knows every stair and most of the excuses.",
+      "description": "Dorrit walks the town twice a night at the same unhurried pace, so that everyone who wants to be missed can be. She writes down offences in a small book and quite often loses the page. She believes in the Bell Law with her whole heart, because she has carried people up from below who did not.",
+      "looks": "sturdy woman in her forties, blue watch cloak, short grey-blonde hair, lantern, old scar on chin",
+      "secrets": [
+        {
+          "text": "She has noticed that crews caught below often had the same well-paid lawyer and has begun to keep a second book.",
+          "reveal_when": "The player shows her proof about the unlicensed crews"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "age": 44,
+        "role": "watch sergeant",
+        "race": "race.human",
+        "culture": "culture.hithefolk",
+        "pronouns": "she",
+        "home": "location.tide-court-hall",
+        "factions": [
+          "faction.tide-court"
+        ],
+        "personality": "Patient, dry, hard to fool.",
+        "goals": "To get everybody above the tide line in time.",
+        "skills": [
+          "Reading people",
+          "Law",
+          "Brawling"
+        ],
+        "attitude_to_player": 0,
+        "alive": true,
+        "threat": "trained"
+      },
+      "links": [
+        {
+          "to": "character.marta-kell",
+          "relation": "always sits with her back to the wall at the inn of"
+        },
+        {
+          "to": "character.oren-vay",
+          "relation": "obeys, and has begun to watch"
+        },
+        {
+          "to": "character.pim-tarrow",
+          "relation": "hopes never to have to carry up"
+        },
+        {
+          "to": "character.edrin",
+          "relation": "has heard rumours about"
+        }
+      ]
+    },
+    {
+      "type": "character",
+      "id": "character.wen-marrow",
+      "name": "Wen Marrow",
+      "summary": "A young marshborn tide-singer from Salter's Rest who is tired of being asked for miracles.",
+      "description": "Wen speaks softly and as little as possible, because every word might be needed later. People touch her sleeve for luck and then walk away faster. She carries a slate for the days without a voice and draws rude pictures of pompous people on it. She loves dancing, which nobody ever remembers to invite her to.",
+      "looks": "slim marshborn woman in her twenties, webbed fingers, pale grey eyes, long wet-dark hair, slate on a cord",
+      "secrets": [
+        {
+          "text": "When she sings near the Bell Stair, something below sings the second voice.",
+          "reveal_when": "She sings there, or trusts the player"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "age": 27,
+        "role": "tide-singer",
+        "race": "race.marshborn",
+        "pronouns": "she",
+        "home": "location.salters-rest",
+        "personality": "Wry, gentle, secretly furious.",
+        "goals": "To be somebody apart from her voice.",
+        "skills": [
+          "Tide-singing",
+          "Swimming",
+          "Drawing"
+        ],
+        "attitude_to_player": 10,
+        "alive": true,
+        "threat": "trained",
+        "party": {
+          "can_join": true,
+          "join_at": 35,
+          "objects_to": [
+            "Using her voice without asking",
+            "Mocking the drowned"
+          ],
+          "leaves_over": "Forcing her to sing until she is hurt"
+        }
+      },
+      "links": [
+        {
+          "to": "character.pim-tarrow",
+          "relation": "draws falling into the water, again and again"
+        },
+        {
+          "to": "character.jessamy-reed",
+          "relation": "learned Old Tidal from"
+        },
+        {
+          "to": "character.edrin",
+          "relation": "feels that she has heard before the voice of"
+        }
+      ]
+    },
+    {
+      "type": "character",
+      "id": "character.jessamy-reed",
+      "name": "Jessamy Reed",
+      "summary": "The oldest lamp-keeper of the Quiet Below, cheerful, deaf in one ear and impossible to hurry.",
+      "description": "Jessamy fills the lamps, reads the names of the lost and remembers a story for each of them. She offers dried plums to the grieving and the guilty alike. She tells the drowned about the weather. The young watchmen are supposed to escort her home at night, and it is usually she who sees them to their doors.",
+      "looks": "small old woman in her seventies, white braids, many shawls, oil can and blue lantern",
+      "secrets": [
+        {
+          "text": "She has stopped reading one name aloud, because last year it answered.",
+          "reveal_when": "The player asks why the list has a gap"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "age": 74,
+        "role": "lamp-keeper",
+        "race": "race.marshborn",
+        "pronouns": "she",
+        "home": "location.lanternhithe",
+        "personality": "Merry, blunt, fearless.",
+        "goals": "To find somebody to take the lamps after her.",
+        "skills": [
+          "Old Tidal",
+          "Local history"
+        ],
+        "attitude_to_player": 15,
+        "alive": true,
+        "threat": "ordinary"
+      },
+      "links": [
+        {
+          "to": "character.marta-kell",
+          "relation": "brings dried plums to"
+        },
+        {
+          "to": "character.ilsa-venn",
+          "relation": "knew the father of"
+        },
+        {
+          "to": "character.wen-marrow",
+          "relation": "wants to hand the lamps to"
+        },
+        {
+          "to": "character.edrin",
+          "relation": "isn't at all surprised by"
+        }
+      ]
+    },
+    {
+      "type": "character",
+      "id": "character.corvin-lathe",
+      "name": "Captain Corvin Lathe",
+      "summary": "A barge captain who carries salvage, passengers and gossip along the whole coast.",
+      "description": "Corvin has a fine voice, a patched sail and a different reason for every delay. He overcharges with such charm that people thank him. He knows which villages are hungry and leaves sacks on their jetties when he thinks nobody is looking. He sleeps badly on land and never goes below deck in fog.",
+      "looks": "tanned man near forty, curly dark beard, red neckerchief, long patched coat, tiller in hand",
+      "secrets": [
+        {
+          "text": "He carries unlicensed crews to the Bell Stair at night for a customer whose name he was told not to ask.",
+          "reveal_when": "The player finds the extra ropes or asks at the right moment"
+        },
+        {
+          "text": "He rowed Tam Kell to the Bell Stair nine years ago and has never told Marta.",
+          "reveal_when": "Marta mentions the date, or the player finds the old passenger list"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "age": 39,
+        "role": "barge captain",
+        "race": "race.human",
+        "culture": "culture.hithefolk",
+        "pronouns": "he",
+        "home": "location.harbour-steps",
+        "factions": [
+          "faction.salvagers-guild"
+        ],
+        "personality": "Charming, evasive, generous in secret.",
+        "goals": "To pay off the barge before winter.",
+        "skills": [
+          "Sailing",
+          "Haggling",
+          "Singing"
+        ],
+        "attitude_to_player": 10,
+        "alive": true,
+        "threat": "ordinary",
+        "party": {
+          "can_join": true,
+          "join_at": 30,
+          "objects_to": [
+            "Leaving someone in the water",
+            "Cheating the poor"
+          ],
+          "leaves_over": "Burning or sinking his barge"
+        }
+      },
+      "links": [
+        {
+          "to": "character.marta-kell",
+          "relation": "sings for his supper to"
+        },
+        {
+          "to": "character.pim-tarrow",
+          "relation": "worries about the courage of"
+        },
+        {
+          "to": "character.ilsa-venn",
+          "relation": "has never dared to overcharge"
+        }
+      ]
+    },
+    {
+      "type": "character",
+      "id": "character.edrin",
+      "name": "Edrin",
+      "summary": "A courteous man who walked up the Bell Stair in dry clothes and asks which king is on the throne.",
+      "description": "He gives only one name. His coat is of a cut that nobody has seen outside old paintings, and his shoes have no salt on them. He knows streets that have been under water for two centuries, thanks people for the simplest things and stares at the sea as if it had broken into his house. He has not slept since he arrived.",
+      "looks": "dark-haired man in his early thirties, old-fashioned green court coat with silver buttons, pale, dry shoes",
+      "secrets": [
+        {
+          "text": "He was a page of the last king and fell asleep at his post on the night of the flood.",
+          "reveal_when": "His memory returns in the throne hall or he reads the old tablets"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "age": 32,
+        "role": "stranger",
+        "race": "race.human",
+        "pronouns": "he",
+        "home": "location.bell-stair",
+        "personality": "Polite, bewildered, brave when it counts.",
+        "goals": "To find out what happened to his city.",
+        "skills": [
+          "Old Tidal",
+          "Fencing",
+          "Court manners"
+        ],
+        "attitude_to_player": 15,
+        "alive": true,
+        "threat": "trained",
+        "party": {
+          "can_join": true,
+          "join_at": 30,
+          "objects_to": [
+            "Robbing the dead",
+            "Contempt for the old city"
+          ],
+          "leaves_over": "Handing him to the Tide Court"
+        }
+      },
+      "links": [
+        {
+          "to": "character.wen-marrow",
+          "relation": "knows, without knowing how, a song sung by"
+        },
+        {
+          "to": "character.jessamy-reed",
+          "relation": "is the first to understand the stories of"
+        },
+        {
+          "to": "character.dorrit-hask",
+          "relation": "has to hide from"
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "id": "quest.man-who-came-up-dry",
+      "name": "The Man Who Came Up Dry",
+      "summary": "A stranger in a two-hundred-year-old coat has walked out of the drowned city without getting wet.",
+      "description": "He is polite, frightened and very hungry. If the Tide Court hears of him, he will be questioned, and the salvagers would sell him by the hour. He would like to know what year it is, why the market is full of fish and whether anyone has seen his sister. He can also read every door in the city below.",
+      "secrets": [
+        {
+          "text": "Others of the old court are still asleep below, and somebody has begun to wake them.",
+          "reveal_when": "The player reaches the hall behind the Low Market"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "giver": "character.edrin",
+        "start_location": "location.bell-stair",
+        "objectives": [
+          "Get him off the marsh unseen",
+          "Learn who he is",
+          "Go back down with him",
+          "Decide who should know"
+        ],
+        "reward": "A guide who knows the drowned city",
+        "if_ignored": "The watch finds him by morning",
+        "status": "available"
+      }
+    },
+    {
+      "type": "quest",
+      "id": "quest.wrong-blue",
+      "name": "The Wrong Blue",
+      "summary": "Lanterns are going dark all over town, and people have begun to hear footsteps on the wet stairs.",
+      "description": "Three streets have lost their blue light within a week. The new panes look right and are not. Ilsa Venn says that somebody has spoiled her glass, and the Tide Court says that somebody will have to pay. After dark, puddles appear on doorsteps although it hasn't rained. The town would like an answer before the next spring tide.",
+      "secrets": [
+        {
+          "text": "Nobody spoiled the glass: Ilsa never learned the last step of the recipe, which is a pinch of salt from the drowned throne hall.",
+          "reveal_when": "Her father's old notes are read, or she admits it"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "giver": "character.ilsa-venn",
+        "start_location": "location.blue-kiln",
+        "objectives": [
+          "Compare the old glass with the new",
+          "Find what is missing",
+          "Protect the dark streets until then"
+        ],
+        "reward": "A lantern that never fails and the friendship of the kiln",
+        "deadline": "The next spring tide",
+        "status": "available"
+      }
+    },
+    {
+      "type": "quest",
+      "id": "quest.two-tide-tables",
+      "name": "Two Tide Tables",
+      "summary": "Two official tide tables disagree by eleven minutes, and people have drowned in the difference.",
+      "description": "The tide is always on time. The written tables are not. Sergeant Hask has found one table in the court archive and another on the belt of a dead salvager, both with the right seal. She can't ask her superiors, because one of them signed both. She needs somebody without a blue cloak, and she needs them quietly.",
+      "secrets": [
+        {
+          "text": "Judge Oren Vay gives the false table to crews who have learned too much.",
+          "reveal_when": "The copyist is found, or the court records are compared"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "giver": "character.dorrit-hask",
+        "start_location": "location.tide-court-hall",
+        "objectives": [
+          "Compare the tables",
+          "Find who copied the second one",
+          "Bring proof to someone who will act"
+        ],
+        "reward": "A lifetime salvage permit",
+        "status": "available"
+      }
+    },
+    {
+      "type": "quest",
+      "id": "quest.wedding-before-the-tide",
+      "name": "A Wedding Before the Tide",
+      "summary": "Salter's Rest is holding a wedding, and the bride's family and the groom's family have not spoken for thirty years.",
+      "description": "Everything has to be over before the evening tide. The cake is in one boat and the musicians are in another. There is an old quarrel about a net, an uncle who mustn't sit near the lamps, and an empty chair on each side. The couple only want one day without shouting. Wen Marrow has been asked to sing and has lost her voice on purpose.",
+      "secrets": [
+        {
+          "text": "Both families have kept the same letter of apology for thirty years, each too proud to say that they received it.",
+          "reveal_when": "The player asks both sides about the net"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "giver": "character.wen-marrow",
+        "start_location": "location.salters-rest",
+        "objectives": [
+          "Bring the cake and the musicians ashore",
+          "Keep the two families talking",
+          "Get everyone home before the tide"
+        ],
+        "reward": "Friends in every house of the village",
+        "deadline": "The evening tide",
+        "status": "available"
+      }
+    },
+    {
+      "type": "quest",
+      "id": "quest.house-on-net-street",
+      "name": "The House on Net Street",
+      "summary": "A narrow old house has a new owner, a leaking roof and a cellar door that locks from the inside.",
+      "description": "The house comes with a stove, eleven chairs, unpaid lantern tax and a cat that belongs to nobody. The neighbours are kind and extremely curious. There is enough work for a season: a roof, a kitchen, a garden of salt herbs. At every spring tide something knocks politely at the cellar door, three times, and then goes away.",
+      "secrets": [
+        {
+          "text": "The former owner sheltered people in the cellar who had come up from below, and one of them still brings thanks.",
+          "reveal_when": "The player opens the door at spring tide"
+        }
+      ],
+      "origin": "author",
+      "data": {
+        "giver": "character.marta-kell",
+        "start_location": "location.lanternhithe",
+        "objectives": [
+          "Make the house fit to live in",
+          "Settle the tax with the court",
+          "Meet the neighbours",
+          "Find out who knocks"
+        ],
+        "reward": "A home",
+        "status": "available"
+      }
+    }
+  ],
+  "starts": [
+    {
+      "name": "Rain at the Gull",
+      "location": "location.gull-and-anchor",
+      "opening": "Rain ticks against the blue lantern in the window. The long table is full of salvagers who stop talking when you come in. The woman behind the bar looks at your boots, then at your face, and puts a bowl of stew on the counter before you have asked for anything.",
+      "time": "19:30",
+      "day": 1,
+      "present": [
+        "character.marta-kell",
+        "character.pim-tarrow"
+      ],
+      "quests": [
+        "quest.the-ninth-year"
+      ],
+      "player_hint": "Any newcomer who needs work"
+    },
+    {
+      "name": "Dry Shoes",
+      "location": "location.bell-stair",
+      "opening": "The tide is still running out of the tower when you hear footsteps on the stair. They are coming up. Pim grabs your arm. \"There's nobody below,\" they whisper. \"There can't be. It's been under water since yesterday.\" A man steps out into the grey light and closes his umbrella. His green coat belongs in a painting, and his shoes are perfectly dry. He looks at the mud, the reeds and the sea where a city ought to be. \"Forgive me,\" he says. \"I seem to have overslept.\"",
+      "time": "05:10",
+      "day": 1,
+      "present": [
+        "character.edrin",
+        "character.pim-tarrow"
+      ],
+      "quests": [
+        "quest.man-who-came-up-dry"
+      ],
+      "player_hint": "Salvager, scholar, smuggler, priest or anyone who was out on the marsh too early"
+    },
+    {
+      "name": "First Day in a Blue Cloak",
+      "location": "location.tide-court-hall",
+      "opening": "The cloak is too long, it smells of the last person who wore it, and it is yours. \"You'll grow into it,\" says Sergeant Hask, although you clearly won't. The great water clock drips behind her. She waits until the clerks have gone in and then lays two sheets of paper side by side. Both are tide tables for the same day, and both carry the seal of the court. \"First lesson, recruit,\" she says quietly. \"Tell me what's wrong with these. Then tell me who you're going to tell.\"",
+      "time": "06:00",
+      "day": 1,
+      "present": [
+        "character.dorrit-hask"
+      ],
+      "quests": [
+        "quest.two-tide-tables"
+      ],
+      "player_hint": "New watch recruit, former soldier, honest clerk or a rogue who needed a job"
+    },
+    {
+      "name": "The Wrong Blue",
+      "location": "location.blue-kiln",
+      "opening": "You came in to have a lantern mended. The woman at the furnace holds it up, and then she holds up a new one next to it. The light falls on your hands in two different colours. She goes very still. \"Shut the door,\" says Ilsa Venn. You shut it. \"How long have you had this one? Who else has seen them side by side?\" Outside, somebody shouts that the lamps on Net Street have gone out again. She looks at you as if you were either her best luck or her worst.",
+      "time": "16:45",
+      "day": 1,
+      "present": [
+        "character.ilsa-venn"
+      ],
+      "quests": [
+        "quest.wrong-blue"
+      ],
+      "player_hint": "Craftsperson, alchemist, detective, wizard or a customer with bad timing"
+    },
+    {
+      "name": "Cake in the Wrong Boat",
+      "location": "location.salters-rest",
+      "opening": "\"It's a small wedding,\" the captain told you. \"You'll hardly notice it.\" There are three hundred people on the walkways, and half of them are refusing to look at the other half. You are standing in a rocking barge with a five-storey cake in your arms. The jetty is a long step away. A young woman with pale eyes holds up a slate. It says: WELCOME. Under that, in smaller letters: PLEASE DON'T DROP IT, IT'S THE ONLY THING THEY AGREE ON.",
+      "time": "10:30",
+      "day": 1,
+      "present": [
+        "character.wen-marrow",
+        "character.corvin-lathe"
+      ],
+      "quests": [
+        "quest.wedding-before-the-tide"
+      ],
+      "player_hint": "Cook, musician, healer, distant cousin or a passenger who only wanted a lift"
+    },
+    {
+      "name": "Eleven Minutes",
+      "location": "location.low-market",
+      "opening": "The bell is not supposed to ring for another hour. It is ringing now. You are at the bottom of the drowned city with a bronze box under your arm and water running over your boots. \"That's early,\" says Pim, and their voice is much too high. \"It's never early.\" There are six arrows painted on the walls of the Low Market, and they point in four directions. Somewhere behind the stalls, something long and pale has started to move towards the sound.",
+      "time": "13:20",
+      "day": 1,
+      "present": [
+        "character.pim-tarrow"
+      ],
+      "player_hint": "Diver, thief, treasure hunter or a sensible person who was talked into it"
+    },
+    {
+      "name": "A Cell with a Sea View",
+      "location": "location.tide-court-hall",
+      "opening": "The cell has a dry bed, a blanket and the best view in town. You have had all day to enjoy it. When the door opens it isn't the guard with your soup. It is a thin old man in a dark blue robe, and he has brought two cups. \"The sentence is a month on the dikes,\" says Judge Vay kindly. \"You will find that I never change a sentence.\" He sits down on the end of your bed. \"I do, however, sometimes forget to write one down. Do you swim?\"",
+      "time": "21:00",
+      "day": 1,
+      "present": [
+        "character.oren-vay"
+      ],
+      "player_hint": "Smuggler, unlicensed salvager, innocent traveller or a very guilty one"
+    },
+    {
+      "name": "The Names at Dusk",
+      "location": "location.lanternhithe",
+      "opening": "Every evening an old woman with an oil can climbs the lantern street and reads out the names of people the sea has kept. You have walked behind her for three corners, and you haven't found the right moment to speak. She saves you the trouble. \"You've got the look,\" says Jessamy Reed. \"Plum?\" She holds out a paper bag. Then she runs her finger down the list, stops, and turns the page round so that you can see it. The last name on it is yours.",
+      "time": "18:20",
+      "day": 1,
+      "present": [
+        "character.jessamy-reed"
+      ],
+      "player_hint": "Mourner, priest, orphan, historian or someone who has come to find a lost relative"
+    },
+    {
+      "name": "The House on Net Street",
+      "location": "location.lanternhithe",
+      "opening": "Your great-aunt has left you a house. You had not known that you had a great-aunt. It is four floors high, one room wide, and leans on its neighbour like a tired friend. \"The roof's bad, the stove's good,\" says the innkeeper who has brought you the key, and also a pie. A woman in a blue cloak is already on the step with a tax bill. \"Welcome to Net Street,\" she says. A cat walks past all three of you, goes inside and sits down in the best chair.",
+      "time": "11:00",
+      "day": 1,
+      "present": [
+        "character.marta-kell",
+        "character.dorrit-hask"
+      ],
+      "quests": [
+        "quest.house-on-net-street"
+      ],
+      "player_hint": "Anyone ready for a quieter life: heir, retired adventurer, cook, artist or runaway"
+    },
+    {
+      "name": "Last Barge In",
+      "location": "location.harbour-steps",
+      "opening": "The fog comes in behind you like a closing door. Yours is the last barge of the evening, and the captain has sung without stopping for the last hour, louder and louder, with his eyes straight ahead. As you bump against the Harbour Steps, people hurry down with lanterns to count heads. They count twice. \"Corvin,\" says a broad woman in an apron, slowly. \"You left with six passengers.\" The captain doesn't turn round. \"I know,\" he says. \"I've been trying not to look at the seventh.\"",
+      "time": "19:50",
+      "day": 1,
+      "present": [
+        "character.corvin-lathe",
+        "character.marta-kell"
+      ],
+      "player_hint": "Passenger, sailor, fugitive, merchant or bearer of bad news"
+    }
+  ]
+}

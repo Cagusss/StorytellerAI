@@ -1,0 +1,1680 @@
+{
+ "info": {
+  "credit": "Pathfinder: this product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations. All warranties are disclaimed as set forth therein.\nIt is based on the Pathfinder Second Edition Remaster books by Paizo Inc., among them Pathfinder Player Core, Pathfinder GM Core and Pathfinder Monster Core © 2023, Pathfinder Player Core 2, Howl of the Wild and War of Immortals © 2024, and Guns & Gears Remastered © 2025. Every book and its authors are listed in licenses/ORCLicense.md. The data was prepared by the makers of the Pathfinder system for Foundry VTT. A few class features come from earlier books under the Open Game License 1.0a (licenses/OpenGameLicense.md). StorytellerAI is not published, endorsed or approved by Paizo Inc."
+ },
+ "aliases": {
+  "rat": "giant-rat",
+  "orc": "orc-scrapper",
+  "goblin": "goblin-warrior",
+  "skeleton": "skeleton-guard",
+  "zombie": "zombie-shambler",
+  "dragon": "omen-dragon-young",
+  "bat": "giant-bat",
+  "dog": "guard-dog",
+  "hound": "guard-dog",
+  "hag": "sea-hag",
+  "gnoll": "kholo-hunter",
+  "hyena": "hyena",
+  "soldier": "infantry-soldier",
+  "mage": "mage-for-hire",
+  "wizard": "mage-for-hire",
+  "warlock": "mage-for-hire",
+  "sorcerer": "mage-for-hire",
+  "priest": "acolyte-of-iomedae",
+  "cleric": "acolyte-of-iomedae",
+  "snake": "viper",
+  "spider": "hunting-spider",
+  "bear": "grizzly-bear",
+  "brown bear": "grizzly-bear",
+  "ghost": "ghost-commoner",
+  "vampire": "vampire-count",
+  "troll": "forest-troll",
+  "giant": "ogre-warrior",
+  "thug": "ruffian",
+  "brigand": "bandit",
+  "highwayman": "bandit",
+  "robber": "bandit",
+  "raider": "bandit",
+  "cutthroat": "bandit",
+  "mugger": "ruffian",
+  "thief": "ruffian",
+  "watchman": "guard",
+  "city watch": "guard",
+  "guardsman": "guard",
+  "warrior": "guard",
+  "mercenary": "guard",
+  "sailor": "pirate",
+  "worg": "warg",
+  "shark": "great-white-shark",
+  "panther": "leopard",
+  "ape": "gorilla",
+  "slime": "sewer-ooze",
+  "peasant": "commoner",
+  "villager": "commoner",
+  "captain": "captain-of-the-guard",
+  "kobold": "kobold-warrior",
+  "lizardfolk": "lizardfolk-scout",
+  "werewolf": "werewolf",
+  "blacksmith": "smith",
+  "witch": "mage-for-hire",
+  "knight": "knight"
+ },
+ "spells": {
+  "bless": {
+   "buff": {
+    "who": "party",
+    "mods": [
+     {
+      "on": [
+       "attack-roll"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "benediction": {
+   "buff": {
+    "who": "party",
+    "mods": [
+     {
+      "on": [
+       "ac"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "heroism": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "attack-roll",
+       "saving-throw",
+       "skill-check",
+       "perception"
+      ],
+      "value": {
+       "1": 1,
+       "6": 2,
+       "9": 3
+      },
+      "type": "status"
+     }
+    ]
+   }
+  },
+  "guidance": {
+   "buff": {
+    "who": "ally",
+    "next": true,
+    "value": 1,
+    "rounds": 1,
+    "ends": "start"
+   }
+  },
+  "courageous-anthem": {
+   "buff": {
+    "who": "party",
+    "mods": [
+     {
+      "on": [
+       "attack-roll",
+       "damage"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 1
+   }
+  },
+  "rallying-anthem": {
+   "buff": {
+    "who": "party",
+    "mods": [
+     {
+      "on": [
+       "ac",
+       "saving-throw"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 1
+   }
+  },
+  "uplifting-overture": {
+   "buff": {
+    "who": "ally",
+    "next": true,
+    "next_on": [
+     "skill-check"
+    ],
+    "value": 1,
+    "rounds": 1
+   }
+  },
+  "song-of-strength": {
+   "buff": {
+    "who": "party",
+    "mods": [
+     {
+      "on": [
+       "athletics"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 1
+   }
+  },
+  "triple-time": {
+   "buff": {
+    "who": "party",
+    "mods": [
+     {
+      "on": [
+       "speed"
+      ],
+      "value": 10,
+      "type": "status"
+     }
+    ],
+    "rounds": 1
+   }
+  },
+  "shield": {
+   "buff": {
+    "who": "self",
+    "id": "shield-spell",
+    "mods": [
+     {
+      "on": [
+       "ac"
+      ],
+      "value": 1,
+      "type": "circumstance"
+     }
+    ],
+    "hardness": {
+     "1": 5,
+     "3": 10,
+     "5": 15,
+     "7": 20,
+     "9": 25
+    },
+    "rounds": 1,
+    "ends": "start"
+   }
+  },
+  "mystic-armor": {
+   "buff": {
+    "who": "self",
+    "id": "mystic-armor",
+    "mods": [
+     {
+      "on": [
+       "ac"
+      ],
+      "value": {
+       "1": 1,
+       "6": 2,
+       "10": 3
+      },
+      "type": "item-armor"
+     },
+     {
+      "on": [
+       "saving-throw"
+      ],
+      "value": {
+       "1": 0,
+       "4": 1,
+       "8": 2,
+       "10": 3
+      },
+      "type": "item"
+     }
+    ],
+    "rounds": 14400
+   }
+  },
+  "protection": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "ac",
+       "saving-throw"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "sure-strike": {
+   "buff": {
+    "who": "self",
+    "next": true,
+    "twice": true,
+    "value": 0,
+    "next_on": [
+     "attack-roll"
+    ],
+    "rounds": 0
+   }
+  },
+  "runic-weapon": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "attack-roll"
+      ],
+      "value": 1,
+      "type": "item"
+     },
+     {
+      "on": [
+       "strike-damage"
+      ],
+      "value": {
+       "1": 4,
+       "6": 9,
+       "9": 13
+      },
+      "type": "rune"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "runic-body": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "attack-roll"
+      ],
+      "value": 1,
+      "type": "item"
+     },
+     {
+      "on": [
+       "strike-damage"
+      ],
+      "value": {
+       "1": 3,
+       "6": 7,
+       "9": 10
+      },
+      "type": "rune"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "haste": {
+   "buff": {
+    "who": "ally",
+    "cond": {
+     "quickened": 1
+    },
+    "id": "haste",
+    "rounds": 10
+   }
+  },
+  "false-vitality": {
+   "buff": {
+    "who": "self",
+    "temp": "6 + 3 * (@spell.rank - 2)"
+   }
+  },
+  "invisibility": {
+   "buff": {
+    "who": "ally",
+    "cond": {
+     "invisible": 1
+    }
+   }
+  },
+  "blur": {
+   "buff": {
+    "who": "ally",
+    "cond": {
+     "concealed": 1
+    }
+   }
+  },
+  "enlarge": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "strike-damage"
+      ],
+      "value": {
+       "1": 2,
+       "4": 4
+      },
+      "type": "status"
+     }
+    ]
+   }
+  },
+  "mountain-resilience": {
+   "buff": {
+    "who": "ally",
+    "resist": [
+     [
+      "physical",
+      {
+       "1": 5,
+       "6": 10,
+       "8": 15,
+       "10": 20
+      }
+     ]
+    ],
+    "id": "mountain-resilience",
+    "rounds": 200
+   }
+  },
+  "oaken-resilience": {
+   "buff": {
+    "who": "ally",
+    "resist": [
+     [
+      "bludgeoning",
+      {
+       "1": 5,
+       "4": 10,
+       "6": 15
+      }
+     ],
+     [
+      "piercing",
+      {
+       "1": 5,
+       "4": 10,
+       "6": 15
+      }
+     ]
+    ],
+    "id": "oaken-resilience",
+    "rounds": 100
+   }
+  },
+  "resist-energy": {
+   "buff": {
+    "who": "ally",
+    "resist": [
+     [
+      "fire",
+      {
+       "1": 5,
+       "4": 10,
+       "7": 15
+      }
+     ],
+     [
+      "cold",
+      {
+       "1": 5,
+       "4": 10,
+       "7": 15
+      }
+     ],
+     [
+      "acid",
+      {
+       "1": 5,
+       "4": 10,
+       "7": 15
+      }
+     ],
+     [
+      "electricity",
+      {
+       "1": 5,
+       "4": 10,
+       "7": 15
+      }
+     ],
+     [
+      "sonic",
+      {
+       "1": 5,
+       "4": 10,
+       "7": 15
+      }
+     ]
+    ],
+    "id": "resist-energy",
+    "rounds": 100
+   }
+  },
+  "forbidding-ward": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "ac",
+       "saving-throw"
+      ],
+      "value": {
+       "1": 1,
+       "6": 2
+      },
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "bane": {
+   "buff": {
+    "who": "enemy",
+    "save": "will",
+    "mods": [
+     {
+      "on": [
+       "attack-roll"
+      ],
+      "value": -1,
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "dirge-of-doom": {
+   "buff": {
+    "who": "enemy",
+    "cond": {
+     "frightened": 1
+    },
+    "rounds": 1
+   }
+  },
+  "weapon-surge": {
+   "buff": {
+    "who": "self",
+    "next": true,
+    "value": 1,
+    "next_on": [
+     "attack-roll"
+    ],
+    "rounds": 1
+   }
+  },
+  "gravity-weapon": {
+   "buff": {
+    "who": "self",
+    "mods": [
+     {
+      "on": [
+       "strike-damage"
+      ],
+      "value": {
+       "1": 2,
+       "3": 4,
+       "5": 6,
+       "7": 8
+      },
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "weapon-trance": {
+   "buff": {
+    "who": "self",
+    "mods": [
+     {
+      "on": [
+       "strike-damage"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "agile-feet": {
+   "buff": {
+    "who": "self",
+    "mods": [
+     {
+      "on": [
+       "speed"
+      ],
+      "value": 5,
+      "type": "status"
+     }
+    ],
+    "rounds": 0
+   }
+  },
+  "fleet-step": {
+   "buff": {
+    "who": "self",
+    "mods": [
+     {
+      "on": [
+       "speed"
+      ],
+      "value": 30,
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "tailwind": {
+   "buff": {
+    "who": "self",
+    "mods": [
+     {
+      "on": [
+       "speed"
+      ],
+      "value": 10,
+      "type": "status"
+     }
+    ],
+    "rounds": 600
+   }
+  },
+  "sound-body": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "fortitude"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "stoke-the-heart": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "damage"
+      ],
+      "value": {
+       "1": 2,
+       "3": 3,
+       "5": 4,
+       "7": 5,
+       "9": 6
+      },
+      "type": "status"
+     }
+    ],
+    "rounds": 1
+   }
+  },
+  "nudge-fate": {
+   "buff": {
+    "who": "ally",
+    "next": true,
+    "value": 1,
+    "rounds": 10
+   }
+  },
+  "tempt-fate": {
+   "buff": {
+    "who": "self",
+    "next": true,
+    "value": 1,
+    "next_on": [
+     "saving-throw"
+    ],
+    "rounds": 1
+   }
+  },
+  "protective-wards": {
+   "buff": {
+    "who": "party",
+    "mods": [
+     {
+      "on": [
+       "ac"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "lay-on-hands": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "ac"
+      ],
+      "value": 2,
+      "type": "status"
+     }
+    ],
+    "rounds": 1
+   },
+   "damage": {
+    "0": {
+     "dice": "6",
+     "type": "vitality",
+     "heals": true
+    }
+   },
+   "up": {
+    "every": 1,
+    "damage": {
+     "0": "6"
+    }
+   },
+   "traits": [
+    "champion",
+    "focus",
+    "healing",
+    "manipulate",
+    "vitality"
+   ]
+  },
+  "touch-of-the-moon": {
+   "buff": {
+    "who": "self",
+    "mods": [
+     {
+      "on": [
+       "strike-damage"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "flame-barrier": {
+   "buff": {
+    "who": "self",
+    "resist": [
+     [
+      "fire",
+      15
+     ]
+    ],
+    "id": "flame-barrier",
+    "rounds": 1
+   }
+  },
+  "energy-absorption": {
+   "buff": {
+    "who": "self",
+    "resist": [
+     [
+      "energy",
+      15
+     ]
+    ],
+    "id": "energy-absorption",
+    "rounds": 0
+   }
+  },
+  "life-boost": {
+   "buff": {
+    "who": "ally",
+    "temp": "@spell.rank * 2",
+    "rounds": 4
+   }
+  },
+  "soothing-words": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "will"
+      ],
+      "value": 1,
+      "type": "status"
+     }
+    ],
+    "rounds": 1
+   }
+  },
+  "unfettered-movement": {
+   "buff": {
+    "who": "ally",
+    "id": "unfettered-movement",
+    "rounds": 100
+   }
+  },
+  "infuse-vitality": {
+   "buff": {
+    "who": "ally",
+    "mods": [
+     {
+      "on": [
+       "strike-damage"
+      ],
+      "value": 2,
+      "type": "untyped",
+      "when": [
+       "target:trait:undead"
+      ]
+     }
+    ],
+    "rounds": 10
+   }
+  },
+  "elemental-betrayal": {
+   "buff": {
+    "who": "enemy",
+    "id": "elemental-betrayal",
+    "rounds": 1
+   }
+  },
+  "touch-of-the-void": {
+   "damage": {
+    "0": {
+     "dice": "1d6",
+     "type": "void"
+    }
+   },
+   "save": [
+    "fortitude",
+    true
+   ],
+   "up": {
+    "every": 1,
+    "damage": {
+     "0": "1d6"
+    }
+   }
+  },
+  "force-barrage": {
+   "damage": {
+    "0": {
+     "dice": "1d4+1",
+     "type": "force"
+    }
+   }
+  },
+  "blazing-bolt": {
+   "time": "2 or 3",
+   "damage": {
+    "0": {
+     "dice": "4d6",
+     "type": "fire"
+    }
+   },
+   "up": {
+    "every": 1,
+    "damage": {
+     "0": "2d6"
+    }
+   }
+  },
+  "hymn-of-healing": {
+   "buff": {
+    "who": "ally",
+    "temp": "@spell.rank * 2",
+    "rounds": 4
+   }
+  }
+ },
+ "states": {
+  "rage": {
+   "temp": "@level + @abilities.con.mod",
+   "rounds": 10,
+   "say": "flies into a rage",
+   "fight": true
+  },
+  "hunt-prey": {
+   "who": "them",
+   "id": "hunted-prey",
+   "name": "Hunted",
+   "say": "picks out the prey",
+   "fight": true
+  },
+  "arcane-cascade": {
+   "mods": [
+    {
+     "on": [
+      "strike-damage"
+     ],
+     "value": "ternary(gte(@level,15),3,ternary(gte(@level,7),2,1))",
+     "type": "untyped"
+    }
+   ],
+   "say": "lets arcane power flow through the weapon"
+  },
+  "unleash-psyche": {
+   "rounds": 2,
+   "say": "lets the psyche loose",
+   "mods": [
+    {
+     "on": [
+      "spell-damage"
+     ],
+     "value": "2 * ceil(@level/2)",
+     "type": "status"
+    }
+   ]
+  },
+  "shift-immanence": {
+   "id": "divine-spark",
+   "name": "Divine spark",
+   "say": "kindles the divine spark",
+   "mods": [
+    {
+     "on": [
+      "strike-damage"
+     ],
+     "value": "ternary(gte(@level,19),8,ternary(gte(@level,12),6,ternary(gte(@level,4),4,2)))",
+     "type": "untyped"
+    }
+   ],
+   "fight": true
+  },
+  "point-blank-stance": {
+   "mods": [
+    {
+     "on": [
+      "strike-damage"
+     ],
+     "value": 2,
+     "type": "circumstance",
+     "when": [
+      "item:ranged"
+     ]
+    }
+   ]
+  },
+  "crane-stance": {
+   "mods": [
+    {
+     "on": [
+      "ac"
+     ],
+     "value": 1,
+     "type": "circumstance"
+    }
+   ]
+  },
+  "mountain-stance": {
+   "mods": [
+    {
+     "on": [
+      "ac"
+     ],
+     "value": 4,
+     "type": "item-armor"
+    }
+   ]
+  },
+  "dread-marshal-stance": {
+   "mods": [
+    {
+     "on": [
+      "damage"
+     ],
+     "value": "ternary(gte(@level,19),4,ternary(gte(@level,12),3,ternary(gte(@level,4),2,1)))",
+     "type": "status"
+    }
+   ]
+  },
+  "inspiring-marshal-stance": {
+   "mods": [
+    {
+     "on": [
+      "attack-roll"
+     ],
+     "value": 1,
+     "type": "status"
+    }
+   ]
+  },
+  "ironblood-stance": {
+   "resist": [
+    [
+     "all-damage",
+     "floor(@level/4)+2"
+    ]
+   ]
+  },
+  "disarming-stance": {
+   "mods": [
+    {
+     "on": [
+      "athletics"
+     ],
+     "value": 1,
+     "type": "circumstance"
+    }
+   ]
+  },
+  "defend": {
+   "id": "guarded",
+   "mods": [
+    {
+     "on": [
+      "ac"
+     ],
+     "value": 1,
+     "type": "circumstance"
+    }
+   ],
+   "rounds": 1,
+   "say": "stands on guard"
+  },
+  "take-cover": {
+   "id": "cover",
+   "name": "In cover",
+   "mods": [
+    {
+     "on": [
+      "ac",
+      "reflex"
+     ],
+     "value": 2,
+     "type": "circumstance"
+    }
+   ],
+   "rounds": 1,
+   "say": "takes cover"
+  }
+ },
+ "stance_strikes": {
+  "crane-stance": [
+   "Crane wing",
+   6,
+   "bludgeoning",
+   [
+    "agile",
+    "finesse",
+    "nonlethal",
+    "unarmed"
+   ]
+  ],
+  "dragon-stance": [
+   "Dragon tail",
+   10,
+   "bludgeoning",
+   [
+    "backswing",
+    "nonlethal",
+    "unarmed"
+   ]
+  ],
+  "mountain-stance": [
+   "Falling stone",
+   8,
+   "bludgeoning",
+   [
+    "forceful",
+    "nonlethal",
+    "unarmed"
+   ]
+  ],
+  "tiger-stance": [
+   "Tiger claw",
+   8,
+   "slashing",
+   [
+    "agile",
+    "finesse",
+    "nonlethal",
+    "unarmed"
+   ]
+  ],
+  "wolf-stance": [
+   "Wolf jaw",
+   8,
+   "piercing",
+   [
+    "agile",
+    "backstabber",
+    "finesse",
+    "nonlethal",
+    "unarmed"
+   ]
+  ],
+  "cobra-stance": [
+   "Cobra fang",
+   4,
+   "poison",
+   [
+    "agile",
+    "deadly-d10",
+    "finesse",
+    "nonlethal",
+    "unarmed"
+   ]
+  ],
+  "ironblood-stance": [
+   "Iron sweep",
+   8,
+   "bludgeoning",
+   [
+    "nonlethal",
+    "parry",
+    "sweep",
+    "unarmed"
+   ]
+  ],
+  "stumbling-stance": [
+   "Stumbling swing",
+   8,
+   "bludgeoning",
+   [
+    "agile",
+    "backstabber",
+    "finesse",
+    "nonlethal",
+    "unarmed"
+   ]
+  ],
+  "tangled-forest-stance": [
+   "Lashing branch",
+   8,
+   "slashing",
+   [
+    "agile",
+    "finesse",
+    "nonlethal",
+    "unarmed"
+   ]
+  ],
+  "golden-erinys-stance": [
+   "Flame-wreathed fist",
+   8,
+   "bludgeoning",
+   [
+    "agile",
+    "finesse",
+    "unarmed"
+   ]
+  ]
+ },
+ "always": [
+  "precision-hunters-edge",
+  "precision-hunters-edge:first-hit",
+  "implements-empowerment",
+  "draconic-rage",
+  "spirit-rage",
+  "wooden-rage",
+  "rotting-rage",
+  "sorcerous-potency",
+  "debilitation"
+ ],
+ "bravado": {
+  "battledancer": [
+   "performance"
+  ],
+  "braggart": [
+   "demoralize"
+  ],
+  "fencer": [
+   "feint",
+   "create-a-diversion"
+  ],
+  "gymnast": [
+   "grapple",
+   "reposition",
+   "shove",
+   "trip"
+  ],
+  "rascal": [
+   "disarm"
+  ],
+  "wit": [
+   "bon-mot"
+  ]
+ },
+ "feature_spells": {
+  "baba-yaga": [
+   "spirit-object"
+  ],
+  "choir-politic": [
+   "share-vision"
+  ],
+  "cobyslarni": [
+   "information-overload"
+  ],
+  "devourer-of-decay": [
+   "scroungers-glee"
+  ],
+  "faiths-flamekeeper": [
+   "stoke-the-heart"
+  ],
+  "mosquito-witch": [
+   "buzzing-bites"
+  ],
+  "paradox-of-opposites": [
+   "trade-death-for-life"
+  ],
+  "ripple-in-the-deep": [
+   "sting-of-the-sea"
+  ],
+  "silence-in-snow": [
+   "clinging-ice"
+  ],
+  "spinner-of-threads": [
+   "nudge-fate"
+  ],
+  "starless-shadow": [
+   "shroud-of-night"
+  ],
+  "the-inscribed-one": [
+   "discern-secrets"
+  ],
+  "the-resentment": [
+   "evil-eye"
+  ],
+  "the-unseen-broker": [
+   "pact-broker"
+  ],
+  "whisper-of-wings": [
+   "murmuration"
+  ],
+  "wilding-steward": [
+   "wilding-word"
+  ]
+ },
+ "psi": {
+  "the-distant-grasp": [
+   "telekinetic-hand",
+   "telekinetic-projectile",
+   "telekinetic-rend"
+  ],
+  "the-infinite-eye": [
+   "detect-magic",
+   "guidance",
+   "glimpse-weakness"
+  ],
+  "the-oscillating-wave": [
+   "ignition",
+   "frostbite",
+   "thermal-stasis"
+  ],
+  "the-silent-whisper": [
+   "daze",
+   "message",
+   "forbidden-thought"
+  ],
+  "the-tangible-dream": [
+   "figment",
+   "shield",
+   "imaginary-weapon"
+  ],
+  "the-unbound-step": [
+   "phase-bolt",
+   "warp-step",
+   "distortion-lens"
+  ]
+ },
+ "class_spells": {
+  "bard": [
+   "courageous-anthem",
+   "counter-performance"
+  ],
+  "witch": [
+   "patrons-puppet"
+  ],
+  "psychic": []
+ },
+ "kits": {
+  "alchemist": [
+   "dagger",
+   "leather-armor",
+   "alchemists-toolkit"
+  ],
+  "animist": [
+   "staff",
+   "hide-armor"
+  ],
+  "barbarian": [
+   "greataxe",
+   "javelin*4",
+   "hide-armor"
+  ],
+  "bard": [
+   "rapier",
+   "leather-armor",
+   "shortbow",
+   "arrows*20"
+  ],
+  "champion": [
+   "longsword",
+   "chain-mail",
+   "steel-shield",
+   "javelin*3"
+  ],
+  "cleric": [
+   "mace",
+   "chain-mail",
+   "steel-shield"
+  ],
+  "commander": [
+   "longsword",
+   "chain-mail",
+   "steel-shield",
+   "shortbow",
+   "arrows*20"
+  ],
+  "druid": [
+   "staff",
+   "leather-armor",
+   "wooden-shield"
+  ],
+  "exemplar": [
+   "greatsword",
+   "chain-mail"
+  ],
+  "fighter": [
+   "longsword",
+   "chain-mail",
+   "steel-shield",
+   "shortbow",
+   "arrows*20"
+  ],
+  "guardian": [
+   "warhammer",
+   "chain-mail",
+   "steel-shield"
+  ],
+  "gunslinger": [
+   "flintlock-pistol",
+   "rapier",
+   "leather-armor"
+  ],
+  "inventor": [
+   "maul",
+   "chain-mail"
+  ],
+  "investigator": [
+   "rapier",
+   "leather-armor",
+   "hand-crossbow",
+   "bolts*20"
+  ],
+  "magus": [
+   "longsword",
+   "chain-shirt"
+  ],
+  "monk": [
+   "explorers-clothing",
+   "staff"
+  ],
+  "necromancer": [
+   "staff",
+   "explorers-clothing"
+  ],
+  "oracle": [
+   "staff",
+   "leather-armor"
+  ],
+  "psychic": [
+   "dagger*2",
+   "explorers-clothing"
+  ],
+  "ranger": [
+   "longbow",
+   "arrows*40",
+   "shortsword*2",
+   "leather-armor"
+  ],
+  "rogue": [
+   "rapier",
+   "dagger*2",
+   "leather-armor",
+   "shortbow",
+   "arrows*20",
+   "thieves-toolkit"
+  ],
+  "runesmith": [
+   "warhammer",
+   "chain-mail",
+   "steel-shield"
+  ],
+  "sorcerer": [
+   "dagger*2",
+   "explorers-clothing"
+  ],
+  "summoner": [
+   "staff",
+   "explorers-clothing"
+  ],
+  "swashbuckler": [
+   "rapier",
+   "leather-armor",
+   "dagger*2"
+  ],
+  "thaumaturge": [
+   "shortsword",
+   "leather-armor"
+  ],
+  "witch": [
+   "staff",
+   "explorers-clothing"
+  ],
+  "wizard": [
+   "staff",
+   "explorers-clothing"
+  ]
+ },
+ "picks": {
+  "any": [
+   "shield",
+   "electric-arc",
+   "ignition",
+   "frostbite",
+   "fear",
+   "heal",
+   "force-barrage",
+   "breathe-fire",
+   "thunderstrike",
+   "fireball",
+   "slow",
+   "haste",
+   "heroism",
+   "mystic-armor",
+   "sure-strike",
+   "guidance",
+   "light",
+   "detect-magic",
+   "vitality-lash",
+   "void-warp",
+   "bless",
+   "runic-weapon",
+   "invisibility",
+   "soothe",
+   "acid-grip",
+   "blazing-bolt",
+   "calm",
+   "floating-flame",
+   "lightning-bolt",
+   "vampiric-feast",
+   "dispel-magic",
+   "toughness",
+   "fleet",
+   "battle-medicine",
+   "shield-block",
+   "intimidating-glare",
+   "incredible-initiative",
+   "diehard",
+   "natural-ambition",
+   "lay-on-hands"
+  ],
+  "barbarian": [
+   "dragon-instinct",
+   "sudden-charge",
+   "raging-intimidation",
+   "reactive-strike",
+   "swipe",
+   "no-escape",
+   "cleave"
+  ],
+  "bard": [
+   "maestro",
+   "courageous-anthem",
+   "lingering-composition",
+   "soothe"
+  ],
+  "champion": [
+   "justice",
+   "deitys-domain",
+   "lay-on-hands",
+   "reactive-strike"
+  ],
+  "cleric": [
+   "first-doctrine-cloistered-cleric",
+   "cloistered-cleric",
+   "healing-hands",
+   "domain-initiate",
+   "heal",
+   "fire-ray"
+  ],
+  "druid": [
+   "storm-order",
+   "tempest-surge",
+   "storm-born",
+   "fireball"
+  ],
+  "fighter": [
+   "vicious-swing",
+   "sudden-charge",
+   "reactive-shield",
+   "intimidating-strike",
+   "slam-down",
+   "swipe",
+   "double-slice"
+  ],
+  "monk": [
+   "crane-stance",
+   "tiger-stance",
+   "stunning-blows",
+   "qi-spells",
+   "inner-upheaval"
+  ],
+  "ranger": [
+   "precision",
+   "hunted-shot",
+   "quick-draw",
+   "gravity-weapon"
+  ],
+  "rogue": [
+   "thief",
+   "nimble-dodge",
+   "mobility",
+   "quick-draw",
+   "opportune-backstab"
+  ],
+  "sorcerer": [
+   "fireball",
+   "bloodline-imperial",
+   "bloodline-elemental"
+  ],
+  "swashbuckler": [
+   "fencer",
+   "braggart",
+   "nimble-dodge",
+   "one-for-all",
+   "unbalancing-finisher"
+  ],
+  "witch": [
+   "spinner-of-threads",
+   "faiths-flamekeeper"
+  ],
+  "wizard": [
+   "fireball",
+   "school-of-battle-magic",
+   "spell-blending",
+   "force-barrage"
+  ],
+  "magus": [
+   "fireball",
+   "laughing-shadow",
+   "inexorable-iron"
+  ],
+  "psychic": [
+   "the-oscillating-wave",
+   "gathered-lore"
+  ],
+  "summoner": [
+   "beast-eidolon",
+   "dragon-eidolon",
+   "advanced-weaponry"
+  ],
+  "alchemist": [
+   "bomber",
+   "quick-bomber"
+  ],
+  "thaumaturge": [
+   "weapon",
+   "amulet"
+  ],
+  "investigator": [
+   "takedown-expert"
+  ],
+  "gunslinger": [
+   "way-of-the-pistolero"
+  ],
+  "inventor": [
+   "weapon-innovation"
+  ],
+  "oracle": [
+   "flames",
+   "tempest"
+  ],
+  "animist": [
+   "steward-of-stone-and-fire",
+   "custodian-of-groves-and-gardens",
+   "witness-to-ancient-battles"
+  ],
+  "necromancer": [
+   "bone"
+  ],
+  "exemplar": [
+   "gleaming-blade",
+   "victors-wreath",
+   "gaze-sharp-as-steel"
+  ]
+ },
+ "skills": {
+  "fighter": [
+   "athletics",
+   "intimidation"
+  ],
+  "barbarian": [
+   "athletics",
+   "intimidation"
+  ],
+  "champion": [
+   "athletics",
+   "religion",
+   "diplomacy"
+  ],
+  "rogue": [
+   "stealth",
+   "acrobatics",
+   "deception",
+   "thievery"
+  ],
+  "ranger": [
+   "survival",
+   "stealth",
+   "nature"
+  ],
+  "bard": [
+   "performance",
+   "diplomacy",
+   "deception"
+  ],
+  "cleric": [
+   "religion",
+   "medicine"
+  ],
+  "druid": [
+   "nature",
+   "medicine"
+  ],
+  "monk": [
+   "acrobatics",
+   "athletics"
+  ],
+  "swashbuckler": [
+   "acrobatics",
+   "deception",
+   "intimidation"
+  ],
+  "wizard": [
+   "arcana",
+   "crafting"
+  ],
+  "sorcerer": [
+   "intimidation",
+   "diplomacy"
+  ],
+  "investigator": [
+   "society",
+   "medicine"
+  ],
+  "thaumaturge": [
+   "diplomacy",
+   "occultism"
+  ],
+  "inventor": [
+   "crafting",
+   "athletics"
+  ],
+  "alchemist": [
+   "crafting",
+   "medicine"
+  ],
+  "gunslinger": [
+   "acrobatics",
+   "stealth"
+  ],
+  "magus": [
+   "arcana",
+   "athletics"
+  ],
+  "guardian": [
+   "athletics",
+   "intimidation"
+  ],
+  "commander": [
+   "society",
+   "athletics"
+  ],
+  "exemplar": [
+   "athletics",
+   "intimidation"
+  ]
+ },
+ "skill_actions": [
+  "action:demoralize",
+  "action:trip",
+  "action:grapple",
+  "action:shove",
+  "action:disarm",
+  "action:feint",
+  "action:tumble-through",
+  "action:recall-knowledge",
+  "action:reposition",
+  "action:treat-wounds"
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "bum": {
+  "name": "Bum",
+  "text": "",
+  "free": "survive",
+  "learning": [
+   "combat",
+   "survive",
+   "connect",
+   "sneak",
+   "notice",
+   "talk",
+   "fix",
+   "trade"
+  ]
+ },
+ "bureaucrat": {
+  "name": "Bureaucrat",
+  "text": "",
+  "free": "administer",
+  "learning": [
+   "administer",
+   "know",
+   "talk",
+   "program",
+   "lead",
+   "trade",
+   "notice",
+   "any"
+  ]
+ },
+ "clergy": {
+  "name": "Clergy",
+  "text": "",
+  "free": "lead",
+  "learning": [
+   "lead",
+   "talk",
+   "connect",
+   "perform",
+   "know",
+   "heal",
+   "notice",
+   "any"
+  ]
+ },
+ "coder": {
+  "name": "Coder",
+  "text": "",
+  "free": "program",
+  "learning": [
+   "program",
+   "administer",
+   "fix",
+   "talk",
+   "connect",
+   "know",
+   "notice",
+   "any"
+  ]
+ },
+ "corp-security": {
+  "name": "Corp Security",
+  "text": "",
+  "free": "combat",
+  "learning": [
+   "combat",
+   "administer",
+   "connect",
+   "notice",
+   "exert",
+   "heal",
+   "sneak",
+   "lead"
+  ]
+ },
+ "corper": {
+  "name": "Corper",
+  "text": "",
+  "free": "work",
+  "learning": [
+   "work",
+   "talk",
+   "connect",
+   "combat",
+   "notice",
+   "sneak",
+   "fix",
+   "any"
+  ]
+ },
+ "criminal": {
+  "name": "Criminal",
+  "text": "",
+  "free": "sneak",
+  "learning": [
+   "combat",
+   "sneak",
+   "notice",
+   "connect",
+   "talk",
+   "survive",
+   "exert",
+   "lead"
+  ]
+ },
+ "doctor": {
+  "name": "Doctor",
+  "text": "",
+  "free": "heal",
+  "learning": [
+   "heal",
+   "notice",
+   "know",
+   "talk",
+   "administer",
+   "connect",
+   "fix",
+   "any"
+  ]
+ },
+ "drone-jockey": {
+  "name": "Drone Jockey",
+  "text": "",
+  "free": "drive",
+  "learning": [
+   "drive",
+   "fix",
+   "shoot",
+   "notice",
+   "sneak",
+   "exert",
+   "program",
+   "any"
+  ]
+ },
+ "ganger": {
+  "name": "Ganger",
+  "text": "",
+  "free": "combat",
+  "learning": [
+   "combat",
+   "connect",
+   "survive",
+   "notice",
+   "sneak",
+   "talk",
+   "fix",
+   "any"
+  ]
+ },
+ "laborer": {
+  "name": "Laborer",
+  "text": "",
+  "free": "exert",
+  "learning": [
+   "exert",
+   "work",
+   "sneak",
+   "trade",
+   "survive",
+   "fix",
+   "combat",
+   "any"
+  ]
+ },
+ "law-enforcement": {
+  "name": "Law Enforcement",
+  "text": "",
+  "free": "administer",
+  "learning": [
+   "administer",
+   "combat",
+   "notice",
+   "sneak",
+   "talk",
+   "connect",
+   "heal",
+   "any"
+  ]
+ },
+ "manager": {
+  "name": "Manager",
+  "text": "",
+  "free": "administer",
+  "learning": [
+   "administer",
+   "talk",
+   "trade",
+   "connect",
+   "notice",
+   "lead",
+   "program",
+   "any"
+  ]
+ },
+ "outlander": {
+  "name": "Outlander",
+  "text": "",
+  "free": "survive",
+  "learning": [
+   "survive",
+   "drive",
+   "fix",
+   "trade",
+   "sneak",
+   "connect",
+   "combat",
+   "any"
+  ]
+ },
+ "performer": {
+  "name": "Performer",
+  "text": "",
+  "free": "perform",
+  "learning": [
+   "perform",
+   "lead",
+   "connect",
+   "talk",
+   "trade",
+   "sneak",
+   "combat",
+   "any"
+  ]
+ },
+ "soldier": {
+  "name": "Soldier",
+  "text": "",
+  "free": "combat",
+  "learning": [
+   "combat",
+   "exert",
+   "lead",
+   "notice",
+   "survive",
+   "heal",
+   "administer",
+   "any"
+  ]
+ },
+ "spy": {
+  "name": "Spy",
+  "text": "",
+  "free": "sneak",
+  "learning": [
+   "sneak",
+   "notice",
+   "talk",
+   "connect",
+   "program",
+   "exert",
+   "combat",
+   "any"
+  ]
+ },
+ "streetwalker": {
+  "name": "Streetwalker",
+  "text": "",
+  "free": "talk",
+  "learning": [
+   "talk",
+   "perform",
+   "connect",
+   "trade",
+   "sneak",
+   "notice",
+   "heal",
+   "any"
+  ]
+ },
+ "technician": {
+  "name": "Technician",
+  "text": "",
+  "free": "fix",
+  "learning": [
+   "fix",
+   "program",
+   "exert",
+   "trade",
+   "notice",
+   "connect",
+   "drive",
+   "any"
+  ]
+ },
+ "trader": {
+  "name": "Trader",
+  "text": "",
+  "free": "trade",
+  "learning": [
+   "trade",
+   "notice",
+   "connect",
+   "fix",
+   "talk",
+   "administer",
+   "combat",
+   "any"
+  ]
+ }
+}

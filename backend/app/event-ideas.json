@@ -1,0 +1,296 @@
+[
+ {
+  "id": "arrival-1",
+  "kind": "arrival",
+  "size": "small",
+  "what": "A stranger mistakes the player for someone else and won't be talked out of it at once."
+ },
+ {
+  "id": "arrival-2",
+  "kind": "arrival",
+  "size": "small",
+  "what": "Somebody the player met before turns up where nobody expected them."
+ },
+ {
+  "id": "arrival-3",
+  "kind": "arrival",
+  "size": "notable",
+  "what": "A messenger arrives, tired and in a hurry, asking for the player by name."
+ },
+ {
+  "id": "arrival-4",
+  "kind": "arrival",
+  "size": "notable",
+  "what": "Someone comes running, looks behind them and asks to be hidden."
+ },
+ {
+  "id": "arrival-5",
+  "kind": "arrival",
+  "size": "big",
+  "what": "A powerful person of this world arrives with their people, and everyone has to take a side or get out of the way."
+ },
+ {
+  "id": "nature-1",
+  "kind": "nature",
+  "size": "small",
+  "what": "The weather turns suddenly and changes what is possible here."
+ },
+ {
+  "id": "nature-2",
+  "kind": "nature",
+  "size": "notable",
+  "what": "A storm, flood, dust or darkness cuts off the way on or the way back."
+ },
+ {
+  "id": "nature-3",
+  "kind": "nature",
+  "size": "big",
+  "what": "The ground, the sea or the sky does something nobody here has seen before, and the place won't be the same."
+ },
+ {
+  "id": "mishap-1",
+  "kind": "mishap",
+  "size": "small",
+  "what": "Something the player relies on breaks, tears or runs out at a bad moment."
+ },
+ {
+  "id": "mishap-2",
+  "kind": "mishap",
+  "size": "small",
+  "what": "A clumsy accident nearby puts everyone's eyes on the player."
+ },
+ {
+  "id": "mishap-3",
+  "kind": "mishap",
+  "size": "notable",
+  "what": "A fire, leak or collapse starts nearby, and somebody is still inside."
+ },
+ {
+  "id": "mishap-4",
+  "kind": "mishap",
+  "size": "big",
+  "what": "A disaster hits the whole neighbourhood. Help is needed everywhere at once."
+ },
+ {
+  "id": "message-1",
+  "kind": "message",
+  "size": "small",
+  "what": "A letter, note or call reaches the wrong person, who is the player."
+ },
+ {
+  "id": "message-2",
+  "kind": "message",
+  "size": "notable",
+  "what": "News arrives that makes something the player believed look different."
+ },
+ {
+  "id": "message-3",
+  "kind": "message",
+  "size": "notable",
+  "what": "A reward, a warning or a search notice with a familiar name goes up in public."
+ },
+ {
+  "id": "message-4",
+  "kind": "message",
+  "size": "big",
+  "what": "News spreads that changes who holds power here. People react within minutes."
+ },
+ {
+  "id": "discovery-1",
+  "kind": "discovery",
+  "size": "small",
+  "what": "Something small and valuable lies where it has no business being."
+ },
+ {
+  "id": "discovery-2",
+  "kind": "discovery",
+  "size": "small",
+  "what": "An old mark, tool or picture shows who was here before."
+ },
+ {
+  "id": "discovery-3",
+  "kind": "discovery",
+  "size": "notable",
+  "what": "A hidden room, path or compartment comes to light through a plain accident."
+ },
+ {
+  "id": "discovery-4",
+  "kind": "discovery",
+  "size": "notable",
+  "what": "A body, a wreck or an abandoned camp tells half of a story."
+ },
+ {
+  "id": "trouble-1",
+  "kind": "trouble",
+  "size": "small",
+  "what": "Two people nearby start to quarrel, and both want the player to say who is right."
+ },
+ {
+  "id": "trouble-2",
+  "kind": "trouble",
+  "size": "small",
+  "what": "A thief, cheat or liar is caught in the act, and looks at the player for help."
+ },
+ {
+  "id": "trouble-3",
+  "kind": "trouble",
+  "size": "notable",
+  "what": "Someone the player likes gets into trouble with those who are in charge here."
+ },
+ {
+  "id": "trouble-4",
+  "kind": "trouble",
+  "size": "notable",
+  "what": "A child, an animal or an old person has gone missing, and it's getting late."
+ },
+ {
+  "id": "trouble-5",
+  "kind": "trouble",
+  "size": "big",
+  "what": "Someone important is attacked in public, and the player is one of the few who saw it."
+ },
+ {
+  "id": "opportunity-1",
+  "kind": "opportunity",
+  "size": "small",
+  "what": "Somebody offers a trade that is a little too good."
+ },
+ {
+  "id": "opportunity-2",
+  "kind": "opportunity",
+  "size": "small",
+  "what": "A game, contest or wager starts, and one place is still free."
+ },
+ {
+  "id": "opportunity-3",
+  "kind": "opportunity",
+  "size": "notable",
+  "what": "A guarded door, a locked desk or a watched road is unwatched for a short while."
+ },
+ {
+  "id": "opportunity-4",
+  "kind": "opportunity",
+  "size": "notable",
+  "what": "Someone offers the player work, passage or a favour, and wants the answer now."
+ },
+ {
+  "id": "opportunity-5",
+  "kind": "opportunity",
+  "size": "big",
+  "what": "A chance opens that won't come twice, and it costs something the player cares about."
+ },
+ {
+  "id": "consequence-1",
+  "kind": "consequence",
+  "size": "small",
+  "what": "Someone thanks the player for something they did earlier, in a way that is awkward."
+ },
+ {
+  "id": "consequence-2",
+  "kind": "consequence",
+  "size": "notable",
+  "what": "Someone who was wronged by something the player did earlier wants to talk about it."
+ },
+ {
+  "id": "consequence-3",
+  "kind": "consequence",
+  "size": "notable",
+  "what": "An earlier promise, debt or lie of the player is called in."
+ },
+ {
+  "id": "consequence-4",
+  "kind": "consequence",
+  "size": "big",
+  "what": "An act of the player from long ago has grown, and its result stands before them."
+ },
+ {
+  "id": "rival-1",
+  "kind": "rival",
+  "size": "small",
+  "what": "A rival makes a joke about the player that others hear."
+ },
+ {
+  "id": "rival-2",
+  "kind": "rival",
+  "size": "notable",
+  "what": "A rival or opponent has been here first, and has left something behind."
+ },
+ {
+  "id": "rival-3",
+  "kind": "rival",
+  "size": "notable",
+  "what": "Someone is asking questions about the player."
+ },
+ {
+  "id": "rival-4",
+  "kind": "rival",
+  "size": "big",
+  "what": "An enemy makes an open move, and it is a clever one."
+ },
+ {
+  "id": "people-1",
+  "kind": "people",
+  "size": "small",
+  "what": "Music, a song or a dance starts, and people make room for the player."
+ },
+ {
+  "id": "people-2",
+  "kind": "people",
+  "size": "small",
+  "what": "A celebration, wedding or funeral crosses the player's way."
+ },
+ {
+  "id": "people-3",
+  "kind": "people",
+  "size": "small",
+  "what": "A companion or someone here says something about themselves that they never told before."
+ },
+ {
+  "id": "people-4",
+  "kind": "people",
+  "size": "notable",
+  "what": "Two people the player knows turn out to know each other, and not fondly."
+ },
+ {
+  "id": "funny-1",
+  "kind": "funny",
+  "size": "small",
+  "what": "An animal takes something from the player and is very pleased with itself."
+ },
+ {
+  "id": "funny-2",
+  "kind": "funny",
+  "size": "small",
+  "what": "Someone tells the player's own story to them, with many mistakes."
+ },
+ {
+  "id": "funny-3",
+  "kind": "funny",
+  "size": "small",
+  "what": "A rule or custom of this place gets the player into a ridiculous situation."
+ },
+ {
+  "id": "funny-4",
+  "kind": "funny",
+  "size": "notable",
+  "what": "A completely wrong rumour about the player is believed by everyone here."
+ },
+ {
+  "id": "strange-1",
+  "kind": "strange",
+  "size": "small",
+  "what": "A coincidence is too neat, and somebody else noticed it too."
+ },
+ {
+  "id": "strange-2",
+  "kind": "strange",
+  "size": "notable",
+  "what": "Something happens that this world has a name for but that people speak of quietly."
+ },
+ {
+  "id": "strange-3",
+  "kind": "strange",
+  "size": "big",
+  "what": "Something thought to be long gone, dead or impossible is seen by many people at once."
+ }
+]

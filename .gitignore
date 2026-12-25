@@ -1,0 +1,9 @@
+.venv/
+data/
+storage.json
+storage.json.new
+this-pc.json
+package-settings.json*
+__pycache__/
+*.pyc
+*.log

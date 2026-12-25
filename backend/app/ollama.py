@@ -1,0 +1,261 @@
+"""Ollama implementation of LLMClient. It gets or deletes a model only for the Install page, when the player asks for that."""
+import asyncio
+import json
+import os
+import time
+from typing import AsyncIterator
+
+import httpx
+
+from . import calls
+from .card import Card
+from .llm import ChatRequest, Chunk, LLMError, LLMUnavailable, ModelInfo, ModelMissing
+
+DOWN = (
+    "Can't reach Ollama at {url}. Open the Ollama app from the Start menu, "
+    "wait a few seconds, then try again."
+)
+OWN_DOWN = "The app's own Ollama doesn't answer. Restart the app with the arrow beside Exit, then try again."
+MISSING = 'The model "{name}" is not installed in Ollama. Pick another model in the settings.'
+
+UNLOAD_WAIT = 60  # seconds
+
+
+class OllamaClient:
+    def __init__(self, base_url: str, transport: httpx.AsyncBaseTransport | None = None):
+        self._transport = transport
+        self._clients: dict[str, httpx.AsyncClient] = {}
+        self.point(base_url)
+        self.card = Card()
+        self.used: set[str] = set()  # the models the app has asked for something since it started
+        self._embedders: set[str] = set()
+        self._details: dict[tuple[str, str], ModelInfo] = {}
+        self._show_limit = asyncio.Semaphore(4)
+
+    def point(self, url: str) -> None:
+        """Talk to the Ollama at this address from now on. What is running at another one ends there."""
+        self.base_url = url.rstrip("/")
+        if self.base_url not in self._clients:
+            # Loading a big model from disk can take minutes, so reads wait long; connecting does not.
+            self._clients[self.base_url] = httpx.AsyncClient(base_url=self.base_url, transport=self._transport, timeout=httpx.Timeout(600, connect=3), trust_env=False)
+        self._http = self._clients[self.base_url]
+
+    async def close(self) -> None:
+        for client in self._clients.values():
+            await client.aclose()
+
+    def _down(self) -> LLMUnavailable:
+        return LLMUnavailable(OWN_DOWN if self.base_url.endswith(":11435") else DOWN.format(url=self.base_url))
+
+    async def pull(self, name: str) -> AsyncIterator[dict]:
+        """Ollama gets a model and says how far it is. If this is broken off, the next time goes on from there."""
+        try:
+            async with self._http.stream("POST", "/api/pull", json={"model": name, "stream": True}) as response:
+                if not response.is_success:
+                    raise LLMError(f"Ollama reported an error: {(await response.aread()).decode('utf-8', 'replace')[:300]}")
+                async for line in response.aiter_lines():
+                    if not line.strip():
+                        continue
+                    said = json.loads(line)
+                    if said.get("error"):
+                        raise LLMError(f"Ollama reported an error: {said['error']}")
+                    yield said
+        except httpx.ConnectError as exc:
+            raise self._down() from exc
+
+    async def delete(self, name: str) -> None:
+        try:
+            response = await self._http.request("DELETE", "/api/delete", json={"model": name}, timeout=60)
+        except httpx.TransportError as exc:
+            raise self._down() from exc
+        if not response.is_success and response.status_code != 404:
+            raise LLMError("Ollama couldn't delete the model.")
+
+    async def list_models(self) -> list[ModelInfo]:
+        try:
+            response = await self._http.get("/api/tags", timeout=10)
+            response.raise_for_status()
+            entries = response.json().get("models") or []
+            models = await asyncio.gather(*(self._describe(e) for e in entries))
+        except (httpx.TransportError, httpx.HTTPStatusError) as exc:
+            raise self._down() from exc
+        return sorted(models, key=lambda m: m.name.lower())
+
+    async def _describe(self, entry: dict) -> ModelInfo:
+        key = (entry["name"], entry.get("digest", ""))
+        if key in self._details:
+            return self._details[key]
+        details = entry.get("details") or {}
+        info = ModelInfo(
+            name=entry["name"],
+            size=entry.get("size", 0),
+            parameters=details.get("parameter_size", ""),
+            quantization=details.get("quantization_level", ""),
+            family=details.get("family", ""),
+        )
+        async with self._show_limit:
+            response = await self._http.post("/api/show", json={"model": info.name}, timeout=20)
+        if response.is_success:
+            shown = response.json()
+            info.context_length = next(
+                (v for k, v in (shown.get("model_info") or {}).items() if k.endswith(".context_length")),
+                None,
+            )
+            info.capabilities = shown.get("capabilities") or ["completion"]
+            info.own_options = _own_options(shown.get("parameters") or "")
+            self._details[key] = info
+        else:
+            # One unreadable model should not hide the rest of the menu.
+            info.capabilities = ["completion"]
+        return info
+
+    async def unload_all(self, only: set[str] | None = None) -> list[str]:
+        """Free the graphics card, and wait until it is. The models stay installed and load again when next used. Returns which ones left."""
+        deadline, asked = time.monotonic() + UNLOAD_WAIT, set()
+        while names := [n for n in await self.loaded() if only is None or n in only]:
+            if time.monotonic() > deadline:
+                raise LLMError(f"The story model {names[0]} doesn't leave the graphics card. Another program may be using it. Try again later.")
+            for name in set(names) - asked:
+                try:
+                    await self._http.post("/api/generate", json={"model": name, "keep_alive": 0}, timeout=60)
+                except httpx.TransportError as exc:
+                    raise self._down() from exc
+            asked |= set(names)
+            await asyncio.sleep(0.2)
+        return sorted(asked)
+
+    async def rest(self) -> None:
+        """The small model of the search by meaning gives its memory back too. It comes back when it is needed."""
+        for name in self._embedders:
+            try:
+                await self._http.post("/api/generate", json={"model": name, "keep_alive": 0}, timeout=10)
+            except httpx.TransportError:
+                pass
+
+    async def loaded(self) -> list[str]:
+        """Without the small model of the search by meaning: it is on the processor, in nobody's way, and may come back at any moment."""
+        try:
+            response = await self._http.get("/api/ps", timeout=10)
+            return [e["name"] for e in response.json().get("models") or [] if e["name"] not in self._embedders]
+        except (httpx.TransportError, ValueError) as exc:
+            raise self._down() from exc
+
+    async def embed(self, name: str, texts: list[str], timeout: float) -> list[list[float]]:
+        """What texts mean, as numbers. On the processor, so that nothing leaves the graphics card for it."""
+        self._embedders.add(name)
+        body = {"model": name, "input": texts, "truncate": True, "keep_alive": "30m", "options": {"num_gpu": 0, "num_ctx": 4096, "num_thread": min(8, os.cpu_count() or 4)}}
+        try:
+            response = await self._http.post("/api/embed", json=body, timeout=timeout)
+            response.raise_for_status()
+            found = response.json().get("embeddings") or []
+        except (httpx.HTTPError, ValueError) as exc:
+            raise LLMError(f"The model {name} didn't answer: {type(exc).__name__}") from exc
+        if len(found) != len(texts):
+            raise LLMError(f"The model {name} gave no usable answer.")
+        return found
+
+    async def placement(self, name: str) -> tuple[int, int]:
+        """(bytes this loaded model takes, how many of them on the graphics card)"""
+        try:
+            response = await self._http.get("/api/ps", timeout=10)
+            entry = next((m for m in response.json().get("models") or [] if m["name"] == name), {})
+            return entry.get("size") or 0, entry.get("size_vram") or 0
+        except (httpx.TransportError, ValueError) as exc:
+            raise self._down() from exc
+
+    async def require_model(self, name: str) -> ModelInfo:
+        for model in await self.list_models():
+            if model.name == name and "completion" in model.capabilities:
+                return model
+        raise ModelMissing(MISSING.format(name=name))
+
+    async def chat(self, request: ChatRequest) -> AsyncIterator[Chunk]:
+        info = await self.require_model(request.model)
+        self.used.add(request.model)
+        body = {
+            "model": request.model,
+            "messages": request.messages,
+            "stream": True,
+            "options": {**request.options, "num_predict": request.max_tokens},
+            "keep_alive": request.keep_alive,
+            # We trim old turns ourselves. Ask for an error rather than a silently cut prompt.
+            "truncate": False,
+            "shift": False,
+        }
+        if request.schema:
+            body["format"] = request.schema
+        if "thinking" in info.capabilities:
+            body["think"] = request.think
+        sent = json.dumps(body, ensure_ascii=False)
+        kept = calls.current.get()
+        call = kept and kept.begin(request.purpose, sent)
+        try:
+            async with self.card.writing(), self._http.stream("POST", "/api/chat", content=sent.encode(), headers={"Content-Type": "application/json"}) as response:
+                if not response.is_success:
+                    raw = (await response.aread()).decode("utf-8", "replace")
+                    try:
+                        raw = json.loads(raw).get("error", raw)
+                    except (ValueError, AttributeError):
+                        pass
+                    if response.status_code == 404:
+                        raise ModelMissing(MISSING.format(name=request.model))
+                    raise LLMError(f"Ollama reported an error: {raw}")
+                async for line in response.aiter_lines():
+                    if not line.strip():
+                        continue
+                    data = json.loads(line)
+                    if data.get("error"):
+                        raise LLMError(f"Ollama reported an error: {data['error']}")
+                    message = data.get("message") or {}
+                    if call:
+                        call["answer"] += message.get("content") or ""
+                        call["thinking"] += message.get("thinking") or ""
+                        call["stats"] = _stats(data) if data.get("done") else {}
+                    yield Chunk(
+                        text=message.get("content") or "",
+                        thinking=bool(message.get("thinking")),
+                        done=bool(data.get("done")),
+                        stats=_stats(data) if data.get("done") else {},
+                    )
+        except httpx.ConnectError as exc:
+            raise self._noted(call, self._down()) from exc
+        except httpx.TransportError as exc:
+            raise self._noted(call, LLMError("The connection to Ollama broke while it was writing. Try Retry.")) from exc
+        except LLMError as exc:
+            raise self._noted(call, exc)
+        finally:
+            if call:
+                kept.end(call)
+
+    @staticmethod
+    def _noted(call: dict | None, problem: LLMError) -> LLMError:
+        if call:
+            call["error"] = str(problem)
+        return problem
+
+
+def _own_options(parameters: str) -> dict:
+    """Parse the `temperature 0.7` lines that /api/show returns."""
+    wanted = {"temperature", "top_p", "top_k", "min_p", "repeat_penalty", "presence_penalty"}
+    out = {}
+    for line in parameters.splitlines():
+        name, _, value = line.strip().partition(" ")
+        if name in wanted:
+            try:
+                out[name] = float(value)
+            except ValueError:
+                pass
+    return out
+
+
+def _stats(data: dict) -> dict:
+    tokens, nanos = data.get("eval_count") or 0, data.get("eval_duration") or 0
+    return {
+        "prompt_tokens": data.get("prompt_eval_count"),
+        "prompt_cached": data.get("prompt_eval_cached_count"),
+        "prompt_seconds": round((data.get("prompt_eval_duration") or 0) / 1e9, 2),
+        "tokens": tokens,
+        "tokens_per_second": round(tokens / nanos * 1e9, 1) if nanos else None,
+        "load_seconds": round((data.get("load_duration") or 0) / 1e9, 1),
+        "finish": data.get("done_reason"),
+    }

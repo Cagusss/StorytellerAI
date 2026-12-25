@@ -1,0 +1,211 @@
+{
+ "street-samurai": {
+  "name": "Street samurai",
+  "text": "You are paid to be the most dangerous person in the room.",
+  "attributes": {
+   "str": 12,
+   "dex": 14,
+   "con": 11,
+   "int": 7,
+   "wis": 10,
+   "cha": 9
+  },
+  "background": "ganger",
+  "skills": [
+   "stab",
+   "notice",
+   "talk",
+   "exert"
+  ],
+  "edges": [
+   "killing-blow",
+   "veterans-luck"
+  ],
+  "focus": "armsmaster",
+  "focus_skill": "",
+  "item": "advanced-sword"
+ },
+ "gunhand": {
+  "name": "Gunhand",
+  "text": "Steady hands, few questions.",
+  "attributes": {
+   "str": 10,
+   "dex": 14,
+   "con": 12,
+   "int": 9,
+   "wis": 11,
+   "cha": 7
+  },
+  "background": "soldier",
+  "skills": [
+   "shoot",
+   "exert",
+   "notice",
+   "heal"
+  ],
+  "edges": [
+   "on-target",
+   "hard-to-kill"
+  ],
+  "focus": "deadeye",
+  "focus_skill": "",
+  "item": "rifle"
+ },
+ "hacker": {
+  "name": "Hacker",
+  "text": "Every locked door is a sentence you haven't read yet.",
+  "attributes": {
+   "str": 7,
+   "dex": 12,
+   "con": 10,
+   "int": 14,
+   "wis": 11,
+   "cha": 9
+  },
+  "background": "coder",
+  "skills": [
+   "program",
+   "fix",
+   "notice",
+   "sneak"
+  ],
+  "edges": [
+   "hacker",
+   "masterful-expertise"
+  ],
+  "focus": "expert-programmer",
+  "focus_skill": "",
+  "item": "heavy-pistol"
+ },
+ "face": {
+  "name": "Fixer",
+  "text": "You know someone who knows someone, and both owe you.",
+  "attributes": {
+   "str": 7,
+   "dex": 11,
+   "con": 9,
+   "int": 10,
+   "wis": 12,
+   "cha": 14
+  },
+  "background": "trader",
+  "skills": [
+   "trade",
+   "talk",
+   "connect",
+   "know",
+   "notice"
+  ],
+  "edges": [
+   "face",
+   "educated"
+  ],
+  "focus": "diplomat",
+  "focus_skill": "",
+  "item": "armored-clothing"
+ },
+ "infiltrator": {
+  "name": "Infiltrator",
+  "text": "The best jobs are the ones nobody notices.",
+  "attributes": {
+   "str": 7,
+   "dex": 14,
+   "con": 10,
+   "int": 12,
+   "wis": 11,
+   "cha": 9
+  },
+  "background": "spy",
+  "skills": [
+   "sneak",
+   "notice",
+   "program",
+   "fix"
+  ],
+  "edges": [
+   "ghost",
+   "masterful-expertise"
+  ],
+  "focus": "specialist",
+  "focus_skill": "sneak",
+  "item": "armored-clothing"
+ },
+ "street-doctor": {
+  "name": "Street doctor",
+  "text": "You lost the licence, not the skill.",
+  "attributes": {
+   "str": 7,
+   "dex": 12,
+   "con": 11,
+   "int": 14,
+   "wis": 10,
+   "cha": 9
+  },
+  "background": "doctor",
+  "skills": [
+   "heal",
+   "talk",
+   "notice"
+  ],
+  "edges": [
+   "educated",
+   "hard-to-kill"
+  ],
+  "focus": "healer",
+  "focus_skill": "",
+  "item": "armored-clothing"
+ },
+ "wheelman": {
+  "name": "Driver",
+  "text": "The plan ends when you say it does.",
+  "attributes": {
+   "str": 9,
+   "dex": 14,
+   "con": 11,
+   "int": 12,
+   "wis": 10,
+   "cha": 7
+  },
+  "background": "drone-jockey",
+  "skills": [
+   "drive",
+   "fix",
+   "shoot",
+   "notice"
+  ],
+  "edges": [
+   "masterful-expertise",
+   "veterans-luck"
+  ],
+  "focus": "ace-driver",
+  "focus_skill": "",
+  "item": "shotgun"
+ },
+ "rocker": {
+  "name": "Rocker",
+  "text": "The songs are true. That is why they want you quiet.",
+  "attributes": {
+   "str": 9,
+   "dex": 11,
+   "con": 12,
+   "int": 7,
+   "wis": 10,
+   "cha": 14
+  },
+  "background": "performer",
+  "skills": [
+   "perform",
+   "talk",
+   "connect",
+   "lead",
+   "sneak"
+  ],
+  "edges": [
+   "voice-of-the-people",
+   "operators-fortune"
+  ],
+  "focus": "authority",
+  "focus_skill": "",
+  "item": "armored-clothing"
+ }
+}

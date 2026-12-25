@@ -1,0 +1,29 @@
+{
+ "info": {
+  "name": "Cities Without Number",
+  "credit": "The rules, Edges, Foci, equipment and cyberware come from the Cities Without Number System Reference Document by Kevin Crawford, Sine Nomine Publishing, released to the public domain under CC0 1.0. This app is not an official product and is not endorsed by the author. The ready characters, their equipment and the opponents were written for this app."
+ },
+ "kits": {
+  "street-samurai": ["street-leathers", "light-pistol", "basic-smartphone"],
+  "gunhand": ["war-harness", "knife", "kit-medkit", "basic-smartphone"],
+  "hacker": ["street-leathers", "kit-medkit", "basic-smartphone"],
+  "face": ["heavy-pistol", "basic-smartphone", "wearable-light"],
+  "infiltrator": ["light-pistol", "knife", "lockpicks", "basic-smartphone"],
+  "street-doctor": ["kit-medkit", "heavy-pistol", "trauma-patch", "lurch*2", "basic-smartphone"],
+  "wheelman": ["street-leathers", "kit-basic-tools", "basic-smartphone"],
+  "rocker": ["light-pistol", "knife", "basic-smartphone"],
+  "custom": ["street-leathers", "knife", "kit-medkit", "basic-smartphone"]
+ },
+ "also_called": {
+  "pistol": "heavy-pistol", "handgun": "heavy-pistol", "gun": "heavy-pistol", "revolver": "heavy-pistol", "smg": "submachine-gun", "assault rifle": "combat-rifle", "katana": "sword", "machete": "sword", "monoblade": "advanced-sword",
+  "bat": "club", "baseball bat": "club", "baton": "club", "switchblade": "knife", "dagger": "knife", "medkit": "kit-medkit", "med kit": "kit-medkit", "first aid kit": "kit-medkit", "stimpack": "lurch", "stim": "lurch",
+  "armored jacket": "street-leathers", "leather jacket": "street-leathers", "armored vest": "war-harness", "body armor": "war-harness", "taser": "taser-pistol", "grenade": "frag-grenade", "toolkit": "kit-basic-tools",
+  "cyberdeck": "scrap-deck", "deck": "scrap-deck", "vr crown": "cheap-vr-crown", "axe": "sword", "hatchet": "knife"
+ },
+ "threats": {"": "civilian", "ordinary": "street-thug", "trained": "corp-guard", "dangerous": "gang-lieutenant", "monstrous": "cyber-killer"},
+ "kinds": [
+  ["dog|hound|wolf", "guard-dog"], ["hacker|netrunner|decker|runner", "street-hacker"], ["cop|police|officer|detective|patrol", "beat-cop"], ["elite|operative|spec ops|commando", "corp-elite"],
+  ["killer|assassin|cyborg|samurai|cyberpsycho", "cyber-killer"], ["soldier|trooper|mercenary|merc", "corp-soldier"], ["guard|security|bouncer|sentry", "corp-guard"], ["lieutenant|boss|enforcer|leader|captain", "gang-lieutenant"],
+  ["gunman|shooter|ganger|gangster|raider|bandit|sniper", "gang-shooter"], ["thug|punk|mugger|brawler|scavenger", "street-thug"], ["clerk|bartender|vendor|citizen|waiter|waitress|civilian|worker|bystander|receptionist|shopkeeper|child|dancer", "civilian"]
+ ]
+}

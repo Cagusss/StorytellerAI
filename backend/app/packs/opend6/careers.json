@@ -1,0 +1,717 @@
+{
+ "smuggler": {
+  "name": "Smuggler",
+  "text": "You move things for people who prefer not to say what is inside.",
+  "attributes": {
+   "agility": 10,
+   "strength": 8,
+   "mechanical": 10,
+   "knowledge": 8,
+   "perception": 10,
+   "technical": 8,
+   "metaphysics": 0
+  },
+  "skills": {
+   "firearms": 3,
+   "dodge": 3,
+   "piloting": 6,
+   "con": 3,
+   "streetwise": 3,
+   "gambling": 3
+  },
+  "gear": [
+   {
+    "id": "heavy-blaster-pistol",
+    "note": ""
+   },
+   {
+    "id": "comlink",
+    "note": ""
+   },
+   {
+    "id": "light-freighter",
+    "note": "with a debt of 20,000 credits"
+   }
+  ],
+  "credits": 300
+ },
+ "pilot": {
+  "name": "Starfighter Pilot",
+  "text": "You are only truly awake at full throttle.",
+  "attributes": {
+   "agility": 10,
+   "strength": 8,
+   "mechanical": 12,
+   "knowledge": 8,
+   "perception": 8,
+   "technical": 8,
+   "metaphysics": 0
+  },
+  "skills": {
+   "piloting": 6,
+   "gunnery": 4,
+   "dodge": 3,
+   "sensors": 2,
+   "navigation": 3,
+   "flight systems repair": 3
+  },
+  "gear": [
+   {
+    "id": "blaster-pistol",
+    "note": ""
+   },
+   {
+    "id": "comlink",
+    "note": ""
+   },
+   {
+    "name": "Flight suit"
+   }
+  ],
+  "credits": 500
+ },
+ "bounty-hunter": {
+  "name": "Bounty Hunter",
+  "text": "You find people for a living and sometimes wonder why.",
+  "attributes": {
+   "agility": 11,
+   "strength": 10,
+   "mechanical": 9,
+   "knowledge": 8,
+   "perception": 10,
+   "technical": 6,
+   "metaphysics": 0
+  },
+  "skills": {
+   "firearms": 6,
+   "search": 3,
+   "streetwise": 3,
+   "brawling": 3,
+   "sneak": 3,
+   "intimidation": 3
+  },
+  "gear": [
+   {
+    "id": "blaster-rifle",
+    "note": ""
+   },
+   {
+    "id": "vibroblade",
+    "note": ""
+   },
+   {
+    "id": "blast-vest",
+    "note": ""
+   },
+   {
+    "id": "comlink",
+    "note": ""
+   }
+  ],
+  "credits": 500
+ },
+ "rebel-soldier": {
+  "name": "Rebel Soldier",
+  "text": "You signed up after what they did to your town.",
+  "attributes": {
+   "agility": 11,
+   "strength": 11,
+   "mechanical": 8,
+   "knowledge": 8,
+   "perception": 9,
+   "technical": 7,
+   "metaphysics": 0
+  },
+  "skills": {
+   "firearms": 6,
+   "dodge": 3,
+   "brawling": 3,
+   "tactics": 3,
+   "stamina": 3,
+   "survival": 3
+  },
+  "gear": [
+   {
+    "id": "blaster-rifle",
+    "note": ""
+   },
+   {
+    "id": "stun-grenade",
+    "note": ""
+   },
+   {
+    "id": "blast-vest",
+    "note": ""
+   },
+   {
+    "id": "medpac",
+    "note": ""
+   }
+  ],
+  "credits": 200
+ },
+ "spy": {
+  "name": "Undercover Agent",
+  "text": "Three people love you under three different names.",
+  "attributes": {
+   "agility": 9,
+   "strength": 7,
+   "mechanical": 8,
+   "knowledge": 10,
+   "perception": 12,
+   "technical": 8,
+   "metaphysics": 0
+  },
+  "skills": {
+   "con": 6,
+   "sneak": 3,
+   "persuasion": 3,
+   "security": 3,
+   "investigation": 3,
+   "firearms": 3
+  },
+  "gear": [
+   {
+    "id": "holdout-blaster",
+    "note": ""
+   },
+   {
+    "id": "code-cylinder",
+    "note": ""
+   },
+   {
+    "name": "Two false identities"
+   }
+  ],
+  "credits": 500
+ },
+ "scoundrel": {
+  "name": "Gambler and Con Artist",
+  "text": "Honesty is a fine policy for people with other talents.",
+  "attributes": {
+   "agility": 10,
+   "strength": 7,
+   "mechanical": 8,
+   "knowledge": 9,
+   "perception": 12,
+   "technical": 8,
+   "metaphysics": 0
+  },
+  "skills": {
+   "gambling": 6,
+   "con": 6,
+   "sleight of hand": 3,
+   "dodge": 3,
+   "bargain": 3
+  },
+  "gear": [
+   {
+    "id": "holdout-blaster",
+    "note": ""
+   },
+   {
+    "name": "Good clothes"
+   },
+   {
+    "name": "Three decks of cards"
+   }
+  ],
+  "credits": 1000
+ },
+ "mechanic": {
+  "name": "Ship Mechanic",
+  "text": "Everything talks if you listen with a spanner.",
+  "attributes": {
+   "agility": 8,
+   "strength": 9,
+   "mechanical": 9,
+   "knowledge": 8,
+   "perception": 8,
+   "technical": 12,
+   "metaphysics": 0
+  },
+  "skills": {
+   "flight systems repair": 6,
+   "personal equipment repair": 3,
+   "computer interface/repair": 3,
+   "vehicle repair": 3,
+   "piloting": 3,
+   "brawling": 3
+  },
+  "gear": [
+   {
+    "id": "blaster-pistol",
+    "note": ""
+   },
+   {
+    "id": "datapad",
+    "note": ""
+   },
+   {
+    "name": "Tool kit"
+   }
+  ],
+  "credits": 500
+ },
+ "slicer": {
+  "name": "Slicer",
+  "text": "Doors are only opinions.",
+  "attributes": {
+   "agility": 9,
+   "strength": 6,
+   "mechanical": 8,
+   "knowledge": 11,
+   "perception": 8,
+   "technical": 12,
+   "metaphysics": 0
+  },
+  "skills": {
+   "computer interface/repair": 9,
+   "security": 6,
+   "con": 3,
+   "hide": 3
+  },
+  "gear": [
+   {
+    "id": "scomp-link",
+    "note": ""
+   },
+   {
+    "id": "datapad",
+    "note": ""
+   },
+   {
+    "id": "holdout-blaster",
+    "note": ""
+   }
+  ],
+  "credits": 500
+ },
+ "medic": {
+  "name": "Field Medic",
+  "text": "You have never once asked which side the blood came from.",
+  "attributes": {
+   "agility": 8,
+   "strength": 8,
+   "mechanical": 7,
+   "knowledge": 11,
+   "perception": 9,
+   "technical": 11,
+   "metaphysics": 0
+  },
+  "skills": {
+   "medicine": 9,
+   "willpower": 3,
+   "aliens": 3,
+   "persuasion": 3,
+   "dodge": 3
+  },
+  "gear": [
+   {
+    "id": "medpac",
+    "note": ""
+   },
+   {
+    "id": "medpac",
+    "note": ""
+   },
+   {
+    "id": "bacta-patch",
+    "note": ""
+   },
+   {
+    "id": "comlink",
+    "note": ""
+   }
+  ],
+  "credits": 500
+ },
+ "noble": {
+  "name": "Young Noble",
+  "text": "You were raised to smile. You have learned to use it.",
+  "attributes": {
+   "agility": 8,
+   "strength": 7,
+   "mechanical": 8,
+   "knowledge": 11,
+   "perception": 12,
+   "technical": 8,
+   "metaphysics": 0
+  },
+  "skills": {
+   "persuasion": 6,
+   "command": 3,
+   "cultures": 3,
+   "bureaucracy": 3,
+   "firearms": 3,
+   "willpower": 3
+  },
+  "gear": [
+   {
+    "id": "holdout-blaster",
+    "note": ""
+   },
+   {
+    "name": "Fine wardrobe"
+   },
+   {
+    "name": "Family signet"
+   }
+  ],
+  "credits": 2500
+ },
+ "scout": {
+  "name": "Scout",
+  "text": "The map ends where your job begins.",
+  "attributes": {
+   "agility": 9,
+   "strength": 9,
+   "mechanical": 9,
+   "knowledge": 9,
+   "perception": 10,
+   "technical": 8,
+   "metaphysics": 0
+  },
+  "skills": {
+   "survival": 6,
+   "search": 3,
+   "navigation": 3,
+   "sensors": 3,
+   "firearms": 3,
+   "riding": 3
+  },
+  "gear": [
+   {
+    "id": "blaster-pistol",
+    "note": ""
+   },
+   {
+    "id": "macrobinoculars",
+    "note": ""
+   },
+   {
+    "id": "breath-mask",
+    "note": ""
+   }
+  ],
+  "credits": 500
+ },
+ "mandalorian": {
+  "name": "Mandalorian Warrior",
+  "text": "Your armour is older than your enemies.",
+  "attributes": {
+   "agility": 11,
+   "strength": 11,
+   "mechanical": 9,
+   "knowledge": 7,
+   "perception": 8,
+   "technical": 8,
+   "metaphysics": 0
+  },
+  "skills": {
+   "firearms": 6,
+   "brawling": 3,
+   "flying/0-g": 3,
+   "melee combat": 3,
+   "armor repair": 3,
+   "tactics": 3
+  },
+  "gear": [
+   {
+    "id": "blaster-carbine",
+    "note": ""
+   },
+   {
+    "id": "vibroblade",
+    "note": ""
+   },
+   {
+    "id": "jetpack",
+    "note": ""
+   },
+   {
+    "name": "Inherited armour (+2D)"
+   }
+  ],
+  "credits": 150
+ },
+ "ex-imperial": {
+  "name": "Former Imperial Officer",
+  "text": "You followed orders until one of them had a face.",
+  "attributes": {
+   "agility": 9,
+   "strength": 8,
+   "mechanical": 8,
+   "knowledge": 10,
+   "perception": 11,
+   "technical": 8,
+   "metaphysics": 0
+  },
+  "skills": {
+   "command": 4,
+   "tactics": 5,
+   "firearms": 3,
+   "security regulations": 3,
+   "bureaucracy": 3,
+   "gunnery": 3
+  },
+  "gear": [
+   {
+    "id": "blaster-pistol",
+    "note": ""
+   },
+   {
+    "id": "code-cylinder",
+    "note": "expired"
+   },
+   {
+    "name": "Old uniform"
+   }
+  ],
+  "credits": 500
+ },
+ "hidden-gifted": {
+  "name": "Untrained Force-Sensitive",
+  "text": "Things move when you are afraid. You have learned not to be seen being afraid.",
+  "attributes": {
+   "agility": 9,
+   "strength": 8,
+   "mechanical": 7,
+   "knowledge": 8,
+   "perception": 10,
+   "technical": 7,
+   "metaphysics": 5
+  },
+  "skills": {
+   "sense": 4,
+   "transform": 2,
+   "sneak": 3,
+   "dodge": 3,
+   "willpower": 3,
+   "running": 3,
+   "survival": 3
+  },
+  "gear": [
+   {
+    "name": "Worn clothes"
+   },
+   {
+    "id": "comlink",
+    "note": ""
+   }
+  ],
+  "credits": 100
+ },
+ "jedi-survivor": {
+  "name": "Fugitive Padawan",
+  "text": "Your teacher bought you a few minutes, and you have been spending them for eighteen years.",
+  "attributes": {
+   "agility": 9,
+   "strength": 7,
+   "mechanical": 6,
+   "knowledge": 8,
+   "perception": 9,
+   "technical": 6,
+   "metaphysics": 9
+  },
+  "skills": {
+   "melee combat": 5,
+   "channel": 3,
+   "sense": 3,
+   "transform": 3,
+   "dodge": 3,
+   "sneak": 4
+  },
+  "gear": [
+   {
+    "id": "lightsaber",
+    "note": "hidden"
+   },
+   {
+    "name": "Travelling cloak"
+   }
+  ],
+  "credits": 50
+ },
+ "droid": {
+  "name": "Independent Droid",
+  "text": "Your last owner believed that you had been wiped.",
+  "attributes": {
+   "agility": 8,
+   "strength": 9,
+   "mechanical": 9,
+   "knowledge": 10,
+   "perception": 7,
+   "technical": 11,
+   "metaphysics": 0
+  },
+  "skills": {
+   "computer interface/repair": 4,
+   "robot interface/repair": 3,
+   "languages": 3,
+   "piloting": 3,
+   "dodge": 3,
+   "security": 3,
+   "con": 2
+  },
+  "gear": [
+   {
+    "id": "comlink",
+    "note": ""
+   },
+   {
+    "name": "Built-in tools"
+   },
+   {
+    "name": "Forged ownership papers"
+   }
+  ],
+  "credits": 0
+ },
+ "jedi-master": {
+  "name": "Jedi Master",
+  "text": "You have taught, fought and buried friends. People lower their voices when you come in, and you wish that they would not.",
+  "attributes": {
+   "agility": 12,
+   "strength": 8,
+   "mechanical": 7,
+   "knowledge": 12,
+   "perception": 12,
+   "technical": 6,
+   "metaphysics": 15
+  },
+  "skills": {
+   "melee combat": 15,
+   "sense": 15,
+   "transform": 12,
+   "channel": 9,
+   "willpower": 9,
+   "dodge": 6,
+   "persuasion": 6
+  },
+  "gear": [
+   {
+    "id": "lightsaber",
+    "note": ""
+   },
+   {
+    "id": "comlink",
+    "note": ""
+   },
+   {
+    "name": "Plain robe"
+   },
+   {
+    "name": "A small memento of your first student"
+   }
+  ],
+  "credits": 1000,
+  "budget": {
+   "attributes": 72,
+   "skills": 72,
+   "most": 15
+  },
+  "start": {
+   "character_points": 10,
+   "fate_points": 2,
+   "dark_marks": 0,
+   "fallen": false
+  }
+ },
+ "sith-lord": {
+  "name": "Sith Lord",
+  "text": "You survived everybody who taught you. Now others learn from you, and count the days.",
+  "attributes": {
+   "agility": 13,
+   "strength": 10,
+   "mechanical": 7,
+   "knowledge": 10,
+   "perception": 12,
+   "technical": 5,
+   "metaphysics": 15
+  },
+  "skills": {
+   "melee combat": 15,
+   "channel": 15,
+   "transform": 9,
+   "sense": 9,
+   "intimidation": 9,
+   "command": 9,
+   "willpower": 6
+  },
+  "gear": [
+   {
+    "id": "lightsaber",
+    "note": "red blade"
+   },
+   {
+    "id": "comlink",
+    "note": ""
+   },
+   {
+    "name": "Black armoured robe"
+   },
+   {
+    "name": "Signet of your line"
+   }
+  ],
+  "credits": 3000,
+  "budget": {
+   "attributes": 72,
+   "skills": 72,
+   "most": 15
+  },
+  "start": {
+   "character_points": 10,
+   "fate_points": 1,
+   "dark_marks": 3,
+   "fallen": true
+  }
+ },
+ "grey-jedi": {
+  "name": "Grey Jedi",
+  "text": "One Order called you disobedient, the other called you weak. You stopped answering to both.",
+  "attributes": {
+   "agility": 12,
+   "strength": 8,
+   "mechanical": 7,
+   "knowledge": 8,
+   "perception": 10,
+   "technical": 6,
+   "metaphysics": 12
+  },
+  "skills": {
+   "melee combat": 9,
+   "sense": 9,
+   "transform": 9,
+   "channel": 6,
+   "sneak": 6,
+   "survival": 3
+  },
+  "gear": [
+   {
+    "id": "lightsaber",
+    "note": "blade colour of your choice"
+   },
+   {
+    "id": "comlink",
+    "note": ""
+   },
+   {
+    "name": "Worn travelling coat"
+   }
+  ],
+  "credits": 500,
+  "budget": {
+   "attributes": 63,
+   "skills": 42,
+   "most": 12
+  },
+  "start": {
+   "character_points": 7,
+   "fate_points": 1,
+   "dark_marks": 1,
+   "fallen": false
+  }
+ }
+}

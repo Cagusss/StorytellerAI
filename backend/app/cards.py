@@ -1,0 +1,616 @@
+"""Character and location cards as the game's memory.
+
+`brief` decides which cards the models get for a turn. `CardMaker` fills in a new character's card in the
+background, and always gives way to the story.
+"""
+import asyncio
+import logging
+import math
+import re
+import uuid
+from dataclasses import dataclass, field
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from . import bonds, party
+from .llm import LLMError
+from .memory import Memory
+from .roles import Roles
+from .rules import NpcStats, Threat, ask_for_everything
+from .speech import lines_of
+from .store import NotFound, Store
+from .world import DEVELOP_AFTER, Earlier, Person, PlayerDetails, Place, World, health_word, held, plain, tied_to, world_of
+
+log = logging.getLogger("storyteller.cards")
+
+CARD_CAP = 450  # tokens for one full card
+COMPACT_CAP = 110
+NAME_FILLER = {"the", "and", "for", "from", "with", "near", "old", "new", "north", "south", "east", "west", "upper", "lower"}
+
+
+@dataclass
+class Brief:
+    text: str
+    sent: list[dict] = field(default_factory=list)  # which cards, for the player to look up
+    lore: int = 0  # tokens of it that are world knowledge
+
+
+def tokens(text: str) -> int:
+    return math.ceil(len(text.encode("utf-8")) / 3.2)
+
+
+def mentions(person: Person, text: str) -> bool:
+    """Is this person named in the (plain) text? First names and aliases count, roles such as "guard" don't."""
+    names = [plain(n) for n in (person.name, *person.aliases)]
+    first = plain(person.name).split()[:1]
+    if person.name[:1].isupper() and first and len(first[0]) > 2 and first[0] not in NAME_FILLER:
+        names.append(first[0])
+    return any(n and re.search(rf"\b{re.escape(n)}\b", text) for n in names)
+
+
+def heading_for(place: Place, text: str) -> bool:
+    words = {w for w in plain(place.name).split() if len(w) > 2 and w not in NAME_FILLER}
+    return bool(words & set(text.split()))
+
+
+def person_card(person: Person, world: World, cap: int, player: str = "the player", limits: tuple[int, int] = (50, 4), text: str = "") -> str:
+    """The state always goes in, whatever the cap; the rest is added in order of importance while it fits.
+    `text`: what was just written and told, in plain words, to see which connections matter."""
+    where = "here" if person.here else f"last seen at {person.location}" if person.location else "elsewhere"
+    told_only = world.rules_mode == "none"  # then their conditions say how they are
+    state = "DEAD" if not person.alive else person.health if not told_only else "" if person.conditions else "well"
+    line = f"- {person.name} ({where}): {state}"
+    stats = world.stats_of(person)
+    if states := list(dict.fromkeys([*person.conditions, *(going_on(stats.effects) if stats else [])])):
+        line += f"{', ' if state else ''}{', '.join(states)}"
+    if bonds.on(world):
+        line += "." + (bonds.line(world, person, player) if person.alive else "")
+    else:
+        line += f". Feelings about the player {person.relationship:+d} of 100."
+    if place := party.standing(world, person, player, limits):
+        line += f" {place}"
+    near, others = ties_now(person, world, text)
+    parts = [
+        ("Role", person.role), *(("Connections that matter now" if i == 0 else "And", t) for i, t in enumerate(near)), ("Race", person.race), ("Sex", person.sex), ("Age", str(person.age or "")), ("About", person.about),
+        ("Last met", " / ".join(person.meetings[-3:])),
+        ("Secret the player has found out" if person.secrets_known
+         else "SECRET, unknown to the player; never state it outright", person.secrets),
+        ("Why they feel so", " / ".join(person.relationship_reasons.splitlines()[-3:])),
+        ("Looks", person.looks), ("Personality", person.personality), ("Goals", person.goals),
+        ("Has", ", ".join(held(i) for i in person.inventory.values())), ("Faction", person.faction),
+        *(("Also connected" if i == 0 else "And", t) for i, t in enumerate(others)),  # last, because some people know everybody
+    ]
+    for label, value in parts:
+        value = " ".join(value.split())
+        if not value:
+            continue
+        extra = f" {label}: {value if len(value) <= 320 else value[:320].rsplit(' ', 1)[0] + '…'}."
+        if tokens(line + extra) <= cap:
+            line += extra
+    return line
+
+
+def ties_now(person: Person, world: World, text: str = "") -> tuple[list[str], list[str]]:
+    """Connections to people who are here and then to those just named, and all the others."""
+    here = {p.name for p in world.characters.values() if p.here}
+    gone = {p.name for p in world.characters.values() if not p.alive}
+    named = lambda t: f" {plain(tied_to(t))} " in f" {text} " or any(p.name == tied_to(t) and mentions(p, text) for p in world.characters.values())  # noqa: E731
+    first = [t for t in person.ties if tied_to(t) in here]
+    second = [t for t in person.ties if t not in first and named(t)] if text else []
+    said = lambda ties: [f"{t} (dead)" if tied_to(t) in gone else t for t in ties]  # noqa: E731
+    return said([*first, *second]), said([t for t in person.ties if t not in first and t not in second])
+
+
+def _wounds(world: World, foe: dict) -> str:
+    """Of an enemy in the fight; those with a card keep their numbers there."""
+    person = world.characters.get(foe.get("person", ""))
+    stats = world.stats_of(person) if person else NpcStats(**foe["stats"])
+    return ", ".join([health_word(stats), *going_on(stats.effects)]) if stats else "unhurt"
+
+
+def going_on(effects: list[dict]) -> list[str]:
+    """Conditions and spells someone is under, as words."""
+    return list(dict.fromkeys(n for e in effects if not e.get("hidden") for n in (e.get("conditions") or [e["name"].lower()])))
+
+
+def place_card(place: Place, now: bool, cap: int) -> str:
+    line = f"{'The place, now' if now else 'Known place, as last seen'}: {place.name}."
+    shown = ("description", "terrain", "weather", "temperature", "light", "hazards", "things", "happening")
+    parts = [(k.capitalize(), getattr(place, k)) for k in shown]
+    parts += [("Leads to", ", ".join(place.connections)), ("Happened there earlier", " / ".join(place.past[-5:]))]
+    for label, value in parts:
+        if value and tokens(line + value) + 8 <= cap:
+            line += f" {label}: {value.rstrip('.')}."
+    return line
+
+
+def brief(world: World, player_name: str, said: str, told: str, budget: int, limits: tuple[int, int] = (50, 4), lore: int = 1500, spoken_to: tuple[str, ...] = (), absent: bool = True) -> Brief:
+    """Everything the models should know right now.
+
+    `said` is the player's newest input, `told` the newest story text. Cards go to people who are here, named
+    in either, or at a place the player names, and to the party always; everyone else gets one line in an index.
+    `lore` is the room for what else the shared world knows about all this. Without `absent`, people who aren't here get the short form.
+    """
+    written = said, told
+    said, told = plain(said), plain(told)
+    sheet = world.current_sheet
+    out, sent = Brief(""), []
+    lines = [f"Time: {world.clock()}. Place: {world.location or 'not recorded yet'}."]
+    going = [(k, p) for k, p in world.locations.items() if p.name != world.location and heading_for(p, said)]
+    for key, place in world.locations.items():
+        if place is world.place:
+            lines.append(place_card(place, True, CARD_CAP))
+            sent.append({"id": key, "kind": "location", "name": place.name, "why": "you are there", "form": "full"})
+    for key, place in going[:3]:
+        lines.append(place_card(place, False, CARD_CAP // 2))
+        sent.append({"id": key, "kind": "location", "name": place.name, "why": "you named it", "form": "full"})
+
+    own = [f"{k}: {v}" for k, v in world.player.model_dump(exclude={"hue", "earlier"}).items() if v]
+    lines.append(f"{player_name}, the player's character: {sheet.summary()}" + (" " + ". ".join(own) if own else ""))
+    if world.fight_round:
+        foes = [f"{f['name']} ({_wounds(world, f)})" for f in world.fight.get("foes", [])]
+        lines.append(f"A fight is going on, round {world.fight_round}." + (f" Fighting against the player: {', '.join(foes)}." if foes else ""))
+    items = ", ".join(held(i) for i in world.inventory.values())
+    lines.append(f"Carries: {items or 'nothing noted'}. Money: {world.money} coins.")
+    if bonds.on(world) and (today := bonds.life_line(world)):
+        lines.append(today)
+
+    names_there = {p.name for _, p in going}
+    chosen: list[tuple[str, Person, str]] = []
+    for key, person in world.characters.items():
+        why = ("you spoke to them" if key in spoken_to else "in your party" if person.companion and person.alive else "in the scene" if person.here else "you named them" if mentions(person, said)
+               else "at the place you named" if person.location in names_there
+               else "came up in the story" if mentions(person, told) else "")
+        if why:
+            chosen.append((key, person, why))
+    chosen.sort(key=lambda c: (c[0] not in spoken_to, not (c[1].companion and c[1].alive), not c[1].here))
+    room = max(0, budget - tokens("\n".join(lines)))
+    brief_ones = {k for k, p, _ in chosen if not absent and k not in spoken_to and not p.here and not (p.companion and p.alive)}
+    share = room // max(1, len(chosen))
+    form = "full" if share >= 2 * COMPACT_CAP else "short"
+    cap = min(CARD_CAP, share) if form == "full" else COMPACT_CAP
+    if chosen:
+        if party.members(world):
+            lines.append(party.PLAYING)
+        lines.append("People whose cards matter now:")
+    for key, person, why in chosen:
+        whole = key in spoken_to
+        lines.append(person_card(person, world, CARD_CAP if whole else COMPACT_CAP if key in brief_ones else cap, player_name, limits, f"{said} {told}"))
+        sent.append({"id": key, "kind": "character", "name": person.name, "why": why, "form": "full" if whole else "short" if key in brief_ones else form})
+
+    skip = {key for key, _, _ in chosen}
+    index = []
+    for key, person in reversed(world.characters.items()):  # newest first
+        if key in skip:
+            continue
+        line = ", ".join(x for x in (person.name, person.role, "dead" if not person.alive else person.health
+                                     if person.health != "unhurt" else "", person.location and f"at {person.location}") if x)
+        if tokens("\n".join([*lines, *index, line])) > budget and len(index) >= 5:
+            break
+        index.append(line)
+    if index:
+        lines.append("Others the player has met: " + "; ".join(index) + ".")
+
+    quests = [f"{q.name} ({q.objective})" if q.objective else q.name for q in world.quests.values() if q.status == "active"]
+    if quests:
+        lines.append("Open quests: " + "; ".join(quests))
+    offers = [f"{q.name}{f' from {q.giver}' if q.giver else ''}" + (f" ({about})" if (about := "; ".join(x for x in (q.objective, q.reward and f"reward: {q.reward}") if x)) else "")
+              for q in world.quests.values() if q.status == "available"]
+    if offers:
+        lines.append("Asked of the player, who hasn't answered yet: " + "; ".join(offers))
+    if world.factions:
+        lines.append("Factions: " + "; ".join(f"{f.name} ({f.standing:+d})" for f in world.factions.values()))
+    if world._atlas and lore > 0:
+        text, more = world._atlas.knowledge(world, said, told, lore, written)
+        if text:
+            lines.append("What the world holds around here (background; use it when it fits, and never list it):\n" + text)
+            out.lore = tokens(lines[-1])
+            sent += more
+    out.text, out.sent = "\n".join(lines), sent
+    return out
+
+
+def story_brief(story: dict, world: World, budget: int, limits: tuple[int, int] = (50, 4), lore: int = 1500, absent: bool = True) -> Brief:
+    """For a story whose last turn is the player's newest input, or the narrator's newest reply."""
+    turns = story["turns"]
+    said = turns[-1]["text"] if turns and turns[-1]["kind"] in ("do", "say", "story") else ""
+    told = next((t["text"] for t in reversed(turns) if t["kind"] in ("narrator", "opening")), "")
+    return brief(world, story["player"]["name"], said, told, budget, limits, lore, tuple(x["to"] for x in lines_of(turns[-1])) if said else (), absent)
+
+
+def setting(story: dict) -> str:
+    """The world in a few lines, for the helper's small jobs."""
+    atlas = story.get("atlas")
+    return "\n".join(x for x in (f"{atlas.head['name']}. {atlas.head['summary']}" if atlas else "", story["world"].strip()) if x)
+
+
+# --- filling in new cards ---
+
+CARD_WRITER = """You write the card of a character in an interactive story, for the narrator to play them consistently.
+
+- Keep everything the story and the card already say about them, above all their race and sex. Where it is silent, invent fitting, concrete details.
+- One or two short sentences per field.
+- Leave secrets empty unless the story already shows that they hide something. Never invent a mystery, a relative or a link to another character. If the story says how two people are related, keep exactly that.
+- threat: how dangerous they would be in a fight.
+- Write in English."""
+
+
+class CardIdea(BaseModel):
+    model_config = ConfigDict(json_schema_extra=ask_for_everything)
+
+    role: str = Field("", description="Occupation or place in the story, in a few words")
+    race: str = Field("", description="Race or species in one or two words, such as human or drow")
+    sex: str = Field("", description="female, male or another word that fits")
+    looks: str = Field("", description="Lasting appearance and usual clothing: sex, race, age, build, skin, hair, face. Not a pose or mood")
+    personality: str = ""
+    goals: str = ""
+    secrets: str = ""
+    age: Annotated[int, Field(ge=0)] = Field(30, description="Age in years, as the story shows or suggests it")
+    objects_to: list[str] = Field([], description="Two things a leader could do that go against who they are, in a few words each")
+    leaves_over: str = Field("", description="The one act of a leader they would never forgive, in a few words")
+    threat: Threat = ""
+
+
+SOCIAL = """
+- open_to: friendship, unless the story shows, or their nature clearly allows, that this adult could fall in love with someone like the player's character. Always friendship for anyone under 18 and for family.
+- likes, dislikes, lines: what wins this person over, what puts them off, and what nobody may do to them. Two each, in a few words, such as honest talk, being laughed at in public, decisions made for them."""
+
+
+class SocialIdea(CardIdea):
+    """With bonds, a card also says what someone is like in friendship and love."""
+
+    family: bool = Field(False, description="Is this person related to the player's character by blood, marriage or adoption?")
+    open_to: Literal["friendship", "romance"] = "friendship"
+    drawn_to: str = Field("", description="Who they could fall for, in plain words, such as women or anyone. Empty when open to friendship only")
+    likes: list[str] = []
+    dislikes: list[str] = []
+    lines: list[str] = []
+
+
+DEVELOPER = """You keep the card of a character in an interactive story up to date, so that they grow with what happens.
+
+- Return every field whole. Keep what still holds word for word, and change or add only what the story has shown since.
+- Their race, sex and age never change, and looks only when the story changed them or showed more of them.
+- personality and goals: how this person has come to act and what they want now, also towards the player's character.
+- about: only what this person has said or shown to the player's character, and how things stand between the two. Not what others think or know, nothing secret, no list of events.
+- Drop what no longer matters, so that a card never grows long.
+- Write in English."""
+
+
+class Developed(BaseModel):
+    model_config = ConfigDict(json_schema_extra=ask_for_everything)
+
+    role: str = Field("", description="Occupation or place in the story, in a few words")
+    looks: str = Field("", description="Lasting appearance and usual clothing. Not a pose or mood")
+    personality: str = ""
+    goals: str = ""
+    about: str = ""
+
+
+def due(person: dict) -> bool:
+    """Has enough happened since this card was last written? Important people are due often, passers-by never."""
+    done, had = person.get("developed", 0), max(person.get("dealings", 0), len(person.get("meetings") or []))
+    by_hand = person.get("edited") and not person.get("own") and not person.get("merged")  # by an older version, which kept no list
+    return person.get("card") == "" and person.get("alive", True) and not by_hand and had - done >= DEVELOP_AFTER
+
+
+def whole_sentences(text: str, limit: int = 600) -> str:
+    """Models like to go on. What is over the limit goes, up to the end of a sentence."""
+    if len(text) <= limit:
+        return text
+    cut = max(text.rfind(end, 0, limit) for end in (". ", "! ", "? ", "; "))
+    return text[:cut + 1].rstrip(";") if cut > 0 else text[:limit].rsplit(" ", 1)[0] + "…"
+
+
+def develop(world: World, key: str, idea: dict) -> bool:
+    person = world.characters.get(key)
+    if not person or person.dealings < idea["dealings"] or person.developed >= idea["dealings"]:
+        return False
+    for name in Developed.model_fields:
+        if idea[name].strip() and name not in person.own:
+            setattr(person, name, whole_sentences(idea[name].strip()))
+    person.developed = idea["dealings"]
+    return True
+
+
+def fill(world: World, key: str, idea: dict | None) -> bool:
+    """Fill the gaps of a card that is waiting. Never replaces what is already there."""
+    person = world.characters.get(key)
+    if not person or person.card != "pending":
+        return False
+    if idea is None:
+        person.card = "failed"
+        return True
+    for name in ("race", "sex", "role", "looks", "personality", "goals", "secrets"):
+        if not getattr(person, name) and name not in person.own and not (name == "looks" and person.world_card):  # left out on purpose there
+            setattr(person, name, idea.get(name, "").strip())
+    if not (idea.get("known") and "open_to" in idea):  # only what they are like was missing
+        person.developed = person.dealings
+    person.age = person.age if person.age is not None else idea.get("age")
+    if person.social is None and "open_to" in idea:
+        few = lambda name: [t for x in idea[name] if (t := " ".join(x.split())[:80])][:3]  # noqa: E731
+        person.social = bonds.Social(open_to=idea["open_to"] if (person.age or 0) >= bonds.ADULT and not idea["family"] else "friendship", drawn_to=idea["drawn_to"][:80], family=idea["family"],
+                                     likes=few("likes"), dislikes=few("dislikes"), lines=few("lines"))
+    terms = person.party
+    terms.objects_to = terms.objects_to or [t for x in idea.get("objects_to", []) if (t := " ".join(x.split())[:120])][:3]
+    terms.leaves_over = terms.leaves_over or " ".join(idea.get("leaves_over", "").split())[:120]
+    world.give_stats(person, idea["threat"])
+    person.card = ""
+    return True
+
+
+# --- one part again, because the player asked for it ---
+
+PARTS = {
+    "looks": "Lasting appearance and usual clothing: build, skin, hair, face, what they wear. Not a pose or mood.",
+    "personality": "How they act, speak and treat others, with a strength and a weakness that show in play.",
+    "goals": "What they want and why, near and far, so concrete that it can lead to scenes.",
+    "secrets": "Something they hide, why they hide it, and what would happen if it came out. The player asked for a secret, so always write one, "
+               "even if the story hasn't shown any. It must explain or fit what has happened and contradict nothing.",
+}
+PART_WRITER = """You write one part of a character's card in an interactive story again, because the player wants a different one.
+
+- Write only the part you are asked for, in one to three short sentences, without its heading.
+- It must really differ from the old text, and still fit the story and everything else on the card. Nothing that has happened may become untrue.
+- Race, sex and age never change.
+- Write in English."""
+KEEP = 6
+
+
+class Part(BaseModel):
+    text: str
+
+    @field_validator("text")
+    @classmethod
+    def something(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if value.strip(" .-").casefold() in ("", "none", "empty", "unknown", "n/a"):
+            raise ValueError("the text is empty; write the part")
+        return whole_sentences(value)
+
+
+def card_of(world: World, key: str) -> Person | PlayerDetails:
+    if key == "player":
+        return world.player
+    if key not in world.characters:
+        raise NotFound("That character no longer exists.")
+    return world.characters[key]
+
+
+def rewrite(world: World, key: str, part: str, text: str, id_: str) -> bool:
+    """Puts the new text on the card and keeps the old one. Doing it twice changes nothing."""
+    try:
+        card = card_of(world, key)
+    except NotFound:
+        return False
+    kept = card.earlier.setdefault(part, [])
+    if any(e.id == id_ for e in kept):
+        return False
+    own = getattr(card, "own", [])
+    known = part == "secrets" and getattr(card, "secrets_known", False)
+    kept.append(Earlier(id=id_, text=getattr(card, part), own=part in own, known=known))
+    if len(kept) > KEEP:  # what the player wrote goes last
+        kept.remove(next((e for e in kept[:-1] if not e.own), kept[0]))
+    setattr(card, part, text)
+    if part in own:
+        own.remove(part)
+    if known:
+        card.secrets_known = False  # nobody has found out the new one
+    return True
+
+
+def put_back(world: World, key: str, part: str) -> bool:
+    try:
+        card = card_of(world, key)
+    except NotFound:
+        return False
+    if not card.earlier.get(part):
+        return False
+    old = card.earlier[part].pop()
+    setattr(card, part, old.text)
+    if isinstance(card, Person):
+        if old.own and part not in card.own:
+            card.own.append(part)
+        if part == "secrets":
+            card.secrets_known = old.known
+    return True
+
+
+class CardMaker:
+    def __init__(self, store: Store, roles: Roles):
+        self.store, self.roles = store, roles
+        self._tasks: dict[str, asyncio.Task] = {}
+        # Kept so that a turn that was already being written can't bring back the unfinished card.
+        self._ideas: dict[tuple[str, str], dict | None] = {}
+        self._developed: dict[tuple[str, str], dict] = {}
+        self._rewritten: dict[tuple[str, str, str], tuple[str, str]] = {}  # the text and its id
+        self.memory = Memory(store, roles)
+        self.resting = False  # the player unloaded the models: nothing starts by itself until they go on
+        self.ahead = None  # set by the narrator's side: planning and checking, after new cards and before everything else
+        self.on_done = None  # set by the narrator's side: what to do when everything else is done
+        self.on_finished = None  # set by the image queue: (story_id, card id)
+
+    def start(self, story: dict) -> None:
+        """Unfinished cards first, then the summaries of what the model can no longer see."""
+        story_id = story["id"]
+        if self.resting:
+            return
+        waiting = [k for k, p in (story["state"].get("characters") or {}).items() if p.get("card") == "pending"]
+        growing = [k for k, p in (story["state"].get("characters") or {}).items() if due(p)] if self.roles.values(story_id)["world.cards_grow"] else []
+        if (waiting or growing or self.memory.wanted(story) or self.memory.unread(story) or self._collects(story_id) or (self.ahead and self.ahead.wanted(story))) and story_id not in self._tasks:
+            task = asyncio.create_task(self._run(story_id, waiting, growing))
+            self._tasks[story_id] = task
+            task.add_done_callback(lambda t: self._tasks.pop(story_id, None) if self._tasks.get(story_id) is t else None)
+
+    def _collects(self, story_id: str) -> bool:
+        job = self.memory.collecting.get(story_id)
+        return bool(job) and not job.get("over") and not job["error"]
+
+    @property
+    def busy(self) -> bool:
+        return any(not t.done() for t in self._tasks.values())
+
+    async def pause(self, story_id: str | None = None) -> None:
+        """The story comes first. Unfinished cards stay marked and are picked up after the reply."""
+        for key in [story_id] if story_id else list(self._tasks):
+            if task := self._tasks.pop(key, None):
+                task.cancel()
+                await asyncio.wait({task})
+
+    def ask_again(self, story_id: str, key: str) -> None:
+        self._ideas.pop((story_id, key), None)
+
+    def finish(self, story_id: str, world: World) -> None:
+        for (story, key), idea in self._ideas.items():
+            if story == story_id:
+                fill(world, key, idea)
+        for (story, key), idea in self._developed.items():
+            if story == story_id:
+                develop(world, key, idea)
+        for (story, key, part), (text, id_) in self._rewritten.items():
+            if story == story_id:
+                rewrite(world, key, part, text, id_)
+
+    async def rewrite(self, story_id: str, key: str, part: str) -> None:
+        """The player waits for this, so it isn't one of the background tasks that a new action stops."""
+        story = self.store.get_story(story_id)
+        world = world_of(story)
+        card = card_of(world, key)
+        player = story["player"]
+        name = player["name"] if key == "player" else card.name
+        shown = ("race", "sex", "age", "role", "about", "aliases", "faction", "conditions") if key != "player" else ("age", "pronouns", "faction")
+        facts = {f: getattr(card, f) for f in (*shown, *PARTS) if getattr(card, f) and f != part}
+        if key == "player" and player["description"]:
+            facts["description"] = player["description"]
+        plan = world.plan if part in ("goals", "secrets") and self.roles.values(story_id)["world.plan"] == "full" else None
+        behind = [f"What is really going on: {plan.truth}" if plan.truth else "", *(f"{f.name} wants {f.wants}" for f in plan.forces if f.wants), *plan.ties] if plan else []
+        others = [f"{p.name}{f', {p.role}' if p.role else ''}" for k, p in world.characters.items() if k != key][-15:]
+        answer = await self.roles.ask(
+            story_id, PART_WRITER,
+            f"World: {setting(story)}\nTone: {story['tone']}\nThe player's character: {player['name']}\n\n"
+            f"The newest story text:\n{chr(10).join(t['text'] for t in story['turns'][-6:])[-6000:] or story['opening'][-3000:]}\n\n"
+            + (f"Behind the story, unknown to the player:\n{chr(10).join(x for x in behind if x)}\n\n" if any(behind) else "")
+            + (f"Others on record: {'; '.join(others)}\n\n" if others else "")
+            + f"The card of {name}:\n" + "\n".join(f"{k}: {', '.join(v) if isinstance(v, list) else v}" for k, v in facts.items())
+            + (f"\nWhat passed between them and the player: {' / '.join(card.meetings)}" if key != "player" and card.meetings else "")
+            + f"\n\nThe old text of \"{part}\", to be replaced: {getattr(card, part) or 'nothing yet'}\n"
+            + f"Write the part \"{part}\" of {name}. {PARTS[part]}", Part, 300,
+        )
+        if plain(answer.text) == plain(getattr(card, part)):
+            raise LLMError("The helper model wrote the same text again. The card is unchanged; try once more.")
+        id_ = uuid.uuid4().hex
+        # A reply that began meanwhile saves its own copy of the world at the end; `finish` puts the new text there too.
+        self._rewritten[story_id, key, part] = answer.text, id_
+        self._change(story_id, lambda w: rewrite(w, key, part, answer.text, id_))
+
+    def put_back(self, story_id: str, key: str, part: str) -> None:
+        self._rewritten.pop((story_id, key, part), None)
+        self._change(story_id, lambda w: put_back(w, key, part))
+
+    def _change(self, story_id: str, act) -> None:
+        def change(state: dict) -> dict | None:
+            world = World(**state)
+            return world.model_dump() if act(world) else None
+
+        self.store.map_states(story_id, change)
+
+    def share(self, story_id: str) -> None:
+        """What the story found becomes part of its world, if the player wants that. Never costs a turn."""
+        try:
+            if self.roles.values(story_id)["world.grow"] == "auto":
+                self.store.found_in_play(story_id)
+        except Exception:
+            log.exception("Adding to the world failed")
+
+    async def _run(self, story_id: str, waiting: list[str], growing: list[str]) -> None:
+        for key in waiting:
+            try:
+                story = self.store.get_story(story_id)
+                world = world_of(story)
+                person = world.characters.get(key)
+                if not person or person.card != "pending":
+                    continue
+                idea = await self._write(story, person)
+            except NotFound:
+                return
+            except LLMError as exc:
+                log.warning("Writing a card failed: %s", exc)
+                idea = None
+            except Exception:
+                log.exception("Writing a card failed")
+                idea = None
+            self._ideas[story_id, key] = idea
+
+            def change(state: dict) -> dict | None:
+                world = World(**state)
+                return world.model_dump() if fill(world, key, idea) else None
+
+            self.store.map_states(story_id, change)
+            self.share(story_id)
+            if idea and self.on_finished:
+                self.on_finished(story_id, key)
+        if self.ahead:
+            try:
+                await self.ahead.catch_up(story_id)
+            except NotFound:
+                return
+        for key in growing:
+            try:
+                await self._develop(story_id, key)
+            except NotFound:
+                return
+            except LLMError as exc:
+                log.warning("Bringing a card up to date failed: %s", exc)
+            except Exception:
+                log.exception("Bringing a card up to date failed")
+        await self.memory.catch_up(story_id)
+        try:
+            await self.memory.read(story_id)
+            await self.memory.collect(story_id)
+        except NotFound:
+            return
+        except Exception:
+            log.exception("Collecting facts failed")
+            if job := self.memory.collecting.get(story_id):
+                job["error"] = "Something went wrong while going through the story."
+        if self.on_done:
+            await self.on_done(story_id)
+
+    async def _develop(self, story_id: str, key: str) -> None:
+        story = self.store.get_story(story_id)
+        person = world_of(story).characters.get(key)
+        if not person or not due(person.model_dump()):
+            return
+        room = "one or two" if person.dealings < 12 else "up to four"  # the more they matter, the more there is to say
+        answer = await self.roles.ask(
+            story_id, DEVELOPER,
+            f"World: {setting(story)}\nTone: {story['tone']}\nThe player's character: {story['player']['name']}\n\n"
+            f"The card of {person.name} now:\n" + "\n".join(f"{n}: {getattr(person, n) or 'empty'}" for n in ("race", "sex", "age", *Developed.model_fields))
+            + f"\nFeelings about the player: {person.relationship:+d} of 100. {' / '.join(person.relationship_reasons.splitlines()[-5:])}\n\n"
+            + f"What passed between them:\n{chr(10).join(person.meetings)}\n\nThe newest story text:\n{chr(10).join(t['text'] for t in story['turns'][-6:])[-6000:]}\n\n"
+            + f"Write {room} short sentences for each field, never more than 60 words.", Developed, 900,
+        )
+        idea = self._developed[story_id, key] = {**answer.model_dump(), "dealings": person.dealings}
+
+        def change(state: dict) -> dict | None:
+            world = World(**state)
+            return world.model_dump() if develop(world, key, idea) else None
+
+        self.store.map_states(story_id, change)
+
+    async def _write(self, story: dict, person: Person) -> dict:
+        passages = [t["text"] for t in story["turns"][-6:]]
+        known = {k: v for k, v in person.model_dump(include={"race", "sex", "age", "role", "about", "looks", "personality", "goals", "secrets", "aliases"}).items() if v}
+        world = world_of(story)
+        social = bonds.on(world) and person.social is None
+        others = [f"{p.name}{f', {p.role}' if p.role else ''}{f'. {p.about[:120]}' if p.about else ''}" for p in world.characters.values() if p.name != person.name][-15:]
+        idea = await self.roles.ask(
+            story["id"], CARD_WRITER + (SOCIAL if social else ""),
+            f"World: {setting(story)}\nTone: {story['tone']}\nThe player's character: {story['player']['name']}{f". {story['player']['description']}"[:400] if social and story['player']['description'] else ''}\n\n"
+            f"The story so far:\n{chr(10).join(passages)[-6000:]}\n\n"
+            + (f"Others on record: {'; '.join(others)}\n\n" if others else "")
+            + f"Write the card of: {person.name}\nAlready on the card: {known or 'nothing'}\n"
+            f"What passed between them and the player: {' / '.join(person.meetings) or 'nothing yet'}", SocialIdea if social else CardIdea, 900 if social else 700,
+        )
+        return {**idea.model_dump(), "known": bool(person.personality and person.goals and person.looks)}

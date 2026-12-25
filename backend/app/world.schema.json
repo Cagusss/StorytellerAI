@@ -1,0 +1,3648 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "StorytellerAI world file, version 1",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "format",
+  "format_version",
+  "world",
+  "cards"
+ ],
+ "properties": {
+  "format": {
+   "const": "storyteller-world"
+  },
+  "format_version": {
+   "const": 1
+  },
+  "part": {
+   "type": "object",
+   "description": "Only for a world split over several files with the same world.id",
+   "properties": {
+    "number": {
+     "type": "integer",
+     "description": "This part",
+     "minimum": 1
+    },
+    "of": {
+     "type": "integer",
+     "description": "Number of parts",
+     "minimum": 1
+    }
+   },
+   "required": [
+    "number",
+    "of"
+   ],
+   "additionalProperties": false
+  },
+  "world": {
+   "type": "object",
+   "description": "The world as a whole. Always sent to the model",
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "Permanent id",
+     "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Name"
+    },
+    "version": {
+     "type": "string",
+     "description": "Your version, for example 1.0"
+    },
+    "language": {
+     "type": "string",
+     "description": "Language of the texts, for example en or cs"
+    },
+    "summary": {
+     "type": "string",
+     "description": "The world in at most 100 words",
+     "maxLength": 900
+    },
+    "genre": {
+     "type": "string",
+     "description": "For example low fantasy"
+    },
+    "tone": {
+     "type": "string",
+     "description": "Mood and style"
+    },
+    "themes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Recurring ideas"
+    },
+    "narrator_rules": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Firm rules for the narrator"
+    },
+    "avoid": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Things that must not appear"
+    },
+    "picture_style": {
+     "type": "string",
+     "description": "Art style for all pictures"
+    },
+    "suggested_rules": {
+     "type": "string",
+     "enum": [
+      "simple_d20",
+      "dnd5e",
+      "pf2e",
+      "opend6",
+      "cwn",
+      "none"
+     ],
+     "description": "Best fitting rule set"
+    },
+    "calendar": {
+     "type": "object",
+     "description": "Time in this world",
+     "properties": {
+      "year": {
+       "type": "string",
+       "description": "Current year"
+      },
+      "months": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Months in order"
+      },
+      "days_per_week": {
+       "type": "integer",
+       "description": "Days in a week",
+       "minimum": 1
+      },
+      "note": {
+       "type": "string",
+       "description": "Moons, seasons"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    },
+    "author": {
+     "type": "string",
+     "description": "Who wrote it"
+    },
+    "license": {
+     "type": "string",
+     "description": "Terms, if shared"
+    }
+   },
+   "required": [
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "cards": {
+   "type": "array",
+   "items": {
+    "oneOf": [
+     {
+      "$ref": "#/$defs/location"
+     },
+     {
+      "$ref": "#/$defs/character"
+     },
+     {
+      "$ref": "#/$defs/race"
+     },
+     {
+      "$ref": "#/$defs/culture"
+     },
+     {
+      "$ref": "#/$defs/faction"
+     },
+     {
+      "$ref": "#/$defs/law"
+     },
+     {
+      "$ref": "#/$defs/religion"
+     },
+     {
+      "$ref": "#/$defs/language"
+     },
+     {
+      "$ref": "#/$defs/history"
+     },
+     {
+      "$ref": "#/$defs/magic"
+     },
+     {
+      "$ref": "#/$defs/technology"
+     },
+     {
+      "$ref": "#/$defs/economy"
+     },
+     {
+      "$ref": "#/$defs/creature"
+     },
+     {
+      "$ref": "#/$defs/item"
+     },
+     {
+      "$ref": "#/$defs/quest"
+     },
+     {
+      "$ref": "#/$defs/event"
+     },
+     {
+      "$ref": "#/$defs/lore"
+     }
+    ]
+   }
+  },
+  "starts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "description": "A ready opening for a new story",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the opening"
+     },
+     "location": {
+      "type": "string",
+      "pattern": "^location\\.[a-z0-9-]+$",
+      "description": "Where it begins"
+     },
+     "opening": {
+      "type": "string",
+      "description": "First text the player reads"
+     },
+     "time": {
+      "type": "string",
+      "description": "Clock time, for example 21:30",
+      "pattern": "^\\d\\d:\\d\\d$"
+     },
+     "day": {
+      "type": "integer",
+      "description": "Story day",
+      "minimum": 1
+     },
+     "present": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^character\\.[a-z0-9-]+$"
+      },
+      "description": "Who is there"
+     },
+     "quests": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^quest\\.[a-z0-9-]+$"
+      },
+      "description": "Quests active from the start"
+     },
+     "player_hint": {
+      "type": "string",
+      "description": "What sort of character fits"
+     }
+    },
+    "required": [
+     "name",
+     "location",
+     "opening"
+    ],
+    "additionalProperties": false
+   },
+   "description": "Ready openings"
+  }
+ },
+ "$defs": {
+  "location": {
+   "type": "object",
+   "title": "location",
+   "properties": {
+    "type": {
+     "const": "location"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form location.short-name",
+     "pattern": "^location\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "enum": [
+        "world",
+        "continent",
+        "region",
+        "settlement",
+        "district",
+        "building",
+        "room",
+        "wilderness",
+        "landmark",
+        "dungeon",
+        "route",
+        "other"
+       ],
+       "description": "Size of the place"
+      },
+      "parent": {
+       "type": "string",
+       "pattern": "^location\\.[a-z0-9-]+$",
+       "description": "The larger place this one is inside"
+      },
+      "terrain": {
+       "type": "string",
+       "description": "Ground, cover, obstacles, how hard it is to cross"
+      },
+      "climate": {
+       "type": "string",
+       "description": "Usual weather and seasons"
+      },
+      "usual_conditions": {
+       "type": "object",
+       "description": "How it normally is. The current weather belongs to a story",
+       "properties": {
+        "weather": {
+         "type": "string",
+         "description": "For example rain"
+        },
+        "temperature": {
+         "type": "string",
+         "description": "For example cold"
+        },
+        "light": {
+         "type": "string",
+         "description": "For example dim"
+        }
+       },
+       "required": [],
+       "additionalProperties": false
+      },
+      "hazards": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Dangers of the place itself"
+      },
+      "population": {
+       "type": "string",
+       "description": "Who lives here and roughly how many"
+      },
+      "activity": {
+       "type": "string",
+       "description": "What usually happens here"
+      },
+      "exits": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "description": "",
+        "properties": {
+         "to": {
+          "type": "string",
+          "pattern": "^location\\.[a-z0-9-]+$",
+          "description": "Where it leads"
+         },
+         "direction": {
+          "type": "string",
+          "description": "North, upstairs, through the gate"
+         },
+         "travel_minutes": {
+          "type": "integer",
+          "description": "Travel time on foot",
+          "minimum": 0
+         },
+         "note": {
+          "type": "string",
+          "description": "Locked, guarded, only at low tide"
+         }
+        },
+        "required": [
+         "to"
+        ],
+        "additionalProperties": false
+       },
+       "description": "Ways to neighbouring places"
+      },
+      "ruled_by": {
+       "type": "string",
+       "description": "Id of a faction or character card",
+       "pattern": "^(faction|character)\\.[a-z0-9-]+$"
+      },
+      "services": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Inn, smith, healer"
+      },
+      "map": {
+       "type": "object",
+       "description": "Position on the parent map, 0 to 100",
+       "properties": {
+        "x": {
+         "type": "number"
+        },
+        "y": {
+         "type": "number"
+        }
+       },
+       "required": [],
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "kind"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary",
+    "data"
+   ],
+   "additionalProperties": false
+  },
+  "character": {
+   "type": "object",
+   "title": "character",
+   "properties": {
+    "type": {
+     "const": "character"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form character.short-name",
+     "pattern": "^character\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "age": {
+       "type": "integer",
+       "description": "Age in years. Anyone in romantic or sexual content must be an adult of 18 or older",
+       "minimum": 0
+      },
+      "role": {
+       "type": "string",
+       "description": "Who they are, for example harbour master"
+      },
+      "race": {
+       "type": "string",
+       "pattern": "^race\\.[a-z0-9-]+$",
+       "description": "Their race card"
+      },
+      "culture": {
+       "type": "string",
+       "pattern": "^culture\\.[a-z0-9-]+$",
+       "description": "Their culture card"
+      },
+      "pronouns": {
+       "type": "string",
+       "description": "he, she, they"
+      },
+      "home": {
+       "type": "string",
+       "pattern": "^location\\.[a-z0-9-]+$",
+       "description": "Where they are usually found"
+      },
+      "factions": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^faction\\.[a-z0-9-]+$"
+       },
+       "description": "Groups they belong to"
+      },
+      "personality": {
+       "type": "string",
+       "description": "How they behave"
+      },
+      "goals": {
+       "type": "string",
+       "description": "What they want"
+      },
+      "fears": {
+       "type": "string",
+       "description": "What they avoid"
+      },
+      "voice": {
+       "type": "string",
+       "description": "How they speak, with a sample line"
+      },
+      "skills": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "What they are good at"
+      },
+      "belongings": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Notable things they carry"
+      },
+      "attitude_to_player": {
+       "type": "integer",
+       "description": "Starting attitude, -100 hostile to 100 devoted",
+       "minimum": -100,
+       "maximum": 100
+      },
+      "alive": {
+       "type": "boolean",
+       "description": "False for the dead at the start"
+      },
+      "threat": {
+       "type": "string",
+       "enum": [
+        "ordinary",
+        "trained",
+        "dangerous",
+        "monstrous"
+       ],
+       "description": "Used to generate combat values"
+      },
+      "party": {
+       "type": "object",
+       "description": "Whether they can join the player's party",
+       "properties": {
+        "can_join": {
+         "type": "boolean",
+         "description": "Can they become a party member?"
+        },
+        "join_at": {
+         "type": "integer",
+         "description": "Relationship with the player needed to join, -100 to 100. Leave out to use the app setting",
+         "minimum": -100,
+         "maximum": 100
+        },
+        "objects_to": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Acts against their character. These lower their loyalty"
+        },
+        "leaves_over": {
+         "type": "string",
+         "description": "The one thing they would leave over at once"
+        }
+       },
+       "required": [],
+       "additionalProperties": false
+      },
+      "social": {
+       "type": "object",
+       "description": "How they are in friendship and love. For the optional Bonds rules",
+       "properties": {
+        "open_to": {
+         "type": "string",
+         "enum": [
+          "friendship",
+          "romance"
+         ],
+         "description": "The closest bond they would enter with the player. Romance only for adults of 18 or older"
+        },
+        "drawn_to": {
+         "type": "string",
+         "description": "Who they could fall for, in plain words"
+        },
+        "pace": {
+         "type": "string",
+         "enum": [
+          "slow",
+          "steady",
+          "quick"
+         ],
+         "description": "How fast they let somebody close"
+        },
+        "likes": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "What wins them over"
+        },
+        "dislikes": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "What puts them off"
+        },
+        "lines": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Boundaries. Crossing one does real harm"
+        }
+       },
+       "required": [],
+       "additionalProperties": false
+      },
+      "rules": {
+       "type": "object",
+       "description": "Game values per rule set. Leave a rule set out to let the app generate values. Keys: simple_d20, dnd5e, pf2e, opend6, cwn.",
+       "properties": {
+        "simple_d20": {
+         "type": "object"
+        },
+        "dnd5e": {
+         "type": "object"
+        },
+        "pf2e": {
+         "type": "object"
+        },
+        "opend6": {
+         "type": "object"
+        },
+        "cwn": {
+         "type": "object"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "required": [
+      "age",
+      "role"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary",
+    "data"
+   ],
+   "additionalProperties": false
+  },
+  "race": {
+   "type": "object",
+   "title": "race",
+   "properties": {
+    "type": {
+     "const": "race"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form race.short-name",
+     "pattern": "^race\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "playable": {
+       "type": "boolean",
+       "description": "Can the player choose it?"
+      },
+      "adult_age": {
+       "type": "integer",
+       "description": "Age of adulthood, 18 or higher",
+       "minimum": 18
+      },
+      "lifespan": {
+       "type": "string",
+       "description": "Usual lifespan"
+      },
+      "size": {
+       "type": "string",
+       "enum": [
+        "tiny",
+        "small",
+        "medium",
+        "large",
+        "huge"
+       ],
+       "description": "Body size"
+      },
+      "traits": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Abilities and limits, one per entry"
+      },
+      "temperament": {
+       "type": "string",
+       "description": "Common habits, not a rule for every member"
+      },
+      "relations": {
+       "type": "string",
+       "description": "How they get on with others"
+      },
+      "homelands": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^location\\.[a-z0-9-]+$"
+       },
+       "description": "Where they come from"
+      },
+      "rules": {
+       "type": "object",
+       "description": "Game values per rule set. Leave a rule set out to let the app generate values. Keys: simple_d20, dnd5e, pf2e, opend6, cwn.",
+       "properties": {
+        "simple_d20": {
+         "type": "object"
+        },
+        "dnd5e": {
+         "type": "object"
+        },
+        "pf2e": {
+         "type": "object"
+        },
+        "opend6": {
+         "type": "object"
+        },
+        "cwn": {
+         "type": "object"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "culture": {
+   "type": "object",
+   "title": "culture",
+   "properties": {
+    "type": {
+     "const": "culture"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form culture.short-name",
+     "pattern": "^culture\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "values": {
+       "type": "string",
+       "description": "What people respect"
+      },
+      "customs": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Greetings, meals, festivals"
+      },
+      "taboos": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "What gives offence"
+      },
+      "clothing": {
+       "type": "string",
+       "description": "What people wear"
+      },
+      "names": {
+       "type": "object",
+       "description": "Naming style",
+       "properties": {
+        "pattern": {
+         "type": "string",
+         "description": "How names are built"
+        },
+        "examples": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Sample names"
+        }
+       },
+       "required": [],
+       "additionalProperties": false
+      },
+      "regions": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^location\\.[a-z0-9-]+$"
+       },
+       "description": "Where it is found"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "faction": {
+   "type": "object",
+   "title": "faction",
+   "properties": {
+    "type": {
+     "const": "faction"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form faction.short-name",
+     "pattern": "^faction\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "description": "Kingdom, guild, cult, gang"
+      },
+      "goals": {
+       "type": "string",
+       "description": "What it wants"
+      },
+      "methods": {
+       "type": "string",
+       "description": "How it works"
+      },
+      "leader": {
+       "type": "string",
+       "pattern": "^character\\.[a-z0-9-]+$",
+       "description": "Who leads it"
+      },
+      "base": {
+       "type": "string",
+       "pattern": "^location\\.[a-z0-9-]+$",
+       "description": "Where it is based"
+      },
+      "resources": {
+       "type": "string",
+       "description": "Money, soldiers, influence"
+      },
+      "allies": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^faction\\.[a-z0-9-]+$"
+       },
+       "description": "Friendly groups"
+      },
+      "enemies": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^faction\\.[a-z0-9-]+$"
+       },
+       "description": "Hostile groups"
+      },
+      "ranks": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Ranks, lowest first"
+      },
+      "standing": {
+       "type": "integer",
+       "description": "Starting standing with the player, -100 to 100",
+       "minimum": -100,
+       "maximum": 100
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "law": {
+   "type": "object",
+   "title": "law",
+   "properties": {
+    "type": {
+     "const": "law"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form law.short-name",
+     "pattern": "^law\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "rule": {
+       "type": "string",
+       "description": "What is required or forbidden, in one sentence"
+      },
+      "applies_in": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^location\\.[a-z0-9-]+$"
+       },
+       "description": "Where it applies, including places inside. Empty means everywhere"
+      },
+      "applies_to": {
+       "type": "string",
+       "description": "Everyone, foreigners, mages"
+      },
+      "exceptions": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Who or what is exempt"
+      },
+      "penalty": {
+       "type": "string",
+       "description": "First offence and repeat offence"
+      },
+      "enforced_by": {
+       "type": "string",
+       "description": "Id of a faction or character card",
+       "pattern": "^(faction|character)\\.[a-z0-9-]+$"
+      },
+      "strictness": {
+       "type": "string",
+       "enum": [
+        "ignored",
+        "lax",
+        "normal",
+        "strict"
+       ],
+       "description": "How strongly it is enforced"
+      },
+      "known_to_player": {
+       "type": "boolean",
+       "description": "Does the player know it at the start?"
+      }
+     },
+     "required": [
+      "rule"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary",
+    "data"
+   ],
+   "additionalProperties": false
+  },
+  "religion": {
+   "type": "object",
+   "title": "religion",
+   "properties": {
+    "type": {
+     "const": "religion"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form religion.short-name",
+     "pattern": "^religion\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "deities": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "description": "",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "Name"
+         },
+         "domain": {
+          "type": "string",
+          "description": "What they stand for"
+         },
+         "symbol": {
+          "type": "string",
+          "description": "Symbol"
+         }
+        },
+        "required": [
+         "name"
+        ],
+        "additionalProperties": false
+       },
+       "description": "Gods or spirits"
+      },
+      "beliefs": {
+       "type": "string",
+       "description": "What followers believe"
+      },
+      "practices": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Rites and duties"
+      },
+      "clergy": {
+       "type": "string",
+       "description": "Who leads worship"
+      },
+      "holy_places": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^location\\.[a-z0-9-]+$"
+       },
+       "description": "Temples and shrines"
+      },
+      "divine_magic": {
+       "type": "string",
+       "description": "Do the gods answer, and how?"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "language": {
+   "type": "object",
+   "title": "language",
+   "properties": {
+    "type": {
+     "const": "language"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form language.short-name",
+     "pattern": "^language\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "speakers": {
+       "type": "string",
+       "description": "Who speaks it"
+      },
+      "script": {
+       "type": "string",
+       "description": "How it is written"
+      },
+      "sound": {
+       "type": "string",
+       "description": "How it sounds"
+      },
+      "phrases": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "description": "",
+        "properties": {
+         "phrase": {
+          "type": "string",
+          "description": "Phrase"
+         },
+         "meaning": {
+          "type": "string",
+          "description": "Meaning"
+         }
+        },
+        "required": [
+         "phrase",
+         "meaning"
+        ],
+        "additionalProperties": false
+       },
+       "description": "Useful phrases"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "history": {
+   "type": "object",
+   "title": "history",
+   "properties": {
+    "type": {
+     "const": "history"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form history.short-name",
+     "pattern": "^history\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "date": {
+       "type": "string",
+       "description": "When, in the calendar of the world"
+      },
+      "order": {
+       "type": "integer",
+       "description": "Sort order, larger is later"
+      },
+      "outcome": {
+       "type": "string",
+       "description": "What changed"
+      },
+      "effects_today": {
+       "type": "string",
+       "description": "What people still feel of it"
+      },
+      "involved": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Ids of cards involved"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "magic": {
+   "type": "object",
+   "title": "magic",
+   "properties": {
+    "type": {
+     "const": "magic"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form magic.short-name",
+     "pattern": "^magic\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "source": {
+       "type": "string",
+       "description": "Where the power comes from"
+      },
+      "can": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "What it can do"
+      },
+      "cannot": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Firm limits"
+      },
+      "cost": {
+       "type": "string",
+       "description": "What it costs the user"
+      },
+      "users": {
+       "type": "string",
+       "description": "Who can use it"
+      },
+      "public_view": {
+       "type": "string",
+       "description": "How people treat it"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "technology": {
+   "type": "object",
+   "title": "technology",
+   "properties": {
+    "type": {
+     "const": "technology"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form technology.short-name",
+     "pattern": "^technology\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "level": {
+       "type": "string",
+       "description": "Closest real-world period"
+      },
+      "available": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "What exists"
+      },
+      "absent": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "What does not exist, so the narrator avoids it"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "economy": {
+   "type": "object",
+   "title": "economy",
+   "properties": {
+    "type": {
+     "const": "economy"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form economy.short-name",
+     "pattern": "^economy\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "currency": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "description": "",
+        "properties": {
+         "name": {
+          "type": "string",
+          "description": "Coin"
+         },
+         "value": {
+          "type": "number",
+          "description": "Value in the smallest coin"
+         }
+        },
+        "required": [
+         "name",
+         "value"
+        ],
+        "additionalProperties": false
+       },
+       "description": "Coins"
+      },
+      "prices": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "description": "",
+        "properties": {
+         "item": {
+          "type": "string",
+          "description": "Goods or service"
+         },
+         "price": {
+          "type": "string",
+          "description": "Usual price"
+         }
+        },
+        "required": [
+         "item",
+         "price"
+        ],
+        "additionalProperties": false
+       },
+       "description": "Typical prices"
+      },
+      "trade": {
+       "type": "string",
+       "description": "What is made, bought and sold"
+      },
+      "scarce": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "What is hard to get"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "creature": {
+   "type": "object",
+   "title": "creature",
+   "properties": {
+    "type": {
+     "const": "creature"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form creature.short-name",
+     "pattern": "^creature\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "habitat": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^location\\.[a-z0-9-]+$"
+       },
+       "description": "Where it lives"
+      },
+      "behaviour": {
+       "type": "string",
+       "description": "How it acts"
+      },
+      "diet": {
+       "type": "string",
+       "description": "What it eats"
+      },
+      "abilities": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "What it can do"
+      },
+      "weaknesses": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "What stops it"
+      },
+      "threat": {
+       "type": "string",
+       "enum": [
+        "harmless",
+        "ordinary",
+        "trained",
+        "dangerous",
+        "monstrous"
+       ],
+       "description": "Used to generate combat values"
+      },
+      "intelligent": {
+       "type": "boolean",
+       "description": "Can it talk or bargain?"
+      },
+      "rules": {
+       "type": "object",
+       "description": "Game values per rule set. Leave a rule set out to let the app generate values. Keys: simple_d20, dnd5e, pf2e, opend6, cwn.",
+       "properties": {
+        "simple_d20": {
+         "type": "object"
+        },
+        "dnd5e": {
+         "type": "object"
+        },
+        "pf2e": {
+         "type": "object"
+        },
+        "opend6": {
+         "type": "object"
+        },
+        "cwn": {
+         "type": "object"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "item": {
+   "type": "object",
+   "title": "item",
+   "properties": {
+    "type": {
+     "const": "item"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form item.short-name",
+     "pattern": "^item\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "kind": {
+       "type": "string",
+       "description": "Weapon, relic, document, tool"
+      },
+      "location": {
+       "type": "string",
+       "pattern": "^location\\.[a-z0-9-]+$",
+       "description": "Where it is"
+      },
+      "owner": {
+       "type": "string",
+       "description": "Id of a character or faction card",
+       "pattern": "^(character|faction)\\.[a-z0-9-]+$"
+      },
+      "effects": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "What it does"
+      },
+      "value": {
+       "type": "string",
+       "description": "Worth"
+      },
+      "unique": {
+       "type": "boolean",
+       "description": "Is there only one?"
+      },
+      "rules": {
+       "type": "object",
+       "description": "Game values per rule set. Leave a rule set out to let the app generate values. Keys: simple_d20, dnd5e, pf2e, opend6, cwn.",
+       "properties": {
+        "simple_d20": {
+         "type": "object"
+        },
+        "dnd5e": {
+         "type": "object"
+        },
+        "pf2e": {
+         "type": "object"
+        },
+        "opend6": {
+         "type": "object"
+        },
+        "cwn": {
+         "type": "object"
+        }
+       },
+       "additionalProperties": false
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "quest": {
+   "type": "object",
+   "title": "quest",
+   "properties": {
+    "type": {
+     "const": "quest"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form quest.short-name",
+     "pattern": "^quest\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "giver": {
+       "type": "string",
+       "pattern": "^character\\.[a-z0-9-]+$",
+       "description": "Who offers it"
+      },
+      "start_location": {
+       "type": "string",
+       "pattern": "^location\\.[a-z0-9-]+$",
+       "description": "Where it begins"
+      },
+      "objectives": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Steps in order"
+      },
+      "reward": {
+       "type": "string",
+       "description": "What the player gets"
+      },
+      "deadline": {
+       "type": "string",
+       "description": "When it becomes too late"
+      },
+      "if_ignored": {
+       "type": "string",
+       "description": "What happens without the player"
+      },
+      "follow_up": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^quest\\.[a-z0-9-]+$"
+       },
+       "description": "What it leads to"
+      },
+      "status": {
+       "type": "string",
+       "enum": [
+        "hidden",
+        "available"
+       ],
+       "description": "State at the start"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  },
+  "event": {
+   "type": "object",
+   "title": "event",
+   "properties": {
+    "type": {
+     "const": "event"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form event.short-name",
+     "pattern": "^event\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "when": {
+       "type": "string",
+       "description": "Condition in plain words, for example: the player enters the harbour after dark"
+      },
+      "then": {
+       "type": "string",
+       "description": "What happens"
+      },
+      "day": {
+       "type": "integer",
+       "description": "Exact day of the story, if fixed",
+       "minimum": 1
+      },
+      "location": {
+       "type": "string",
+       "pattern": "^location\\.[a-z0-9-]+$",
+       "description": "Only at this place"
+      },
+      "once": {
+       "type": "boolean",
+       "description": "Happens only once"
+      }
+     },
+     "required": [
+      "when",
+      "then"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary",
+    "data"
+   ],
+   "additionalProperties": false
+  },
+  "lore": {
+   "type": "object",
+   "title": "lore",
+   "properties": {
+    "type": {
+     "const": "lore"
+    },
+    "id": {
+     "type": "string",
+     "description": "Unique and permanent, in the form lore.short-name",
+     "pattern": "^lore\\.[a-z0-9-]+$"
+    },
+    "name": {
+     "type": "string",
+     "description": "Display name",
+     "minLength": 1
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names and descriptions people use; used to recognise the card in the story"
+    },
+    "summary": {
+     "type": "string",
+     "description": "One or two sentences. Must make sense alone; sent when the card is only nearby",
+     "minLength": 1,
+     "maxLength": 300
+    },
+    "description": {
+     "type": "string",
+     "description": "The full public text, about 50 to 250 words"
+    },
+    "looks": {
+     "type": "string",
+     "description": "Visible appearance only, for pictures. No names, story or feelings"
+    },
+    "secrets": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The secret"
+       },
+       "known_by": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Ids of character or faction cards"
+       },
+       "reveal_when": {
+        "type": "string",
+        "description": "How the player can learn it"
+       }
+      },
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Known to the narrator, hidden from the player until learned"
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Free labels for searching"
+    },
+    "use": {
+     "type": "string",
+     "enum": [
+      "always",
+      "relevant",
+      "editor_only"
+     ],
+     "description": "When the model sees it: always, when it is relevant, or only in the editor"
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "",
+      "properties": {
+       "to": {
+        "type": "string",
+        "description": "Id of another card"
+       },
+       "relation": {
+        "type": "string",
+        "description": "For example rival of, built by, worships"
+       }
+      },
+      "required": [
+       "to",
+       "relation"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Connections that have no field of their own"
+    },
+    "locked": {
+     "type": "boolean",
+     "description": "True stops the story from changing this card"
+    },
+    "origin": {
+     "type": "string",
+     "enum": [
+      "author",
+      "story",
+      "generated"
+     ],
+     "description": "Who made it. Files written outside the app use author"
+    },
+    "extra": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "string"
+     },
+     "description": "Your own fields: label and text"
+    },
+    "data": {
+     "type": "object",
+     "properties": {
+      "topic": {
+       "type": "string",
+       "description": "Anything without its own type: food, plants, diseases, music, rumours, myths, games"
+      },
+      "true_or_rumour": {
+       "type": "string",
+       "enum": [
+        "true",
+        "partly true",
+        "false",
+        "unknown"
+       ],
+       "description": "Is it true?"
+      }
+     },
+     "required": [],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "type",
+    "id",
+    "name",
+    "summary"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

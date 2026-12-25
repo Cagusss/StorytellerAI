@@ -1,0 +1,1627 @@
+{
+ "human": {
+  "name": "Human",
+  "limits": {
+   "agility": [
+    3,
+    15
+   ],
+   "strength": [
+    3,
+    15
+   ],
+   "mechanical": [
+    3,
+    15
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    3,
+    15
+   ],
+   "technical": [
+    3,
+    15
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "None. Humans may take 10 extra creation points from Disadvantages"
+  ],
+  "disadvantages": []
+ },
+ "twilek": {
+  "name": "Twi'lek",
+  "limits": {
+   "agility": [
+    3,
+    13
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    6,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Skill Bonus: persuasion (R1)",
+   "Lekku signs: silent speech with other Twi'leks"
+  ],
+  "disadvantages": [
+   "Prejudice (R1)"
+  ]
+ },
+ "wookiee": {
+  "name": "Wookiee",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    9,
+    18
+   ],
+   "mechanical": [
+    3,
+    13
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    11
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 11,
+  "abilities": [
+   "Skill Bonus: climb/jump (R2)",
+   "Increased Attribute: Strength (R1) while enraged"
+  ],
+  "disadvantages": [
+   "Language Problems (R2)",
+   "Prejudice (R1)"
+  ]
+ },
+ "rodian": {
+  "name": "Rodian",
+  "limits": {
+   "agility": [
+    3,
+    14
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Enhanced Sense: Smell (R1)"
+  ],
+  "disadvantages": []
+ },
+ "trandoshan": {
+  "name": "Trandoshan",
+  "limits": {
+   "agility": [
+    3,
+    11
+   ],
+   "strength": [
+    6,
+    16
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    11
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Accelerated Healing (R1)",
+   "Infravision (R1)"
+  ],
+  "disadvantages": [
+   "Hindrance: fine handwork (R1)"
+  ]
+ },
+ "mon-calamari": {
+  "name": "Mon Calamari",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    13
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    6,
+    15
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Water Breathing (R1)"
+  ],
+  "disadvantages": [
+   "Achilles' Heel: very dry air (R1, mild)"
+  ]
+ },
+ "quarren": {
+  "name": "Quarren",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    13
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    13
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    13
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Water Breathing (R1)",
+   "Infravision (R1)"
+  ],
+  "disadvantages": []
+ },
+ "gungan": {
+  "name": "Gungan",
+  "limits": {
+   "agility": [
+    6,
+    15
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    11
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Water Breathing (R1)",
+   "Skill Bonus: swim (R1)"
+  ],
+  "disadvantages": [
+   "Prejudice (R1)"
+  ]
+ },
+ "bothan": {
+  "name": "Bothan",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    11
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    6,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Skill Bonus: investigation (R1)"
+  ],
+  "disadvantages": [
+   "Quirk: fur shows emotion (R1)"
+  ]
+ },
+ "zabrak": {
+  "name": "Zabrak",
+  "limits": {
+   "agility": [
+    3,
+    13
+   ],
+   "strength": [
+    6,
+    15
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Iron Will (R1)",
+   "Hardiness (R1)"
+  ],
+  "disadvantages": []
+ },
+ "togruta": {
+  "name": "Togruta",
+  "limits": {
+   "agility": [
+    3,
+    14
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Combat Sense (R1)"
+  ],
+  "disadvantages": []
+ },
+ "devaronian": {
+  "name": "Devaronian",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    6,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Immunity: common poisons (R1)"
+  ],
+  "disadvantages": []
+ },
+ "duros": {
+  "name": "Duros",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    11
+   ],
+   "mechanical": [
+    6,
+    15
+   ],
+   "knowledge": [
+    3,
+    13
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    13
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Skill Bonus: navigation (R1)",
+   "Skill Bonus: piloting (R1)"
+  ],
+  "disadvantages": []
+ },
+ "sullustan": {
+  "name": "Sullustan",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    10
+   ],
+   "mechanical": [
+    6,
+    15
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 9,
+  "abilities": [
+   "Sense of Direction (R2)",
+   "Enhanced Sense: Hearing (R1)"
+  ],
+  "disadvantages": []
+ },
+ "ithorian": {
+  "name": "Ithorian",
+  "limits": {
+   "agility": [
+    3,
+    11
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Natural Ranged Weapon: sonic shout, stun 3D (R1)"
+  ],
+  "disadvantages": [
+   "Devotion: peaceful life (R1)"
+  ]
+ },
+ "ugnaught": {
+  "name": "Ugnaught",
+  "limits": {
+   "agility": [
+    3,
+    11
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    11
+   ],
+   "technical": [
+    6,
+    16
+   ]
+  },
+  "move": 8,
+  "abilities": [
+   "Skill Bonus: personal equipment repair (R1)"
+  ],
+  "disadvantages": []
+ },
+ "jawa": {
+  "name": "Jawa",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    8
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    11
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    6,
+    15
+   ]
+  },
+  "move": 8,
+  "abilities": [
+   "Uncanny Aptitude: salvage repairs (R1)"
+  ],
+  "disadvantages": [
+   "Language Problems (R2)"
+  ]
+ },
+ "tusken": {
+  "name": "Tusken",
+  "limits": {
+   "agility": [
+    3,
+    14
+   ],
+   "strength": [
+    3,
+    13
+   ],
+   "mechanical": [
+    3,
+    9
+   ],
+   "knowledge": [
+    3,
+    11
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    9
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Environmental Resistance: desert heat (R2)"
+  ],
+  "disadvantages": [
+   "Cultural Unfamiliarity (R2)"
+  ]
+ },
+ "hutt": {
+  "name": "Hutt",
+  "limits": {
+   "agility": [
+    3,
+    6
+   ],
+   "strength": [
+    9,
+    18
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    6,
+    18
+   ],
+   "perception": [
+    6,
+    18
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 3,
+  "abilities": [
+   "Iron Will (R4)",
+   "Immunity (R3)",
+   "Natural Armor (R1)"
+  ],
+  "disadvantages": []
+ },
+ "gamorrean": {
+  "name": "Gamorrean",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    9,
+    17
+   ],
+   "mechanical": [
+    3,
+    8
+   ],
+   "knowledge": [
+    3,
+    8
+   ],
+   "perception": [
+    3,
+    10
+   ],
+   "technical": [
+    3,
+    8
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Hardiness (R2)"
+  ],
+  "disadvantages": [
+   "Language Problems (R2)"
+  ]
+ },
+ "nikto": {
+  "name": "Nikto",
+  "limits": {
+   "agility": [
+    3,
+    13
+   ],
+   "strength": [
+    3,
+    13
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    11
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Natural Armor (R1)"
+  ],
+  "disadvantages": []
+ },
+ "weequay": {
+  "name": "Weequay",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    14
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    11
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    11
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Natural Armor (R1)"
+  ],
+  "disadvantages": []
+ },
+ "kel-dor": {
+  "name": "Kel Dor",
+  "limits": {
+   "agility": [
+    3,
+    13
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    13
+   ],
+   "knowledge": [
+    3,
+    13
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Endurance (R2)"
+  ],
+  "disadvantages": [
+   "Achilles' Heel: oxygen (R3)"
+  ]
+ },
+ "nautolan": {
+  "name": "Nautolan",
+  "limits": {
+   "agility": [
+    3,
+    14
+   ],
+   "strength": [
+    3,
+    14
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Water Breathing (R1)",
+   "Enhanced Sense: Smell (R1)"
+  ],
+  "disadvantages": []
+ },
+ "chiss": {
+  "name": "Chiss",
+  "limits": {
+   "agility": [
+    3,
+    13
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    13
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Infravision (R1)",
+   "Skill Bonus: tactics (R1)"
+  ],
+  "disadvantages": [
+   "Cultural Unfamiliarity (R1)"
+  ]
+ },
+ "pantoran": {
+  "name": "Pantoran",
+  "limits": {
+   "agility": [
+    3,
+    13
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    13
+   ],
+   "perception": [
+    3,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Environmental Resistance: cold (R1)"
+  ],
+  "disadvantages": []
+ },
+ "mirialan": {
+  "name": "Mirialan",
+  "limits": {
+   "agility": [
+    3,
+    15
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Skill Bonus: acrobatics (R1)"
+  ],
+  "disadvantages": []
+ },
+ "miraluka": {
+  "name": "Miraluka",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    13
+   ],
+   "perception": [
+    3,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Extra Sense: Force sight (R3)"
+  ],
+  "disadvantages": [
+   "Hindrance: cannot read screens (R1)"
+  ]
+ },
+ "cerean": {
+  "name": "Cerean",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    11
+   ],
+   "knowledge": [
+    6,
+    16
+   ],
+   "perception": [
+    3,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Fast Reactions (R1)"
+  ],
+  "disadvantages": []
+ },
+ "kaminoan": {
+  "name": "Kaminoan",
+  "limits": {
+   "agility": [
+    3,
+    10
+   ],
+   "strength": [
+    3,
+    10
+   ],
+   "mechanical": [
+    3,
+    11
+   ],
+   "knowledge": [
+    6,
+    16
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    15
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Ultravision (R1)",
+   "Skill Bonus: medicine (R1)"
+  ],
+  "disadvantages": []
+ },
+ "neimoidian": {
+  "name": "Neimoidian",
+  "limits": {
+   "agility": [
+    3,
+    11
+   ],
+   "strength": [
+    3,
+    11
+   ],
+   "mechanical": [
+    3,
+    13
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    3,
+    14
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Skill Bonus: business (R1)",
+   "Skill Bonus: bargain (R1)"
+  ],
+  "disadvantages": [
+   "Infamy (R1)"
+  ]
+ },
+ "dug": {
+  "name": "Dug",
+  "limits": {
+   "agility": [
+    6,
+    16
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    14
+   ],
+   "knowledge": [
+    3,
+    11
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Ambidextrous (R1)"
+  ],
+  "disadvantages": []
+ },
+ "toydarian": {
+  "name": "Toydarian",
+  "limits": {
+   "agility": [
+    3,
+    13
+   ],
+   "strength": [
+    3,
+    9
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    13
+   ],
+   "perception": [
+    6,
+    15
+   ],
+   "technical": [
+    3,
+    13
+   ]
+  },
+  "move": 8,
+  "abilities": [
+   "Flight (R1, low hover)",
+   "Iron Will (R3)"
+  ],
+  "disadvantages": []
+ },
+ "aqualish": {
+  "name": "Aqualish",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    14
+   ],
+   "mechanical": [
+    3,
+    13
+   ],
+   "knowledge": [
+    3,
+    11
+   ],
+   "perception": [
+    3,
+    11
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Skill Bonus: intimidation (R1)"
+  ],
+  "disadvantages": []
+ },
+ "ewok": {
+  "name": "Ewok",
+  "limits": {
+   "agility": [
+    6,
+    14
+   ],
+   "strength": [
+    3,
+    9
+   ],
+   "mechanical": [
+    3,
+    9
+   ],
+   "knowledge": [
+    3,
+    11
+   ],
+   "perception": [
+    6,
+    14
+   ],
+   "technical": [
+    3,
+    9
+   ]
+  },
+  "move": 8,
+  "abilities": [
+   "Skill Bonus: hide (R1)",
+   "Enhanced Sense: Smell (R1)"
+  ],
+  "disadvantages": [
+   "Cultural Unfamiliarity (R2)"
+  ]
+ },
+ "lasat": {
+  "name": "Lasat",
+  "limits": {
+   "agility": [
+    3,
+    14
+   ],
+   "strength": [
+    6,
+    16
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 12,
+  "abilities": [
+   "Skill Bonus: climb/jump (R1)",
+   "Enhanced Sense: Hearing (R1)"
+  ],
+  "disadvantages": []
+ },
+ "selkath": {
+  "name": "Selkath",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    13
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Water Breathing (R1)",
+   "Skill Bonus: medicine (R1)"
+  ],
+  "disadvantages": []
+ },
+ "gand-species": {
+  "name": "Gand Findsfolk",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    14
+   ],
+   "mechanical": [
+    3,
+    14
+   ],
+   "knowledge": [
+    3,
+    13
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Natural Armor (R1)",
+   "Accelerated Healing (R1)"
+  ],
+  "disadvantages": [
+   "Achilles' Heel: oxygen for breathing Gand (R3)"
+  ]
+ },
+ "gran": {
+  "name": "Gran",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    13
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    13
+   ],
+   "perception": [
+    3,
+    14
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Infravision (R1)"
+  ],
+  "disadvantages": []
+ },
+ "ortolan": {
+  "name": "Ortolan",
+  "limits": {
+   "agility": [
+    3,
+    11
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 8,
+  "abilities": [
+   "Enhanced Sense: Hearing (R2)"
+  ],
+  "disadvantages": []
+ },
+ "bith": {
+  "name": "Bith",
+  "limits": {
+   "agility": [
+    3,
+    13
+   ],
+   "strength": [
+    3,
+    9
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    6,
+    16
+   ],
+   "perception": [
+    3,
+    14
+   ],
+   "technical": [
+    3,
+    15
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Enhanced Sense: Hearing (R1)",
+   "Skill Bonus: artist (R1)"
+  ],
+  "disadvantages": [
+   "Hindrance: sonic attacks (R1)"
+  ]
+ },
+ "pauan": {
+  "name": "Pau'an",
+  "limits": {
+   "agility": [
+    3,
+    12
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    3,
+    15
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Infravision (R1)"
+  ],
+  "disadvantages": []
+ },
+ "kyuzo": {
+  "name": "Kyuzo",
+  "limits": {
+   "agility": [
+    6,
+    16
+   ],
+   "strength": [
+    3,
+    14
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    12
+   ],
+   "technical": [
+    3,
+    11
+   ]
+  },
+  "move": 12,
+  "abilities": [
+   "Fast Reactions (R1)"
+  ],
+  "disadvantages": []
+ },
+ "zygerrian": {
+  "name": "Zygerrian",
+  "limits": {
+   "agility": [
+    3,
+    15
+   ],
+   "strength": [
+    3,
+    13
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    13
+   ],
+   "technical": [
+    3,
+    12
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Infravision (R1)"
+  ],
+  "disadvantages": [
+   "Infamy (R1)"
+  ]
+ },
+ "droid": {
+  "name": "Droid",
+  "limits": {
+   "agility": [
+    3,
+    15
+   ],
+   "strength": [
+    3,
+    15
+   ],
+   "mechanical": [
+    3,
+    15
+   ],
+   "knowledge": [
+    3,
+    15
+   ],
+   "perception": [
+    3,
+    15
+   ],
+   "technical": [
+    3,
+    18
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Immunity: poison and disease (R5)"
+  ],
+  "disadvantages": [
+   "Prejudice (R2)",
+   "Hindrance: ion weapons (R2)"
+  ]
+ },
+ "geonosian": {
+  "name": "Geonosian",
+  "limits": {
+   "agility": [
+    3,
+    13
+   ],
+   "strength": [
+    3,
+    12
+   ],
+   "mechanical": [
+    3,
+    12
+   ],
+   "knowledge": [
+    3,
+    12
+   ],
+   "perception": [
+    3,
+    11
+   ],
+   "technical": [
+    6,
+    15
+   ]
+  },
+  "move": 10,
+  "abilities": [
+   "Glider Wings (R1)",
+   "Natural Armor (R1)"
+  ],
+  "disadvantages": []
+ }
+}

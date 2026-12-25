@@ -1,0 +1,1017 @@
+{
+ "id": "bonds",
+ "name": "Bonds and everyday life",
+ "kind": "module",
+ "works_with": [
+  "simple_d20",
+  "dnd5e",
+  "pf2e",
+  "opend6",
+  "cwn"
+ ],
+ "tracks": {
+  "closeness": {
+   "min": -100,
+   "max": 100,
+   "start": 0,
+   "note": "The app's existing relationship number"
+  },
+  "trust": {
+   "min": 0,
+   "max": 100,
+   "start": 10,
+   "note": "Do they rely on the player's word?"
+  },
+  "attraction": {
+   "min": 0,
+   "max": 100,
+   "start": 0,
+   "note": "Only between adults, only if they are open to it"
+  },
+  "tension": {
+   "min": 0,
+   "max": 100,
+   "start": 0,
+   "note": "What hasn't been said or settled"
+  }
+ },
+ "moments": {
+  "company": {
+   "name": "Time together",
+   "examples": "Talk, a walk, a shared meal, working side by side",
+   "closeness": 3,
+   "trust": 1,
+   "attraction": 1,
+   "tension": -1,
+   "asks": "play"
+  },
+  "fun": {
+   "name": "Shared fun",
+   "examples": "Jokes, games, music, dancing, a silly bet",
+   "closeness": 4,
+   "trust": 1,
+   "attraction": 2,
+   "tension": -3,
+   "asks": "play"
+  },
+  "listen": {
+   "name": "Listening",
+   "examples": "Asking and really hearing the answer",
+   "closeness": 3,
+   "trust": 4,
+   "attraction": 1,
+   "tension": -3,
+   "asks": "read"
+  },
+  "open_up": {
+   "name": "Opening up",
+   "examples": "Telling something true and personal",
+   "closeness": 3,
+   "trust": 5,
+   "attraction": 2,
+   "tension": -1,
+   "asks": "talk"
+  },
+  "help": {
+   "name": "Help",
+   "examples": "A favour, a repair, an errand, care when ill",
+   "closeness": 3,
+   "trust": 4,
+   "attraction": 1,
+   "tension": -2,
+   "asks": "work"
+  },
+  "gift": {
+   "name": "Gift",
+   "examples": "Something chosen for them, or made by hand",
+   "closeness": 4,
+   "trust": 1,
+   "attraction": 2,
+   "tension": -1,
+   "asks": "read"
+  },
+  "compliment": {
+   "name": "Kind words",
+   "examples": "Praise that is meant",
+   "closeness": 3,
+   "trust": 1,
+   "attraction": 2,
+   "tension": -1,
+   "asks": "talk"
+  },
+  "stand_up": {
+   "name": "Standing up for them",
+   "examples": "Taking their side when it costs something",
+   "closeness": 5,
+   "trust": 6,
+   "attraction": 2,
+   "tension": -3,
+   "asks": "talk"
+  },
+  "danger": {
+   "name": "Trouble shared",
+   "examples": "Coming through something hard together",
+   "closeness": 5,
+   "trust": 6,
+   "attraction": 2,
+   "tension": -4,
+   "asks": "work"
+  },
+  "keep_word": {
+   "name": "Promise kept",
+   "examples": "Doing what was promised",
+   "closeness": 2,
+   "trust": 6,
+   "attraction": 1,
+   "tension": -3,
+   "asks": ""
+  },
+  "make_up": {
+   "name": "Making up",
+   "examples": "An apology, an honest talk, putting it right",
+   "closeness": 2,
+   "trust": 3,
+   "attraction": 0,
+   "tension": -14,
+   "asks": "talk"
+  },
+  "flirt": {
+   "name": "Flirting",
+   "examples": "Teasing, a look held too long, a double meaning",
+   "closeness": 2,
+   "trust": 0,
+   "attraction": 5,
+   "tension": 1,
+   "asks": "play"
+  },
+  "date": {
+   "name": "Date",
+   "examples": "Time set aside for the two of them",
+   "closeness": 4,
+   "trust": 2,
+   "attraction": 6,
+   "tension": -2,
+   "asks": "play"
+  },
+  "tender": {
+   "name": "Tenderness",
+   "examples": "Holding hands, an embrace, a kiss, closeness that both want",
+   "closeness": 4,
+   "trust": 3,
+   "attraction": 6,
+   "tension": -4,
+   "asks": "read"
+  }
+ },
+ "romantic": [
+  "flirt",
+  "date",
+  "tender"
+ ],
+ "wrongs": {
+  "neglect": {
+   "name": "Neglect",
+   "examples": "Forgetting them, never having time",
+   "closeness": -3,
+   "trust": -2,
+   "attraction": -1,
+   "tension": 5,
+   "grudge": false
+  },
+  "quarrel": {
+   "name": "Quarrel",
+   "examples": "Raised voices, unfair words",
+   "closeness": -4,
+   "trust": -2,
+   "attraction": -1,
+   "tension": 10,
+   "grudge": false
+  },
+  "hurt": {
+   "name": "Hurtful words",
+   "examples": "Mockery, contempt, humiliation",
+   "closeness": -8,
+   "trust": -6,
+   "attraction": -5,
+   "tension": 12,
+   "grudge": true
+  },
+  "break_word": {
+   "name": "Broken promise",
+   "examples": "Letting them down after giving a word",
+   "closeness": -5,
+   "trust": -12,
+   "attraction": -2,
+   "tension": 12,
+   "grudge": true
+  },
+  "lie": {
+   "name": "Lie found out",
+   "examples": "They learn they were deceived",
+   "closeness": -6,
+   "trust": -15,
+   "attraction": -3,
+   "tension": 14,
+   "grudge": true
+  },
+  "pressure": {
+   "name": "Pressure",
+   "examples": "Pushing on after a no, or past a boundary",
+   "closeness": -12,
+   "trust": -18,
+   "attraction": -14,
+   "tension": 18,
+   "grudge": true
+  },
+  "betray": {
+   "name": "Betrayal",
+   "examples": "Cheating, giving away their secret, abandoning them in need",
+   "closeness": -25,
+   "trust": -35,
+   "attraction": -15,
+   "tension": 30,
+   "grudge": true
+  }
+ },
+ "grades": {
+  "great": 1.5,
+  "good": 1.0,
+  "mixed": 0.4,
+  "bad": -0.5
+ },
+ "margins": {
+  "simple_d20": [
+   6,
+   0,
+   -5
+  ],
+  "dnd5e": [
+   6,
+   0,
+   -5
+  ],
+  "opend6": [
+   8,
+   0,
+   -5
+  ],
+  "cwn": [
+   3,
+   0,
+   -3
+  ]
+ },
+ "skills": {
+  "talk": {
+   "simple_d20": [
+    "Persuasion"
+   ],
+   "dnd5e": [
+    "Persuasion"
+   ],
+   "pf2e": [
+    "Diplomacy"
+   ],
+   "opend6": [
+    "persuasion"
+   ],
+   "cwn": [
+    "Talk"
+   ]
+  },
+  "read": {
+   "simple_d20": [
+    "Perception"
+   ],
+   "dnd5e": [
+    "Insight"
+   ],
+   "pf2e": [
+    "Perception"
+   ],
+   "opend6": [
+    "investigation",
+    "persuasion"
+   ],
+   "cwn": [
+    "Notice"
+   ]
+  },
+  "play": {
+   "simple_d20": [
+    "Persuasion"
+   ],
+   "dnd5e": [
+    "Performance",
+    "Persuasion"
+   ],
+   "pf2e": [
+    "Performance",
+    "Diplomacy"
+   ],
+   "opend6": [
+    "artist",
+    "persuasion",
+    "con"
+   ],
+   "cwn": [
+    "Perform",
+    "Talk"
+   ]
+  },
+  "work": {
+   "simple_d20": [
+    "Craft",
+    "Athletics"
+   ],
+   "dnd5e": [
+    "Athletics",
+    "Medicine",
+    "Survival"
+   ],
+   "pf2e": [
+    "Crafting",
+    "Athletics",
+    "Medicine"
+   ],
+   "opend6": [
+    "know-how",
+    "stamina",
+    "medicine"
+   ],
+   "cwn": [
+    "Work",
+    "Fix",
+    "Heal"
+   ]
+  }
+ },
+ "pace": {
+  "slow": {
+   "factor": 0.6,
+   "scene": 6
+  },
+  "steady": {
+   "factor": 1.0,
+   "scene": 10
+  },
+  "quick": {
+   "factor": 1.6,
+   "scene": 16
+  }
+ },
+ "taste": {
+  "likes": 1.5,
+  "dislikes": -0.5
+ },
+ "repeat": [
+  1.0,
+  0.5,
+  0.0
+ ],
+ "grudge_floor": 10,
+ "grudge_max": 5,
+ "calming_per_day": 4,
+ "apart": {
+  "after_days": 7,
+  "closeness_per_day": 1,
+  "attraction_per_day": 1,
+  "stops_at_stage": true
+ },
+ "stages": [
+  {
+   "id": "stranger",
+   "name": "Strangers",
+   "line": "friend",
+   "closeness": null,
+   "trust": null,
+   "attraction": null,
+   "max_tension": null,
+   "days": 0,
+   "asked": false
+  },
+  {
+   "id": "acquaintance",
+   "name": "Acquaintances",
+   "line": "friend",
+   "closeness": 8,
+   "trust": null,
+   "attraction": null,
+   "max_tension": null,
+   "days": 0,
+   "asked": false
+  },
+  {
+   "id": "friend",
+   "name": "Friends",
+   "line": "friend",
+   "closeness": 30,
+   "trust": 25,
+   "attraction": null,
+   "max_tension": 60,
+   "days": 2,
+   "asked": false
+  },
+  {
+   "id": "close",
+   "name": "Close friends",
+   "line": "friend",
+   "closeness": 55,
+   "trust": 50,
+   "attraction": null,
+   "max_tension": 50,
+   "days": 10,
+   "asked": false
+  },
+  {
+   "id": "family",
+   "name": "Like family",
+   "line": "friend",
+   "closeness": 80,
+   "trust": 75,
+   "attraction": null,
+   "max_tension": 40,
+   "days": 40,
+   "asked": false
+  },
+  {
+   "id": "dating",
+   "name": "Seeing each other",
+   "line": "romance",
+   "closeness": 35,
+   "trust": 25,
+   "attraction": 40,
+   "max_tension": 50,
+   "days": 3,
+   "asked": true
+  },
+  {
+   "id": "couple",
+   "name": "A couple",
+   "line": "romance",
+   "closeness": 55,
+   "trust": 50,
+   "attraction": 55,
+   "max_tension": 40,
+   "days": 14,
+   "asked": true
+  },
+  {
+   "id": "committed",
+   "name": "Committed",
+   "line": "romance",
+   "closeness": 80,
+   "trust": 75,
+   "attraction": 60,
+   "max_tension": 30,
+   "days": 45,
+   "asked": true
+  }
+ ],
+ "slack": 12,
+ "asking": {
+  "wait_days": 5,
+  "not_yet_tension": 3,
+  "no_tension": 8
+ },
+ "drop": {
+  "below": 15,
+  "note": "A stage is lost only when a number falls this far under what it needs"
+ },
+ "moods": {
+  "calm": {
+   "closeness": 1.0,
+   "tension": 1.0,
+   "fades_to": ""
+  },
+  "happy": {
+   "closeness": 1.2,
+   "tension": 0.8,
+   "fades_to": "calm"
+  },
+  "playful": {
+   "closeness": 1.2,
+   "tension": 0.9,
+   "fades_to": "calm"
+  },
+  "tender": {
+   "closeness": 1.2,
+   "tension": 0.8,
+   "fades_to": "calm"
+  },
+  "proud": {
+   "closeness": 1.1,
+   "tension": 1.0,
+   "fades_to": "calm"
+  },
+  "hopeful": {
+   "closeness": 1.1,
+   "tension": 0.9,
+   "fades_to": "calm"
+  },
+  "tired": {
+   "closeness": 0.8,
+   "tension": 1.2,
+   "fades_to": "calm"
+  },
+  "worried": {
+   "closeness": 0.9,
+   "tension": 1.1,
+   "fades_to": "calm"
+  },
+  "lonely": {
+   "closeness": 1.2,
+   "tension": 1.1,
+   "fades_to": "calm"
+  },
+  "sad": {
+   "closeness": 0.9,
+   "tension": 1.0,
+   "fades_to": "calm"
+  },
+  "ashamed": {
+   "closeness": 0.8,
+   "tension": 1.0,
+   "fades_to": "sad"
+  },
+  "jealous": {
+   "closeness": 0.7,
+   "tension": 1.4,
+   "fades_to": "worried"
+  },
+  "angry": {
+   "closeness": 0.4,
+   "tension": 1.5,
+   "fades_to": "tired"
+  },
+  "hurt": {
+   "closeness": 0.5,
+   "tension": 1.4,
+   "fades_to": "sad"
+  }
+ },
+ "day": {
+  "parts": [
+   "morning",
+   "afternoon",
+   "evening",
+   "night"
+  ],
+  "energy": 6,
+  "event_chance": 0.3,
+  "same_event_after_days": 20
+ },
+ "activities": [
+  {
+   "id": "work",
+   "name": "Go to work",
+   "energy": 2,
+   "gives": "Money for the week and people from work",
+   "moment": "",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "chores",
+   "name": "Chores",
+   "energy": 1,
+   "gives": "Home stays pleasant",
+   "moment": "company",
+   "segments": 0,
+   "needs": "home"
+  },
+  {
+   "id": "cook",
+   "name": "Cook a proper meal",
+   "energy": 1,
+   "gives": "Good food, better with a guest",
+   "moment": "company",
+   "segments": 0,
+   "needs": "home"
+  },
+  {
+   "id": "market",
+   "name": "Go to the market",
+   "energy": 1,
+   "gives": "Supplies, gossip, a chance meeting",
+   "moment": "company",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "cafe",
+   "name": "Sit in a café or tavern",
+   "energy": 0,
+   "gives": "See who comes in",
+   "moment": "company",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "walk",
+   "name": "Take a walk",
+   "energy": 0,
+   "gives": "Clears the head; the place shows something new",
+   "moment": "company",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "visit",
+   "name": "Visit someone",
+   "energy": 1,
+   "gives": "They choose what to talk about",
+   "moment": "listen",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "invite",
+   "name": "Invite someone home",
+   "energy": 1,
+   "gives": "They see how the character lives",
+   "moment": "open_up",
+   "segments": 0,
+   "needs": "home"
+  },
+  {
+   "id": "favour",
+   "name": "Do someone a favour",
+   "energy": 2,
+   "gives": "They remember it",
+   "moment": "help",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "care",
+   "name": "Look after someone",
+   "energy": 2,
+   "gives": "For the ill, the sad and the very young",
+   "moment": "help",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "make_gift",
+   "name": "Make something by hand",
+   "energy": 1,
+   "gives": "A gift with a story",
+   "moment": "gift",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "practise",
+   "name": "Practise a skill",
+   "energy": 1,
+   "gives": "Work on a project of one's own",
+   "moment": "",
+   "segments": 1,
+   "needs": "project"
+  },
+  {
+   "id": "build",
+   "name": "Work on a shared plan",
+   "energy": 2,
+   "gives": "Two people move it twice as fast",
+   "moment": "help",
+   "segments": 1,
+   "needs": "project"
+  },
+  {
+   "id": "study",
+   "name": "Read and study",
+   "energy": 1,
+   "gives": "One question gets an answer",
+   "moment": "",
+   "segments": 1,
+   "needs": "project"
+  },
+  {
+   "id": "play",
+   "name": "Play a game or sport",
+   "energy": 1,
+   "gives": "Laughter, and a rivalry perhaps",
+   "moment": "fun",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "music",
+   "name": "Music, dance or theatre",
+   "energy": 1,
+   "gives": "An evening to remember",
+   "moment": "fun",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "outing",
+   "name": "Go on an outing",
+   "energy": 2,
+   "gives": "A new place, away from routine",
+   "moment": "date",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "quiet_evening",
+   "name": "A quiet evening together",
+   "energy": 0,
+   "gives": "Nothing happens, and that is the point",
+   "moment": "tender",
+   "segments": 0,
+   "needs": "romance"
+  },
+  {
+   "id": "letter",
+   "name": "Write a letter or message",
+   "energy": 0,
+   "gives": "Keeps a bond warm over distance",
+   "moment": "open_up",
+   "segments": 0,
+   "needs": ""
+  },
+  {
+   "id": "rest",
+   "name": "Rest",
+   "energy": -3,
+   "gives": "Energy comes back",
+   "moment": "",
+   "segments": 0,
+   "needs": ""
+  }
+ ],
+ "events": [
+  {
+   "id": "rain",
+   "fits": "any",
+   "what": "The weather turns, and two people have to share one shelter.",
+   "who": "anyone"
+  },
+  {
+   "id": "broken",
+   "fits": "home",
+   "what": "Something in the house breaks at the worst moment, and a neighbour knows how to fix it.",
+   "who": "acquaintance"
+  },
+  {
+   "id": "wrong_order",
+   "fits": "any",
+   "what": "The wrong parcel, dish or message arrives. The right owner is nearby and amused.",
+   "who": "stranger"
+  },
+  {
+   "id": "old_friend",
+   "fits": "any",
+   "what": "Someone from years ago recognises the character and remembers a different person.",
+   "who": "stranger"
+  },
+  {
+   "id": "festival",
+   "fits": "any",
+   "what": "A local festival needs one more pair of hands, and then one more dancer.",
+   "who": "anyone"
+  },
+  {
+   "id": "lost_child",
+   "fits": "any",
+   "what": "A lost child refuses to let go of the character's sleeve.",
+   "who": "stranger"
+  },
+  {
+   "id": "animal",
+   "fits": "any",
+   "what": "A stray animal follows the character home and settles in as if it paid rent.",
+   "who": "anyone"
+  },
+  {
+   "id": "birthday",
+   "fits": "friend",
+   "what": "It is their birthday. They mention it only in passing.",
+   "who": "friend"
+  },
+  {
+   "id": "ill",
+   "fits": "friend",
+   "what": "They are ill, insist that they are fine, and are not.",
+   "who": "friend"
+  },
+  {
+   "id": "exam",
+   "fits": "friend",
+   "what": "They have an important day tomorrow and can't sleep.",
+   "who": "friend"
+  },
+  {
+   "id": "good_news",
+   "fits": "friend",
+   "what": "They have good news and want the character to hear it first.",
+   "who": "friend"
+  },
+  {
+   "id": "bad_news",
+   "fits": "friend",
+   "what": "A letter brings bad news from home.",
+   "who": "friend"
+  },
+  {
+   "id": "family_visit",
+   "fits": "couple",
+   "what": "Their family visits earlier than announced and has questions.",
+   "who": "dating"
+  },
+  {
+   "id": "ex",
+   "fits": "romance",
+   "what": "A former love turns up, polite and very charming.",
+   "who": "dating"
+  },
+  {
+   "id": "gossip",
+   "fits": "romance",
+   "what": "People have started to talk about the two of them.",
+   "who": "dating"
+  },
+  {
+   "id": "double_booked",
+   "fits": "friend",
+   "what": "The character has promised the same evening to two people.",
+   "who": "friend"
+  },
+  {
+   "id": "borrowed",
+   "fits": "friend",
+   "what": "Something borrowed comes back damaged, with a poor excuse.",
+   "who": "friend"
+  },
+  {
+   "id": "secret_hobby",
+   "fits": "acquaintance",
+   "what": "The character finds out what they do when nobody is looking, and it is charming.",
+   "who": "acquaintance"
+  },
+  {
+   "id": "job_offer",
+   "fits": "close",
+   "what": "They get an offer that would take them far away.",
+   "who": "close"
+  },
+  {
+   "id": "move",
+   "fits": "couple",
+   "what": "One home is suddenly too small, or too far away. Living together comes up.",
+   "who": "couple"
+  },
+  {
+   "id": "shared_debt",
+   "fits": "close",
+   "what": "They need money and hate asking.",
+   "who": "close"
+  },
+  {
+   "id": "quarrel_others",
+   "fits": "friend",
+   "what": "Two friends of the character have fallen out and both want an ally.",
+   "who": "friend"
+  },
+  {
+   "id": "rival",
+   "fits": "any",
+   "what": "Someone is better at the character's favourite thing, and generous about it.",
+   "who": "stranger"
+  },
+  {
+   "id": "recipe",
+   "fits": "home",
+   "what": "An old recipe leaves out one important step.",
+   "who": "anyone"
+  },
+  {
+   "id": "power_cut",
+   "fits": "home",
+   "what": "The lights go out in the whole street. Neighbours gather with candles.",
+   "who": "acquaintance"
+  },
+  {
+   "id": "found_letter",
+   "fits": "home",
+   "what": "An old letter behind a board was never delivered. The address is two streets away.",
+   "who": "stranger"
+  },
+  {
+   "id": "anniversary",
+   "fits": "couple",
+   "what": "It is the day they met. One of them has remembered.",
+   "who": "couple"
+  },
+  {
+   "id": "jealousy",
+   "fits": "romance",
+   "what": "They saw something, misunderstood it, and are too proud to ask.",
+   "who": "dating"
+  },
+  {
+   "id": "teach",
+   "fits": "any",
+   "what": "Someone asks the character to teach them something, and learns faster than is comfortable.",
+   "who": "acquaintance"
+  },
+  {
+   "id": "quiet_day",
+   "fits": "any",
+   "what": "Nothing goes wrong all day. Someone notices it too.",
+   "who": "anyone"
+  },
+  {
+   "id": "market_stall",
+   "fits": "any",
+   "what": "A trader leaves the character in charge of a stall for five minutes. It takes an hour.",
+   "who": "acquaintance"
+  },
+  {
+   "id": "farewell",
+   "fits": "friend",
+   "what": "Somebody everyone likes is leaving town, and the party needs a host.",
+   "who": "friend"
+  },
+  {
+   "id": "photo",
+   "fits": "couple",
+   "what": "An old picture shows them younger, elsewhere, and happy with somebody else.",
+   "who": "dating"
+  },
+  {
+   "id": "promise_due",
+   "fits": "friend",
+   "what": "A small promise made weeks ago is due today.",
+   "who": "friend"
+  },
+  {
+   "id": "snowed_in",
+   "fits": "any",
+   "what": "Nobody can leave until morning. There is one good blanket and a lot of time.",
+   "who": "anyone"
+  },
+  {
+   "id": "dream",
+   "fits": "close",
+   "what": "They tell the character what they would do if they weren't afraid.",
+   "who": "close"
+  }
+ ],
+ "projects": [
+  {
+   "name": "Learn an instrument",
+   "segments": 6
+  },
+  {
+   "name": "Restore an old house",
+   "segments": 12
+  },
+  {
+   "name": "Open a small shop or café",
+   "segments": 10
+  },
+  {
+   "name": "Write a book",
+   "segments": 12
+  },
+  {
+   "name": "Train for a contest",
+   "segments": 6
+  },
+  {
+   "name": "Grow a garden",
+   "segments": 8
+  },
+  {
+   "name": "Find a lost relative",
+   "segments": 8
+  },
+  {
+   "name": "Make peace in the family",
+   "segments": 6
+  },
+  {
+   "name": "Save for a journey together",
+   "segments": 8
+  },
+  {
+   "name": "Win over the neighbourhood",
+   "segments": 6
+  }
+ ],
+ "example_lines": [
+  "Decisions made for them",
+  "Being laughed at in public",
+  "Touch without asking",
+  "Talk about their family",
+  "Lies, even kind ones",
+  "Being pressed for an answer",
+  "Jealous tests",
+  "Cruelty to animals or the weak"
+ ],
+ "origin": "Original rules written for StorytellerAI, 2026-12-24."
+}

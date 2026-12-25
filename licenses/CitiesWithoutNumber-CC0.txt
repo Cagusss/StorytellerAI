@@ -1,0 +1,14 @@
+Cities Without Number System Reference Document
+Written by Kevin Crawford, Sine Nomine Publishing.
+
+The author has dedicated the System Reference Document to the public domain
+under Creative Commons CC0 1.0 Universal:
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+StorytellerAI uses its rules, backgrounds, Edges, Foci, equipment, cyberware
+and programs (backend/app/packs/cwn). CC0 asks for no credit; it is given
+here gladly.
+
+StorytellerAI is not an official product of Sine Nomine Publishing and is not
+endorsed by the author. The ready kinds of characters, their equipment and the
+opponents (backend/app/packs/cwn/own.json) were written for this app.

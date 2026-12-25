@@ -1,0 +1,26 @@
+{
+ "info": {
+  "name": "OpenD6",
+  "credit": "The dice rules, skills and character options come from the OpenD6 System Reference Document and are Open Game Content under the Open Game License 1.0a: D6 Adventure (WEG51011), D6 Space (WEG51012), D6 Space Aliens, Volume I (WEG51022) and D6 Fantasy (WEG51013), Copyright 2004 and 2005, Purgatory Publishing Inc. West End Games, WEG, and D6 System are trademarks and properties of Purgatory Publishing Inc. The careers, species, Force powers and equipment were written for this app. Star Wars names belong to Lucasfilm Ltd.; this is a private, unofficial use."
+ },
+ "careers": {
+  "custom": {"name": "Own career", "text": "None of the ready ones. You hand out all the dice yourself.", "attributes": {"agility": 9, "strength": 9, "mechanical": 9, "knowledge": 9, "perception": 9, "technical": 9, "metaphysics": 0}, "skills": {}, "gear": [{"id": "comlink", "note": ""}], "credits": 1000}
+ },
+ "items": {
+  "knife": {"name": "Knife", "kind": "Weapon", "cost": 25, "value": "25 credits", "damage": "Strength Damage +1D", "skill": "melee combat"},
+  "club": {"name": "Club", "kind": "Weapon", "cost": 10, "value": "10 credits", "damage": "Strength Damage +1D", "skill": "melee combat"},
+  "staff": {"name": "Staff", "kind": "Weapon", "cost": 20, "value": "20 credits", "damage": "Strength Damage +1D+2", "skill": "melee combat"},
+  "axe": {"name": "Axe", "kind": "Weapon", "cost": 60, "value": "60 credits", "damage": "Strength Damage +2D", "skill": "melee combat"},
+  "spear": {"name": "Spear", "kind": "Weapon", "cost": 50, "value": "50 credits", "damage": "Strength Damage +2D", "skill": "melee combat"},
+  "sword": {"name": "Sword", "kind": "Weapon", "cost": 150, "value": "150 credits", "damage": "Strength Damage +2D", "skill": "melee combat"},
+  "bow": {"name": "Bow", "kind": "Weapon", "cost": 100, "value": "100 credits", "damage": "3D+1", "range": "10/100/250", "skill": "missile weapons"},
+  "inherited-armour": {"name": "Inherited armour", "kind": "Armour", "armor": 6}
+ },
+ "also_called": {
+  "blaster": "blaster-pistol", "pistol": "blaster-pistol", "sidearm": "blaster-pistol", "dl 44": "heavy-blaster-pistol", "dl44": "heavy-blaster-pistol", "e 11": "blaster-rifle", "rifle": "blaster-rifle", "carbine": "blaster-carbine",
+  "holdout blaster": "holdout-blaster", "lightsabre": "lightsaber", "light saber": "lightsaber", "laser sword": "lightsaber", "training saber": "training-saber", "thermal detonators": "thermal-detonator", "detonator": "thermal-detonator",
+  "sniper rifle": "sniper-rifle", "crossbow": "bowcaster", "dagger": "knife", "vibro knife": "vibroblade", "vibroknife": "vibroblade", "vibrosword": "vibroblade", "blade": "sword", "baton": "stun-baton", "flamethrower": "flamethrower",
+  "beskar armor": "beskar-armor", "mandalorian armor": "beskar-armor", "stormtrooper armor": "plastoid-armor", "trooper armor": "plastoid-armor", "inherited armor": "inherited-armour", "vest": "blast-vest", "medkit": "medpac", "med kit": "medpac", "med pack": "medpac", "medpack": "medpac",
+  "bacta": "bacta-patch", "communicator": "comlink", "slicing kit": "scomp-link", "electrobinoculars": "macrobinoculars"
+ }
+}
