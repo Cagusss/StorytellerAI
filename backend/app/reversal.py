@@ -9,7 +9,7 @@ from .rules import RULE_SETS
 
 MISSING = {"missing": True}
 # Follow from other things, or are filled in by the card writer.
-FOLLOWS = {"health", "hue", "card", "seen", "past", "looks", "usual_clothes", "clothes_apart", "split_from", "seed", "race", "sex", "about", "dealings", "developed", "faction", "edited", "here", "location", "own", "earlier"}
+FOLLOWS = {"health", "hue", "card", "seen", "past", "looks", "looks_gone", "usual_clothes", "clothes_apart", "split_from", "seed", "race", "sex", "about", "dealings", "developed", "faction", "edited", "here", "location", "own", "earlier"}
 
 
 class CantUndo(Exception):
@@ -29,9 +29,11 @@ def edits(before: dict, after: dict, path: tuple = ()) -> list[list]:
     return out
 
 
-def belongs(path: list[str], character: str, location: str) -> bool:
+def belongs(path: list[str], character: str, location: str, part: str = "") -> bool:
     """Whether an edit is part of this line. Edits made between two lines must not stick to the wrong one."""
     top, last = path[0], path[-1]
+    if part == "looks" and last in ("looks", "looks_gone"):  # told by the story, unlike looks that the card writer filled in
+        return path == [top, last] if character == "player" else path == ["characters", character, last]
     if top == "location":
         return len(path) == 1 and bool(location)
     if top == "locations":

@@ -5,7 +5,7 @@ import re
 
 from pydantic import BaseModel, Field, create_model
 
-from .cards import brief, clothes_now, setting, story_brief
+from .cards import brief, clothes_now, looks_now, setting, story_brief
 from . import bonds, facts, offers, party, referee, restrictions
 from .llm import LLMError
 from .memory import in_play
@@ -378,11 +378,12 @@ class Game:
         if known is not None:
             learns = values["memory.knowers"] and known
             form = create_model(f"{form.__name__}Facts", __base__=(*([facts.Learning] if learns else []), facts.Lasting, form))
+        record = brief(world, name, player_text, passage, values["world.card_budget"], limits(values), min(1200, values["world.lore_budget"])).text
         try:
             update = await self.roles.ask(
                 story["id"], (UPDATER.replace(WOUNDS_COUNTED, WOUNDS_TOLD) if told_only else UPDATER) + (LIVING if world._atlas else "") + (bonds.REPORT if bonded else "") + (facts.REPORT + (facts.REPORT_TOLD if learns else "") if known is not None else ""),
-                f"The player's character is {name}.\n\nOn record:\n{brief(world, name, player_text, passage, values['world.card_budget'], limits(values), min(1200, values['world.lore_budget'])).text}\n"
-                + clothes_now(world, name) +
+                f"The player's character is {name}.\n\nOn record:\n{record}\n"
+                + clothes_now(world, name) + looks_now(world, name, record) +
                 f"Known places: {', '.join(p.name for p in world.locations.values()) or 'none'}\n"
                 f"Conditions: {', '.join(world.current_sheet.conditions) or 'none'}\n\n"
                 + (f"Facts on record:\n{facts.listed([world.facts[k] for k in known])}\n\n" if known is not None else "")

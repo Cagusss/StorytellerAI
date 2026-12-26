@@ -12,7 +12,7 @@ from pathlib import Path
 from .atlas import GROUPS, Atlas
 from .reversal import CantUndo, carry, reverse, toggle
 from .rules import RULE_SETS
-from .settings import HOUSE
+from .settings import HOUSE, renewed
 from .styles import MOST
 from .speech import carry_over
 from .world import World
@@ -344,7 +344,7 @@ class Store:
             db.execute("SELECT key, value FROM story_settings WHERE story_id = ?", (story_id,))
             if story_id else db.execute("SELECT key, value FROM settings")
         )
-        return {r["key"]: json.loads(r["value"]) for r in rows}
+        return renewed({r["key"]: json.loads(r["value"]) for r in rows})
 
     def change_settings(self, changes: dict, reset: list[str] = (), story_id: str | None = None) -> None:
         with self._db() as db:

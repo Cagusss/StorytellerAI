@@ -3,7 +3,7 @@
 A value comes from the story's override, else the global value, else the default here.
 """
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from typing import Any
 
 from . import chance, picture_styles, restrictions
@@ -41,6 +41,7 @@ class Setting:
     page: str = ""  # where it is shown, when the key doesn't say it
     heading: str = ""  # stands above it, when a new part of the page begins
     system: bool = False  # means nothing in a story without a game system
+    was: dict | None = field(default=None, hash=False)  # it was a switch once: what the saved on and off count as now
 
     @property
     def group(self) -> str:
@@ -330,7 +331,23 @@ ALL = (
         ("style", "From the style"), ("book", "Book"), ("clean", "Clean"), ("typewriter", "Typewriter")), per_story=False, page="style"),
     S("interface.text_size", "Story text size", "int", 19, min=14, max=32, step=1, per_story=False, page="style"),
     S("interface.width", "Story column", "choice", "medium", options=(
-        ("narrow", "Narrow"), ("medium", "Medium"), ("wide", "Wide")), per_story=False, page="style"),
+        ("narrow", "Narrow"), ("medium", "Medium"), ("wide", "Wide"), ("full", "Full: all the room between the panels"), ("exact", "An exact width")),
+      help="The width of the middle section. It gets narrower when the panels leave too little room.", page="style"),
+    S("interface.width_px", "Exact width", "int", 720, "In pixels.", min=300, max=4000, step=10, page="style"),
+    S("interface.justify", "Align the story text on both sides", "bool", True, "Justified text. Long words are hyphenated where the browser can, so that no wide gaps open.", page="style"),
+    S("interface.portraits", "Portraits in the story text", "choice", "card", options=(
+        ("card", "One card in the text"), ("strip", "Beside every speaker"), ("off", "Off")), was={True: "card", False: "off"},
+      help="A reply in which somebody speaks shows the card of the speaker in the text, or a small portrait left of the paragraph wherever the speaker changes.", page="style"),
+    S("interface.portrait_side", "Side of the card", "choice", "random", options=(
+        ("random", "Random"), ("left", "Left"), ("right", "Right"), ("alternating", "Alternating")), page="style"),
+    S("interface.portrait_wrap", "Text around the card", "choice", "wraps", options=(
+        ("wraps", "Wraps around it"), ("beside", "Stays beside it")), page="style"),
+    S("interface.portrait_width", "Width of the card", "int", 116, "In pixels. The height follows. The card gets smaller where little room would be left for the text.", min=80, max=320, step=4, page="style"),
+    S("interface.portrait_count", "How many cards", "choice", "one", options=(
+        ("one", "One in each reply"), ("each", "Each speaker once in a reply")), page="style"),
+    S("interface.portrait_opens", "A click on the card opens it", "bool", True, page="style"),
+    S("interface.portrait_caption", "Show name and hit points on the card", "bool", True, page="style"),
+    S("interface.portrait_size", "Size of the portraits", "int", 52, "In pixels.", min=28, max=120, step=4, page="style"),
     S("interface.background", "Show the current place as the background", "bool", True, per_story=False, page="style"),
     S("interface.background_dim", "Dim the background", "int", 40, "In percent.", min=0, max=90, step=5, per_story=False, page="style"),
     S("interface.panel_opacity", "Shade behind the text", "int", 25,
@@ -368,6 +385,7 @@ ALL = (
     S("interface.one_panel", "Only one panel in each column", "bool", False, "A panel you open with its button takes the place of the others in its column.", per_story=False),
     S("interface.scene_cards", "People in the scene", "choice", "tall", options=(
         ("tall", "Cards with portraits"), ("compact", "Compact list")), per_story=False),
+    S("interface.mark_changes", "Mark what just changed on the cards", "bool", True, "Clothes, looks and conditions that changed in the newest reply.", per_story=False),
     S("interface.card_opens", "Open characters in the scene in", "choice", "bar", options=(
         ("bar", "The left bar"), ("window", "A window")), help="In the left bar, a click on the portrait opens the window.", per_story=False),
     S("interface.hp_numbers", "Show hit points as numbers on the cards", "bool", True, per_story=False),
@@ -381,7 +399,9 @@ ALL = (
     S("interface.keep_prompts", "Keep what was sent to the model", "choice", "100", options=(
         ("20", "For the last 20 replies"), ("100", "For the last 100 replies"), ("all", "For every reply"), ("none", "Don't keep it")),
       help="Each reply in the log can show it word for word. It isn't part of an exported story.", per_story=False),
-    S("interface.follow", "Follow new text while the narrator writes", "bool", True, per_story=False),
+    S("interface.follow", "While a reply is written, scroll", "choice", "start", options=(
+        ("start", "Until its beginning is at the top"), ("end", "To the end"), ("off", "Not at all")), was={True: "start", False: "off"},
+      help="The key for the end of the story follows the text of that reply from then on.", per_story=False),
     S("interface.send_key", "Send with", "choice", "enter", options=(
         ("enter", "Enter (Shift+Enter for a new line)"), ("ctrl_enter", "Ctrl+Enter")), per_story=False),
     S("interface.inline_images", "Show images next to their entry", "bool", True, per_story=False),
@@ -394,8 +414,13 @@ HOUSE = ("bonds.on", "bonds.pace", "bonds.romance", "bonds.events", "bonds.show"
 def describe() -> dict:
     return {
         "groups": [{"id": k, "label": v} for k, v in GROUPS.items() if any(s.group == k for s in ALL)],
-        "settings": [{**asdict(s), "group": s.group} for s in ALL],
+        "settings": [{**{k: v for k, v in asdict(s).items() if k != "was"}, "group": s.group} for s in ALL],
     }
+
+
+def renewed(values: dict[str, Any]) -> dict[str, Any]:
+    """Saved values, where a switch from an older version has become a choice."""
+    return {k: s.was[v] if isinstance(v, bool) and (s := BY_KEY.get(k)) and s.was else v for k, v in values.items()}
 
 
 def check_changes(changes: dict[str, Any], for_story: bool) -> dict[str, Any]:

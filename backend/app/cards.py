@@ -100,6 +100,13 @@ def clothes_now(world: World, player_name: str) -> str:
     return "Clothes on record:\n" + "\n".join(lines) + "\n" if lines else ""
 
 
+def looks_now(world: World, player_name: str, told: str) -> str:
+    """The same for the body, as far as it isn't in what is `told` already."""
+    known = [(player_name, world.player), *((p.name, p) for p in world.characters.values() if p.here and p.alive)]
+    lines = [f"- {name}: {card.looks[:400]}" for name, card in known if card.looks and card.looks not in told]
+    return "Looks on record:\n" + "\n".join(lines) + "\n" if lines else ""
+
+
 def ties_now(person: Person, world: World, text: str = "") -> tuple[list[str], list[str]]:
     """Connections to people who are here and then to those just named, and all the others."""
     here = {p.name for p in world.characters.values() if p.here}
@@ -282,7 +289,7 @@ class SocialIdea(CardIdea):
 DEVELOPER = """You keep the card of a character in an interactive story up to date, so that they grow with what happens.
 
 - Return every field whole. Keep what still holds word for word, and change or add only what the story has shown since.
-- Their race, sex and age never change, and looks only when the story changed their body or showed more of it. Clothes never go into looks.
+- Their race, sex and age never change, and looks only when the story changed their body or showed more of it. Clothes never go into looks. The looks on the card are up to date: what they no longer mention, such as a beard since shaved off, is gone.
 - usual_clothes: change them only when this person has taken up new habits, such as a new uniform. What they put on for an occasion or have on right now is kept elsewhere.
 - personality and goals: how this person has come to act and what they want now, also towards the player's character.
 - about: only what this person has said or shown to the player's character, and how things stand between the two. Not what others think or know, nothing secret, no list of events.
@@ -333,6 +340,8 @@ def develop(world: World, key: str, idea: dict) -> bool:
     for name in Developed.model_fields:
         if name in ("looks", "usual_clothes") and clothes.mixed(person):
             continue  # their clothes are still in the looks and would get lost
+        if name == "looks" and (idea.get("looks_before", person.looks) != person.looks or clothes.content(idea[name]) & (clothes.content(person.looks_gone) - clothes.content(person.looks))):
+            continue  # the story has changed them meanwhile, or this brings back what it ended
         if idea[name].strip() and name not in person.own:
             setattr(person, name, whole_sentences(idea[name].strip()))
     if restrictions.GARMENT.search(person.looks) and idea["looks"].strip() and "looks" not in person.own and person.clothes_apart == "yes":
@@ -672,7 +681,7 @@ class CardMaker:
             + f"What passed between them:\n{chr(10).join(person.meetings)}\n\nThe newest story text:\n{chr(10).join(t['text'] for t in story['turns'][-6:])[-6000:]}\n\n"
             + f"Write {room} short sentences for each field, never more than 60 words.", Developed, 900,
         )
-        idea = self._developed[story_id, key] = {**answer.model_dump(), "dealings": person.dealings}
+        idea = self._developed[story_id, key] = {**answer.model_dump(), "dealings": person.dealings, "looks_before": person.looks}
 
         def change(state: dict) -> dict | None:
             world = World(**state)

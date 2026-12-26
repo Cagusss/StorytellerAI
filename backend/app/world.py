@@ -5,7 +5,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
-from . import bonds, clothes, party
+from . import bonds, clothes, looks, party
 from .chance import RandomEvent
 from .facts import A_REPLY, EVERYONE, TO_SETTLE, Fact, Lasting, lasts, sentence
 from .party import Order, Terms
@@ -81,6 +81,7 @@ class Person(Linked):
     looks: str = ""  # the body only; used for pictures
     usual_clothes: str = ""
     wears: str = ""  # what they have on now; empty: the usual clothes
+    looks_gone: str = ""  # words of the looks that the story ended, such as a shaved beard, so that nothing brings them back
     clothes_apart: Literal["", "yes", "failed"] = ""  # are the clothes out of the looks? Cards from before had them in one text
     split_from: int = 0  # mark of the text in the world's card that was split
     personality: str = ""
@@ -340,7 +341,7 @@ class World(BaseModel):
         # Race, sex and age don't change: what the player wrote counts, then the card that was there first.
         one, two = (a, b) if first == keep else (b, a)
         if two is a and differ(a, b) and b.looks and "looks" not in a.own:
-            a.looks, a.clothes_apart, a.usual_clothes, a.wears = b.looks, b.clothes_apart, b.usual_clothes, b.wears  # the newer description is of somebody else
+            a.looks, a.looks_gone, a.clothes_apart, a.usual_clothes, a.wears = b.looks, b.looks_gone, b.clothes_apart, b.usual_clothes, b.wears  # the newer description is of somebody else
         elif not a.looks:
             a.clothes_apart = b.clothes_apart
         for field in ("race", "sex", "age"):
@@ -530,6 +531,8 @@ class PersonChange(BaseModel):
     looks: str = Field("", description="How the passage describes their body: build, skin, hair, face, scars. Never clothes. At most 20 words")
     wears: str = Field("", description="Only when the passage shows them putting on, taking off, changing, losing or ruining clothes, or when they are new: everything they have on afterwards, at most 25 words. usual when they are back in their usual clothes. Otherwise empty")
     wears_quote: str = Field("", description="At most ten words, copied exactly from the passage, that show it")
+    looks_now: str = Field("", description="Only when the passage shows a lasting change of their body, such as a shave, hair cut or dyed, a new scar or tattoo, a lost eye: their whole looks afterwards, from the looks on record, with only that changed. Otherwise empty")
+    looks_quote: str = Field("", description="At most ten words, copied exactly from the passage, that show the change of their body")
     faction: str = ""
     threat: Threat = Field("", description="How dangerous this person would be in a fight")
     carries: list[str] = Field([], description="Weapons, armor and belongings the passage shows on this person")
@@ -623,6 +626,8 @@ class WorldUpdate(BaseModel):
     conditions_ended: list[str] = []
     player_wears: str = Field("", description="Only when the passage shows the player's character putting on, taking off, changing, losing or ruining clothes: everything they have on afterwards, at most 25 words. usual when they are back in their usual clothes. Otherwise empty")
     player_wears_quote: str = Field("", description="At most ten words, copied exactly from the passage, that show it")
+    player_looks: str = Field("", description="Only when the passage shows a lasting change of the body of the player's character, such as a shave, hair cut or dyed, a new scar: their whole looks afterwards, from the looks on record, with only that changed. Otherwise empty")
+    player_looks_quote: str = Field("", description="At most ten words, copied exactly from the passage, that show the change of their body")
     speakers: list[Speaker] = Field([], description="One entry for each numbered quote")
 
 
@@ -680,6 +685,7 @@ UPDATER = """You keep the records of a role-playing game. Read the newest passag
 - Someone who dies in this passage gets an entry with alive false.
 - Conditions: lasting states of the player such as poisoned or frightened.
 - wears and player_wears: only for whom clothes changed in this passage. Start from the clothes on record, so that taking off a cloak keeps the rest. Being seen, admired or described in the same clothes is no change. Weapons and things in the hands aren't clothes.
+- looks_now and player_looks: only for whose body changed for good in this passage. Copy the looks on record and change only what changed: after a shave the beard is gone, and the scars and the eyes stay. Being seen, admired or described is no change, nor are wet hair, blushing, dirt, a pose, a mood or a disguise. A fresh wound is a condition; the scar it leaves belongs to the looks.
 - speakers: for each numbered quote, who says it. Use the recorded name or the one the passage gives; the player's character by name too. Leave who empty for titles, thoughts, signs and whenever the passage doesn't make it clear.
 - Write in English."""
 # Without a game system nobody counts wounds, so the records have to.
@@ -780,9 +786,10 @@ def _backed(value: str, text: str) -> bool:
     return any(w.startswith(part[:4]) for part in plain(value).split() if len(part) > 2 for w in words)
 
 
-def change(text: str, *, character: str = "", location: str = "", event: bool = False) -> dict:
-    """One line of a turn's history. The ids tie it to the cards it belongs on."""
-    ids = {"character": character, "location": location, "event": event}
+def change(text: str, *, character: str = "", location: str = "", event: bool = False, part: str = "") -> dict:
+    """One line of a turn's history. The ids tie it to the cards it belongs on, and `part` says what changed on the card:
+    wears, looks or conditions."""
+    ids = {"character": character, "location": location, "event": event, "part": part}
     return {"text": text, **{k: v for k, v in ids.items() if v}}
 
 
@@ -793,7 +800,7 @@ def noting(world: World, changes: list[dict]):
     def note(line: str, **ids) -> None:
         nonlocal before
         after = world.model_dump()
-        made = [e for e in edits(before, after) if belongs(e[0], ids.get("character", ""), ids.get("location", ""))]
+        made = [e for e in edits(before, after) if belongs(e[0], ids.get("character", ""), ids.get("location", ""), ids.get("part", ""))]
         changes.append({**change(line, **ids), **({"edits": made} if made and not ids.get("event") else {})})
         before = after
 
@@ -868,8 +875,15 @@ def apply_update(
                 update.player_wears, update.player_wears_quote = update.player_wears or proposal.wears, update.player_wears_quote or proposal.wears_quote
             elif key := find_person(world, proposal.name):
                 _apply_clothes(world.characters[key], key, proposal.wears, proposal.wears_quote, quoted, passage, note, refused, len(world.characters) > size and not world.characters[key].world_card)
+        if proposal.looks_now.strip():
+            if plain(proposal.name) in (plain(player_name), "you"):
+                update.player_looks, update.player_looks_quote = update.player_looks or proposal.looks_now, update.player_looks_quote or proposal.looks_quote
+            elif (key := find_person(world, proposal.name)) and len(world.characters) == size:  # somebody new has no old looks
+                _apply_looks(world.characters[key], key, proposal.looks_now, proposal.looks_quote, quoted, passage, note, refused)
     if update.player_wears.strip():
         _apply_clothes(world.player, "player", update.player_wears, update.player_wears_quote, quoted, passage, note, refused)
+    if update.player_looks.strip():
+        _apply_looks(world.player, "player", update.player_looks, update.player_looks_quote, quoted, passage, note, refused)
 
     # Models often tell a death in words but leave the person's record alive.
     for key, person in world.characters.items():
@@ -980,13 +994,13 @@ def apply_update(
             continue
         if hurt or _written(name, told) or (world.rules_mode == "none" and _backed(name, text)):
             conditions.append(name)
-            note(f"You are {name}", character="player")
+            note(f"You are {name}", character="player", part="conditions")
         else:
             refused.append(f"“{name}” didn't come from a roll")
     for name in update.conditions_ended:
         if name.strip().lower() in conditions:
             conditions.remove(name.strip().lower())
-            note(f"No longer {name.strip().lower()}", character="player")
+            note(f"No longer {name.strip().lower()}", character="player", part="conditions")
     return changes, refused
 
 
@@ -1289,13 +1303,13 @@ def _apply_person(world: World, proposal: PersonChange, met: Interaction | None,
         person.conditions = [_condition(c) for c in person.conditions]
         for gone in [c for c in person.conditions if c not in wanted]:
             person.conditions.remove(gone)
-            note(f"{person.name} is no longer {gone}", character=key)
+            note(f"{person.name} is no longer {gone}", character=key, part="conditions")
         for new in wanted:
             if new in person.conditions:
                 continue
             if _backed(new, text):
                 person.conditions.append(new)
-                note(f"{person.name} is {new}", character=key)
+                note(f"{person.name} is {new}", character=key, part="conditions")
             else:
                 refused.append(f"{person.name} being {new} isn't in the passage")
     person.here = proposal.here
@@ -1321,9 +1335,30 @@ def _apply_clothes(card: Person | PlayerDetails, key: str, wears: str, quote: st
         return
     card.wears = now
     if now:
-        note(f"{name} now wears: {now}" if name else f"You now wear: {now}", character=key)
+        note(f"{name} now wears: {now}" if name else f"You now wear: {now}", character=key, part="wears")
     else:
-        note(f"{name} is back in their usual clothes" if name else "You are back in your usual clothes", character=key)
+        note(f"{name} is back in their usual clothes" if name else "You are back in your usual clothes", character=key, part="wears")
+
+
+def _apply_looks(card: Person | PlayerDetails, key: str, said: str, quote: str, quoted, passage: str, note, refused: list[str]) -> None:
+    """A lasting change of the body goes on the card at once, also where the player wrote the looks."""
+    name = "" if key == "player" else card.name
+    if not (said := _known(said)):
+        return
+    if not quoted(quote):
+        refused.append(f"{name or 'You'} looking different isn't in the passage")
+        return
+    try:
+        now = looks.understood(said, quote, card, passage)
+    except ValueError as exc:
+        refused.append(f"{f'{name} looking' if name else 'You looking'} “{_short(said, 80)}” {exc}")
+        return
+    if now is None:
+        return
+    card.looks, gone = now
+    if name:
+        card.looks_gone = gone
+    note(f"{name} now looks: {card.looks}" if name else f"You now look: {card.looks}", character=key, part="looks")
 
 
 def _apply_party(world: World, proposals: list[PartyChange], limits: tuple[int, int], note, refused: list[str], minds: dict) -> None:
