@@ -23,6 +23,7 @@ from . import picture_styles
 from .config import ROOT, Config
 from .generation import Generator
 from .cards import NAME_FILLER, mentions, setting, whole_sentences
+from .clothes import bodily
 from .parts import Places
 from .llm import LLMClient, LLMError
 from .roles import Roles
@@ -392,8 +393,8 @@ for _i, _example in enumerate(ERA_EXAMPLES):
 # With people from the story: their looks are added from the cards afterwards, the same in every picture.
 SCENE_WRITER = PROMPT_WRITER.replace(
     next(line for line in PROMPT_WRITER.splitlines() if line.startswith("- Every person gets")),
-    "- Call each person you are given exactly by the words in quotes, such as \"the female drow\", every time. Never use a name, and never describe their body, face, hair or usual clothes: "
-    "that is added afterwards. Do say where each one stands, what they do and hold, the look on their face, and what the passage changed about them, such as a wet cloak or a bandaged arm.\n"
+    "- Call each person you are given exactly by the words in quotes, such as \"the female drow\", every time. Never use a name, and never describe their body, face, hair or clothes: "
+    "that is added afterwards. Do say where each one stands, what they do and hold, the look on their face, and what the passage did to them, such as mud up to the knees or a bandaged arm.\n"
     "- Others, such as a crowd, get a few words of their own.")
 
 
@@ -508,10 +509,10 @@ def describe_subject(story: dict, image: dict, framing: str = "shoulders") -> st
     player, wishes = story["player"], image.get("params") or image
     parts = [f"World: {setting(story)}", kind_of_world(story.get("atlas")), f"Tone: {story['tone']}"]
     if image["kind"] in ("character", "location"):
-        found = subject_of(story, image["kind"], image["subject"])
+        found = subject_of(story, image["kind"], image["subject"], bool(wishes.get("right_now")))
         look = found.get("looks") or found.get("description") or ""
         kind = "Portrait of this character" if image["kind"] == "character" else "View of this place"
-        parts.append(f"{kind}: {found['name']}. {appearance(found) if image['kind'] == 'character' else look}")
+        parts.append(f"{kind}: {found['name']}. {appearance(found, bool(wishes.get('right_now'))) if image['kind'] == 'character' else look}")
         if image["kind"] == "character":
             if found.get("looks") and (who := ", ".join(x for x in (found.get("role"), found.get("faction")) if x)):
                 parts.append(f"What they are in this world, for their clothes and gear: {who}")
@@ -557,17 +558,47 @@ def here(state: dict) -> str | None:
     return next((k for k, p in (state.get("locations") or {}).items() if p["name"] == state.get("location")), None)
 
 
-def appearance(person: dict) -> str:
+# Not dressed for a picture, whatever else is said. BARE has the plainer words.
+SCANT = re.compile(r"\b(nothing|unclothed|towels?|bedsheets?|sheets?|blankets?|loincloths?|undergarments?|bikini|smallclothes|underthings|half-dressed|barely)\b", re.IGNORECASE)
+
+
+def dressed(card: dict, now: bool, most: int = 160) -> str:
+    """What someone wears in a picture: with `now` what they have on at this moment, else their usual clothes. Those too when the other can't be shown."""
+    for text in (card.get("wears") if now else "", card.get("usual_clothes")):
+        text = " ".join((text or "").split()).strip(" .")
+        if text and not BARE.search(text) and not SCANT.search(text):
+            text = re.sub(r"^(?:wearing|wears|dressed in|clad in)\s+", "", text, flags=re.IGNORECASE)
+            if len(text) > most:
+                text = text[:most].rsplit("," if "," in text[:most] else " ", 1)[0].rstrip(" ,;")
+            return f"Wearing {text}"
+    return ""
+
+
+def other_clothes(card: dict) -> bool:
+    """Do they wear something else than usual, that can be shown?"""
+    return bool(card.get("wears")) and dressed(card, True) != dressed(card, False)
+
+
+def body_of(card: dict, now: bool) -> str:
+    """The looks. Where they still speak of clothes, those go as soon as others are worn."""
+    looks = (card.get("looks") or "").strip()
+    return bodily(looks) if now and other_clothes(card) and card.get("clothes_apart") != "yes" else looks
+
+
+def appearance(person: dict, now: bool = False) -> str:
     """What a card says for a picture, the lasting facts first."""
     age = person.get("age")
     facts = [outline(person), f"{age} years old" if isinstance(age, int) and age >= 18 else ""]
-    looks = person.get("looks") or (person.get("role") or "")
-    return ". ".join(x for x in (", ".join(f for f in facts if f), looks.strip()) if x)
+    looks = body_of(person, now) or (person.get("role") or "")
+    return ". ".join(x for x in (", ".join(f for f in facts if f), looks.strip().rstrip("."), dressed(person, now)) if x)
 
 
-def player_looks(story: dict) -> str:
-    """The description too: it is where most players say what they are."""
-    looks, about = (story["state"].get("player") or {}).get("looks") or "", story["player"]["description"]
+def player_looks(story: dict, now: bool = False) -> str:
+    """The description too: it is where most players say what they are. Without their clothes, as far as those have a place of their own."""
+    details = story["state"].get("player") or {}
+    looks, about = body_of(details, now), story["player"]["description"]
+    if now and other_clothes(details):
+        about = bodily(about)
     species = ((story["state"].get("sheet") or {}).get(story.get("rules_mode")) or {}).get("species") or ""
     return " ".join(x for x in (f"{species.replace('-', ' ')}." if species and isinstance(species, str) else "", looks, about[:600] if looks else about) if x)
 
@@ -584,10 +615,10 @@ def sex_of(pronouns: str, looks: str) -> str:
     return next((w for w in (*in_words(pronouns).split(), *in_words(looks).split()) if w in ("female", "male")), "")
 
 
-def subject_of(story: dict, kind: str, subject: str | None) -> dict:
+def subject_of(story: dict, kind: str, subject: str | None, now: bool = False) -> dict:
     if kind == "character" and subject == "player":
-        looks, details = player_looks(story), story["state"].get("player") or {}
-        return {"name": story["player"]["name"], "looks": looks, "sex": sex_of(details.get("pronouns") or "", looks)}
+        looks, details = player_looks(story, now), story["state"].get("player") or {}
+        return {"name": story["player"]["name"], "looks": looks, "usual_clothes": details.get("usual_clothes"), "wears": details.get("wears"), "clothes_apart": "yes", "sex": sex_of(details.get("pronouns") or "", looks)}
     found = (story["state"].get(f"{kind}s") or {}).get(subject)
     if not found:
         raise NotFound(f"That {kind} no longer exists.")
@@ -615,6 +646,8 @@ def describe_card(atlas, card: dict, framing: str = "shoulders") -> str:
         parts.append(f"Tone: {head['tone']}")
     look = card.get("looks") or f"{card['summary']} {card.get('description', '')}"
     parts.append(f"To picture: {card['name']} ({data.get('kind') or data.get('role') or card['type']}). {look.strip()[:1500]}")
+    if on := dressed(card, False, 400):
+        parts.append(f"{on}.")
     if card["type"] == "character":
         parts.append(FRAMING[framing])
         if isinstance(data.get("age"), int):
@@ -719,11 +752,16 @@ def cast(story: dict, image: dict) -> list[dict]:
     else:
         keys = ["player", *sorted((k for k, p in everyone.items() if p.get("here")), key=lambda k: k not in named)]
     found = []
+    then = worn_then(turns, image) if image["kind"] == "entry" else None
+    if then:  # an older passage is pictured in the clothes of its time
+        everyone = {k: {**p, "wears": then[k]} if k in then else p for k, p in everyone.items()}
+        state = {**state, "player": {**(state.get("player") or {}), "wears": then["player"]}}
+        story = {**story, "state": {**state, "characters": everyone}}
     for key in keys:
         if key == "player":
             details = state.get("player") or {}
             words = f"{details.get('pronouns') or ''} {player_looks(story)}"
-            found.append({"id": key, "name": story["player"]["name"], "names": [story["player"]["name"]], "kind": in_words(words) or "main character", "look": player_looks(story)})
+            found.append({"id": key, "name": story["player"]["name"], "names": [story["player"]["name"]], "kind": in_words(words) or "main character", "look": player_looks(story, True), "card": details})
         else:
             card = Person(**everyone[key])
             guess(card)
@@ -731,8 +769,8 @@ def cast(story: dict, image: dict) -> list[dict]:
             age = p.get("age")
             young = isinstance(age, int) and age < 18
             kind = " ".join(x for x in ("young" if young else "", outline(p).lower()) if x) or (p.get("role") or "").split(",")[0].strip().lower()[:40] or "person"
-            look = ". ".join(x for x in (f"{age} years old" if isinstance(age, int) and age >= 18 else "", p.get("looks") or "") if x)
-            found.append({"id": key, "name": p["name"], "names": [n for n in (p["name"], *(p.get("aliases") or [])) if n[:1].isupper() and not descriptive(n)], "kind": kind, "look": look})
+            look = ". ".join(x for x in (f"{age} years old" if isinstance(age, int) and age >= 18 else "", body_of(p, True)) if x)
+            found.append({"id": key, "name": p["name"], "names": [n for n in (p["name"], *(p.get("aliases") or [])) if n[:1].isupper() and not descriptive(n)], "kind": kind, "look": look, "card": p})
     limit = 320 if len(found) <= 3 else 200
     seen: dict[str, int] = {}
     kinds = [{"female": "woman", "male": "man", "young female": "girl", "young male": "boy"}.get(f["kind"], f["kind"]) for f in found]
@@ -740,12 +778,24 @@ def cast(story: dict, image: dict) -> list[dict]:
         seen[kind] = seen.get(kind, 0) + 1
         order = ("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth")
         person["label"] = f"the {order[min(seen[kind], 8) - 1]} {kind}" if kinds.count(kind) > 1 else f"the {kind}"
-        person["look"] = fixed_look(person["look"], limit)
+        card = person.pop("card")
+        clothes, person["other_clothes"] = dressed(card, True, limit // 2), other_clothes(card)
+        body = fixed_look(person["look"], max(limit - len(clothes), limit // 2) if clothes else limit)
+        person["look"] = ". ".join(x for x in (body if body.casefold() != person["kind"].casefold() else "", clothes) if x)
         if person["look"].casefold() == person["kind"].casefold():
             person["look"] = ""
         if kept:  # as in the prompt that was written then
             person["label"] = kept[person["id"]] or person["label"]
     return found
+
+
+def worn_then(turns: list[dict], image: dict) -> dict[str, str] | None:
+    """What everyone wore after an entry: {id: `wears`}, from what was saved with it."""
+    turn = next((t for t in turns if t["id"] == image.get("turn_id")), None)
+    saved = turn and turn.get("versions") and turn["versions"][turn["active_version"]].get("state_snapshot")
+    if not saved:
+        return None
+    return {k: p.get("wears") or "" for k, p in (saved.get("characters") or {}).items()} | {"player": (saved.get("player") or {}).get("wears") or ""}
 
 
 def by_label(prompt: str, people: list[dict]) -> str:
@@ -896,6 +946,18 @@ class ImageQueue:
             found = done[-1] if done else None
         return self.path(found["id"]) if found and found["kind"] == "character" else None
 
+    def dressed_anew(self, story_id: str, person: dict, portrait: Path, now: bool = True) -> bool:
+        """Is somebody to be shown in other clothes than on their portrait? One made "as they are right now" may show any."""
+        if "other_clothes" not in person:  # a portrait after another one
+            state = self.store.get_story(story_id)["state"]
+            card = (state.get("player") if person["id"] == "player" else (state.get("characters") or {}).get(person["id"])) or {}
+            person = {**person, "other_clothes": now and other_clothes(card), "clothed": bool(dressed(card, now))}
+        try:
+            then = bool(self.store.get_image(portrait.stem)["params"].get("right_now"))
+        except NotFound:
+            then = False
+        return person["other_clothes"] or (then and person.get("clothed", "Wearing " in person.get("look", "")))
+
     async def _guided(self, image: dict, values: Values, params: dict, maker: ImageMaker) -> list[bytes]:
         """The portraits to show the image model, with what to say about them added to the prompt. What came of it is noted for the player."""
         story_id, wishes = image["story_id"], image["params"]
@@ -923,6 +985,9 @@ class ImageQueue:
         params["guide"] = {"option": guide.option, "lora": lora, "krea": "krea" in guide.option and KREA_EDIT in (await maker.tools())["scripts"]}
         told = "; ".join(f"{p['label']} is the person in image {n}" for n, (p, _) in enumerate(known, 1))
         params["prompt"] += f". {told[:1].upper()}{told[1:]}. Keep the face, hair and skin from there, but not the pose, the crop or the background."
+        for n, (p, file) in enumerate(known, 1):
+            if self.dressed_anew(story_id, p, file, bool(wishes.get("right_now"))):
+                params["prompt"] += f" {p['label'][:1].upper()}{p['label'][1:]} {'person ' if p['label'] == 'this' else ''}wears other clothes than in image {n}: only those described above."
         left = len(people) - len(known)
         params["guide_note"] = f"Faces guided by {len(known)} {'portrait' if len(known) == 1 else 'portraits'}" + (f"; {left} more {'person follows' if left == 1 else 'people follow'} the text only." if left else ".")
         if "krea" in guide.option and not params["guide"]["krea"]:

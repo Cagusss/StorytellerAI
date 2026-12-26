@@ -294,7 +294,7 @@ def asks_own_memory(text: str) -> bool:
     return bool(asked) and not _OTHERS.search(text) and not all(_LEAVE.search(s.strip()) or _THEIRS.search(s.strip()) for s in asked)
 
 
-NOTES = """[Notes from the game, for you only. They are true now; trust them over older story text, and play returning people as their cards say.]
+NOTES = """[Notes from the game, for you only. They are true now; trust them over older story text, and play returning people as their cards say. Clothes stay as given until the story changes them.]
 {state}{facts}{recalled}
 {length}
 [End of the notes]

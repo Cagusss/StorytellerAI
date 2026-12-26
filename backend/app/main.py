@@ -28,7 +28,7 @@ from . import options as ways
 from .fit import Fit
 from .generation import Busy, Generator
 from .game import SIMPLE_MOVES, Game, suggest_sheet
-from . import bonds, calls, library, party, referee
+from . import bonds, calls, clothes, library, party, referee
 from .comfy import ComfyHost
 from .images import ForgeHost, ImageError, ImageQueue, read_picture, write_prompt
 from .llm import ChatRequest, LLMClient, LLMError
@@ -217,7 +217,7 @@ class PlayBody(BaseModel):
     library_id: str = ""
 
 
-CardPart = Literal["looks", "personality", "goals", "secrets"]
+CardPart = Literal["looks", "usual_clothes", "wears", "personality", "goals", "secrets"]
 
 
 class SaveBody(BaseModel):
@@ -405,6 +405,7 @@ def create_app(
             "turns": [{**t, "versions": [shown(v) for v in t["versions"]]} for t in story["turns"]],
             "state": (world := world_of(story)).model_dump(),
             "bonds": bonds.shown(world),
+            "clothes_in_looks": [k for k, card in (("player", world.player), *world.characters.items()) if clothes.mixed(card)],
             "generating": generator.is_running(story["id"]),
             "narrator": roles.values(story["id"])["models.narrator"],
         }
@@ -878,8 +879,12 @@ def create_app(
         for key, person in world.characters.items():
             if person != (old := before.characters.get(key)):
                 person.edited = True
-                fields = ("name", "race", "sex", "age", "role", "about", "looks", "personality", "goals", "ties")
+                fields = ("name", "race", "sex", "age", "role", "about", "looks", "usual_clothes", "personality", "goals", "ties")  # not what they wear now: that goes on with the story
+                if person.looks != (old.looks if old else ""):
+                    person.clothes_apart = "" if clothes.GARMENT.search(person.looks) else "yes"
                 person.own = list(dict.fromkeys([*person.own, *(f for f in fields if getattr(person, f) != getattr(old or Person(name=""), f))]))
+        if world.player.looks != before.player.looks:
+            world.player.clothes_apart = "" if clothes.GARMENT.search(world.player.looks) else "yes"
         if built(world):
             engine(world).refresh(world.current_sheet, world.inventory)
         if world.current_sheet.hp > 0 and world.rules_mode != "none":  # there, bringing someone back is a change of its own
@@ -920,6 +925,21 @@ def create_app(
         if not card_of(world, key).earlier.get(part):
             raise Invalid("There is no earlier text to put back.")
         cards.put_back(story_id, key, part)
+        return view(store.get_story(story_id))
+
+    @app.post("/api/stories/{story_id}/characters/{key}/split")
+    async def split_clothes(story_id: str, key: str):
+        """Take the clothes out of the looks, also where the player wrote them. `key` is `player` for the player's own."""
+        _, world = load_world(story_id)
+        if not card_of(world, key).looks:
+            raise Invalid("There is nothing under Looks to split.")
+        await cards.pause(story_id)  # the player waits for this one
+        try:
+            await cards.split(story_id, key)
+        finally:
+            generator.resume_cards(story_id)
+        if card_of(load_world(story_id)[1], key).clothes_apart != "yes":
+            raise Invalid("The helper model couldn't split this text without losing words, so it stays as it was. You can move the clothes by hand under “Edit card”.")
         return view(store.get_story(story_id))
 
     @app.post("/api/stories/{story_id}/characters/{key}/merge")

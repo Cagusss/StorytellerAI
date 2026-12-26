@@ -13,10 +13,10 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from . import bonds, party
+from . import bonds, clothes, party
 from .llm import LLMError
 from .memory import Memory
-from .roles import Roles
+from .roles import Roles, StructuredError
 from .rules import NpcStats, Threat, ask_for_everything
 from .speech import lines_of
 from .store import NotFound, Store
@@ -64,6 +64,8 @@ def person_card(person: Person, world: World, cap: int, player: str = "the playe
     stats = world.stats_of(person)
     if states := list(dict.fromkeys([*person.conditions, *(going_on(stats.effects) if stats else [])])):
         line += f"{', ' if state else ''}{', '.join(states)}"
+    if person.wears:  # before anything the cap could cut
+        line += f". Wears now: {person.wears}"
     if bonds.on(world):
         line += "." + (bonds.line(world, person, player) if person.alive else "")
     else:
@@ -77,7 +79,7 @@ def person_card(person: Person, world: World, cap: int, player: str = "the playe
         ("Secret the player has found out" if person.secrets_known
          else "SECRET, unknown to the player; never state it outright", person.secrets),
         ("Why they feel so", " / ".join(person.relationship_reasons.splitlines()[-3:])),
-        ("Looks", person.looks), ("Personality", person.personality), ("Goals", person.goals),
+        ("Usual clothes", "" if person.wears else person.usual_clothes), (clothes.looks_label(person), person.looks), ("Personality", person.personality), ("Goals", person.goals),
         ("Has", ", ".join(held(i) for i in person.inventory.values())), ("Faction", person.faction),
         *(("Also connected" if i == 0 else "And", t) for i, t in enumerate(others)),  # last, because some people know everybody
     ]
@@ -89,6 +91,13 @@ def person_card(person: Person, world: World, cap: int, player: str = "the playe
         if tokens(line + extra) <= cap:
             line += extra
     return line
+
+
+def clothes_now(world: World, player_name: str) -> str:
+    """For the helper that follows the story: a change starts from what they have on."""
+    known = [(player_name, world.player), *((p.name, p) for p in world.characters.values() if p.here and p.alive)]
+    lines = [f"- {name}: {on}" for name, card in known if (on := clothes.worn(card))]
+    return "Clothes on record:\n" + "\n".join(lines) + "\n" if lines else ""
 
 
 def ties_now(person: Person, world: World, text: str = "") -> tuple[list[str], list[str]]:
@@ -146,7 +155,9 @@ def brief(world: World, player_name: str, said: str, told: str, budget: int, lim
         lines.append(place_card(place, False, CARD_CAP // 2))
         sent.append({"id": key, "kind": "location", "name": place.name, "why": "you named it", "form": "full"})
 
-    own = [f"{k}: {v}" for k, v in world.player.model_dump(exclude={"hue", "earlier"}).items() if v]
+    label, on = clothes.told(world.player)
+    own = [f"{label}: {on}"] if on else []
+    own += [f"{clothes.looks_label(world.player) if k == 'looks' else k}: {v}" for k, v in world.player.model_dump(exclude={"hue", "earlier", "usual_clothes", "wears", "clothes_apart"}).items() if v]
     lines.append(f"{player_name}, the player's character: {sheet.summary()}" + (" " + ". ".join(own) if own else ""))
     if world.fight_round:
         foes = [f"{f['name']} ({_wounds(world, f)})" for f in world.fight.get("foes", [])]
@@ -242,7 +253,8 @@ class CardIdea(BaseModel):
     role: str = Field("", description="Occupation or place in the story, in a few words")
     race: str = Field("", description="Race or species in one or two words, such as human or drow")
     sex: str = Field("", description="female, male or another word that fits")
-    looks: str = Field("", description="Lasting appearance and usual clothing: sex, race, age, build, skin, hair, face. Not a pose or mood")
+    looks: str = Field("", description="The body only: sex, race, age, build, skin, hair, face. Never clothes, a pose or a mood")
+    usual_clothes: str = Field("", description="What they normally wear, as the story shows it or as fits them, at most 25 words")
     personality: str = ""
     goals: str = ""
     secrets: str = ""
@@ -271,7 +283,8 @@ class SocialIdea(CardIdea):
 DEVELOPER = """You keep the card of a character in an interactive story up to date, so that they grow with what happens.
 
 - Return every field whole. Keep what still holds word for word, and change or add only what the story has shown since.
-- Their race, sex and age never change, and looks only when the story changed them or showed more of them.
+- Their race, sex and age never change, and looks only when the story changed their body or showed more of it. Clothes never go into looks.
+- usual_clothes: change them only when this person has taken up new habits, such as a new uniform. What they put on for an occasion or have on right now is kept elsewhere.
 - personality and goals: how this person has come to act and what they want now, also towards the player's character.
 - about: only what this person has said or shown to the player's character, and how things stand between the two. Not what others think or know, nothing secret, no list of events.
 - Drop what no longer matters, so that a card never grows long.
@@ -282,10 +295,21 @@ class Developed(BaseModel):
     model_config = ConfigDict(json_schema_extra=ask_for_everything)
 
     role: str = Field("", description="Occupation or place in the story, in a few words")
-    looks: str = Field("", description="Lasting appearance and usual clothing. Not a pose or mood")
+    looks: str = Field("", description="The body only. Never clothes, a pose or a mood")
+    usual_clothes: str = Field("", description="What they normally wear, at most 25 words")
     personality: str = ""
     goals: str = ""
     about: str = ""
+
+
+SPLIT_AT_ONCE = 4  # old cards after one reply
+
+
+def splits_itself(person: dict) -> bool:
+    """A card from the time when looks and clothes were one text. One that is still being written waits for that."""
+    if person.get("clothes_apart") or not person.get("looks") or person.get("card") == "pending" or not clothes.GARMENT.search(person["looks"]):
+        return False
+    return "looks" not in (person.get("own") or []) and not (person.get("edited") and not person.get("own") and not person.get("merged"))
 
 
 def due(person: dict) -> bool:
@@ -308,8 +332,12 @@ def develop(world: World, key: str, idea: dict) -> bool:
     if not person or person.dealings < idea["dealings"] or person.developed >= idea["dealings"]:
         return False
     for name in Developed.model_fields:
+        if name in ("looks", "usual_clothes") and clothes.mixed(person):
+            continue  # their clothes are still in the looks and would get lost
         if idea[name].strip() and name not in person.own:
             setattr(person, name, whole_sentences(idea[name].strip()))
+    if clothes.GARMENT.search(person.looks) and idea["looks"].strip() and "looks" not in person.own and person.clothes_apart == "yes":
+        person.clothes_apart = ""  # models put clothes there all the same, so they are taken out again
     person.developed = idea["dealings"]
     return True
 
@@ -322,9 +350,14 @@ def fill(world: World, key: str, idea: dict | None) -> bool:
     if idea is None:
         person.card = "failed"
         return True
-    for name in ("race", "sex", "role", "looks", "personality", "goals", "secrets"):
-        if not getattr(person, name) and name not in person.own and not (name == "looks" and person.world_card):  # left out on purpose there
+    written = not person.looks
+    for name in ("race", "sex", "role", "looks", "usual_clothes", "personality", "goals", "secrets"):
+        if name == "usual_clothes" and clothes.mixed(person):
+            continue
+        if not getattr(person, name) and name not in person.own and not (name in ("looks", "usual_clothes") and person.world_card):  # left out on purpose there
             setattr(person, name, idea.get(name, "").strip())
+    if written:  # else the clothes may still be in it
+        person.clothes_apart = "" if clothes.GARMENT.search(person.looks) else "yes"
     if not (idea.get("known") and "open_to" in idea):  # only what they are like was missing
         person.developed = person.dealings
     person.age = person.age if person.age is not None else idea.get("age")
@@ -343,12 +376,15 @@ def fill(world: World, key: str, idea: dict | None) -> bool:
 # --- one part again, because the player asked for it ---
 
 PARTS = {
-    "looks": "Lasting appearance and usual clothing: build, skin, hair, face, what they wear. Not a pose or mood.",
+    "looks": "The body only: build, skin, hair, face, scars. Never clothes, a pose or a mood.",
+    "usual_clothes": "What they normally wear, from head to foot, at most 25 words. Only clothes and jewelry.",
+    "wears": "What they have on right now, from head to foot, at most 25 words. It fits what the newest story text says about it.",
     "personality": "How they act, speak and treat others, with a strength and a weakness that show in play.",
     "goals": "What they want and why, near and far, so concrete that it can lead to scenes.",
     "secrets": "Something they hide, why they hide it, and what would happen if it came out. The player asked for a secret, so always write one, "
                "even if the story hasn't shown any. It must explain or fit what has happened and contradict nothing.",
 }
+MIXED_LOOKS = "Lasting appearance and usual clothing: build, skin, hair, face, what they wear. Not a pose or mood."  # until such a card is split
 PART_WRITER = """You write one part of a character's card in an interactive story again, because the player wants a different one.
 
 - Write only the part you are asked for, in one to three short sentences, without its heading.
@@ -393,6 +429,8 @@ def rewrite(world: World, key: str, part: str, text: str, id_: str) -> bool:
     if len(kept) > KEEP:  # what the player wrote goes last
         kept.remove(next((e for e in kept[:-1] if not e.own), kept[0]))
     setattr(card, part, text)
+    if part == "looks" and card.clothes_apart == "failed":
+        card.clothes_apart = ""  # a new text, a new try
     if part in own:
         own.remove(part)
     if known:
@@ -409,6 +447,8 @@ def put_back(world: World, key: str, part: str) -> bool:
         return False
     old = card.earlier[part].pop()
     setattr(card, part, old.text)
+    if part == "looks" and clothes.GARMENT.search(old.text):  # from before its clothes were taken out
+        card.clothes_apart = ""
     if isinstance(card, Person):
         if old.own and part not in card.own:
             card.own.append(part)
@@ -425,6 +465,7 @@ class CardMaker:
         self._ideas: dict[tuple[str, str], dict | None] = {}
         self._developed: dict[tuple[str, str], dict] = {}
         self._rewritten: dict[tuple[str, str, str], tuple[str, str]] = {}  # the text and its id
+        self._split: dict[tuple[str, str], dict] = {}
         self.memory = Memory(store, roles)
         self.resting = False  # the player unloaded the models: nothing starts by itself until they go on
         self.ahead = None  # set by the narrator's side: planning and checking, after new cards and before everything else
@@ -438,8 +479,9 @@ class CardMaker:
             return
         waiting = [k for k, p in (story["state"].get("characters") or {}).items() if p.get("card") == "pending"]
         growing = [k for k, p in (story["state"].get("characters") or {}).items() if due(p)] if self.roles.values(story_id)["world.cards_grow"] else []
-        if (waiting or growing or self.memory.wanted(story) or self.memory.unread(story) or self._collects(story_id) or (self.ahead and self.ahead.wanted(story))) and story_id not in self._tasks:
-            task = asyncio.create_task(self._run(story_id, waiting, growing))
+        old = [k for k, p in sorted((story["state"].get("characters") or {}).items(), key=lambda c: not c[1].get("here")) if splits_itself(p)][:SPLIT_AT_ONCE]
+        if (waiting or growing or old or self.memory.wanted(story) or self.memory.unread(story) or self._collects(story_id) or (self.ahead and self.ahead.wanted(story))) and story_id not in self._tasks:
+            task = asyncio.create_task(self._run(story_id, waiting, growing, old))
             self._tasks[story_id] = task
             task.add_done_callback(lambda t: self._tasks.pop(story_id, None) if self._tasks.get(story_id) is t else None)
 
@@ -462,6 +504,9 @@ class CardMaker:
         self._ideas.pop((story_id, key), None)
 
     def finish(self, story_id: str, world: World) -> None:
+        for (story, key), idea in self._split.items():
+            if story == story_id and (card := world.player if key == "player" else world.characters.get(key)):
+                clothes.split(card, idea)
         for (story, key), idea in self._ideas.items():
             if story == story_id:
                 fill(world, key, idea)
@@ -495,7 +540,7 @@ class CardMaker:
             + f"The card of {name}:\n" + "\n".join(f"{k}: {', '.join(v) if isinstance(v, list) else v}" for k, v in facts.items())
             + (f"\nWhat passed between them and the player: {' / '.join(card.meetings)}" if key != "player" and card.meetings else "")
             + f"\n\nThe old text of \"{part}\", to be replaced: {getattr(card, part) or 'nothing yet'}\n"
-            + f"Write the part \"{part}\" of {name}. {PARTS[part]}", Part, 300,
+            + f"Write the part \"{part}\" of {name}. {MIXED_LOOKS if part == 'looks' and clothes.mixed(card) else PARTS[part]}", Part, 300,
         )
         if plain(answer.text) == plain(getattr(card, part)):
             raise LLMError("The helper model wrote the same text again. The card is unchanged; try once more.")
@@ -523,7 +568,33 @@ class CardMaker:
         except Exception:
             log.exception("Adding to the world failed")
 
-    async def _run(self, story_id: str, waiting: list[str], growing: list[str]) -> None:
+    async def split(self, story_id: str, key: str) -> None:
+        """Takes the clothes out of the looks of an old card. A text that can't be split without losing words stays as it is."""
+        story = self.store.get_story(story_id)
+        card = card_of(world_of(story), key)
+        old = card.looks
+        if not old:
+            return
+        idea = {"old": old, "looks": old, "clothes": "", "failed": False}
+        try:
+            answer = await self.roles.ask(story_id, clothes.SPLITTER, f"The text:\n{old}", clothes.shape_for(old), 200 + 2 * tokens(old))
+            idea |= {"looks": answer.body, "clothes": answer.clothes}
+        except StructuredError:
+            idea["failed"] = True
+        self._split[story_id, key] = idea
+
+        def change(state: dict) -> dict | None:
+            if story.get("atlas"):
+                story["atlas"].follow(state)
+            world = World(**state)
+            card = world.player if key == "player" else world.characters.get(key)
+            return world.model_dump() if card and clothes.split(card, idea) else None
+
+        self.store.map_states(story_id, change)
+        if idea["failed"]:
+            log.info("The looks of a card couldn't be split without losing words")
+
+    async def _run(self, story_id: str, waiting: list[str], growing: list[str], old: list[str] = ()) -> None:
         for key in waiting:
             try:
                 story = self.store.get_story(story_id)
@@ -555,6 +626,17 @@ class CardMaker:
                 await self.ahead.catch_up(story_id)
             except NotFound:
                 return
+        for key in old:
+            try:
+                await self.split(story_id, key)
+            except NotFound:
+                continue
+            except LLMError as exc:
+                log.warning("Splitting the looks of a card failed: %s", exc)
+                break
+            except Exception:
+                log.exception("Splitting the looks of a card failed")
+                break
         for key in growing:
             try:
                 await self._develop(story_id, key)
@@ -587,7 +669,7 @@ class CardMaker:
             story_id, DEVELOPER,
             f"World: {setting(story)}\nTone: {story['tone']}\nThe player's character: {story['player']['name']}\n\n"
             f"The card of {person.name} now:\n" + "\n".join(f"{n}: {getattr(person, n) or 'empty'}" for n in ("race", "sex", "age", *Developed.model_fields))
-            + f"\nFeelings about the player: {person.relationship:+d} of 100. {' / '.join(person.relationship_reasons.splitlines()[-5:])}\n\n"
+            + (f"\nWears just now: {person.wears}" if person.wears else "") + f"\nFeelings about the player: {person.relationship:+d} of 100. {' / '.join(person.relationship_reasons.splitlines()[-5:])}\n\n"
             + f"What passed between them:\n{chr(10).join(person.meetings)}\n\nThe newest story text:\n{chr(10).join(t['text'] for t in story['turns'][-6:])[-6000:]}\n\n"
             + f"Write {room} short sentences for each field, never more than 60 words.", Developed, 900,
         )
@@ -601,7 +683,7 @@ class CardMaker:
 
     async def _write(self, story: dict, person: Person) -> dict:
         passages = [t["text"] for t in story["turns"][-6:]]
-        known = {k: v for k, v in person.model_dump(include={"race", "sex", "age", "role", "about", "looks", "personality", "goals", "secrets", "aliases"}).items() if v}
+        known = {k: v for k, v in person.model_dump(include={"race", "sex", "age", "role", "about", "looks", "usual_clothes", "personality", "goals", "secrets", "aliases"}).items() if v}
         world = world_of(story)
         social = bonds.on(world) and person.social is None
         others = [f"{p.name}{f', {p.role}' if p.role else ''}{f'. {p.about[:120]}' if p.about else ''}" for p in world.characters.values() if p.name != person.name][-15:]

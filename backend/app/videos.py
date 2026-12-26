@@ -370,7 +370,7 @@ class Videos:
         if video["params"]["start"] == "picture":
             return f"For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\n{video['prompt']}"
         if guided:
-            return " ".join(f"<Picture {n}> is {p['label']}; keep the face, hair and clothes from there." for n, p in enumerate(guided, 1)) + f"\n\n{video['prompt']}"
+            return " ".join(f"<Picture {n}> is {p['label']}; " + ("keep only the face and hair from there. The clothes are other ones: those described below." if p.get("dressed_anew") else "keep the face, hair and clothes from there.") for n, p in enumerate(guided, 1)) + f"\n\n{video['prompt']}"
         return video["prompt"]
 
     def _choose(self, values: Values, params: dict, portraits: bool, catalog: dict) -> dict:
@@ -442,6 +442,8 @@ class Videos:
             if params["start"] == "portraits":
                 people = self._people(self.store.get_story(story_id), video)
                 guided = [(p, file) for p in people if (file := queue.portrait_of(story_id, p["id"]))][:9]
+                for person, file in guided:
+                    person["dressed_anew"] = queue.dressed_anew(story_id, person, file)
             chosen = self._choose(values, params, bool(guided), await maker.catalog())
             pictures = [first] if first else [file for _, file in guided]
             uploads = [await maker.upload(f"{video['id']}-{n}.png", file.read_bytes()) for n, file in enumerate(pictures)]

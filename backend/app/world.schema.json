@@ -578,6 +578,10 @@
      "type": "string",
      "description": "Visible appearance only, for pictures. No names, story or feelings"
     },
+    "usual_clothes": {
+     "type": "string",
+     "description": "What they normally wear, if that is known. `looks` then holds only the body"
+    },
     "secrets": {
      "type": "array",
      "items": {

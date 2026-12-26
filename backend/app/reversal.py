@@ -9,7 +9,7 @@ from .rules import RULE_SETS
 
 MISSING = {"missing": True}
 # Follow from other things, or are filled in by the card writer.
-FOLLOWS = {"health", "hue", "card", "seen", "past", "looks", "race", "sex", "about", "dealings", "developed", "faction", "edited", "here", "location", "own", "earlier"}
+FOLLOWS = {"health", "hue", "card", "seen", "past", "looks", "usual_clothes", "clothes_apart", "split_from", "seed", "race", "sex", "about", "dealings", "developed", "faction", "edited", "here", "location", "own", "earlier"}
 
 
 class CantUndo(Exception):
@@ -40,6 +40,8 @@ def belongs(path: list[str], character: str, location: str) -> bool:
         if character == "player":  # an item that changed hands, or those left behind on the way
             return "inventory" in path or (last == "here" and bool(location))
         return path[1] == character and (len(path) == 2 or (last not in FOLLOWS and last not in RULE_SETS))
+    if top == "player":
+        return character == "player" and last == "wears"
     if top == "quests":
         return character == "player" or last == "people"
     if top in ("inventory", "money", "sheet", "milestones", "life"):

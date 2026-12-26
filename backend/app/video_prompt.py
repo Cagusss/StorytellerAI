@@ -25,7 +25,7 @@ First decide the `event`: the one thing in the passage that changes something be
 - `camera`: how the camera follows the event, as one full sentence{camera}.
 - `setting`: the kind of world in two to eight words that a video generator knows, such as "1920s big city, early electricity" or "steam-powered fantasy empire". No names. Its time and technology show in clothes, things, buildings and light; never put in what this world doesn't have.
 - `sound`: what is heard, in the order it happens, one to three sentences: the sounds of these actions and of the place. No music and no voices.
-- Call each person you are given exactly by the words in quotes, such as "the female drow", every time. Never use a name or "you", and never describe their body, face, hair or usual clothes.
+- Call each person you are given exactly by the words in quotes, such as "the female drow", every time. Never use a name or "you", and never describe their body, face, hair or clothes.
 - English, present tense, visible things only: no thoughts, no comparisons, no story explanations. Say what is there, never what isn't.
 - Every person is a fully clothed adult. No nudity, no sexual content and no gore, even if the passage has them; show another moment of the scene, or the place itself, instead."""
 

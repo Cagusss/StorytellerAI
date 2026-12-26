@@ -18,7 +18,7 @@ from .speech import carry_over
 from .world import World
 from .worldfile import swap_refs
 
-SCHEMA_VERSION = 11
+SCHEMA_VERSION = 12
 EXPORT_FORMAT = "storyteller-story"
 EXPORT_VERSION = 2
 
@@ -228,6 +228,10 @@ ALTER TABLE stories ADD COLUMN deleted_at TEXT;
 ALTER TABLE stories ADD COLUMN copied_from TEXT NOT NULL DEFAULT '';
 """
 
+# New in version 12: clothes are apart from looks on every card. The tables stay the same, but an older app would lose them,
+# and the copy that is made before every step keeps the cards as they were.
+SCHEMA_V12 = ""
+
 UPGRADE_1_TO_2 = """
 ALTER TABLE stories ADD COLUMN base_state TEXT NOT NULL DEFAULT '{}';
 ALTER TABLE turn_versions ADD COLUMN meta TEXT;
@@ -265,7 +269,7 @@ class Store:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._db() as db:
             version = db.execute("PRAGMA user_version").fetchone()[0]
-            new = ["", SCHEMA_V2, SCHEMA_V3, SCHEMA_V4, SCHEMA_V5, SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_V10, SCHEMA_V11]  # what each version added
+            new = ["", SCHEMA_V2, SCHEMA_V3, SCHEMA_V4, SCHEMA_V5, SCHEMA_V6, SCHEMA_V7, SCHEMA_V8, SCHEMA_V9, SCHEMA_V10, SCHEMA_V11, SCHEMA_V12]  # what each version added
             steps = {n: "".join(new[n:]) for n in range(1, SCHEMA_VERSION)}
             steps |= {0: SCHEMA + steps[1], 1: SCHEMA_V2 + UPGRADE_1_TO_2 + steps[2]}
             if version in steps:

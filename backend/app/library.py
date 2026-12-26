@@ -38,6 +38,7 @@ class Saved(BaseModel):
     def rested(self) -> "Saved":
         """As they start a story: healed, with everything unspent."""
         made = self.model_copy(deep=True)
+        made.details.wears = ""
         for mode in RULE_SETS:
             sheet = getattr(made.sheet, mode)
             sheet.hp, sheet.conditions = sheet.max_hp, []
@@ -67,7 +68,7 @@ def as_companion(world: World, saved: Saved) -> str:
     made = saved.rested()
     details = made.details
     looks = details.looks or saved.description
-    person = Person(name=made.name, role="adventurer", looks=looks, personality=details.personality, goals=details.goals, secrets=details.secrets, faction=details.faction,
+    person = Person(name=made.name, role="adventurer", looks=looks, usual_clothes=details.usual_clothes, clothes_apart=details.clothes_apart, personality=details.personality, goals=details.goals, secrets=details.secrets, faction=details.faction,
                     companion=True, loyalty=80, here=True, edited=True, relationship=30, threat="ordinary", inventory=made.inventory, location=world.location)
     key = new_id()
     world.characters[key] = person

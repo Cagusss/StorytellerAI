@@ -138,7 +138,7 @@ class Atlas:
         if card["type"] == "character":
             manner = [data.get("personality", ""), f"Voice: {data['voice']}" if data.get("voice") else "", f"Fears: {data['fears']}" if data.get("fears") else ""]
             terms = data.get("party") or {}
-            return {"name": card["name"], "aliases": card.get("aliases", []), "role": data.get("role", ""), "about": told, "looks": card.get("looks", ""), "age": data.get("age"), "race": self.name(data.get("race") or ""),
+            return {"name": card["name"], "aliases": card.get("aliases", []), "role": data.get("role", ""), "about": told, "looks": card.get("looks", ""), "usual_clothes": card.get("usual_clothes", ""), "age": data.get("age"), "race": self.name(data.get("race") or ""),
                     "personality": " ".join(m for m in manner if m), "goals": data.get("goals", ""), "secrets": self._secrets(card), "faction": ", ".join(names(data.get("factions", []))), "ties": self.ties(card),
                     "threat": data.get("threat", ""), "terms": {k: terms[k] for k in ("can_join", "join_at", "objects_to", "leaves_over") if k in terms}}
         if card["type"] == "location":
@@ -181,7 +181,7 @@ class Atlas:
         if group == "characters":
             values |= {"alive": data.get("alive", True), "relationship": data.get("attitude_to_player", 0), "location": self.name(data.get("home", "")),
                        "inventory": {new_id(): Item(name=n) for n in data.get("belongings", [])}, "social": data.get("social")}
-            person = records[id_] = Person(**values)
+            person = records[id_] = Person(**values, clothes_apart="yes" if card.get("usual_clothes") else "")
             self.numbers(world, person)
         elif group == "locations":
             usual = data.get("usual_conditions") or {}
@@ -219,6 +219,24 @@ class Atlas:
         except ValueError:
             pass  # values that mean nothing under these rules: the usual ones for the threat are used
 
+    @staticmethod
+    def _split_before(record: dict, card: dict) -> tuple[str, ...]:
+        """A story splits the clothes from looks where the world's card has both in one text. Returns the fields that stay as they are.
+        Once the card says something else, the story takes that again."""
+        looks, clothes = card.get("looks", ""), card.get("usual_clothes", "")
+        seed = record["seed"]
+        if seed.get("looks", mark(looks)) != mark(record.get("looks")):  # the story has its own look for them
+            return ("looks", *(() if "usual_clothes" in seed else ("usual_clothes",)))
+        if record.get("split_from"):
+            if not clothes and mark(looks) == record["split_from"]:
+                return "looks", "usual_clothes"
+            record["split_from"], record["clothes_apart"] = 0, ""
+        if clothes:
+            record["clothes_apart"] = "yes"
+        elif mark(looks) != mark(record.get("looks")):
+            record["clothes_apart"] = ""
+        return ()
+
     def follow(self, state: dict) -> dict:
         """Changes made to cards since reach the story's records, except where the story went its own way."""
         renamed: dict[str, dict[str, str]] = {}
@@ -227,7 +245,10 @@ class Atlas:
                 card = self.cards.get(record.get("world_card") or "")
                 if not card or not record.get("seed"):
                     continue
+                kept = self._split_before(record, card) if group == "characters" else ()
                 for name, value in self.fields(card).items():
+                    if name in kept:
+                        continue
                     now = mark(self._held(record, name))
                     if name in record["seed"] and record["seed"][name] != now:
                         continue
@@ -311,7 +332,7 @@ class Atlas:
         card = {"type": type_, "id": "", "name": r.name[:200], "origin": "story", "description": text}
         if type_ == "character":
             card["summary"] = text or f"{r.name}, {r.role or 'someone met in a story'}. {r.personality}".strip()
-            card |= {"aliases": r.aliases, "looks": r.looks, "secrets": [{"text": r.secrets}] if r.secrets else []}
+            card |= {"aliases": r.aliases, "looks": r.looks, "usual_clothes": r.usual_clothes, "secrets": [{"text": r.secrets}] if r.secrets else []}
             faction = next((f.world_card for f in world.factions.values() if bare(f.name) == bare(r.faction) and f.world_card in self.cards), "") or (self.find("faction", r.faction) if r.faction else "")
             card["links"] = [{"to": id_, "relation": said} for t in r.ties if (said := t.rpartition(": ")[0].strip()) and (id_ := self.find("character", tied_to(t)))]
             card["data"] = {"age": r.age or (10 if YOUNG.search(f"{r.name} {r.role} {r.looks}") else 30), "role": r.role or "acquaintance", "home": self._spot(r.location, spots) if r.location else "",

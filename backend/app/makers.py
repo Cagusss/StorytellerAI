@@ -14,7 +14,7 @@ from .store import Invalid, Store
 from .systems import DRAFTS
 
 LISTED = 40  # cards of one kind a model gets to choose from
-PERSON = ("name", "description", "age", "pronouns", "looks", "personality", "goals", "secrets")
+PERSON = ("name", "description", "age", "pronouns", "looks", "usual_clothes", "personality", "goals", "secrets")
 
 OPENER = """You write openings for an interactive story: the first text the player reads, before they do anything.
 
@@ -59,7 +59,8 @@ class Hero(BaseModel):
     name: str = Field("", description="Their full name, fitting the world")
     age: int = Field(30, description="In years")
     pronouns: str = Field("", description="she, he or they")
-    looks: str = Field("", description="Race or people, sex, build, face, hair and usual clothes. Only what can be seen, 25 to 50 words")
+    looks: str = Field("", description="Race or people, sex, build, skin, face and hair. Only the body, never clothes, 20 to 40 words")
+    usual_clothes: str = Field("", description="What they normally wear, fitting the world, at most 25 words")
     description: str = Field("", description="Where they come from, what they do and what they are known for, 40 to 80 words")
     personality: str = Field("", description="At most 40 words, with a flaw")
     goals: str = Field("", description="What they want and why, at most 30 words")

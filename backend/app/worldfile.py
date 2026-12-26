@@ -219,7 +219,7 @@ def for_model(type_: str) -> str:
         data.pop(name, None)
     # A small model leaves out whatever it may, so the fields that make a card useful are demanded.
     schema["properties"]["data"]["required"] = [n for n, f in data.items() if n not in LEFT_OPEN and f.get("type") in ("string", "array", "integer")]
-    schema["required"] = [*dict.fromkeys([*schema["required"], *(n for n in ("description", "looks") if n in schema["properties"])])]
+    schema["required"] = [*dict.fromkeys([*schema["required"], *(n for n in ("description", "looks", "usual_clothes") if n in schema["properties"])])]
     # Ollama's grammar can't hold a length limit together with free text, and the app checks it anyway.
     schema["properties"]["summary"].pop("maxLength", None)
     return json.dumps(schema)
