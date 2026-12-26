@@ -980,11 +980,11 @@ class ImageQueue:
         used = [i for i in self.of_story(story_id) if key in (i["params"].get("uses") or {}) and self.path(i["id"]).is_file()]
         return max(used, key=lambda i: i["params"]["uses"][key], default=None)
 
-    def add_for_card(self, world_id: str, card_id: str, prompt: str | None, batch: bool = False) -> dict:
+    def add_for_card(self, world_id: str, card_id: str, prompt: str | None, style: str | None = None, batch: bool = False) -> dict:
         card = self.store.atlas(world_id).cards.get(card_id)
         if card is None:
             raise NotFound("That card no longer exists.")
-        image = self.store.add_world_image(world_id, kind_of(card), card_id, (prompt or "").strip() or None, {"batch": True} if batch else None)
+        image = self.store.add_world_image(world_id, kind_of(card), card_id, (prompt or "").strip() or None, {**({"batch": True} if batch else {}), **({"style_id": style} if style else {})} or None)
         self._wake.set()
         return image
 

@@ -53,6 +53,7 @@ class ImportBody(BaseModel):
 class PictureBody(BaseModel):
     card: str
     prompt: str | None = None
+    style: str | None = Field(None, max_length=40)  # for this one only; empty: the style of all pictures
 
 
 class MissingBody(BaseModel):
@@ -373,7 +374,7 @@ def add_worlds(app: FastAPI, store: Store, roles: Roles, generator, view, pictur
     # --- pictures of the cards ---
 
     def all_pictures(world_id: str) -> list[dict]:
-        return [{k: v for k, v in pictures.view(i).items() if k != "params"} for i in store.world_images(world_id)]
+        return [{**pictures.view(i), "params": {k: v for k, v in i["params"].items() if k == "style"}} for i in store.world_images(world_id)]
 
     @app.get("/api/worlds/{world_id}/images")
     async def world_pictures(world_id: str):
@@ -382,7 +383,7 @@ def add_worlds(app: FastAPI, store: Store, roles: Roles, generator, view, pictur
 
     @app.post("/api/worlds/{world_id}/images", status_code=201)
     async def draw_card(world_id: str, body: PictureBody):
-        return pictures.view(pictures.add_for_card(world_id, body.card, body.prompt))
+        return pictures.view(pictures.add_for_card(world_id, body.card, body.prompt, body.style))
 
     @app.post("/api/worlds/{world_id}/images/prompt")
     async def card_prompt(world_id: str, body: PictureBody):
