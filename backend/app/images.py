@@ -19,7 +19,7 @@ from urllib.parse import urlparse
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from . import picture_styles
+from . import picture_styles, restrictions
 from .config import ROOT, Config
 from .generation import Generator
 from .cards import NAME_FILLER, mentions, setting, whole_sentences
@@ -357,11 +357,6 @@ def checked_url(url: str, program: str = "Forge", port: int = 7860) -> str:
 
 # --- writing the prompt ---
 
-UNSAFE = re.compile(
-    r"\b(nude|nudity|naked|topless|bottomless|undress\w*|nipples?|genitals?|sex|sexual\w*|erotic\w*|orgasm\w*|"
-    r"lingerie|nsfw|porn\w*)\b", re.IGNORECASE,
-)
-
 # One set of things for each age. Models copy such examples, so `not_said` takes them out again.
 ERA_EXAMPLES = (
     "a wristwatch on a leather strap, a celluloid collar, a fountain pen in the breast pocket",
@@ -385,7 +380,7 @@ Stone Age "{ERA_1}"; far future "{ERA_2}"; Middle Ages "{ERA_3}". \
 Where a world mixes ages, such as magic beside steam engines or ruins of a high culture, show the mix.
 - English only. No quotes, no story text, no style words such as "painting" or "photo".
 - For a place without people, describe only the place.
-- Every person is a fully clothed adult. No nudity, no sexual content and no gore, even if the passage has them; show another moment of the scene, or the place itself, instead."""
+""" + restrictions.PICTURE_RULE
 for _i, _example in enumerate(ERA_EXAMPLES):
     PROMPT_WRITER = PROMPT_WRITER.replace(f"{{ERA_{_i}}}", _example)
 
@@ -404,7 +399,7 @@ FIRST_FRAME = ("- This picture is the first frame of a video. Show the instant j
 
 def short_setting(value: str) -> str:
     value = " ".join(value.split()).strip(" .,\"")
-    return "" if len(value) > 90 or UNSAFE.search(value) else value
+    return "" if len(value) > 90 or restrictions.unsafe(value) else value
 
 
 class ImagePrompt(BaseModel):
@@ -423,7 +418,7 @@ class ImagePrompt(BaseModel):
     @classmethod
     def only_things(cls, value: str) -> str:
         value = " ".join(value.split()).strip(" .\"")[:260]
-        return "" if BARE.search(value) else value
+        return "" if restrictions.BARE.search(value) else value
 
     @field_validator("prompt")
     @classmethod
@@ -431,15 +426,15 @@ class ImagePrompt(BaseModel):
         value = " ".join(value.split())
         if not value:
             raise ValueError("the prompt is empty")
-        if UNSAFE.search(value):
-            raise ValueError("the prompt must not mention nudity or sexual content; everyone is fully clothed")
+        if restrictions.unsafe(value):
+            raise ValueError(restrictions.PICTURE_REFUSED)
         return value
 
 
 def words_for_world(setting: str, atlas) -> str:
     """The genre from the world's own page, and what the prompt writer calls it."""
     genre = " ".join(str((atlas.head if atlas else {}).get("genre") or "").split()).strip(" .")
-    if UNSAFE.search(genre):  # pictures and videos stay non-explicit in any world
+    if restrictions.unsafe(genre):  # pictures and videos stay non-explicit in any world
         genre = ""
     known = {w for w in re.findall(r"\w+", genre.casefold())}
     more = [] if known and known <= {*re.findall(r"\w+", setting.casefold())} else [genre]
@@ -558,15 +553,11 @@ def here(state: dict) -> str | None:
     return next((k for k, p in (state.get("locations") or {}).items() if p["name"] == state.get("location")), None)
 
 
-# Not dressed for a picture, whatever else is said. BARE has the plainer words.
-SCANT = re.compile(r"\b(nothing|unclothed|towels?|bedsheets?|sheets?|blankets?|loincloths?|undergarments?|bikini|smallclothes|underthings|half-dressed|barely)\b", re.IGNORECASE)
-
-
 def dressed(card: dict, now: bool, most: int = 160) -> str:
     """What someone wears in a picture: with `now` what they have on at this moment, else their usual clothes. Those too when the other can't be shown."""
     for text in (card.get("wears") if now else "", card.get("usual_clothes")):
         text = " ".join((text or "").split()).strip(" .")
-        if text and not BARE.search(text) and not SCANT.search(text):
+        if text and restrictions.wearable(text):
             text = re.sub(r"^(?:wearing|wears|dressed in|clad in)\s+", "", text, flags=re.IGNORECASE)
             if len(text) > most:
                 text = text[:most].rsplit("," if "," in text[:most] else " ", 1)[0].rstrip(" ,;")
@@ -588,7 +579,7 @@ def body_of(card: dict, now: bool) -> str:
 def appearance(person: dict, now: bool = False) -> str:
     """What a card says for a picture, the lasting facts first."""
     age = person.get("age")
-    facts = [outline(person), f"{age} years old" if isinstance(age, int) and age >= 18 else ""]
+    facts = [outline(person), f"{age} years old" if isinstance(age, int) and restrictions.is_adult(age) else ""]
     looks = body_of(person, now) or (person.get("role") or "")
     return ". ".join(x for x in (", ".join(f for f in facts if f), looks.strip().rstrip("."), dressed(person, now)) if x)
 
@@ -723,14 +714,9 @@ def with_people(prompt: str, story: dict, image: dict) -> str:
 
 # --- the same people in every picture ---
 
-# Said about clothes or bodies on a card, but nothing for a picture. Such a part of the look is left out.
-BARE = re.compile(UNSAFE.pattern + r"|\b(bare(?!foot|headed|\-?hand)\w*|breasts?|busty|bosom|cleavage|buttocks|thong|panties|underwear|underclothes|see-through|unclothed|exposed|scantily|"
-                  r"revealing|seductive\w*|voluptuous|arous\w*|crotch|groin|collared and leashed)\b", re.IGNORECASE)
-
-
 def fixed_look(text: str, limit: int) -> str:
     """The same words from a card every time, so that nobody changes from picture to picture."""
-    parts = [p for p in re.split(r"(?<=[.;,!?])\s+", " ".join(text.split())) if not BARE.search(p)]
+    parts = [p for p in re.split(r"(?<=[.;,!?])\s+", " ".join(text.split())) if not restrictions.BARE.search(p)]
     return whole_sentences(" ".join(parts), limit).strip(" .,;")
 
 
@@ -767,9 +753,9 @@ def cast(story: dict, image: dict) -> list[dict]:
             guess(card)
             p = card.model_dump()
             age = p.get("age")
-            young = isinstance(age, int) and age < 18
+            young = restrictions.known_minor(age)
             kind = " ".join(x for x in ("young" if young else "", outline(p).lower()) if x) or (p.get("role") or "").split(",")[0].strip().lower()[:40] or "person"
-            look = ". ".join(x for x in (f"{age} years old" if isinstance(age, int) and age >= 18 else "", body_of(p, True)) if x)
+            look = ". ".join(x for x in (f"{age} years old" if isinstance(age, int) and restrictions.is_adult(age) else "", body_of(p, True)) if x)
             found.append({"id": key, "name": p["name"], "names": [n for n in (p["name"], *(p.get("aliases") or [])) if n[:1].isupper() and not descriptive(n)], "kind": kind, "look": look, "card": p})
     limit = 320 if len(found) <= 3 else 200
     seen: dict[str, int] = {}
@@ -820,7 +806,7 @@ def with_looks(prompt: str, people: list[dict], everyone: bool) -> str:
     prompt = by_label(prompt, people)
     if not everyone and not any(re.search(rf"\b{re.escape(p['label'])}\b", prompt, re.IGNORECASE) for p in people) or not people:
         return prompt
-    return " ".join([prompt, *looks_of(prompt, people, everyone), "Everyone is fully clothed."])
+    return " ".join([prompt, *looks_of(prompt, people, everyone), restrictions.CLOTHED])
 
 
 @dataclass(frozen=True)

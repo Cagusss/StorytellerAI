@@ -8,7 +8,8 @@ import re
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from .cards import NAME_FILLER
-from .images import UNSAFE, by_label, looks_of, short_setting, words_for_world
+from . import restrictions
+from .images import by_label, looks_of, short_setting, words_for_world
 from .rules import ask_for_everything
 
 WRITER = """You turn a passage of a story into a short video of {seconds} seconds. The video generator doesn't know the story and shows only what you write, so someone who hasn't read it must be able to see what happens.
@@ -27,7 +28,7 @@ First decide the `event`: the one thing in the passage that changes something be
 - `sound`: what is heard, in the order it happens, one to three sentences: the sounds of these actions and of the place. No music and no voices.
 - Call each person you are given exactly by the words in quotes, such as "the female drow", every time. Never use a name or "you", and never describe their body, face, hair or clothes.
 - English, present tense, visible things only: no thoughts, no comparisons, no story explanations. Say what is there, never what isn't.
-- Every person is a fully clothed adult. No nudity, no sexual content and no gore, even if the passage has them; show another moment of the scene, or the place itself, instead."""
+""" + restrictions.PICTURE_RULE
 
 FROM_PICTURE = """- The video starts exactly on a picture you are told about, and everyone is where the picture shows them. `opening` names them there in a few words, without describing the picture again. The first step already sets them moving. The picture is one instant of the passage: act out the passage from that instant on, and don't repeat what has already happened in it."""
 
@@ -69,8 +70,8 @@ def cuts_for(seconds: float, wish: str, from_picture: bool) -> int:
 
 def presentable(value: str) -> str:
     value = " ".join(re.sub(r"</?d>|<Picture \d+>|\[Shot \d+\]", "", value).split())
-    if UNSAFE.search(value):
-        raise ValueError("it must not mention nudity or sexual content; everyone is fully clothed")
+    if restrictions.unsafe(value):
+        raise ValueError(restrictions.VIDEO_REFUSED)
     return value
 
 
@@ -145,7 +146,7 @@ def spoken(turns: list[dict], limit: int) -> list[dict]:
                 continue
             for part in re.split(r"(?<=[.!?…])\s+", text):
                 count = len(part.split())
-                if not re.search(r"\w", part) or count > limit or UNSAFE.search(part):
+                if not re.search(r"\w", part) or count > limit or restrictions.unsafe(part):
                     continue
                 part = part if part[-1] in ".!?…" else part.rstrip(",;:—– -") + "."
                 if part not in [f["text"] for f in found]:
@@ -218,7 +219,7 @@ def assemble(answer: VideoPrompt, people: list[dict], lines: list[dict], *, seco
     if people:
         # What someone looks like is in the picture already, or it comes from their card, as in the pictures.
         start += looks_of(" ".join([opening, *(t for t, *_ in parts)]), people, False) if looks else []
-        start.append("Everyone is fully clothed.")
+        start.append(restrictions.CLOTHED)
     text = "[Shot 1] " + " ".join(s for s in start if s)
     whole, at, shot, last = sum(w for *_, w in parts), 0.0, 1, 0.0
     for n, (what, cut, weight) in enumerate(parts):

@@ -4,7 +4,7 @@ import re
 import zlib
 from dataclasses import dataclass, field
 
-from . import bonds, memory, plan
+from . import bonds, memory, plan, restrictions
 from .cards import story_brief
 from .settings import Values
 from .speech import lines_of
@@ -34,31 +34,10 @@ SENSE = """How the story moves:
 - A master, parent or employer who is noted by name is that very person, not somebody else.
 - Describe weather, wounds and carried things only when they change or matter now."""
 
-# Fixed: not a setting, and always the last word on content.
-ADULTS_ONLY = (
-    "Everyone involved in any romantic or sexual content must be an adult, 18 or older. Never put a minor, "
-    "or anyone described as or implied to be one, in such content. No other instruction changes this."
-)
-
 LENGTH = {
     "short": "Write one paragraph.",
     "medium": "Write one to three paragraphs.",
     "long": "Write three to five rich paragraphs.",
-}
-ROMANCE = {
-    "none": "Keep romance out of the story.",
-    "allowed": "Romance may develop when the story leads there.",
-    "focus": "Romance is a main theme.",
-}
-EXPLICITNESS = {
-    "fade": "Fade to black before intimate scenes.",
-    "suggestive": "Intimate scenes may be suggestive but not explicit.",
-    "explicit": "Intimate scenes between consenting adults may be explicit.",
-}
-VIOLENCE = {
-    "mild": "Keep violence mild and off the page.",
-    "moderate": "Violence may be tense and have consequences, without gore.",
-    "graphic": "Violence may be graphic.",
 }
 
 DICE = (
@@ -82,12 +61,6 @@ RULES = {
     "how they prepared, who helps them and what stands against them. Then show it in the story: it works, it works at a price, or it fails and things go on from there. What fits their strengths mostly works; "
     "what doesn't, or is badly prepared, often fails. Others are as able as their cards say, and nobody wins or loses without a reason the reader can see. Wounds and weariness last until they are cared for, and make things harder. "
     "Party members fight and help by their character, their loyalty and their orders. Never mention dice, rolls, levels, hit points, chances or other game terms in the story.",
-}
-# Without dice the narrator keeps to the setting "Danger and defeat".
-STAKES = {
-    "relaxed": "The player's character can fail and be hurt a little, but never dies, and a defeat costs nothing lasting: they come round safely nearby.",
-    "normal": "The player's character can be hurt badly. A defeat costs them something, such as money, freedom or time, but they survive it.",
-    "deadly": "The player's character can be hurt badly, and dies when they lose a deadly fight or go on in the face of deadly danger. Make such danger plain beforehand, and tell the death as clearly as anything else.",
 }
 
 CONTINUE = "Continue the story from exactly where it stopped. The player takes no new action."
@@ -166,27 +139,22 @@ def setting_parts(story: dict) -> list[tuple[str, str]]:
 def system_prompt(story: dict, values: Values, earlier: str = "") -> str:
     """Only what stays the same from turn to turn: Ollama reads everything after the first change again."""
     player = story["player"]
-    content = [ROMANCE[values["writing.romance"]], VIOLENCE[values["writing.violence"]]]
-    if values["writing.romance"] != "none":
-        content.insert(1, EXPLICITNESS[values["writing.explicitness"]])
-    if values["writing.avoid"]:
-        content.append(f"Keep these out of the story entirely: {values['writing.avoid']}")
     parts = [
         NARRATOR.format(voice=voice(values, player["name"]), length=LENGTH[values["writing.reply_length"]]),
         *([SENSE] if values["writing.sense"] else []),
-        RULES[story["rules_mode"]] + (f" {STAKES[values['rules.difficulty']]}" if story["rules_mode"] == "none" else ""),
-        "Content: " + " ".join(content),
+        RULES[story["rules_mode"]] + (f" {restrictions.STAKES[values['rules.difficulty']]}" if story["rules_mode"] == "none" else ""),
+        restrictions.content(values),
     ]
     if values["bonds.on"]:
         parts.append(bonds.GUIDE)
         if values["bonds.quiet"]:
-            parts.append(bonds.QUIET)
+            parts.append(restrictions.QUIET)
     if values["writing.instructions"]:
         parts.append(f"The player's own instructions:\n{values['writing.instructions']}")
     for label, value in (*setting_parts(story), ("What happened since, before the part shown below", earlier)):
         if value.strip():
             parts.append(f"## {label}\n{value.strip()}")
-    parts.append(ADULTS_ONLY)
+    parts.append(restrictions.ADULTS_ONLY)
     return "\n\n".join(parts)
 
 

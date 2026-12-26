@@ -13,7 +13,8 @@ from pydantic import BaseModel, Field
 
 from . import comfy
 from .cards import mentions, setting, whole_sentences
-from .images import SMALL, UNSAFE, ImageError, ImageQueue, Stopped, cast, here, kind_of_world, picture_size, subject_of, surroundings
+from . import restrictions
+from .images import SMALL, ImageError, ImageQueue, Stopped, cast, here, kind_of_world, picture_size, subject_of, surroundings
 from .roles import Roles, StructuredError
 from .settings import Values
 from .store import Invalid, NotFound
@@ -252,8 +253,8 @@ class Videos:
 
     def add(self, story_id: str, body: VideoBody) -> dict:
         prompt = (body.prompt or "").strip()
-        if UNSAFE.search(prompt):  # a video has no negative prompt that would keep it out
-            raise Invalid("Videos are always non-explicit. Take the words about nudity or sexual content out of the prompt.")
+        if restrictions.unsafe(prompt):  # a video has no negative prompt that would keep it out
+            raise Invalid(restrictions.VIDEO_PROMPT_REFUSED)
         draft = self.draft(story_id, body)
         params = draft["params"]
         params.pop("has_picture", None)
@@ -338,8 +339,8 @@ class Videos:
             except NotFound:
                 pass
         values = self.roles.values(video["story_id"])
-        if UNSAFE.search(values["videos.extra"]):
-            raise ImageError("Videos are always non-explicit. Take the words about nudity or sexual content out of “Always add to the prompt” under Settings, Videos.")
+        if restrictions.unsafe(values["videos.extra"]):
+            raise ImageError(restrictions.VIDEO_EXTRA_REFUSED)
         people, seconds, wish = self._people(story, video), params["seconds"], lambda k: params.get(k) or values[f"videos.{k}"]  # older videos don't have every option
         passage, turns = passage_of(story, video) if video["kind"] != "location" else ("", [])
         speech, music = params["speech"] if params["sound"] else "none", params["sound"] and wish("music") == "mood"

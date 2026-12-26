@@ -6,7 +6,7 @@ import re
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from . import chance, picture_styles
+from . import chance, picture_styles, restrictions
 from .styles import READY
 
 GROUPS = {
@@ -102,18 +102,14 @@ ALL = (
         ("long", "Long: three to five paragraphs"))),
     S("writing.instructions", "Extra instructions for the narrator", "text", "",
       "Style, themes, things to always or never do."),
-    S("writing.romance", "Romance", "choice", "allowed", options=(
-        ("none", "None"), ("allowed", "When the story leads there"), ("focus", "A main theme"))),
-    S("writing.explicitness", "Intimate scenes", "choice", "fade", options=(
-        ("fade", "Fade to black"), ("suggestive", "Suggestive"), ("explicit", "Explicit")),
-      help="How such scenes are written if they happen. Everyone involved is always an adult; that can't be changed."),
-    S("writing.violence", "Violence", "choice", "moderate", options=(
-        ("mild", "Mild"), ("moderate", "Moderate"), ("graphic", "Graphic"))),
+    S("writing.romance", "Romance", "choice", restrictions.ROMANCE_USUAL, options=restrictions.options(restrictions.ROMANCE)),
+    S("writing.explicitness", "Intimate scenes", "choice", restrictions.EXPLICITNESS_USUAL, options=restrictions.options(restrictions.EXPLICITNESS), help=restrictions.EXPLICITNESS_HELP),
+    S("writing.violence", "Violence", "choice", restrictions.VIOLENCE_USUAL, options=restrictions.options(restrictions.VIOLENCE)),
     S("writing.sense", "Keep the story moving and logical", "bool", True,
       "Tells the narrator that each reply has to change something, that every event needs a cause, and to give clear answers instead of vague hints."),
     S("writing.fresh", "Avoid details used too often", "bool", True,
       "The app counts what came up in most of the last replies, such as mist or an aching hand, and asks the narrator to leave it out."),
-    S("writing.avoid", "Topics to avoid", "text", "", "The narrator keeps these out of the story."),
+    S("writing.avoid", "Topics to avoid", "text", "", restrictions.AVOID_HELP),
     # --- rules ---
     S("rules.default_mode", "Rules for new stories", "choice", "simple_d20",
       options=(("simple_d20", "Simple d20"), ("dnd5e", "D&D 5e"), ("pf2e", "Pathfinder 2e"), ("opend6", "OpenD6 (Star Wars)"), ("cwn", "Cities Without Number (cyberpunk)"), ("none", "Story only, without a game system")), per_story=False),
@@ -153,11 +149,10 @@ ALL = (
       "For friendship, romance and slice of life, beside any rules. Everyone you deal with has trust, tension, a mood and things they like or won't forgive. "
       "The helper model names what happened between you, and the app works out what it changes. Best switched on for a single story."),
     S("bonds.pace", "How fast people grow close", "choice", "steady", options=(("slow", "Slowly"), ("steady", "Steadily"), ("quick", "Quickly"))),
-    S("bonds.romance", "Romance", "choice", "open", options=(("open", "Can grow when both want it"), ("off", "Friendship only")),
-      help="Only between adults whose age is on their card, never within a family, and never decided by a roll. Your own character's age has to be on their card too."),
+    S("bonds.romance", "Romance", "choice", restrictions.BOND_ROMANCE_USUAL, options=restrictions.options(restrictions.BOND_ROMANCE), help=restrictions.BOND_ROMANCE_HELP),
     S("bonds.events", "Small everyday events", "choice", "few", options=(("off", "None"), ("few", "Now and then"), ("many", "Often"))),
     S("bonds.show", "Feelings on the card", "choice", "words", options=(("words", "In words"), ("numbers", "With numbers")), system=True),
-    S("bonds.quiet", "A quiet story without fights", "bool", False, "The narrator starts no fights and sends no monsters. You still can."),
+    S("bonds.quiet", "A quiet story without fights", "bool", False, restrictions.QUIET_HELP),
     # --- world tracking ---
     S("world.update", "Keep track of people, places, items and quests", "bool", True,
       "The helper model reads each reply and records what changed, which adds a few seconds after it."),
@@ -242,7 +237,7 @@ ALL = (
       "Pictures made before keep their look. Make new portraits too, because they guide the pictures of a scene."),
     S("images.styles", "All styles", "picture_styles", None, empty="As they come with the app", per_story=False),
     S("images.style_extra", "Extra style words", "line", "", "Added to every image prompt."),
-    S("images.negative", "Negative prompt", "text", "text, watermark, signature, blurry, deformed, nudity, nsfw"),
+    S("images.negative", "Negative prompt", "text", "text, watermark, signature, blurry, deformed, " + restrictions.PICTURE_NEGATIVE),
     S("images.cpu_threads", "Processor threads for images", "int", 8,
       "More is faster but leaves less for everything else. Applies when the image maker next starts.",
       min=1, max=64, step=1, per_story=False),
@@ -294,7 +289,7 @@ ALL = (
     S("videos.camera", "Camera", "choice", "auto", options=(
         ("auto", "Automatic: what suits the scene"), ("follow", "Follows the action"), ("still", "Stays still"), ("handheld", "Held by hand, close to the people"))),
     S("videos.music", "Music", "choice", "none", options=(("none", "None"), ("mood", "To fit the mood")), help="Needs sound."),
-    S("videos.extra", "Always add to the prompt", "text", "", "For example a look or a mood. It stands after the style. Videos are always non-explicit."),
+    S("videos.extra", "Always add to the prompt", "text", "", "For example a look or a mood. It stands after the style. " + restrictions.VIDEO_EXTRA_HELP),
     S("videos.scene_from", "A video of the scene starts from", "choice", "picture", options=(
         ("picture", "A picture of the scene"), ("portraits", "The portraits of the people there"), ("text", "The text only")),
       heading="Where it starts", help="With a picture, the video looks like your other pictures."),
@@ -316,7 +311,7 @@ ALL = (
     S("videos.turbo_lora", "Turbo LoRA", "live", None,
       "For the video model above, at “Fast”. Choose None for a model with turbo built in. Videos guided by portraits use the one made for them.", source="turbo", empty="Automatic"),
     S("videos.turbo_strength", "Strength of the turbo LoRA", "float", 1.0, "Less can move more freely, but looks rougher.", min=0.3, max=1.2, step=0.05),
-    S("videos.lora", "Another LoRA", "live", None, "For example one for more detail. LoRAs for explicit videos aren't listed.", source="extra_loras", empty="None"),
+    S("videos.lora", "Another LoRA", "live", None, "For example one for more detail. " + restrictions.VIDEO_LORA_HELP, source="extra_loras", empty="None"),
     S("videos.lora_strength", "Strength of the other LoRA", "float", 0.7, min=0, max=1.5, step=0.05),
     S("videos.sampler", "Sampler", "live", None, source="samplers", empty="Automatic"),
     S("videos.scheduler", "Scheduler", "live", None, source="schedulers", empty="Automatic"),

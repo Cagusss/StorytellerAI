@@ -14,6 +14,7 @@ from .config import Config
 from .fetch import comfy_models
 from .images import SMALL, ImageError, Stopped, checked_url
 from .parts import Places
+from .restrictions import EXPLICIT_LORA
 from .settings import Values
 
 log = logging.getLogger("storyteller.videos")
@@ -116,13 +117,10 @@ LISTS = {  # what the settings offer: the part of ComfyUI that knows it, and its
 }
 
 
-EXPLICIT = re.compile(r"xxx|nsfw|porn|nude|sex|motion.?booster|h3_deeper", re.IGNORECASE)  # the app's videos never are
-
-
 def for_h3(found: dict) -> dict:
     """The lists also hold everything for pictures."""
     h3 = {k: [n for n in found[k] if re.search(r"h3", n, re.IGNORECASE)] for k in ("models", "text_encoders", "vaes", "loras")}
-    return {**found, **h3, "extra_loras": [n for n in h3["loras"] if not re.search(r"turbo", n, re.IGNORECASE) and not EXPLICIT.search(n)]}
+    return {**found, **h3, "extra_loras": [n for n in h3["loras"] if not re.search(r"turbo", n, re.IGNORECASE) and not EXPLICIT_LORA.search(n)]}
 
 
 # --- what is installed, while ComfyUI isn't running ---

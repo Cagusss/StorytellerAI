@@ -6,7 +6,7 @@ import re
 from pydantic import BaseModel, Field, create_model
 
 from .cards import brief, clothes_now, setting, story_brief
-from . import bonds, facts, offers, party, referee
+from . import bonds, facts, offers, party, referee, restrictions
 from .llm import LLMError
 from .memory import in_play
 from .roles import Roles
@@ -70,7 +70,7 @@ class Game:
         try:
             judgement = await self.roles.ask(
                 story["id"],
-                JUDGE.format(frequency=FREQUENCY[values["rules.rolls"]], names=", ".join(rules.names)) + (bonds.NO_ROLL if bonds.on(world) else ""),
+                JUDGE.format(frequency=FREQUENCY[values["rules.rolls"]], names=", ".join(rules.names)) + (restrictions.NO_ROLL if bonds.on(world) else ""),
                 f"State:\n{story_brief(story, world, values['world.card_budget'], limits(values), min(700, values['world.lore_budget'])).text}\n\nStory so far:\n{recent}\n\n"
                 f"The player {'says' if kind == 'say' else 'does'}: {text}",
                 Judgement, 300,
@@ -209,7 +209,7 @@ class Game:
         try:
             ruling = await self.roles.ask(
                 story["id"],
-                referee.JUDGE.format(game=engine(world).NAME, frequency=FREQUENCY[values["rules.rolls"]], skills=", ".join(s["name"] + (f" ({s['hint']})" if s.get("hint") else "") for s in shown["skills"]), actions=referee.listing(shown)) + (bonds.NO_ROLL if bonds.on(world) else ""),
+                referee.JUDGE.format(game=engine(world).NAME, frequency=FREQUENCY[values["rules.rolls"]], skills=", ".join(s["name"] + (f" ({s['hint']})" if s.get("hint") else "") for s in shown["skills"]), actions=referee.listing(shown)) + (restrictions.NO_ROLL if bonds.on(world) else ""),
                 f"State:\n{story_brief(story, world, values['world.card_budget'], limits(values), min(700, values['world.lore_budget'])).text}\n\nStory so far:\n{recent}\n\n"
                 f"The player {'says' if kind == 'say' else 'does'}: {text}"
                 + ("\nThis is meant for the enemies in the scene, and the player hasn't named them. List them in enemies." if plan else "")

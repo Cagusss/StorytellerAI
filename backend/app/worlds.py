@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.background import BackgroundTask
 
-from . import worldfile
+from . import restrictions, worldfile
 from .atlas import GROUPS, from_story
 from .images import ImageQueue, read_picture, write_card_prompt
 from .roles import Roles
@@ -93,10 +93,10 @@ WRITER = """You write cards for the world of an interactive story. Each card is 
 - Fit the world and its existing cards. Be concrete and surprising rather than generic; give things a use in a story, such as a conflict, a need or a secret.
 - summary: one or two sentences that make sense alone, at most 250 characters.
 - description: 50 to 120 words of what anyone could learn openly. Hidden things go into secrets only.
-- looks: only what can be seen, without names or story. For a person only the body: build, skin, hair, face. Their clothes go into usual_clothes; everyone is clothed.
+- looks: only what can be seen, without names or story. For a person only the body: build, skin, hair, face. Their clothes go into usual_clothes; """ + restrictions.CARD_CLOTHED + """
 - Write lasting facts, never what is going on right now.
 - Refer to other cards only by an id from the list you are given. Leave a field empty when nothing fits.
-- Every person has an age in years. Anyone in a romantic role is an adult.
+""" + restrictions.WORLD_CARD_RULE + """
 - Write in English."""
 PLANNER = """You plan the cards of a world for an interactive story. Name what the world needs next, most important first.
 

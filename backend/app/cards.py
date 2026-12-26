@@ -13,7 +13,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from . import bonds, clothes, party
+from . import bonds, clothes, party, restrictions
 from .llm import LLMError
 from .memory import Memory
 from .roles import Roles, StructuredError
@@ -264,15 +264,14 @@ class CardIdea(BaseModel):
     threat: Threat = ""
 
 
-SOCIAL = """
-- open_to: friendship, unless the story shows, or their nature clearly allows, that this adult could fall in love with someone like the player's character. Always friendship for anyone under 18 and for family.
+SOCIAL = "\n" + restrictions.OPEN_TO_RULE + """
 - likes, dislikes, lines: what wins this person over, what puts them off, and what nobody may do to them. Two each, in a few words, such as honest talk, being laughed at in public, decisions made for them."""
 
 
 class SocialIdea(CardIdea):
     """With bonds, a card also says what someone is like in friendship and love."""
 
-    family: bool = Field(False, description="Is this person related to the player's character by blood, marriage or adoption?")
+    family: bool = Field(False, description=restrictions.FAMILY_FIELD)
     open_to: Literal["friendship", "romance"] = "friendship"
     drawn_to: str = Field("", description="Who they could fall for, in plain words, such as women or anyone. Empty when open to friendship only")
     likes: list[str] = []
@@ -363,7 +362,7 @@ def fill(world: World, key: str, idea: dict | None) -> bool:
     person.age = person.age if person.age is not None else idea.get("age")
     if person.social is None and "open_to" in idea:
         few = lambda name: [t for x in idea[name] if (t := " ".join(x.split())[:80])][:3]  # noqa: E731
-        person.social = bonds.Social(open_to=idea["open_to"] if (person.age or 0) >= bonds.ADULT and not idea["family"] else "friendship", drawn_to=idea["drawn_to"][:80], family=idea["family"],
+        person.social = bonds.Social(open_to=idea["open_to"] if restrictions.is_adult(person.age) and not idea["family"] else "friendship", drawn_to=idea["drawn_to"][:80], family=idea["family"],
                                      likes=few("likes"), dislikes=few("dislikes"), lines=few("lines"))
     terms = person.party
     terms.objects_to = terms.objects_to or [t for x in idea.get("objects_to", []) if (t := " ".join(x.split())[:120])][:3]

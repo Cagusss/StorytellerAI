@@ -9,7 +9,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from . import chance, offers
+from . import chance, offers, restrictions
 from .cards import brief, setting
 from .game import tell
 from .plan import RIDDLES, THREADS, Force, ScenePlan, StoryPlan, Thread
@@ -347,7 +347,7 @@ class Ahead:
         if mood.now in ("danger", "grief", "closeness"):
             return lambda w: setattr(w, "random_event", chance.put_off(event))
         name, options = story["player"]["name"], chance.candidates(world, event.size, story["turns"], self.dice)
-        about = (_setup(story, values) + f"\nDanger in this story: {values['rules.difficulty']}. Violence: {values['writing.violence']}."
+        about = (_setup(story, values) + f"\nDanger in this story: {values['rules.difficulty']}. {restrictions.violence_of_events(values)}"
                  + f"\n\nOn record:\n{brief(world, name, '', _newest(story), values['world.card_budget'], lore=600).text}")
         answer = await self.roles.ask(story["id"], chance.CHOOSER, chance.question(event.size, options, about, _recent(story, 5000)), chance.Happening, 350)
         found = chance.settle(event, answer, options, lambda text: led_by(name, text))
@@ -388,9 +388,8 @@ class Ahead:
 
 
 def _setup(story: dict, values) -> str:
-    avoid = values["writing.avoid"].strip()
     return (f"World: {setting(story)}\nTone: {story['tone'] or 'not given'}\nThe player's character: {story['player']['name']}. {story['player']['description'][:800]}"
-            + (f"\nNever part of this story: {avoid}" if avoid else ""))
+            + restrictions.in_plans(values))
 
 
 def _recent(story: dict, limit: int) -> str:

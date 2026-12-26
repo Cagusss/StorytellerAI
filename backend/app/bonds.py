@@ -13,6 +13,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
+from . import restrictions
+
 DATA = json.loads(Path(__file__).with_name("bonds.json").read_text(encoding="utf-8"))
 STAGES = {s["id"]: s for s in DATA["stages"]}
 FRIENDS = [s for s in DATA["stages"] if s["line"] == "friend"]
@@ -22,7 +24,6 @@ EVENTS = {e["id"]: e for e in DATA["events"]}
 ENERGY, PARTS = DATA["day"]["energy"], DATA["day"]["parts"]
 CHANCE = {"off": 0, "few": DATA["day"]["event_chance"], "many": 2 * DATA["day"]["event_chance"]}
 PACES = list(DATA["pace"])
-ADULT = 18
 A_REPLY = 3  # moments counted for one person in one reply
 Track = Annotated[int, Field(ge=0, le=100)]
 
@@ -115,8 +116,7 @@ class Bond:
 
 
 def romance_possible(b: Bond) -> bool:
-    """Both known to be adults, not family, and open to it. An unknown age counts as no."""
-    return bool(b.open_to_romance and not b.family and (b.age or 0) >= ADULT and (b.player_age or 0) >= ADULT)
+    return restrictions.romance_possible(b.open_to_romance, b.family, b.age, b.player_age)
 
 
 def grade(rules: str, roll: dict | None, kind: str) -> str:
@@ -283,9 +283,7 @@ def next_day(b: Bond, day: int, stage: str = "stranger") -> None:
 
 # --- a person of the story ---
 
-CHILD = re.compile(r"\b(child|kid|toddler|teen|teenager|teenage|schoolgirl|schoolboy|(little|young) (girl|boy))\b", re.I)
 MEN, WOMEN = re.compile(r"\b(men|man|males?|boys?)\b", re.I), re.compile(r"\b(women|woman|females?|girls?)\b", re.I)
-KIN = r"(?:step|half|foster|grand)?-?(?:mother|father|mum|mom|dad|parent|sister|brother|sibling|twin|daughter|son|child|aunt|uncle|cousin|niece|nephew|grandma|grandpa|granny)"
 
 
 def on(world) -> bool:
@@ -293,29 +291,24 @@ def on(world) -> bool:
 
 
 def romance_on(world) -> bool:
-    return world.house("bonds.romance", "open") == "open" and world.house("writing.romance", "allowed") != "none"
+    return restrictions.romance_chosen(world.house("bonds.romance", restrictions.BOND_ROMANCE_USUAL), world.house("writing.romance", restrictions.ROMANCE_USUAL))
 
 
 def player_age(world) -> int | None:
-    """The lowest number in what the player wrote, so "300, looks 17" is no adult."""
-    numbers = [int(n) for n in re.findall(r"\d+", world.player.age)]
-    return min(numbers) if numbers else None
+    return restrictions.age_told(world.player.age)
 
 
 def related(world, person) -> bool:
     """Family of the player's character, by their card or by its words."""
     if person.social and person.social.family:
         return True
-    name = re.escape(world.house("name", "").split(" ")[0] or "the player")
-    whose = rf"(?:the player(?:'s| character's|'s character's)|player's|{name}(?:'s|’s)|your)"
-    text = f"{person.role}. {person.about}. {person.name}. {'. '.join(person.aliases)}"
-    return bool(re.search(rf"\b{whose}\s+(?:\w+\s+)?{KIN}\b|\b{KIN} (?:of|to) (?:the player|{name}|you)\b", text, re.I))
+    return restrictions.kin_in(f"{person.role}. {person.about}. {person.name}. {'. '.join(person.aliases)}", world.house("name", "").split(" ")[0])
 
 
 def could_love(world, person) -> bool:
     """Open to romance with this very character?"""
     social = person.social
-    if not romance_on(world) or not social or social.open_to != "romance" or CHILD.search(f"{person.role} {person.looks}"):
+    if not romance_on(world) or not social or social.open_to != "romance" or restrictions.child_in(person.role, person.looks):
         return False
     pronouns = {w for w in re.findall(r"\w+", world.player.pronouns.casefold())}
     men, women = bool(MEN.search(social.drawn_to)), bool(WOMEN.search(social.drawn_to))
@@ -404,8 +397,8 @@ def line(world, person, player: str = "the player") -> str:
         elif b.attraction >= 20 or b.closeness >= 30 or step in b.answered:
             out += f" If asked {STEPS[step]}, would say {ANSWERS[answer(b, step, day)]}."
     if not possible:
-        never = b.family or not ((b.age or 0) >= ADULT and (b.player_age or 0) >= ADULT) or CHILD.search(f"{person.role} {person.looks}")
-        out += " No romance with them, ever: never hint at any." if never else " Not open to romance; turns it down."
+        never = restrictions.romance_never(b.family, b.age, b.player_age, restrictions.child_in(person.role, person.looks))
+        out += f" {restrictions.NO_ROMANCE_EVER}" if never else " Not open to romance; turns it down."
     if social := person.social:
         for label, things in (("Likes", social.likes), ("Dislikes", social.dislikes), ("Lines nobody may cross", social.lines)):
             if things:
@@ -431,9 +424,7 @@ How someone feels about the player's character stands in the notes. Show it in h
 - Feelings grow in small steps. Nobody goes further than their notes say, however well the player argues, and nobody is won by a roll, a gift or a favour.
 - People have wishes, moods, plans and lines of their own. They may say no, change the subject or leave, and a no stands. Pushing on after a no does harm, and they show it.
 - When the player asks someone to be together or to go a step further, answer as the notes say.
-- Romance is only for adults whose age is known to be 18 or older, never for family. With anyone whose notes say there is none, write none."""
-QUIET = "This is a quiet story of everyday life. No fights, monsters or attacks come up unless the player starts one. What matters is people, small events and choices."
-NO_ROLL = "\nNever roll whether someone likes, forgives, desires or agrees to be with the player's character. A roll only says how well something difficult was said or done."
+""" + restrictions.BOND_RULE
 
 
 def shown(world) -> dict:
@@ -445,7 +436,7 @@ def shown(world) -> dict:
         b, tie = read(world, person), tie_of(world, person)
         possible = romance_possible(b)
         young = [n for n, a in (("their", b.age), ("your character's", b.player_age)) if a is None]
-        why = "" if possible else "You are family." if b.family else "" if not could_love(world, person) else f"Romance needs {' and '.join(young)} age on the card." if young else "Romance is only for adults."
+        why = "" if possible else restrictions.YOUR_FAMILY if b.family else "" if not could_love(world, person) else f"Romance needs {' and '.join(young)} age on the card." if young else restrictions.ONLY_ADULTS
         people[key] = {"stage": STAGES[b.romance or friend_stage(b, world.day, tie.stage)]["name"], "trust": b.trust, "attraction": b.attraction if possible else None, "tension": b.tension, "mood": b.mood,
                        "grudges": b.grudges, "why_not": why, "words": [w[0].upper() + w[1:] for w in (
                            _them(_level(b.closeness, COLD), "you"), _them(_level(b.trust, TRUST), "you"), _them(_level(b.attraction, ATTRACTION), "you") if possible else "", _level(b.tension, TENSION)) if w]}

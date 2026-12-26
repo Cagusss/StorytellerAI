@@ -7,6 +7,7 @@ from typing import Annotated
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, create_model
 
+from . import restrictions
 from .prompts import voice
 from .roles import Roles
 from .rules import SKILL_NAMES, Mode, ask_for_everything
@@ -30,7 +31,7 @@ CASTER = """You make the main character of an interactive story, whom the player
 - Make a person, not a type: a concrete past, something they want, something they fear or hide, and a flaw that gets them into trouble. Nothing generic, no chosen ones.
 - They fit the world and its people. If the player says what they want, follow it exactly.
 - Keep everything the player has already written, and build on it.
-- Always an adult.
+""" + restrictions.MAIN_CHARACTER_RULE + """
 - Leave out how the story will go. Write in English."""
 
 
@@ -180,7 +181,7 @@ def add_makers(app: FastAPI, store: Store, roles: Roles, dice: random.Random) ->
         ]
         made = await roles.ask(None, CASTER, "\n\n".join(p for p in parts if p), shape, 1100)
         person = {k: tidy(str(getattr(made, k)), 1200) for k in PERSON}
-        person["age"] = str(max(18, made.age)) if made.age < 100000 else ""
+        person["age"] = str(max(restrictions.ADULT, made.age)) if made.age < 100000 else ""
         build = {k: getattr(made, k) for k, ids in lists.items() if getattr(made, k) in ids}
         skills = [s for s in dict.fromkeys(getattr(made, "best_skills", [])) if s in SKILL_NAMES["simple_d20"]]
         if skills:  # a model that names one twice still gives the usual four

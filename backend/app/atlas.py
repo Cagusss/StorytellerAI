@@ -13,12 +13,12 @@ from . import worldfile
 from .party import Terms
 from .rules import NpcStats
 from .world import Faction, Item, Person, Place, Quest, World, _find, new_id, plain, tied_to
+from .restrictions import age_guessed
 from .worldfile import bare, slug
 
 GROUPS = {"characters": "character", "locations": "location", "factions": "faction", "quests": "quest", "found": ""}
 CARD_CAP = 450  # tokens
 ALWAYS_CAP = 260
-YOUNG = re.compile(r"\b(child|boy|girl|kid|teen\w*|infant|toddler|baby)\b", re.I)
 NOT_NAMES = {"the", "a", "an", "old", "young", "big", "little", "captain", "mayor", "brother", "sister", "mother", "father", "lord", "lady", "king", "queen", "prince", "princess", "doctor", "dr", "sir",
              "master", "darth", "general", "admiral", "colonel", "commander", "lieutenant", "sergeant", "major", "foreman", "governor", "senator", "judge", "agent", "grand", "chief", "uncle", "aunt"}
 # Names that are also everyday words. In "I saw the way" nobody is named, so these count only with a capital letter.
@@ -335,7 +335,7 @@ class Atlas:
             card |= {"aliases": r.aliases, "looks": r.looks, "usual_clothes": r.usual_clothes, "secrets": [{"text": r.secrets}] if r.secrets else []}
             faction = next((f.world_card for f in world.factions.values() if bare(f.name) == bare(r.faction) and f.world_card in self.cards), "") or (self.find("faction", r.faction) if r.faction else "")
             card["links"] = [{"to": id_, "relation": said} for t in r.ties if (said := t.rpartition(": ")[0].strip()) and (id_ := self.find("character", tied_to(t)))]
-            card["data"] = {"age": r.age or (10 if YOUNG.search(f"{r.name} {r.role} {r.looks}") else 30), "role": r.role or "acquaintance", "home": self._spot(r.location, spots) if r.location else "",
+            card["data"] = {"age": age_guessed(r.age, f"{r.name} {r.role} {r.looks}"), "role": r.role or "acquaintance", "home": self._spot(r.location, spots) if r.location else "",
                             "personality": r.personality, "goals": r.goals, "threat": r.threat, "factions": [faction] if faction else [],
                             "party": {k: v for k, v in r.party.model_dump(exclude={"known"}).items() if v not in (None, [], "")}}
         elif type_ == "location":
