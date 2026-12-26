@@ -623,9 +623,9 @@ def subject_of(story: dict, kind: str, subject: str | None, now: bool = False) -
 KIND_VIEW = {
     "item": "This object alone, large in the picture, on a plain background. No people.",
     "creature": "One typical animal or being of this kind, whole, in its usual surroundings.",
-    "race": "One typical adult of this people, from the knees up, in everyday clothes.",
-    "culture": "One typical adult of this people, from the knees up, in everyday clothes.",
-    "faction": "A place, a banner or a few adult members that show at a glance who they are. No text.",
+    "race": restrictions.PEOPLE_VIEW,
+    "culture": restrictions.PEOPLE_VIEW,
+    "faction": restrictions.GROUP_VIEW,
 }
 
 

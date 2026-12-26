@@ -174,7 +174,7 @@ def moment(b: Bond, kind: str, day: int, how: str = "good", taste: str = "", cro
     m, pace, mood = DATA["moments"][kind], DATA["pace"][b.pace], DATA["moods"][b.mood]
     b.last_day = day
     if kind in DATA["romantic"] and not romance_possible(b):
-        return {"tension": _add(b, "tension", 2), "note": "not interested in romance"}
+        return {"tension": _add(b, "tension", 2), "note": restrictions.NOT_INTERESTED}
     times = min(b.today.count(kind), 2)
     b.today.append(kind)
     good = DATA["grades"][how] > 0
@@ -283,7 +283,6 @@ def next_day(b: Bond, day: int, stage: str = "stranger") -> None:
 
 # --- a person of the story ---
 
-MEN, WOMEN = re.compile(r"\b(men|man|males?|boys?)\b", re.I), re.compile(r"\b(women|woman|females?|girls?)\b", re.I)
 
 
 def on(world) -> bool:
@@ -310,9 +309,7 @@ def could_love(world, person) -> bool:
     social = person.social
     if not romance_on(world) or not social or social.open_to != "romance" or restrictions.child_in(person.role, person.looks):
         return False
-    pronouns = {w for w in re.findall(r"\w+", world.player.pronouns.casefold())}
-    men, women = bool(MEN.search(social.drawn_to)), bool(WOMEN.search(social.drawn_to))
-    return not (men and not women and pronouns & {"she", "her"} or women and not men and pronouns & {"he", "him"})
+    return restrictions.could_be_drawn(social.drawn_to, world.player.pronouns)
 
 
 def tie_of(world, person) -> Tie:
@@ -398,7 +395,7 @@ def line(world, person, player: str = "the player") -> str:
             out += f" If asked {STEPS[step]}, would say {ANSWERS[answer(b, step, day)]}."
     if not possible:
         never = restrictions.romance_never(b.family, b.age, b.player_age, restrictions.child_in(person.role, person.looks))
-        out += f" {restrictions.NO_ROMANCE_EVER}" if never else " Not open to romance; turns it down."
+        out += f" {restrictions.NO_ROMANCE_EVER}" if never else f" {restrictions.NOT_OPEN}"
     if social := person.social:
         for label, things in (("Likes", social.likes), ("Dislikes", social.dislikes), ("Lines nobody may cross", social.lines)):
             if things:
@@ -421,8 +418,7 @@ def life_line(world) -> str:
 
 GUIDE = """## Bonds between people
 How someone feels about the player's character stands in the notes. Show it in how they act, never as a number or a label.
-- Feelings grow in small steps. Nobody goes further than their notes say, however well the player argues, and nobody is won by a roll, a gift or a favour.
-- People have wishes, moods, plans and lines of their own. They may say no, change the subject or leave, and a no stands. Pushing on after a no does harm, and they show it.
+""" + restrictions.CONSENT_RULE + """
 - When the player asks someone to be together or to go a step further, answer as the notes say.
 """ + restrictions.BOND_RULE
 
@@ -436,7 +432,7 @@ def shown(world) -> dict:
         b, tie = read(world, person), tie_of(world, person)
         possible = romance_possible(b)
         young = [n for n, a in (("their", b.age), ("your character's", b.player_age)) if a is None]
-        why = "" if possible else restrictions.YOUR_FAMILY if b.family else "" if not could_love(world, person) else f"Romance needs {' and '.join(young)} age on the card." if young else restrictions.ONLY_ADULTS
+        why = "" if possible else restrictions.YOUR_FAMILY if b.family else "" if not could_love(world, person) else restrictions.needs_age(young) if young else restrictions.ONLY_ADULTS
         people[key] = {"stage": STAGES[b.romance or friend_stage(b, world.day, tie.stage)]["name"], "trust": b.trust, "attraction": b.attraction if possible else None, "tension": b.tension, "mood": b.mood,
                        "grudges": b.grudges, "why_not": why, "words": [w[0].upper() + w[1:] for w in (
                            _them(_level(b.closeness, COLD), "you"), _them(_level(b.trust, TRUST), "you"), _them(_level(b.attraction, ATTRACTION), "you") if possible else "", _level(b.tension, TENSION)) if w]}

@@ -306,7 +306,7 @@ SPLIT_AT_ONCE = 4  # old cards after one reply
 
 def splits_itself(person: dict) -> bool:
     """A card from the time when looks and clothes were one text. One that is still being written waits for that."""
-    if person.get("clothes_apart") or not person.get("looks") or person.get("card") == "pending" or not clothes.GARMENT.search(person["looks"]):
+    if person.get("clothes_apart") or not person.get("looks") or person.get("card") == "pending" or not restrictions.GARMENT.search(person["looks"]):
         return False
     return "looks" not in (person.get("own") or []) and not (person.get("edited") and not person.get("own") and not person.get("merged"))
 
@@ -335,7 +335,7 @@ def develop(world: World, key: str, idea: dict) -> bool:
             continue  # their clothes are still in the looks and would get lost
         if idea[name].strip() and name not in person.own:
             setattr(person, name, whole_sentences(idea[name].strip()))
-    if clothes.GARMENT.search(person.looks) and idea["looks"].strip() and "looks" not in person.own and person.clothes_apart == "yes":
+    if restrictions.GARMENT.search(person.looks) and idea["looks"].strip() and "looks" not in person.own and person.clothes_apart == "yes":
         person.clothes_apart = ""  # models put clothes there all the same, so they are taken out again
     person.developed = idea["dealings"]
     return True
@@ -356,7 +356,7 @@ def fill(world: World, key: str, idea: dict | None) -> bool:
         if not getattr(person, name) and name not in person.own and not (name in ("looks", "usual_clothes") and person.world_card):  # left out on purpose there
             setattr(person, name, idea.get(name, "").strip())
     if written:  # else the clothes may still be in it
-        person.clothes_apart = "" if clothes.GARMENT.search(person.looks) else "yes"
+        person.clothes_apart = "" if restrictions.GARMENT.search(person.looks) else "yes"
     if not (idea.get("known") and "open_to" in idea):  # only what they are like was missing
         person.developed = person.dealings
     person.age = person.age if person.age is not None else idea.get("age")
@@ -446,7 +446,7 @@ def put_back(world: World, key: str, part: str) -> bool:
         return False
     old = card.earlier[part].pop()
     setattr(card, part, old.text)
-    if part == "looks" and clothes.GARMENT.search(old.text):  # from before its clothes were taken out
+    if part == "looks" and restrictions.GARMENT.search(old.text):  # from before its clothes were taken out
         card.clothes_apart = ""
     if isinstance(card, Person):
         if old.own and part not in card.own:

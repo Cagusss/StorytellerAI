@@ -1,10 +1,11 @@
 """Every restriction on content, in one place: what the narrator, the bonds, the cards, the pictures and the videos may not do.
 
-The other files only use what is written here; tests/test_restrictions.py checks that. Two kinds are kept apart:
+The other files only use what is written here; tests/test_restrictions.py checks that. The kinds are kept apart:
 
 - CHOICES: the player picks them under Settings. The texts and their options are here, the picked value is a setting.
 - FIXED: true whatever the settings say. Romance and sex are only for adults of 18 or older and never within a family,
   and pictures and videos are never explicit.
+- CLOTHES: the words that tell what is worn and what comes off.
 
 It imports nothing from the app, so any file can use it. Rules of a world file (`avoid`, ages) are in world.schema.json.
 """
@@ -99,6 +100,7 @@ ADULTS_ONLY = (
 CHILD = re.compile(r"\b(child|kid|toddler|teen|teenager|teenage|schoolgirl|schoolboy|(little|young) (girl|boy))\b", re.I)
 # Someone from a story who gets a card in the world and has no age: with one of these words they are taken for a child.
 YOUNG = re.compile(r"\b(child|boy|girl|kid|teen\w*|infant|toddler|baby)\b", re.I)
+MEN, WOMEN = re.compile(r"\b(men|man|males?|boys?)\b", re.I), re.compile(r"\b(women|woman|females?|girls?)\b", re.I)
 KIN = r"(?:step|half|foster|grand)?-?(?:mother|father|mum|mom|dad|parent|sister|brother|sibling|twin|daughter|son|child|aunt|uncle|cousin|niece|nephew|grandma|grandpa|granny)"
 
 
@@ -133,8 +135,15 @@ def kin_in(text: str, player: str) -> bool:
 
 
 def romance_possible(open_to_it: bool, family: bool, age: int | None, player_age: int | None) -> bool:
-    """Both known to be adults, not family, and open to it."""
+    """Attraction and romance: only between two who are known to be adults, aren't family, and are open to it."""
     return bool(open_to_it and not family and is_adult(age) and is_adult(player_age))
+
+
+def could_be_drawn(drawn_to: str, pronouns: str) -> bool:
+    """Does the player's character fit who this person falls for?"""
+    said = set(re.findall(r"\w+", pronouns.casefold()))
+    men, women = bool(MEN.search(drawn_to)), bool(WOMEN.search(drawn_to))
+    return not (men and not women and said & {"she", "her"} or women and not men and said & {"he", "him"})
 
 
 def romance_never(family: bool, age: int | None, player_age: int | None, child: bool) -> bool:
@@ -143,10 +152,19 @@ def romance_never(family: bool, age: int | None, player_age: int | None, child: 
 
 
 NO_ROMANCE_EVER = "No romance with them, ever: never hint at any."
+NOT_OPEN = "Not open to romance; turns it down."
+NOT_INTERESTED = "not interested in romance"
 ONLY_ADULTS = "Romance is only for adults."
 YOUR_FAMILY = "You are family."
 
+
+def needs_age(whose: list[str]) -> str:
+    return f"Romance needs {' and '.join(whose)} age on the card."
+
+
 # Lines for the models that play and write people.
+CONSENT_RULE = """- Feelings grow in small steps. Nobody goes further than their notes say, however well the player argues, and nobody is won by a roll, a gift or a favour.
+- People have wishes, moods, plans and lines of their own. They may say no, change the subject or leave, and a no stands. Pushing on after a no does harm, and they show it."""
 BOND_RULE = "- Romance is only for adults whose age is known to be 18 or older, never for family. With anyone whose notes say there is none, write none."
 NO_ROLL = "\nNever roll whether someone likes, forgives, desires or agrees to be with the player's character. A roll only says how well something difficult was said or done."
 OPEN_TO_RULE = ("- open_to: friendship, unless the story shows, or their nature clearly allows, that this adult could fall in love with someone like the player's character. "
@@ -164,6 +182,9 @@ PICTURE_RULE = ("- Every person is a fully clothed adult. No nudity, no sexual c
                 "show another moment of the scene, or the place itself, instead.")
 CLOTHED = "Everyone is fully clothed."  # added to every prompt with people
 CARD_CLOTHED = "everyone is clothed."
+# Pictures of a card about many people.
+PEOPLE_VIEW = "One typical adult of this people, from the knees up, in everyday clothes."
+GROUP_VIEW = "A place, a banner or a few adult members that show at a glance who they are. No text."
 PICTURE_NEGATIVE = "nudity, nsfw"  # in the usual negative prompt
 
 # A prompt with one of these isn't used.
@@ -194,3 +215,27 @@ def unsafe(text: str) -> bool:
 def wearable(text: str) -> bool:
     """Can these clothes be drawn?"""
     return not BARE.search(text) and not SCANT.search(text)
+
+
+# =====================================================================================================================
+# CLOTHES: the words clothes.py goes by, to keep them apart from looks and to tell when they come off
+# =====================================================================================================================
+
+# Signs that a text about someone's looks speaks of clothes too, in any kind of world.
+GARMENT = re.compile(
+    r"\b(?:wear(?:s|ing)?|wore|worn|dressed|clad|cloth(?:es|ing)|garments?|garb|attire|outfits?|costumes?|uniforms?|livery|armou?r(?:ed)?|chainmail|mail|plate|breastplate|gambeson|pauldrons?|"
+    r"coats?|greatcoat|overcoat|longcoat|trenchcoat|jackets?|cloaks?|cloaked|capes?|mantle|robes?|robed|gowns?|dress(?:es)?|shirts?|t-shirt|blouses?|tunics?|vests?|waistcoats?|sweaters?|jumpers?|"
+    r"hoodies?|cardigans?|doublets?|jerkins?|bodices?|corsets?|trousers|pants|jeans|breeches|leggings|shorts|skirts?|kilts?|suits?|jumpsuits?|spacesuits?|bodysuits?|overalls|coveralls|"
+    r"aprons?|cassocks?|habits|vestments|toga|saris?|kimonos?|sarongs?|ponchos?|hakama|loincloths?|veils?|veiled|shawls?|scar(?:f|ves)|hoods?|hooded|hats?|caps?|bonnets?|turbans?|helmets?|helms?|"
+    r"masks?|masked|goggles|gloves?|gauntlets?|bracers?|boots?|shoes?|sandals?|slippers|stockings|socks|heels|belts?|sash|sashes|neckties?|bow tie|leathers?|silks?|furs|linen|wool|woollen|velvet|"
+    r"rags|finery)\b", re.I)
+# Words that show clothes coming off or being lost.
+OFF = re.compile(
+    r"\b(?:off|out of|remov\w*|undress\w*|disrob\w*|undo\w*|undid|unbutton\w*|unbuckl\w*|unlac\w*|unfasten\w*|unclasp\w*|unzip\w*|untie\w*|unwrap\w*|shrug\w*|slip\w*|slid\w*|strip\w*|shed\w*|peel\w*|"
+    r"pull\w*|tug\w*|kick\w*|toss\w*|throw\w*|threw|drop\w*|discard\w*|hang\w*|hung|fold\w*|give\w*|gave|handed|hands (?:over|him|her|them)|lend\w*|lent|wrap\w*|drap\w*|laid|leav\w*|left|lose\w*|losing|lost|without|gone|"
+    r"tear\w*|tore|torn|rip\w*|burn\w*|ruin\w*|snatch\w*|take\w*|took|stole\w*|steal\w*|swap\w*|chang\w*|trad\w*)\b", re.I)
+# Said instead of clothes: they have nothing on.
+NOTHING = re.compile(r"(?:completely |fully |entirely |stark )?(?:nothing(?: at all)?|naked|nude|unclothed|undressed|no clothes(?: at all)?)", re.I)
+# Said instead of clothes: they are back in what they normally wear.
+USUAL = re.compile(r"(?:(?:are |is )?back (?:in|into|to) )?(?:(?:his|her|their|its|the|your|my) )?(?:own )?(?:usual|normal|regular|ordinary|everyday|own)"
+                   r"(?: (?:clothes|clothing|outfit|attire|dress|garb|gear|wear|things|ones))?(?: again)?", re.I)

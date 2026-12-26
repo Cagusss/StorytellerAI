@@ -8,24 +8,9 @@ import re
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from .restrictions import GARMENT, NOTHING, OFF, USUAL
 from .rules import ask_for_everything
 
-# Signs that a text about someone's looks speaks of clothes too, in any kind of world.
-GARMENT = re.compile(
-    r"\b(?:wear(?:s|ing)?|wore|worn|dressed|clad|cloth(?:es|ing)|garments?|garb|attire|outfits?|costumes?|uniforms?|livery|armou?r(?:ed)?|chainmail|mail|plate|breastplate|gambeson|pauldrons?|"
-    r"coats?|greatcoat|overcoat|longcoat|trenchcoat|jackets?|cloaks?|cloaked|capes?|mantle|robes?|robed|gowns?|dress(?:es)?|shirts?|t-shirt|blouses?|tunics?|vests?|waistcoats?|sweaters?|jumpers?|"
-    r"hoodies?|cardigans?|doublets?|jerkins?|bodices?|corsets?|trousers|pants|jeans|breeches|leggings|shorts|skirts?|kilts?|suits?|jumpsuits?|spacesuits?|bodysuits?|overalls|coveralls|"
-    r"aprons?|cassocks?|habits|vestments|toga|saris?|kimonos?|sarongs?|ponchos?|hakama|loincloths?|veils?|veiled|shawls?|scar(?:f|ves)|hoods?|hooded|hats?|caps?|bonnets?|turbans?|helmets?|helms?|"
-    r"masks?|masked|goggles|gloves?|gauntlets?|bracers?|boots?|shoes?|sandals?|slippers|stockings|socks|heels|belts?|sash|sashes|neckties?|bow tie|leathers?|silks?|furs|linen|wool|woollen|velvet|"
-    r"rags|finery)\b", re.I)
-# Words that show clothes coming off or being lost.
-OFF = re.compile(
-    r"\b(?:off|out of|remov\w*|undress\w*|disrob\w*|undo\w*|undid|unbutton\w*|unbuckl\w*|unlac\w*|unfasten\w*|unclasp\w*|unzip\w*|untie\w*|unwrap\w*|shrug\w*|slip\w*|slid\w*|strip\w*|shed\w*|peel\w*|"
-    r"pull\w*|tug\w*|kick\w*|toss\w*|throw\w*|threw|drop\w*|discard\w*|hang\w*|hung|fold\w*|give\w*|gave|handed|hands (?:over|him|her|them)|lend\w*|lent|wrap\w*|drap\w*|laid|leav\w*|left|lose\w*|losing|lost|without|gone|"
-    r"tear\w*|tore|torn|rip\w*|burn\w*|ruin\w*|snatch\w*|take\w*|took|stole\w*|steal\w*|swap\w*|chang\w*|trad\w*)\b", re.I)
-NOTHING = re.compile(r"(?:completely |fully |entirely |stark )?(?:nothing(?: at all)?|naked|nude|unclothed|undressed|no clothes(?: at all)?)", re.I)
-USUAL = re.compile(r"(?:(?:are |is )?back (?:in|into|to) )?(?:(?:his|her|their|its|the|your|my) )?(?:own )?(?:usual|normal|regular|ordinary|everyday|own)"
-                   r"(?: (?:clothes|clothing|outfit|attire|dress|garb|gear|wear|things|ones))?(?: again)?", re.I)
 SMALL = {"the", "and", "with", "has", "have", "his", "her", "hers", "their", "its", "who", "that", "which", "she", "they", "him", "them", "are", "was", "were", "over", "under", "but", "both", "also",
          "wear", "wears", "wearing", "worn", "wore", "dressed", "clad", "usually", "normally", "often", "always", "mostly", "clothes", "clothing", "person", "one", "for", "from", "into", "some"}
 LONGEST = 200  # characters for what somebody wears

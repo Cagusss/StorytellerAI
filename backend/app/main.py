@@ -28,7 +28,7 @@ from . import options as ways
 from .fit import Fit
 from .generation import Busy, Generator
 from .game import SIMPLE_MOVES, Game, suggest_sheet
-from . import bonds, calls, clothes, library, party, referee
+from . import bonds, calls, clothes, library, party, referee, restrictions
 from .comfy import ComfyHost
 from .images import ForgeHost, ImageError, ImageQueue, read_picture, write_prompt
 from .llm import ChatRequest, LLMClient, LLMError
@@ -881,10 +881,10 @@ def create_app(
                 person.edited = True
                 fields = ("name", "race", "sex", "age", "role", "about", "looks", "usual_clothes", "personality", "goals", "ties")  # not what they wear now: that goes on with the story
                 if person.looks != (old.looks if old else ""):
-                    person.clothes_apart = "" if clothes.GARMENT.search(person.looks) else "yes"
+                    person.clothes_apart = "" if restrictions.GARMENT.search(person.looks) else "yes"
                 person.own = list(dict.fromkeys([*person.own, *(f for f in fields if getattr(person, f) != getattr(old or Person(name=""), f))]))
         if world.player.looks != before.player.looks:
-            world.player.clothes_apart = "" if clothes.GARMENT.search(world.player.looks) else "yes"
+            world.player.clothes_apart = "" if restrictions.GARMENT.search(world.player.looks) else "yes"
         if built(world):
             engine(world).refresh(world.current_sheet, world.inventory)
         if world.current_sheet.hp > 0 and world.rules_mode != "none":  # there, bringing someone back is a change of its own
