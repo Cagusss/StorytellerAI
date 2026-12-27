@@ -47,12 +47,20 @@ def finished(text: str) -> str:
     return text + "”" if last.count("“") > last.count("”") else text
 
 
+LEFT_OVER = re.compile(r"(?:(?<=[^\s.!?…\"”])[ \t]+(?:like|as|of|with|for|to|in|on|at|from|by|than|and|or|a|an|the|his|her|their|your|its|my|our))+\s*$", re.I)
 FOREIGN = re.compile(r"[\u0400-\u052f\u0590-\u06ff\u0900-\u0dff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]+")
 
 
 def in_english(text: str, known: str) -> str:
     """Now and then a model slips a sign of another script into an English sentence. What the story itself uses, such as a name, stays."""
-    return re.sub(r"  +", " ", FOREIGN.sub(lambda m: m[0] if m[0] in known else "", text)) if FOREIGN.search(text) else text
+    out, end = "", 0
+    for m in FOREIGN.finditer(text):
+        out, end = out + text[end:m.start()], m.end()
+        if m[0] in known:
+            out += m[0]
+        elif re.match(r"\s*[.,;:!?…]", text[end:]):  # it was the last word: "like a" can't end a sentence either
+            out = LEFT_OVER.sub("", out).rstrip(" ")
+    return re.sub(r"  +", " ", out + text[end:]) if end else text
 
 
 _SAYS = r"(?:say|repeat|echo|murmur|mutter|whisper|ask|reply|replie|drawl|answer|muse|breathe|snort|scoff|growl|purr)(?:s|es|d|ed)?|said"
@@ -85,6 +93,8 @@ def without_echo(text: str, said: str, names: str = "", player: str = "") -> str
         if not 0 < len(words) <= 6 or not (same or kin) or all(w in SHORT_ANSWER for w in words) or quote.rstrip().endswith("?"):
             continue
         begin, tale = text[:m.start()], (m["after"] or "").strip()
+        if not tale and (quote.rstrip().endswith(",") or behind[:1].islower()) and not ABOUT_IT.match(behind):
+            continue  # its sentence goes on for long, and would be left without a beginning
         if begin and not re.search(r"(?:^|\n|[.!?…][\"”*]*) ?$", begin):  # in the middle of a sentence
             continue
         told = re.fullmatch(rf"(?P<who>.{{1,40}}?) (?:{_SAYS})\b.*", tale, re.I)
