@@ -335,11 +335,12 @@ ALL = (
       help="The width of the middle section. It gets narrower when the panels leave too little room.", page="style"),
     S("interface.width_px", "Exact width", "int", 720, "In pixels.", min=300, max=4000, step=10, page="style"),
     S("interface.justify", "Align the story text on both sides", "bool", True, "Justified text. Long words are hyphenated where the browser can, so that no wide gaps open.", page="style"),
+    S("interface.indent", "Indent paragraphs", "bool", True, "Every paragraph of the story starts with a small space.", page="style"),
     S("interface.portraits", "Portraits in the story text", "choice", "card", options=(
         ("card", "One card in the text"), ("strip", "Beside every speaker"), ("off", "Off")), was={True: "card", False: "off"},
       help="A reply in which somebody speaks shows the card of the speaker in the text, or a small portrait left of the paragraph wherever the speaker changes.", page="style"),
-    S("interface.portrait_side", "Side of the card", "choice", "random", options=(
-        ("random", "Random"), ("left", "Left"), ("right", "Right"), ("alternating", "Alternating")), page="style"),
+    S("interface.portrait_side", "Side of the card", "choice", "left", options=(
+        ("left", "Left"), ("random", "Random"), ("right", "Right"), ("alternating", "Alternating")), page="style"),
     S("interface.portrait_wrap", "Text around the card", "choice", "wraps", options=(
         ("wraps", "Wraps around it"), ("beside", "Stays beside it")), page="style"),
     S("interface.portrait_width", "Width of the card", "int", 116, "In pixels. The height follows. The card gets smaller where little room would be left for the text.", min=80, max=320, step=4, page="style"),
