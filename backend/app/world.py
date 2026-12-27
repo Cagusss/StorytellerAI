@@ -85,6 +85,7 @@ class Person(Linked):
     clothes_apart: Literal["", "yes", "failed"] = ""  # are the clothes out of the looks? Cards from before had them in one text
     split_from: int = 0  # mark of the text in the world's card that was split
     personality: str = ""
+    speech: str = ""  # how they talk, with a sample line or two
     goals: str = ""
     secrets: str = ""
     secrets_known: bool = False  # has the player's character found them out?
@@ -354,7 +355,7 @@ class World(BaseModel):
             a.world_card, a.seed = b.world_card, b.seed
         elif b.world_card and b.world_card != a.world_card:
             a.merged.append(b.world_card)  # so that meeting them again finds this card
-        for field in ("role", "about", "age", "looks", "usual_clothes", "wears", "personality", "goals", "secrets", "faction", "location", "threat"):
+        for field in ("role", "about", "age", "looks", "usual_clothes", "wears", "personality", "speech", "goals", "secrets", "faction", "location", "threat"):
             setattr(a, field, getattr(a, field) or getattr(b, field))
         a.aliases = [n for n in dict.fromkeys([*a.aliases, b.name, *b.aliases]) if n != a.name]
         a.ties = [t for t in dict.fromkeys([*a.ties, *b.ties]) if tied_to(t) not in (a.name, b.name)]

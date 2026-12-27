@@ -236,7 +236,7 @@ class OllamaClient:
 
 def _own_options(parameters: str) -> dict:
     """Parse the `temperature 0.7` lines that /api/show returns."""
-    wanted = {"temperature", "top_p", "top_k", "min_p", "repeat_penalty", "presence_penalty"}
+    wanted = {"temperature", "top_p", "top_k", "min_p", "repeat_penalty", "repeat_last_n", "presence_penalty", "draft_num_predict"}
     out = {}
     for line in parameters.splitlines():
         name, _, value = line.strip().partition(" ")

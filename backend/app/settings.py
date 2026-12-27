@@ -38,6 +38,7 @@ class Setting:
     source: str = ""  # which live list fills the menu
     empty: str = ""  # what "not set" means; only settings with this text may be null
     per_story: bool = True
+    only_story: bool = False  # means nothing as a default for all stories
     page: str = ""  # where it is shown, when the key doesn't say it
     heading: str = ""  # stands above it, when a new part of the page begins
     system: bool = False  # means nothing in a story without a game system
@@ -64,7 +65,7 @@ class Setting:
             return value
         if self.type == "style" and isinstance(value, str) and re.fullmatch(r"own-[0-9a-f]{8}", value):
             return value  # whether it exists is for the caller to look up
-        if self.type in ("text", "line", "live", "voice") and isinstance(value, str) and len(value) <= 20000:
+        if self.type in ("text", "line", "live", "voice") and isinstance(value, str) and len(value) <= (self.max or 20000):
             return value.strip()
         if self.type == "many" and isinstance(value, list) and set(value) <= {v for v, _ in self.options}:
             return [v for v, _ in self.options if v in value]
@@ -91,7 +92,7 @@ ALL = (
       source="models", empty="Same as narrator"),
     S("models.ollama", "Which Ollama", "choice", "auto", options=(
         ("auto", "The one of this PC, else the app's own"), ("pc", "The one of this PC"), ("own", "The app's own, from the Install page")), per_story=False),
-    S("models.embedding", "Embedding", "live", None, "A small model that finds old passages by what they mean. It runs on the processor, not on the graphics card. The switch for it is under Memory.",
+    S("models.embedding", "Embedding", "live", None, "A small model that finds old passages and cards of the world by what they mean. It runs on the processor, not on the graphics card. The switch for it is under Memory.",
       source="embedding_models", empty="The smallest one installed", per_story=False),
     # --- writing ---
     S("writing.person", "Narration", "choice", "second", options=(
@@ -103,6 +104,8 @@ ALL = (
         ("long", "Long: three to five paragraphs"))),
     S("writing.instructions", "Extra instructions for the narrator", "text", "",
       "Style, themes, things to always or never do."),
+    S("writing.now", "Note for right now", "text", "",
+      "For this part of the story only, such as “keep this scene slow and tense”. It goes to the narrator beside your newest words and stays until you clear it.", max=500, only_story=True),
     S("writing.romance", "Romance", "choice", restrictions.ROMANCE_USUAL, options=restrictions.options(restrictions.ROMANCE)),
     S("writing.explicitness", "Intimate scenes", "choice", restrictions.EXPLICITNESS_USUAL, options=restrictions.options(restrictions.EXPLICITNESS), help=restrictions.EXPLICITNESS_HELP),
     S("writing.violence", "Violence", "choice", restrictions.VIOLENCE_USUAL, options=restrictions.options(restrictions.VIOLENCE)),
@@ -165,6 +168,9 @@ ALL = (
     S("world.cards_grow", "Cards follow the story", "bool", True,
       "After every few dealings with someone, the helper brings their role, personality, goals and looks up to date, between turns. "
       "Race, sex and age stay, and so does everything you wrote yourself."),
+    S("world.speech", "Everyone gets a way of speaking", "bool", True,
+      "The helper notes once, between turns, how each person you meet talks, with a sample line, so that they don't all sound like the narrator. "
+      "What a world or you have written on a card stays. Off: only what is written there counts."),
     S("world.offers", "People ask you for help", "choice", "sometimes", options=(
         ("off", "Never by themselves"), ("seldom", "Seldom"), ("sometimes", "Sometimes"), ("often", "Often")),
       help="When it has been quiet for a while, someone in the scene may offer you a quest, if it fits what they want and what "
@@ -193,7 +199,7 @@ ALL = (
     S("memory.recall", "Room for memories that fit what you write (tokens)", "int", 600, min=0, max=4000, step=50, help=
       "Mention something from long ago, and the app looks up old meetings, places and passages with the same words, or similar ones, for the narrator. 0 turns it off."),
     S("memory.meaning", "Also find memories by meaning", "bool", True,
-      "When you ask about something in other words than the story used. It needs a small embedding model in Ollama, which takes about 1 GB of normal memory. Without one, only the words count."),
+      "When you ask about something in other words than the story used, or mean something of the world without its name, such as “the old smugglers' hideout”. It needs a small embedding model in Ollama, which takes about 1 GB of normal memory. Without one, only the words count."),
     S("memory.facts", "Keep lasting facts", "bool", True,
       "Promises, debts, passwords, hiding places, who is whose brother: written down from the story as they come up, crossed off when they are settled, and given to the narrator when they matter. "
       "You find them under Log, Memory, where you can change, pin or remove them."),
@@ -435,6 +441,8 @@ def check_changes(changes: dict[str, Any], for_story: bool) -> dict[str, Any]:
             raise ValueError(f"Unknown setting: {key}")
         if for_story and not setting.per_story:
             raise ValueError(f"{setting.label} can't be set per story.")
+        if not for_story and setting.only_story:
+            raise ValueError(f"{setting.label} can only be set in a story.")
         out[key] = setting.check(value)
     return out
 

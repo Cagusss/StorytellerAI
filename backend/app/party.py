@@ -171,7 +171,7 @@ async def weigh(roles, story: dict, world, kind: str, text: str) -> dict[str, di
         return {}
     cards = []
     for person in there.values():
-        about = [f"- {person.name}{', ' + person.role[:80] if person.role else ''}. {person.personality[:300]}".rstrip()]
+        about = [f"- {person.name}{', ' + person.role[:80] if person.role else ''}. {person.personality[:300]}{f' Speaks: {person.speech[:240]}' if person.speech else ''}".rstrip()]
         if person.party.objects_to:
             about.append(f"Objects to: {'; '.join(person.party.objects_to[:4])}.")
         if person.party.leaves_over:

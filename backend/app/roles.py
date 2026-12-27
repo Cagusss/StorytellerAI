@@ -28,13 +28,15 @@ class Profile(BaseModel):
     top_k: Annotated[int, Field(ge=0, le=1000)] | None = None
     min_p: Annotated[float, Field(ge=0, le=1)] | None = None
     repeat_penalty: Annotated[float, Field(ge=0.5, le=2)] | None = None
+    repeat_last_n: Annotated[int, Field(ge=-1, le=4096)] | None = None  # how far back the penalty looks; -1: over everything
     presence_penalty: Annotated[float, Field(ge=0, le=2)] | None = None
     think: bool = False
     num_gpu: Annotated[int, Field(ge=0, le=999)] | None = None
+    draft_num_predict: Annotated[int, Field(ge=0, le=8)] | None = None  # words guessed ahead; takes graphics memory
     keep_alive: Literal["5m", "15m", "60m", "-1m"] = "15m"
 
     def options(self) -> dict:
-        names = ("num_ctx", "temperature", "top_p", "top_k", "min_p", "repeat_penalty", "presence_penalty", "num_gpu")
+        names = ("num_ctx", "temperature", "top_p", "top_k", "min_p", "repeat_penalty", "repeat_last_n", "presence_penalty", "num_gpu", "draft_num_predict")
         return {n: v for n in names if (v := getattr(self, n)) is not None}
 
 

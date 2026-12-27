@@ -326,6 +326,15 @@ def build_prompt(story: dict, values: Values, turns: list[dict], num_ctx: int, r
     return prompt
 
 
+NOW_ROOM = 500  # letters
+
+
+def now_note(values: Values) -> str:
+    """The player's note for right now. It stands last, where it has the most effect, and isn't part of the story."""
+    note = " ".join(values["writing.now"].split())[:NOW_ROOM]
+    return f"\n\n(The player's note on how to write now. It is not something that happens or is said in the story, and you never mention it: {note})" if note else ""
+
+
 def _build(story: dict, values: Values, turns: list[dict], num_ctx: int, reserve: int, given: Share | None) -> tuple[Prompt, bool]:
     """One way to share out the context, and whether it leaves enough for the story itself. Without `given`, the rooms are fixed."""
     share = given or SHARES[0]
@@ -342,7 +351,7 @@ def _build(story: dict, values: Values, turns: list[dict], num_ctx: int, reserve
     messages = [_as_message(t) for t in turns]
     # A "continue" line may have to go in front of a reply.
     costs = [estimate_tokens(m["content"]) + (filler if m["role"] == "assistant" else 0) for m in messages]
-    setup = estimate_tokens(system_prompt(story, values)) + estimate_tokens(NOTES + LENGTH[values["writing.reply_length"]] + max(let_it, ANSWER, REMEMBER, key=len) + OWN_WORDS + state.text + behind) + estimate_tokens(TRIMMED) + filler
+    setup = estimate_tokens(system_prompt(story, values)) + estimate_tokens(NOTES + LENGTH[values["writing.reply_length"]] + max(let_it, ANSWER, REMEMBER, key=len) + OWN_WORDS + state.text + behind + (for_now := now_note(values))) + estimate_tokens(TRIMMED) + filler
     budget = num_ctx - reserve
     if setup > budget:
         raise SetupTooLong(
@@ -400,6 +409,7 @@ def _build(story: dict, values: Values, turns: list[dict], num_ctx: int, reserve
         out[-1]["content"] += let_it
     if turns and turns[-1]["kind"] in ("do", "say") and values["writing.sense"] and not own:
         out[-1]["content"] += OWN_WORDS
+    out[-1]["content"] += for_now
     out[-1] = {"role": "user", "content": NOTES.format(state=state.text + behind, facts=facts, recalled=recalled, length=LENGTH[values["writing.reply_length"]]) + out[-1]["content"]}
     used = setup + taken + sum(costs[start:]) + (estimate_tokens(earlier) if earlier else 0) + (estimate_tokens(recalled) if recalled else 0)
     setting = sum(estimate_tokens(f"## {label}\n{value.strip()}") - 8 for label, value in setting_parts(story) if value.strip())

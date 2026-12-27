@@ -139,8 +139,8 @@ class Generator:
                 raise Invalid(f"Your character is dead. Undo the last turn, or {'bring them back' if now.rules_mode == 'none' else 'give them hit points'} on the character card.")
             story["turns"] = turns
             story["memories"] = self.store.memories(story_id)
-            if turns and turns[-1]["kind"] in ("do", "say"):
-                story["near"] = await self.cards.memory.near(story, turns[-1]["text"])
+            if turns and turns[-1]["kind"] in ("do", "say", "story"):
+                story["near"], story["fits"] = await self.cards.memory.near(story, turns[-1]["text"], turns[-1]["kind"])
             prompt = build_prompt(story, values, turns, profile.num_ctx, reply_limit + self._room(story, values), model.name)
 
             if target:

@@ -136,10 +136,10 @@ class Atlas:
         names = lambda ids: [self.name(i) for i in ids if i in self.cards]  # noqa: E731
         told = about(card)
         if card["type"] == "character":
-            manner = [data.get("personality", ""), f"Voice: {data['voice']}" if data.get("voice") else "", f"Fears: {data['fears']}" if data.get("fears") else ""]
+            manner = [data.get("personality", ""), f"Fears: {data['fears']}" if data.get("fears") else ""]
             terms = data.get("party") or {}
             return {"name": card["name"], "aliases": card.get("aliases", []), "role": data.get("role", ""), "about": told, "looks": card.get("looks", ""), "usual_clothes": card.get("usual_clothes", ""), "age": data.get("age"), "race": self.name(data.get("race") or ""),
-                    "personality": " ".join(m for m in manner if m), "goals": data.get("goals", ""), "secrets": self._secrets(card), "faction": ", ".join(names(data.get("factions", []))), "ties": self.ties(card),
+                    "personality": " ".join(m for m in manner if m), "speech": data.get("voice", ""), "goals": data.get("goals", ""), "secrets": self._secrets(card), "faction": ", ".join(names(data.get("factions", []))), "ties": self.ties(card),
                     "threat": data.get("threat", ""), "terms": {k: terms[k] for k in ("can_join", "join_at", "objects_to", "leaves_over") if k in terms}}
         if card["type"] == "location":
             exits = [e["to"] for e in data.get("exits", []) if isinstance(e, dict) and e.get("to")] or [k for k in self.by_type["location"] if self.data(k).get("parent") == card["id"]]
@@ -336,7 +336,7 @@ class Atlas:
             faction = next((f.world_card for f in world.factions.values() if bare(f.name) == bare(r.faction) and f.world_card in self.cards), "") or (self.find("faction", r.faction) if r.faction else "")
             card["links"] = [{"to": id_, "relation": said} for t in r.ties if (said := t.rpartition(": ")[0].strip()) and (id_ := self.find("character", tied_to(t)))]
             card["data"] = {"age": age_guessed(r.age, f"{r.name} {r.role} {r.looks}"), "role": r.role or "acquaintance", "home": self._spot(r.location, spots) if r.location else "",
-                            "personality": r.personality, "goals": r.goals, "threat": r.threat, "factions": [faction] if faction else [],
+                            "personality": r.personality, **({"voice": r.speech} if r.speech else {}), "goals": r.goals, "threat": r.threat, "factions": [faction] if faction else [],
                             "party": {k: v for k, v in r.party.model_dump(exclude={"known"}).items() if v not in (None, [], "")}}
         elif type_ == "location":
             card["summary"] = text or f"{r.name}, a place found in a story."
@@ -455,8 +455,9 @@ class Atlas:
             lines.append(self.short(id_) + (f" Connections: {ties}." if ties else "") + (f" Wants: {goal.rstrip('.')}." if (goal := self.data(id_).get("goals")) else "") + (f" Secret: {secret}" if secret else ""))
         return "\n".join(lines[:12])
 
-    def knowledge(self, world: World, said: str, told: str, budget: int, written: tuple[str | None, str | None] = (None, None)) -> tuple[str, list[dict]]:
-        """What of the world matters right now, cut from the end when room runs out. `said` and `told` are plain text."""
+    def knowledge(self, world: World, said: str, told: str, budget: int, written: tuple[str | None, str | None] = (None, None), fits: list[str] = (), earlier: list[str] = ()) -> tuple[str, list[dict]]:
+        """What of the world matters right now, cut from the end when room runs out. `said` and `told` are plain text.
+        `fits`: cards that mean what the player wrote, best first. `earlier`: the texts before those two as they were written, newest first."""
         lines: list[str] = []
         sent: list[dict] = []
         used, done = 0, {k for k, c in self.cards.items() if c.get("use") in ("always", "editor_only")}
@@ -488,6 +489,8 @@ class Atlas:
             tell(id_, "you are in it")
         for id_ in self.named_in(said, written[0])[:6]:
             tell(id_, "you named it", True)
+        for id_ in [k for k in fits if k not in done][:3]:
+            tell(id_, "fits what you wrote")
         for quest in world.quests.values():
             if quest.status in ("available", "active") and quest.world_card:
                 tell(quest.world_card, "an open quest" if quest.status == "active" else "offered to you", True)
@@ -509,6 +512,9 @@ class Atlas:
                 tell(ref or "", f"{self.name(id_)} belongs to it")
         for id_ in self.named_in(told, written[1])[:10]:
             tell(id_, "came up in the story")
+        # A law or a group stays with the narrator for a few replies, not only until its name falls out of the newest one.
+        for id_ in list(dict.fromkeys(k for text in earlier for k in self.named_in(plain(text), text) if k not in done))[:6]:
+            tell(id_, "came up a little earlier")
         if area:
             for id_ in [k for k in self.by_type.get("character", {}) if self.data(k).get("home") == area[0]][:8]:
                 if self.data(id_).get("alive", True):

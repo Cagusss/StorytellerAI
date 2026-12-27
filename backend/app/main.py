@@ -218,7 +218,7 @@ class PlayBody(BaseModel):
     library_id: str = ""
 
 
-CardPart = Literal["looks", "usual_clothes", "wears", "personality", "goals", "secrets"]
+CardPart = Literal["looks", "usual_clothes", "wears", "personality", "speech", "goals", "secrets"]
 
 
 class SaveBody(BaseModel):
@@ -880,7 +880,7 @@ def create_app(
         for key, person in world.characters.items():
             if person != (old := before.characters.get(key)):
                 person.edited = True
-                fields = ("name", "race", "sex", "age", "role", "about", "looks", "usual_clothes", "personality", "goals", "ties")  # not what they wear now: that goes on with the story
+                fields = ("name", "race", "sex", "age", "role", "about", "looks", "usual_clothes", "personality", "speech", "goals", "ties")  # not what they wear now: that goes on with the story
                 if person.looks != (old.looks if old else ""):
                     person.clothes_apart = "" if restrictions.GARMENT.search(person.looks) else "yes"
                 person.own = list(dict.fromkeys([*person.own, *(f for f in fields if getattr(person, f) != getattr(old or Person(name=""), f))]))

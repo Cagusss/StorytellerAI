@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from .facts import ASKED_AS, COLLECTOR, EVERYONE, TO_SETTLE, Collected, Fact
 from .facts import listed as numbered
 from .llm import LLMError
-from .meaning import Meaning, everything, pieces
+from .meaning import Meaning, everything, of_world, pieces
 from .roles import Roles
 from .store import NotFound, Store
 from .world import World, apply_lasting, awake_here, mentioned, plain, world_of
@@ -481,14 +481,19 @@ class Memory:
         return everything(world_of(story), turns) if sum(tokens(t["text"]) for t in turns) > 4000 else []
 
     def unread(self, story: dict) -> bool:
-        return self.meaning.may(story["id"]) and self.meaning.missing(self._long(story))
+        return self.meaning.may(story["id"]) and self.meaning.missing(self._readable(story))
+
+    def _readable(self, story: dict) -> list[str]:
+        """The cards of its world, from the first turn on, and then the passages: the last ones are read first."""
+        return [*of_world(story.get("atlas")), *self._long(story)]
 
     async def read(self, story_id: str) -> None:
         if self.meaning.may(story_id):
-            await self.meaning.learn(self._long(self.store.get_story(story_id)))
+            await self.meaning.learn(self._readable(self.store.get_story(story_id)))
 
-    async def near(self, story: dict, said: str) -> dict[str, float]:
-        return await self.meaning.near(said, self._long(story)) if self.meaning.may(story["id"]) else {}
+    async def near(self, story: dict, said: str, kind: str = "do") -> tuple[dict[str, float], list[str]]:
+        """Passages and ids of world cards that mean what the player writes. Who tells what happens isn't asking for anything old."""
+        return await self.meaning.near(said, self._long(story) if kind != "story" else [], of_world(story.get("atlas"))) if self.meaning.may(story["id"]) else ({}, [])
 
     async def catch_up(self, story_id: str) -> None:
         """Writes what is missing, one after another. Can be stopped at any time. What fails waits for the next quiet moment."""
