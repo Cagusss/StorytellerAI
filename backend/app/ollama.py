@@ -2,7 +2,9 @@
 import asyncio
 import json
 import os
+import re
 import time
+from contextlib import aclosing
 from typing import AsyncIterator
 
 import httpx
@@ -19,6 +21,7 @@ OWN_DOWN = "The app's own Ollama doesn't answer. Restart the app with the arrow 
 MISSING = 'The model "{name}" is not installed in Ollama. Pick another model in the settings.'
 
 UNLOAD_WAIT = 60  # seconds
+NOT_WITHOUT = re.compile(r"\bthink|\bpeg\b|expected .*format", re.I)  # errors of a model that can't be told not to think
 
 
 class OllamaClient:
@@ -31,6 +34,7 @@ class OllamaClient:
         self._embedders: set[str] = set()
         self._details: dict[tuple[str, str], ModelInfo] = {}
         self._show_limit = asyncio.Semaphore(4)
+        self._quiet: dict[str, bool] = {}  # models that think though Ollama doesn't list it: can they be told not to?
 
     def point(self, url: str) -> None:
         """Talk to the Ollama at this address from now on. What is running at another one ends there."""
@@ -39,6 +43,7 @@ class OllamaClient:
             # Loading a big model from disk can take minutes, so reads wait long; connecting does not.
             self._clients[self.base_url] = httpx.AsyncClient(base_url=self.base_url, transport=self._transport, timeout=httpx.Timeout(600, connect=3), trust_env=False)
         self._http = self._clients[self.base_url]
+        self._quiet = {}  # another version may do it differently
 
     async def close(self) -> None:
         for client in self._clients.values():
@@ -60,6 +65,7 @@ class OllamaClient:
                     if said.get("error"):
                         raise LLMError(f"Ollama reported an error: {said['error']}")
                     yield said
+            self._quiet.pop(name, None)
         except httpx.ConnectError as exc:
             raise self._down() from exc
 
@@ -184,39 +190,51 @@ class OllamaClient:
         }
         if request.schema:
             body["format"] = request.schema
-        if "thinking" in info.capabilities:
+        listed = "thinking" in info.capabilities
+        if listed:
             body["think"] = request.think
-        sent = json.dumps(body, ensure_ascii=False)
+        elif self._quiet.get(request.model):
+            body["think"] = False
         kept = calls.current.get()
-        call = kept and kept.begin(request.purpose, sent)
+        call = kept and kept.begin(request.purpose, json.dumps(body, ensure_ascii=False))
+        told = refused = False  # has any text come; did it fail when told not to think?
         try:
-            async with self.card.writing(), self._http.stream("POST", "/api/chat", content=sent.encode(), headers={"Content-Type": "application/json"}) as response:
-                if not response.is_success:
-                    raw = (await response.aread()).decode("utf-8", "replace")
-                    try:
-                        raw = json.loads(raw).get("error", raw)
-                    except (ValueError, AttributeError):
-                        pass
-                    if response.status_code == 404:
-                        raise ModelMissing(MISSING.format(name=request.model))
-                    raise LLMError(f"Ollama reported an error: {raw}")
-                async for line in response.aiter_lines():
-                    if not line.strip():
-                        continue
-                    data = json.loads(line)
-                    if data.get("error"):
-                        raise LLMError(f"Ollama reported an error: {data['error']}")
-                    message = data.get("message") or {}
-                    if call:
-                        call["answer"] += message.get("content") or ""
-                        call["thinking"] += message.get("thinking") or ""
-                        call["stats"] = _stats(data) if data.get("done") else {}
-                    yield Chunk(
-                        text=message.get("content") or "",
-                        thinking=bool(message.get("thinking")),
-                        done=bool(data.get("done")),
-                        stats=_stats(data) if data.get("done") else {},
-                    )
+            while True:
+                trial, again = not listed and "think" in body, False
+                try:
+                    async with aclosing(self._answer(body)) as answer:
+                        async for data in answer:
+                            message = data.get("message") or {}
+                            text, thinking = message.get("content") or "", message.get("thinking") or ""
+                            if thinking and not (text or told or listed or trial or refused) and request.model not in self._quiet:
+                                again = True  # its thoughts would use up the room for the reply, so it is asked once more without them
+                                break
+                            if text:
+                                told = True
+                                if trial:
+                                    self._quiet.setdefault(request.model, True)
+                            if data.get("done") and refused:
+                                self._quiet.setdefault(request.model, False)
+                            if call:
+                                call["answer"] += text
+                                call["thinking"] += thinking
+                                call["stats"] = _stats(data) if data.get("done") else {}
+                            yield Chunk(text=text, thinking=bool(thinking), done=bool(data.get("done")), stats=_stats(data) if data.get("done") else {})
+                except LLMError as exc:
+                    if not trial or isinstance(exc, ModelMissing):
+                        raise
+                    if NOT_WITHOUT.search(str(exc)):
+                        self._quiet[request.model] = False
+                    if told:
+                        raise
+                    refused = True
+                    del body["think"]
+                else:
+                    if not again:
+                        return
+                    body["think"] = False
+                if call:  # the log shows what the answer came from
+                    call |= {"sent": json.dumps(body, ensure_ascii=False), "answer": "", "thinking": "", "stats": {}}
         except httpx.ConnectError as exc:
             raise self._noted(call, self._down()) from exc
         except httpx.TransportError as exc:
@@ -226,6 +244,26 @@ class OllamaClient:
         finally:
             if call:
                 kept.end(call)
+
+    async def _answer(self, body: dict) -> AsyncIterator[dict]:
+        sent = json.dumps(body, ensure_ascii=False).encode()
+        async with self.card.writing(), self._http.stream("POST", "/api/chat", content=sent, headers={"Content-Type": "application/json"}) as response:
+            if not response.is_success:
+                raw = (await response.aread()).decode("utf-8", "replace")
+                try:
+                    raw = json.loads(raw).get("error", raw)
+                except (ValueError, AttributeError):
+                    pass
+                if response.status_code == 404:
+                    raise ModelMissing(MISSING.format(name=body["model"]))
+                raise LLMError(f"Ollama reported an error: {raw}")
+            async for line in response.aiter_lines():
+                if not line.strip():
+                    continue
+                data = json.loads(line)
+                if data.get("error"):
+                    raise LLMError(f"Ollama reported an error: {data['error']}")
+                yield data
 
     @staticmethod
     def _noted(call: dict | None, problem: LLMError) -> LLMError:
