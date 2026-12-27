@@ -14,6 +14,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from pydantic import BaseModel, Field, StringConstraints, ValidationError, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .ahead import goals_of
 from .cards import CardMaker, card_of
 from .config import Config
 from .facts import TO_SETTLE, Fact, Kind, State
@@ -780,7 +781,7 @@ def create_app(
             story["memories"] = store.memories(story_id)
             prompt = build_prompt(story, values, story["turns"], profile.num_ctx, 700, info.name)
             skills = list(SKILL_NAMES[world_of(story).rules_mode])
-            asked = ways.ask(skills, body.before[-9:])
+            asked = ways.ask(skills, body.before[-9:], goals_of(world_of(story)))
             *before, newest = prompt.messages
             messages = [*before, {"role": "user", "content": f"{newest['content'].removesuffix(CONTINUE).rstrip()}\n\n{asked}"}]
             return ways.checked(await roles.suggest(info, profile, messages, ways.Options, 400), skills)

@@ -14,7 +14,7 @@ GROUPS = {
     "writing": "Writing",
     "rules": "Rules",
     "party": "Party",
-    "bonds": "Bonds and everyday life",
+    "bonds": "Relationships and everyday life",
     "world": "World tracking",
     "memory": "Memory",
     "images": "Images",
@@ -146,12 +146,14 @@ ALL = (
     S("party.conscience", "Members judge what you do", "bool", True, "Before each reply, the helper model checks your deed or order against "
       "who each member is. They refuse what goes against it, lose loyalty, and leave over what they can't forgive. Adds a few seconds to a turn when someone is with you."),
     # --- bonds and everyday life ---
-    S("bonds.on", "Play with bonds and everyday life", "bool", False,
-      "For friendship, romance and slice of life, beside any rules. Everyone you deal with has trust, tension, a mood and things they like or won't forgive. "
+    S("bonds.on", "Play with relationships", "bool", False,
+      "For friendship and romance, beside any rules. Everyone you deal with has trust, tension, a mood and things they like or won't forgive. "
       "The helper model names what happened between you, and the app works out what it changes. Best switched on for a single story."),
     S("bonds.pace", "How fast people grow close", "choice", "steady", options=(("slow", "Slowly"), ("steady", "Steadily"), ("quick", "Quickly"))),
     S("bonds.romance", "Romance", "choice", restrictions.BOND_ROMANCE_USUAL, options=restrictions.options(restrictions.BOND_ROMANCE), help=restrictions.BOND_ROMANCE_HELP),
-    S("bonds.events", "Small everyday events", "choice", "few", options=(("off", "None"), ("few", "Now and then"), ("many", "Often"))),
+    S("bonds.everyday", "Everyday life", "bool", True, "Works only together with relationships. Days have so much energy, there are things to do such as going to work, "
+      "projects of your own, and small events. Switch it off for an adventure in which only the relationships count."),
+    S("bonds.events", "Small everyday events", "choice", "few", options=(("off", "None"), ("few", "Now and then"), ("many", "Often")), help="Only with everyday life."),
     S("bonds.show", "Feelings on the card", "choice", "words", options=(("words", "In words"), ("numbers", "With numbers")), system=True),
     S("bonds.quiet", "A quiet story without fights", "bool", False, restrictions.QUIET_HELP),
     # --- world tracking ---

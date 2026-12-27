@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from . import bonds, memory, plan, restrictions
 from .cards import story_brief
 from .settings import Values
-from .speech import lines_of
+from .speech import asks, lines_of
 from .world import World, world_of
 
 NARRATOR = """You are the narrator and game master of an interactive story. The player controls one character; you control the world and everyone else in it.
@@ -332,7 +332,7 @@ def _build(story: dict, values: Values, turns: list[dict], num_ctx: int, reserve
     world, name = world_of(story), story["player"]["name"]
     # Cards go before old story text, but never crowd it out completely.
     state = story_brief({**story, "turns": turns}, world, min(int(values["world.card_budget"] * share.cards), num_ctx * 2 // 5), (values["party.join_at"], values["party.size"]), int(min(values["world.lore_budget"], num_ctx // 6) * share.lore), share.absent)
-    behind = plan.notes(world, values, name)
+    behind = plan.notes(world, values, name, turns)
     if values["writing.fresh"]:
         names = [name, world.location, *(p.name for p in world.characters.values()), *(p.name for p in world.locations.values())]
         if often := plan.overused(memory.told(turns), names, turns[-1]["text"] if turns and turns[-1]["kind"] in ("do", "say", "story") else ""):
@@ -394,10 +394,10 @@ def _build(story: dict, values: Values, turns: list[dict], num_ctx: int, reserve
     own = bool(turns) and (turns[-1]["kind"] == "say" or turns[-1]["kind"] == "do" and (_THINKS.search(said) or re.fullmatch(r"[^.!?;]*\?\s*", said))) and asks_own_memory(said)
     if own:
         out[-1]["content"] += REMEMBER
+    elif turns and asks(turns[-1]["kind"], turns[-1]["text"]):
+        out[-1]["content"] += ANSWER
     elif turns and turns[-1]["kind"] == "do":
         out[-1]["content"] += let_it
-    elif turns and turns[-1]["kind"] == "say" and "?" in turns[-1]["text"]:
-        out[-1]["content"] += ANSWER
     if turns and turns[-1]["kind"] in ("do", "say") and values["writing.sense"] and not own:
         out[-1]["content"] += OWN_WORDS
     out[-1] = {"role": "user", "content": NOTES.format(state=state.text + behind, facts=facts, recalled=recalled, length=LENGTH[values["writing.reply_length"]]) + out[-1]["content"]}

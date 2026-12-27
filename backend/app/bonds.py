@@ -289,6 +289,11 @@ def on(world) -> bool:
     return bool(world.house("bonds.on", ""))
 
 
+def everyday(world) -> bool:
+    """Energy, things to do, projects and small events: a part of its own, for those who want only the relationships."""
+    return on(world) and world.house("bonds.everyday", "on") != "off"
+
+
 def romance_on(world) -> bool:
     return restrictions.romance_chosen(world.house("bonds.romance", restrictions.BOND_ROMANCE_USUAL), world.house("writing.romance", restrictions.ROMANCE_USUAL))
 
@@ -405,7 +410,7 @@ def line(world, person, player: str = "the player") -> str:
 
 def life_line(world) -> str:
     """The player's day, and the small thing that may happen now."""
-    if not (life := world.life):
+    if not everyday(world) or not (life := world.life):
         return ""
     out = {0: "The player's character is worn out and needs rest. ", 1: "The player's character is tired. "}.get(life.energy, "")
     if going := [p.name for p in life.projects if p.done < p.segments]:
@@ -436,7 +441,7 @@ def shown(world) -> dict:
         people[key] = {"stage": STAGES[b.romance or friend_stage(b, world.day, tie.stage)]["name"], "trust": b.trust, "attraction": b.attraction if possible else None, "tension": b.tension, "mood": b.mood,
                        "grudges": b.grudges, "why_not": why, "words": [w[0].upper() + w[1:] for w in (
                            _them(_level(b.closeness, COLD), "you"), _them(_level(b.trust, TRUST), "you"), _them(_level(b.attraction, ATTRACTION), "you") if possible else "", _level(b.tension, TENSION)) if w]}
-    return {"numbers": world.house("bonds.show", "words") == "numbers", "people": people, "part": part_of(world).split("/")[1]}
+    return {"numbers": world.house("bonds.show", "words") == "numbers", "people": people, "part": part_of(world).split("/")[1], "everyday": everyday(world)}
 
 
 # --- what a model may report ---
@@ -472,7 +477,8 @@ REPORT = f"""
   Wrongs the player did to them: {_listed(DATA['wrongs'])}.
   A friendly no, a joke, a disagreement or asking someone out is no wrong, even at a bad moment. Two people talking about nothing special is company.
 - moods: how each person who dealt with the player feels at the end of the passage. Leave out who is calm.
-- steps: only when someone plainly asked to start seeing each other, to be a couple, to stay together for good, or ended it.
+- steps: only when someone plainly asked to start seeing each other, to be a couple, to stay together for good, or ended it."""
+REPORT_DAY = f"""
 - activities: everyday things the player's character did in this passage, from this list: {', '.join(f"{a['id']} ({a['name'].lower()})" for a in DATA['activities'])}. Usually empty, always empty in a fight.
 - project: the name of the player's own project on record they worked on, if any."""
 
@@ -483,6 +489,11 @@ class Reported(BaseModel):
     moments: list[Moment] = []
     moods: list[Feeling] = []
     steps: list[Step] = []
+
+
+class ReportedDay(BaseModel):
+    """Added when it also plays with everyday life."""
+
     activities: list[Activity] = Field([], description="Usually empty")
     project: str = Field("", description="Usually empty")
 

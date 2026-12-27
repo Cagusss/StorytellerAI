@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import bonds, clothes, party, restrictions
 from .llm import LLMError
-from .memory import Memory
+from .memory import Memory, words
 from .roles import Roles, StructuredError
 from .rules import NpcStats, Threat, ask_for_everything
 from .speech import lines_of
@@ -77,6 +77,7 @@ def person_card(person: Person, world: World, cap: int, player: str = "the playe
         ("Role", person.role), *(("Connections that matter now" if i == 0 else "And", t) for i, t in enumerate(near)), ("Race", person.race), ("Sex", person.sex), ("Age", str(person.age or "")), ("About", person.about),
         ("Last met", " / ".join(person.meetings[-3:])),
         ("Secret the player has found out" if person.secrets_known
+         else "SECRET, not known to others. They may tell the player whatever their open quest already says; never state the rest outright" if in_quest(person, world)
          else "SECRET, unknown to the player; never state it outright", person.secrets),
         ("Why they feel so", " / ".join(person.relationship_reasons.splitlines()[-3:])),
         ("Usual clothes", "" if person.wears else person.usual_clothes), (clothes.looks_label(person), person.looks), ("Personality", person.personality), ("Goals", person.goals),
@@ -91,6 +92,19 @@ def person_card(person: Person, world: World, cap: int, player: str = "the playe
         if tokens(line + extra) <= cap:
             line += extra
     return line
+
+
+def in_quest(person: Person, world: World) -> bool:
+    """Does the quest this person gives speak openly of what their secret is about? Then forbidding all of it would make them lie about their own request."""
+    if not person.secrets:
+        return False
+    about = words(person.secrets) - words(" ".join([person.name, *person.aliases]))
+    for q in world.quests.values():
+        if q.status in ("available", "active") and q.giver == person.name:
+            told = f"{q.name} {q.objective}" + (f" {world._atlas.open_text(q.world_card)}" if world._atlas and q.world_card in world._atlas.cards else "")
+            if len(about & words(told)) > 1:
+                return True
+    return False
 
 
 def clothes_now(world: World, player_name: str) -> str:

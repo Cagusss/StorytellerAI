@@ -31,6 +31,8 @@ class Thread(BaseModel):
     answer: str = ""
     show_when: str = ""
     status: Literal["open", "answered", "dropped"] = "open"
+    passing: bool = False  # the narrator dropped it by the way; nobody planned it
+    last: int | None = None  # how many replies the story had when it last came up
 
 
 class StoryPlan(BaseModel):
@@ -51,10 +53,33 @@ class ScenePlan(BaseModel):
     at_stake: str = ""
     people_want: list[str] = []
     beats: list[str] = []  # what may happen next, each with its cause
-    clue: str = ""
-    ends_when: str = ""
+    told: list[str] = []  # the beats that have happened
+    toward: str = ""  # what matters that it moves closer to
+    about: str = ""  # what the clue is about, in the words of a player who asks for it
+    clue: str = ""  # what the player learns, in plain words
+    found: str = ""  # the clue once it was told
+    since: int = 0  # how many replies the story had when the clue was new
+    carried: int = 0  # how many scenes have passed it on
+    ends: list[str] = []  # one of these is enough
+    ends_when: str = ""  # the same in plans of before
     at: int = 0  # how many replies the story had
     over: bool = False
+
+
+    @property
+    def endings(self) -> list[str]:
+        return self.ends or [self.ends_when] * bool(self.ends_when)
+
+
+def went_after(scene: ScenePlan, turns: list[dict], names: list[str]) -> int:
+    """How often the player has asked or looked for what the clue is about, since it was planned. Names of people prove nothing."""
+    from .memory import words  # it needs the world, and the world needs this file
+    wanted = words(scene.about) - words(" ".join(names)) or words(scene.about)
+    count = tries = 0
+    for t in turns:
+        count += t["kind"] == "narrator"
+        tries += t["kind"] in ("do", "say") and count >= scene.since and bool(wanted & words(t["text"]))
+    return tries
 
 
 THREADS = 5
@@ -62,17 +87,22 @@ RIDDLES = 3  # a new one is taken up only while fewer are open
 ROOM = 1500  # characters of the plan the narrator is told, about 400 tokens
 
 
-def notes(world, values, player: str = "") -> str:
+def notes(world, values, player: str = "", turns: list[dict] = ()) -> str:
     """The part of the plan that matters now, never the whole truth: a narrator who knows it tells it too early."""
-    lines, scene = [], world.scene
+    lines, scene, due = [], world.scene, ""
     if values["world.plan"] != "off" and not world.fight_round:
         if world.plan and values["world.plan"] == "full" and world.plan.question:
             lines += [f"What the whole story is about: {world.plan.question}"]
         if scene and not scene.over and scene.place == world.location:
+            if scene.clue:
+                about = f" about {scene.about}" if scene.about else ""
+                if went_after(scene, turns, [player, *(p.name for p in world.characters.values())]) > 1:
+                    due = f"\nThe player has gone after this more than once. Tell it in this reply, in plain words, whole and without a new riddle{about}: {scene.clue}"
+                else:
+                    lines.append(f"Can be found out here{about}. Tell it outright as soon as the player looks or asks: {scene.clue}")
             lines += [f"At stake here: {scene.at_stake}"] if scene.at_stake else []
             lines += [f"What people here want: {' / '.join(scene.people_want[:4])}"] if scene.people_want else []
             lines += [f"May happen next, at most one of them in a reply: {' / '.join(scene.beats[:3])}"] if scene.beats else []
-            lines += [f"Can be found out here, if the player looks or asks: {scene.clue}"] if scene.clue else []
         if world.plan and values["world.plan"] == "full":
             step = next((f"{f.name}: {f.next}" for f in world.plan.forces if f.next), "")
             lines += [f"Under way, and noticed only through its signs: {step}"] if step else []
@@ -82,6 +112,7 @@ def notes(world, values, player: str = "") -> str:
     if text:
         text = ("\nPlanned behind the scenes. These are possibilities, not orders: what the player does comes first. "
                 f"Use what fits, show it through events, and never say that it was planned. {player or 'The player character'} takes no part in it until the player says so:\n{text}")
+    text += due  # this one is no mere possibility
     if world.fix and values["world.check"]:
         text += "\nThe last reply got this wrong. Tell it right from now on, without a word about the mistake: " + " / ".join(world.fix)
     return text

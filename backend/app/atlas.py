@@ -408,6 +408,10 @@ class Atlas:
         if card.get("secrets") and card["type"] != "character":
             yield "SECRET, unknown to the player; never state it outright", self._secrets(card)
 
+    def open_text(self, id_: str) -> str:
+        """What a card says without its secrets."""
+        return " ".join([self.name(id_), about(self.cards[id_]), *(value for label, value in self._facts(self.cards[id_]) if not label.startswith("SECRET"))])
+
     def _open(self, world: World) -> list[str]:
         """The world's own quests the player has been offered or has taken on."""
         return [q.world_card for q in world.quests.values() if q.status in ("available", "active") and q.world_card in self.cards]

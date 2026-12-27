@@ -52,7 +52,7 @@ def shown(row: dict) -> dict:
     """One saved call as the page gets it."""
     sent = json.loads(row["sent"])
     return {
-        "id": row["id"], "purpose": PURPOSES.get(row["purpose"].removesuffix("Facts").removesuffix("Fate"), row["purpose"] or "Other"), "narrator": row["purpose"] == "narrator", "version": row["version"],
+        "id": row["id"], "purpose": PURPOSES.get(row["purpose"].removesuffix("Facts").removesuffix("Fate").removesuffix("Day"), row["purpose"] or "Other"), "narrator": row["purpose"] == "narrator", "version": row["version"],
         "model": sent.get("model", ""), "messages": sent.get("messages", []), "rest": {k: v for k, v in sent.items() if k not in ("model", "messages")},
         "raw": row["sent"], "answer": row["answer"], "thinking": row["thinking"], "stats": row["stats"], "seconds": row["seconds"], "error": row["error"],
     }

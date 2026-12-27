@@ -12,6 +12,16 @@ class Speaker(BaseModel):
     who: str = Field("", description="Recorded name of the one who says it; empty when it isn't clear or isn't speech")
 
 
+# "I ask Nyra if she knows him": a question, though it was typed as a deed. Whatever follows another "and" may be a deed of its own.
+_ASKED = re.compile(r"""\W*(?:(?:then|and|so|now|next),?\s+)?i\s+(?:\w+ly\s+|then\s+)?ask\s+(?:(?!\b(?:and|then|while|before|after)\b)[^.!?;:]){0,60}?\b(?:if|whether|what|who|whom|whose|why|where|when|which|how)\b
+    (?:(?!\b(?:then|while)\b|\band\s+(?!(?:if|whether|what|who|whom|whose|why|where|when|which|how|the|an?|his|her|their|its|my|our)\b))[^.!?;])*[.?!]?\s*""", re.I | re.X)
+
+
+def asks(kind: str, text: str) -> bool:
+    """Is what the player typed a question to somebody, and nothing else beside it?"""
+    return kind == "say" and "?" in text or kind == "do" and bool(_ASKED.fullmatch(text))
+
+
 def quotes(text: str) -> list[str]:
     return QUOTE.findall(text)
 

@@ -11,7 +11,7 @@ from .facts import A_REPLY, EVERYONE, TO_SETTLE, Fact, Lasting, lasts, sentence
 from .party import Order, Terms
 from .plan import ScenePlan, StoryPlan
 from .reversal import belongs, edits
-from .speech import Speaker
+from .speech import Speaker, quotes
 from .who import descriptive, differ, guess, told_name
 
 from .rules import INJURED, CwnSheet, D6Sheet, FiveSheet, Mode, NpcStats, PfSheet, SimpleSheet, Threat, WordSheet, ask_for_everything, bring_back, convert, convert_npc, health_told, health_word, in_words, with_wounds
@@ -594,7 +594,7 @@ class PlaceChange(BaseModel):
     weather: str = Field("", description="At most 4 words")
     temperature: str = Field("", description="At most 4 words")
     light: str = Field("", description="At most 4 words")
-    hazards: str = Field("", description="Dangers of the place itself, at most 6 words")
+    hazards: str = Field("", description="Dangers of the place itself, at most 6 words; none when the passage shows that the recorded ones are over")
     things: str = Field("", description="Notable objects there, at most 10 words")
     inside: str = Field("", description="The larger known place this one lies inside, such as the town around a cellar. Otherwise empty")
     connections: list[str] = Field([], description="Names of places the passage says can be reached from there, without remarks")
@@ -853,7 +853,7 @@ def apply_update(
     if update.minutes_passed:
         world.pass_time(update.minutes_passed)
     if bonded := bonds.on(world):
-        world.life = world.life or bonds.Life()
+        world.life = world.life or (bonds.Life() if bonds.everyday(world) else None)
         bonds.pass_days(world, today)
     _apply_place(world, update, text, note, refused)
     ready = {k for k, p in world.characters.items() if party.willing(p, limits[0])}
@@ -869,7 +869,7 @@ def apply_update(
         if not proposal.new_name and (key := find_person(world, proposal.name)):
             proposal.new_name = named.get(key, "")
         size = len(world.characters)
-        _apply_person(world, proposal, meeting, text, player_name, struck, new_cards and not _pack(proposal.name, passage), note, refused)
+        _apply_person(world, proposal, meeting, text, player_name, struck, new_cards and not _pack(proposal.name, passage) and not HEARD.search(proposal.name), note, refused)
         if proposal.wears.strip():
             if plain(proposal.name) in (plain(player_name), "you"):
                 update.player_wears, update.player_wears_quote = update.player_wears or proposal.wears, update.player_wears_quote or proposal.wears_quote
@@ -983,7 +983,7 @@ def apply_update(
             note(f"{faction.name}: standing {proposal.standing_change:+d}")
 
     if world._atlas and isinstance(update, LivingUpdate):
-        _apply_facts(world, update, quoted, note, refused)
+        _apply_facts(world, update, quoted, note, refused, passage)
     if known is not None and isinstance(update, Lasting):
         apply_lasting(world, update, known, passage, player_name, entry, note, refused)
 
@@ -1004,7 +1004,7 @@ def apply_update(
     return changes, refused
 
 
-def _apply_facts(world: World, update: LivingUpdate, quoted, note, refused: list[str]) -> None:
+def _apply_facts(world: World, update: LivingUpdate, quoted, note, refused: list[str], passage: str) -> None:
     for fact in update.discoveries[:2]:
         name = _short(fact.name, 80)
         if not name or not fact.fact.strip() or any(world._atlas.find(t, name) for t in world._atlas.by_type) or _find(world.found, name) \
@@ -1013,6 +1013,9 @@ def _apply_facts(world: World, update: LivingUpdate, quoted, note, refused: list
         if not quoted(fact.quote):
             refused.append(f"{name} isn't in the passage")
             continue
+        if _supposed(fact.quote, passage):
+            refused.append(f"{name} is only what somebody supposes")
+            continue
         world.found[new_id()] = Found(type=fact.type, name=name, fact=_short(fact.fact, 600))
         note(f"Learned about the world: {name}")
     for name in update.events_happened:
@@ -1020,6 +1023,16 @@ def _apply_facts(world: World, update: LivingUpdate, quoted, note, refused: list
         if id_ and id_ not in world.happened:
             world.happened.append(id_)
             note(f"It happened: {world._atlas.name(id_)}")
+
+
+HEARD = re.compile(r"\b(?:voices?|footsteps|shouts?|whispers?|screams?|laughter)(?:\W*$| (?:behind|from|in|inside|on|over|outside|through)\b)", re.I)  # nobody has seen them yet, so there is nothing to put on a card
+SUPPOSED = re.compile(r"\b(?:I (?:\w+ )?(?:assumed?|think|thought|guess(?:ed)?|suppose[d]?|believed?|suspect(?:ed)?|bet|imagined?)|maybe|perhaps|probably|possibly|might|must have|I(?:'m|’m| am) not sure)\b", re.I)
+
+
+def _supposed(quote: str, passage: str) -> bool:
+    """Is it only what somebody in the story supposes?"""
+    q = plain(quote)
+    return any(q in plain(said) and SUPPOSED.search(said) for said in quotes(passage))
 
 
 def _given_to(world: World, item: str, quote: str, update: WorldUpdate) -> str | None:
@@ -1192,6 +1205,11 @@ def _apply_place(world: World, update: WorldUpdate, text: str, note, refused: li
     place.happening = _short(_known(proposal.happening)) or place.happening
     for field in ("terrain", "things", "weather", "temperature", "light", "hazards"):
         value, old = _known(getattr(proposal, field)), getattr(place, field)
+        # Many write "none" for "nothing to report", so the passage has to speak of that danger.
+        if field == "hazards" and old and re.match(r"\W*(none|gone|over|no longer)\b", getattr(proposal, field), re.I) and _backed(old, text):
+            place.hazards = ""
+            note(f"{place.name}: no longer {old}", location=key)
+            continue
         if not value or plain(value) == plain(old) or (old and field in ("terrain", "things")):
             continue
         if not _backed(value, text):
@@ -1448,7 +1466,7 @@ def _apply_bonds(world: World, update: WorldUpdate, met: dict, player_name: str,
             note(f"{person.name}: {bonds.STAGES[now]['name'].lower()} {'now' if closer else 'again, no more than that'}", character=key)
         if worse and person.companion and key not in cross and key not in minds:
             _move_loyalty(world, key, HELD_AGAINST, False, b.grudges[-1], note)
-    if not world.fight and not world.fight_round:
+    if bonds.everyday(world) and not world.fight and not world.fight_round:
         bonds.live(world, [*bonds.named(passage), *getattr(update, "activities", [])], getattr(update, "project", "") or passage.split("\n")[0], bool(grouped), note)
 
 

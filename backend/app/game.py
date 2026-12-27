@@ -10,9 +10,9 @@ from . import bonds, facts, offers, party, referee, restrictions
 from .llm import LLMError
 from .memory import in_play
 from .roles import Roles
-from .rules import ABILITIES, D6_FOR, D6_SKILLS, RULE_SETS, SIMPLE_SKILLS, SKILL_NAMES, CwnSheet, D6Sheet, FiveSheet, Judgement, PfSheet, Rules, SimpleSheet, bring_back
+from .rules import ABILITIES, D6_FOR, D6_SKILLS, INFLUENCE, RULE_SETS, SIMPLE_SKILLS, SKILL_NAMES, CwnSheet, D6Sheet, FiveSheet, Judgement, PfSheet, Rules, SimpleSheet, bring_back
 from .settings import Values
-from .speech import numbered, speakers
+from .speech import asks, numbered, speakers
 from .systems import built, engine
 from .world import DEATH, LIVING, UPDATER, WOUNDS_COUNTED, WOUNDS_TOLD, BondUpdate, Fate, LivingBondUpdate, LivingUpdate, Person, World, WorldUpdate, apply_update, change, find_person, meet, new_id, plain, world_of
 
@@ -42,7 +42,7 @@ def limits(values: Values) -> tuple[int, int]:
 
 FREQUENCY = {
     "important": "Roll only when the action could really fail and failing would matter to the story.",
-    "often": "Roll whenever the outcome is uncertain at all.",
+    "often": "Roll whenever the outcome is uncertain and failing would change something. Reading what is in plain sight, asking a question and looking around are never uncertain.",
 }
 
 
@@ -78,6 +78,8 @@ class Game:
         except LLMError as exc:
             log.warning("Judging failed: %s", exc)
             return None, "The helper model couldn't judge this action, so nothing was rolled."
+        if judgement.skill.casefold() not in INFLUENCE and not judgement.attack and not judgement.enemy_attacks and asks(kind, text):
+            judgement.needs_roll = False
         known = find_person(world, judgement.target) if judgement.target.strip() else world.foe or None
         if judgement.helpless and known in world.characters and world.characters[known].alive and not world.characters[known].companion:
             if not judgement.attack:  # nobody goes on fighting someone who gave up
@@ -222,6 +224,8 @@ class Game:
                 return turn(plan or {"uses": [], "foes": []}), "The helper model couldn't judge this action, so only what was picked counts."
             return None, "The helper model couldn't judge this action, so nothing was rolled."
         made = referee.planned(world, name, shown, ruling, plain(f"{recent} {text}"), cards=values["world.cards"], said=text)
+        if not hint and asks(kind, text):  # nobody fails to ask
+            made["uses"] = [u for u in made["uses"] if u["id"] != "check" or u["skill"].casefold() in INFLUENCE]
         for use in made["uses"]:
             if hint and use["id"] == "check":
                 use["skill"] = hint
@@ -369,6 +373,8 @@ class Game:
         Ask what the passage changed, check it, apply it to `world`. Returns what to save with the turn."""
         name, bonded = story["player"]["name"], bonds.on(world)
         form = (LivingBondUpdate if bonded else LivingUpdate) if world._atlas else (BondUpdate if bonded else WorldUpdate)
+        if daily := bonds.everyday(world):
+            form = create_model(f"{form.__name__}Day", __base__=(bonds.ReportedDay, form))
         told_only, mortal = world.rules_mode == "none", False
         if told_only:
             party.tidy_orders(world)
@@ -381,7 +387,7 @@ class Game:
         record = brief(world, name, player_text, passage, values["world.card_budget"], limits(values), min(1200, values["world.lore_budget"])).text
         try:
             update = await self.roles.ask(
-                story["id"], (UPDATER.replace(WOUNDS_COUNTED, WOUNDS_TOLD) if told_only else UPDATER) + (LIVING if world._atlas else "") + (bonds.REPORT if bonded else "") + (facts.REPORT + (facts.REPORT_TOLD if learns else "") if known is not None else ""),
+                story["id"], (UPDATER.replace(WOUNDS_COUNTED, WOUNDS_TOLD) if told_only else UPDATER) + (LIVING if world._atlas else "") + (bonds.REPORT if bonded else "") + (bonds.REPORT_DAY if daily else "") + (facts.REPORT + (facts.REPORT_TOLD if learns else "") if known is not None else ""),
                 f"The player's character is {name}.\n\nOn record:\n{record}\n"
                 + clothes_now(world, name) + looks_now(world, name, record) +
                 f"Known places: {', '.join(p.name for p in world.locations.values()) or 'none'}\n"
@@ -405,7 +411,7 @@ class Game:
         if mortal and update.player_died and DEATH.search(passage):
             world.dead = True
             changes.append(change(f"{name} died", character="player"))
-        if bonded:
+        if daily:
             bonds.happen(world, self.dice or random.SystemRandom())
         if built(world):
             changes += [change(f"{name} has run out", character="player") for name in engine(world).after_story(world)]
@@ -497,12 +503,17 @@ DEFEAT = {
 }
 
 
+NOT_LOST = ("Failing costs time, attention, position or trust. It never destroys or hides for good what the story needs: "
+            "the player's character learns part of it, or another way to it shows.")
+
+
 def tell(roll: dict, name: str = "The player") -> str:
     """The settled result, as the narrator hears it."""
     if roll["kind"] == "finish":
         return f"[Already decided: {roll['against']['name']} is helpless and the player's character kills them. Tell exactly this as story, and how those present take it. Nobody else is wounded or killed.]"
     if roll["kind"] == "turn":
-        parts = [referee.tell(roll, name), DEFEAT.get(roll.get("defeat", ""), "")]
+        lost = "failure" in roll.get("outcome", "") and any(u.get("id") == "check" for u in roll["plan"].get("uses", [])) and not roll["plan"].get("foes") and not roll.get("standing")
+        parts = [referee.tell(roll, name), NOT_LOST if lost else "", DEFEAT.get(roll.get("defeat", ""), "")]
         return (
             "[Already decided by the dice. " + " ".join(p for p in parts if p) + " Tell exactly this as story, with everyone's part in it. "
             "Nobody else acts, is wounded or is killed. What someone couldn't do doesn't happen. Don't mention dice, numbers or rules terms.]"
@@ -534,6 +545,8 @@ def tell(roll: dict, name: str = "The player") -> str:
         parts.append("The player is unconscious and fighting for life." if roll["hp"] == 0 else "The player comes to.")
     elif roll["hp"] == 0 and not roll.get("defeat"):
         parts.append("The player falls unconscious.")
+    if roll["kind"] == "check" and "failure" in roll["outcome"] and not roll.get("in_fight"):
+        parts.append(NOT_LOST)
     parts.append(DEFEAT.get(roll.get("defeat", ""), ""))
     return (
         "[Already decided by the dice. " + " ".join(p for p in parts if p) + " Tell exactly this result as story. "

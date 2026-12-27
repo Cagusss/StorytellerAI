@@ -52,6 +52,8 @@ CWN_SKILLS = {
     "sneak": ("dexterity",), "stab": ("strength", "dexterity"), "survive": ("wisdom", "constitution"), "talk": ("charisma",), "trade": ("charisma", "intelligence"), "work": ("constitution", "wisdom", "intelligence"),
 }
 SKILL_NAMES = {"simple_d20": SIMPLE_SKILLS, "dnd5e": FIVE_SKILLS, "pf2e": PF_SKILLS, "opend6": D6_SKILLS, "cwn": {s.capitalize(): a[0] for s, a in CWN_SKILLS.items()}, "none": {}}
+# With these somebody is talked into something. No other skill decides over a mere question.
+INFLUENCE = {"persuasion", "deception", "intimidation", "diplomacy", "performance", "bargain", "con", "command", "talk", "trade", "lead", "connect"}
 FIVE_ATTACKS = {"Melee attack": "strength", "Ranged attack": "dexterity", "Spell attack": "intelligence"}
 HINDERING = {"poisoned", "frightened", "restrained", "blinded", "prone"}
 
