@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from .llm import LLMError
 from .rules import ask_for_everything
+from .matter import THREADS, behind, in_use
 from .world import Person, World, find_person, find_quest
 
 log = logging.getLogger(__name__)
@@ -52,7 +53,7 @@ def may_ask(world: World, turns: list[dict], how_often: str) -> list[Person]:
     if how_often not in PACE or world.fight_round or world.fight or world.dead or not due(turns, PACE[how_often]):
         return []
     status = [q.status for q in world.quests.values()]
-    return [] if status.count("available") >= 3 or status.count("active") >= 6 else askers(world)
+    return [] if status.count("available") >= 3 or status.count("active") >= 6 or in_use(world) and status.count("active") + status.count("available") >= THREADS else askers(world)
 
 
 MOMENT = """You decide whether this is a good moment in a story for someone to bring up a wish or a task of their own to the player's character. Read the end of the story and the player's newest words.
@@ -86,7 +87,7 @@ def hint(world: World, who: str, player: str) -> str:
     """What the narrator is told with this reply."""
     return HINT.format(
         player=player, who=who,
-        world="If the notes name a quest that they give here, use that one. " if world._atlas else "",
+        world=("If the notes name a quest that they give here, use that one. " if world._atlas else "") + (f"{behind(world.coming).strip()} " if world.coming and world.coming.giver == who and in_use(world) else ""),
     )
 
 

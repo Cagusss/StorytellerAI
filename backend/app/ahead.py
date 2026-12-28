@@ -10,7 +10,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from . import chance, offers, restrictions
-from .cards import brief, setting
+from .cards import brief, fact_sources, setting
 from .game import tell
 from .facts import TO_SETTLE
 from . import matter
@@ -19,12 +19,11 @@ from .matter import for_planner, still_to_do
 from .memory import words
 from .plan import RIDDLES, THREADS, Force, ScenePlan, StoryPlan, Thread, went_after
 from .rules import ask_for_everything
-from .world import World, plain, world_of
+from .world import Situation, World, new_id, plain, world_of
 
 log = logging.getLogger(__name__)
 
 SCENE_LASTS = 8  # replies until a scene is planned anew
-STILL = 4  # after so many replies: is the story still about the facts that were worked out?
 CHECKED = 7000  # characters of the story before a reply that it is checked against
 STUCK = 6  # replies without any news until something has to happen
 FORGOTTEN = 6  # replies without a word about it until a question nobody planned is dropped
@@ -161,6 +160,20 @@ def _shown(rows: list, count: int, passage: str) -> list[int]:
     return sorted({r.number - 1 for r in rows if 0 < r.number <= count and stands(r.quote, passage)})
 
 
+def proves(quote: str, step: str, passage: str, actor: str = "") -> bool:
+    """A quote can be real and still prove nothing: "She pulls back her hood" is no step of somebody else. It has to speak of the step itself,
+    and of the one who takes it: by name, there or in the sentence before."""
+    about = words(step) - words(actor)
+    if len(words(quote) & about) < min(2, len(about)):
+        return False
+    if not (who := words(actor)):
+        return True
+    rows = [plain(s) for s in re.split(r"(?<=[.!?])\s+|\n+", passage)]
+    at = next((i for i, s in enumerate(rows) if plain(quote) in s), None)
+    near = " ".join(rows[max(0, at - 1): at + 1]) if at is not None else quote
+    return bool(who & words(f"{near} {quote}"))
+
+
 def _answers(found: Answered, thread: Thread, passage: str) -> bool:
     if not found.answer.strip() or not stands(found.quote, passage) or UNSURE.search(found.quote) or UNSURE.search(found.answer):
         return False
@@ -171,7 +184,8 @@ def _answers(found: Answered, thread: Thread, passage: str) -> bool:
 def follow(world: World, found: Follow, passage: str, count: int = 0, said: str = "", planned: bool = True) -> None:
     """`passage`: what was told. `said`: what the player wrote before it. `count`: how many replies the story has. `planned`: is the plan of the story in use?"""
     if (scene := world.scene) and not scene.over:
-        for i in reversed(_shown(found.beats_told, len(scene.beats), passage)):
+        told_now = [r for r in found.beats_told if 0 < r.number <= len(scene.beats) and proves(r.quote, scene.beats[r.number - 1], passage)]
+        for i in reversed(_shown(told_now, len(scene.beats), passage)):
             scene.told.append(scene.beats.pop(i))
         if scene.clue and stands(found.clue_told, passage) and not UNSURE.search(found.clue_told) and words(found.clue_told) & (words(scene.clue) - words(scene.about) or words(scene.clue)):
             scene.found, scene.clue = scene.clue, ""
@@ -187,12 +201,12 @@ def follow(world: World, found: Follow, passage: str, count: int = 0, said: str 
     for a in found.answered:
         if 0 < a.number <= len(open_) and open_[a.number - 1].status == "open" and _answers(a, open_[a.number - 1], passage):
             open_[a.number - 1].status, open_[a.number - 1].answer = "answered", " ".join(a.answer.split())[:300]
-    for i in _shown(found.happened, len(coming), passage):
+    for i in _shown([r for r in found.happened if 0 < r.number <= len(coming) and proves(r.quote, coming[r.number - 1].next, passage, coming[r.number - 1].name)], len(coming), passage):
         coming[i].done += 1
     told = words(f"{passage} {said}")
     for t in plan.open:
         about = words(t.setup)
-        if t.last is None or len(about & told) >= min(2, len(about) or 1):
+        if t.last is None or len(about & told) >= min(2, len(about)):
             t.last = count
         elif (t.passing or not t.answer) and count - t.last >= FORGOTTEN:
             t.status = "dropped"
@@ -338,6 +352,7 @@ class Ahead:
         self.store, self.roles = store, roles
         self.dice: random.Random = random.SystemRandom()
         self._after: dict[str, tuple[tuple, set[Job]]] = {}  # story id: the reply they follow, and the jobs still to do
+        self._coming: dict[str, tuple[str, dict]] = {}
         self._quiet: dict[str, tuple] = {}  # story id: the reply after which nobody has a reason to ask for help
 
     @staticmethod
@@ -415,20 +430,22 @@ class Ahead:
         return change if wrong or counts else None
 
     async def _facts(self, story: dict, world: World, values):
-        """After a question: is the reason among the facts? And now and then: is the story still about them?"""
+        """Did the player ask for a reason the facts don't give, or the narrator bring up something new? Is the story still about them?"""
         rows = matter.settled(world)[:4]
         *_, action, last = [None, *story["turns"]]
         said = action["text"] if action and action["kind"] in ("do", "say", "story") else ""
-        if not rows or world.dead or world.fight_round or not said or not ("?" in said or len(replies(story)) % STILL == 0):
+        if not rows or world.dead or world.fight_round or not said:
             return None
         listed = "\n".join(f"{i + 1}. {m.name or 'The situation'}: {matter.as_read(m.matter, m.truth)}" for i, m in enumerate(rows))
-        found = await self.roles.ask(story["id"], matter.KEEPER, f"The facts:\n{listed}\n\nThe player's newest words: {said}\n\nThe reply:\n{last['text']}", matter.Kept, 200)
+        found = await self.roles.ask(story["id"], matter.KEEPER, f"The facts:\n{listed}\n\nThe player's newest words: {said}\n\nThe reply:\n{last['text']}", matter.Kept, 280)
 
         def change(w: World) -> None:
             if "?" in said and not w.fix:  # a reply that got something wrong gives no reasons to keep
                 matter.add_reason(w, found, matter.settled(w)[:4])
             if found.left_behind and len(words(last["text"]) & words(listed) - words(story["player"]["name"])) < 8:
                 w.left_behind = True
+            elif not w.fix:
+                matter.note_new(w, found, last["text"])
         return change
 
     async def _follow(self, story: dict, world: World, values):
@@ -446,9 +463,13 @@ class Ahead:
         said = action["text"] if action and action["kind"] in ("do", "say", "story") else ""
         passage = f"{said}\n\n{last['text']}" if said and action["kind"] == "story" else last["text"]
         before = f"What the player wrote before it, which shows only what they tried: {said}\n\n" if said and action["kind"] != "story" else ""
+        if unlucky := _bad_luck({**story, "turns": [last]}):
+            parts.append(unlucky.strip())
         found = await self.roles.ask(story["id"], FOLLOWER, "\n\n".join([*parts, f"{before}The newest passage:\n{passage}"]), Follow, 600)
 
         def change(w: World) -> None:
+            names = [story["player"]["name"], *(p.name for p in w.characters.values())]
+            found.new_questions = [q for q in found.new_questions if not chance.rests_on(q.question, chance.failures(story["turns"]), names)]
             follow(w, found, passage, len(replies(story)), said, bool(plan))
             if plan and found.question_answered:
                 w.plan = None  # the next one begins where this one ended
@@ -465,11 +486,13 @@ class Ahead:
         idea = await self.roles.ask(
             story["id"], STORY_PLANNER,
             _setup(story, values) + (f"\n\nWhat the world says, which is true:\n{truths}" if truths else "") + f"\n\nHow it began:\n{story['opening'][:2500]}\n\nPeople on record:\n{people or 'none'}\n\nPlaces: {', '.join(p.name for p in world.locations.values()) or 'none'}\nQuests: {quests or 'none'}\n\n"
-            + (f"{settled}\n\n" if (settled := for_planner(world)) else "")
+            + (f"{settled}\n\n" if (settled := for_planner(world)) else "") + _bad_luck(story)
             + (f"Earlier parts in short:\n{earlier}\n\n" if earlier else "") + f"The newest part:\n{_recent(story, 9000)}", StoryIdea, 1400)
         if not (plan := story_plan(idea)):
             return None
         plan.grounded = True
+        names, unlucky = [story["player"]["name"], *(p.name for p in world.characters.values())], chance.failures(story["turns"])
+        plan.threads = [t for t in plan.threads if not chance.rests_on(t.setup, unlucky, names)]
 
         def change(w: World) -> None:
             if w.plan:  # it was made without the world's facts, and so was the scene
@@ -482,13 +505,17 @@ class Ahead:
         level, event = values["world.random_events"], world.random_event
         if not level:
             return (lambda w: setattr(w, "random_event", None)) if event else None
-        if world.fight_round or world.fight or world.dead or event and event.what:
+        if world.fight_round or world.fight or world.dead:
             return None
+        if event and event.what:
+            return None if event.ready or event.size == "small" or not matter.in_use(world) else await self._behind_event(story, world, event)
         if not event:
             if not (event := chance.roll(level, story["turns"], self.dice)):
                 return None
             world.random_event = event
             self.store.save_state(story["id"], world.model_dump())
+        if event.size != "small" and matter.in_use(world) and matter.threads(world, len(replies(story))) >= matter.THREADS:
+            return None  # it waits until one of the open matters is settled
         mood = await self.roles.ask(story["id"], chance.MOOD, _recent(story, 2500), chance.Mood, 60)
         if mood.now in ("danger", "grief", "closeness"):
             return lambda w: setattr(w, "random_event", chance.put_off(event))
@@ -497,7 +524,23 @@ class Ahead:
                  + f"\n\nOn record:\n{brief(world, name, '', _newest(story), values['world.card_budget'], lore=600).text}")
         answer = await self.roles.ask(story["id"], chance.CHOOSER, chance.question(event.size, options, about, _recent(story, 5000)), chance.Happening, 350)
         found = chance.settle(event, answer, options, lambda text: led_by(name, text))
+        if found and found.size != "small" and matter.in_use(world):  # saved first, because the facts take longer
+            world.random_event = found
+            self.store.save_state(story["id"], world.model_dump())
+            return await self._behind_event(story, world, found)
         return lambda w: setattr(w, "random_event", found)
+
+    async def _behind_event(self, story: dict, world: World, event):
+        at = self._facts_for(story["id"], f"event {event.id} {event.what}")
+        await matter.work_out(self.roles, story["id"], matter.SITUATION_WRITER, matter.SituationFacts, fact_sources(story, world, None, "event"),
+                              f"Settle the facts behind this event, which is about to happen and hasn't been told yet: {event.what} Its cause: {event.why or 'not said'} Keep both as they are. Under now, say how things stand just before it.", at)
+        return lambda w: setattr(w, "random_event", w.random_event.model_copy(update={"matter": at["text"][0], "truth": at["text"][1], "ready": True})) if w.random_event and w.random_event.what == event.what else None
+
+    def _facts_for(self, story_id: str, what: str) -> dict:
+        """How far the facts of what comes next have been worked out. Only the newest of a story is kept."""
+        if self._coming.get(story_id, ("",))[0] != what:
+            self._coming[story_id] = (what, matter.fresh())
+        return self._coming[story_id][1]
 
     async def _scene(self, story: dict, world: World, values):
         if values["world.plan"] == "off" or not scene_due(story, world):
@@ -511,6 +554,8 @@ class Ahead:
             parts.append("What matters, the most important first:\n" + "\n".join(f"{title}:\n" + "\n".join(f"- {m}" for m in rows) for title, rows in groups if rows))
         if settled := for_planner(world):
             parts.append(settled)
+        if unlucky := _bad_luck(story):
+            parts.append(unlucky.strip())
         if world.scene and world.scene.toward:
             parts.append(f"The scene before was about: {world.scene.toward}")
         if own and not (world.scene and any(words(world.scene.toward) & words(g) for g in own)):
@@ -534,6 +579,8 @@ class Ahead:
         scene = ScenePlan(place=world.location, at_stake=cut(idea.at_stake), people_want=[cut(p) for p in idea.people_want if p.strip() and not led_by(name, p)][:5],
                           beats=beats, toward=cut(idea.toward), about=cut(idea.clue.about) if idea.clue.tell.strip() else "", clue=cut(idea.clue.tell),
                           ends=[cut(e) for e in idea.ends_when if e.strip()][:3], at=len(replies(story)), since=len(replies(story)))
+        if chance.rests_on(f"{scene.about} {scene.clue}", chance.failures(story["turns"]), [name, *(p.name for p in world.characters.values())]):
+            scene.about = scene.clue = ""  # nothing is behind a bad roll, so there is nothing to find out
         if kept:  # what was said to be there stays what it is, until the player has it
             scene.about, scene.clue, scene.since, scene.carried = kept.about, kept.clue, kept.since, kept.carried + 1
         return (lambda w: setattr(w, "scene", scene)) if beats else None
@@ -541,9 +588,34 @@ class Ahead:
     async def _moment(self, story: dict, world: World, values):
         """A no spares the next reply the question. A yes is asked again then, because the player's words may change it."""
         people = offers.may_ask(world, story["turns"], values["world.offers"])
-        if people and not await offers.right_moment(self.roles, story, world, people):
+        due = world.coming if matter.in_use(world) and world.coming and len(replies(story)) - world.coming.at < matter.FADES else None  # an old one may no longer fit
+        if due and (one := [p for p in people if p.name == due.giver]):
+            people = one
+        if not people:
+            return None
+        if not (who := await offers.right_moment(self.roles, story, world, people)):
             self._quiet[story["id"]] = self._reply(story)
-        return None
+            return None
+        if not matter.in_use(world) or due and due.giver == who:
+            return None
+        new = Situation(id=new_id(), kind="request", giver=who, at=len(replies(story)))
+        if card := world._atlas and world._atlas.offered_by(world, who):
+            fields = world._atlas.fields(card)
+            new.name, new.matter, new.truth = card["name"], fields["matter"], fields["truth"]
+        if not new.matter:
+            at = self._facts_for(story["id"], f"request {who}")
+            person = next(p for p in people if p.name == who)
+            about = fact_sources(story, world, None, "request") + (f"\n\nThe quest of theirs that the world knows: {world._atlas.text(card['id'], 900)}" if card else "")
+            await matter.work_out(self.roles, story["id"], matter.QUEST_WRITER, matter.QuestFacts, about,
+                                  f"{who} is about to ask the player's character for help or to offer them a task. It hasn't been told yet. {f'They want: {person.goals}. ' if person.goals else ''}Settle the facts of it. "
+                                  "It grows out of what they want or are troubled by and out of what is happening now, and is something one person can do.", at)
+            new.matter, new.truth = at["text"]
+        return lambda w: setattr(w, "coming", new)
+
+
+def _bad_luck(story: dict) -> str:
+    text = chance.failures(story["turns"])
+    return f"This only tells how a roll of the player failed. It was bad luck or poor skill. Nothing and nobody caused it, so ask no question about it and explain it with nothing: {text[:900]}\n\n" if text else ""
 
 
 def _setup(story: dict, values) -> str:

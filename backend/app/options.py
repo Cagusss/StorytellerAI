@@ -1,16 +1,24 @@
 """Three ways to go on, asked for with a button. Nothing here changes the story."""
 from pydantic import BaseModel, Field
 
+from .facts import TO_SETTLE
+from .matter import known, steps
+from .memory import told
 from .speech import QUOTE
+from .world import World
 
-ASK = """[Not part of the story. Pause it here and suggest exactly three clearly different things the player could do next: one careful, one bold, one unexpected.
+WRITER = """You help the player of a story who doesn't know what to do next. You get only what their character knows. Suggest exactly three clearly different things the character could do now: one careful, one bold, one unexpected.
 
 - Each is one short sentence of at most 20 words, written as the player would type it, in English and in the first person, such as: I follow the wet footprints down to the cellar.
+- Each rests on something the story has said plainly: a person who is here or was named, a thing that was shown, a step that is still to be done. Name it with the words of the story. Don't hint at anything hidden, and don't suppose that somebody has something, knows something or lies unless the story says so.
 - If it is only speech, write just the spoken words in quotation marks.
-- What the story has just answered isn't asked again.{goal}
-- They fit the scene, what the character can do and what the character knows. Never reveal a secret and never say how it turns out.
-- skill: {skills}{others}
-Answer with JSON only: {{"options": [{{"text": "…", "skill": ""}}, …]}}]"""
+- If the character can't know yet what is wanted of them or why, one of the three asks exactly that.
+- What the story has just answered isn't asked again, and what is done isn't done again.
+- Never say how it turns out.
+- skill: {skills}
+
+Answer with JSON only: {{"options": [{{"text": "…", "skill": ""}}, …]}}"""
+STORY = 14000  # characters of the story
 
 
 class Option(BaseModel):
@@ -22,15 +30,39 @@ class Options(BaseModel):
     options: list[Option] = Field(min_length=3, max_length=3)
 
 
-def ask(skills: list[str], before: list[str], goals: list[str] = ()) -> str:
-    return ASK.format(goal=f"\n- One of them leads towards what the player is after: {' / '.join(goals)}" if goals else "", skills=f"one of {', '.join(skills)}; empty when it would need no roll." if skills else "always empty.", others=f"\n- Not these again: {' | '.join(before)}" if before else "")
+def ask(story: dict, world: World, skills: list[str], before: list[str], rules: str = "") -> list[dict]:
+    """The whole question. No plan, clue, secret or person the player hasn't met is in it, so none can slip out."""
+    player, lines = story["player"], []
+    lines.append(f"The character: {player['name']}. {player.get('description') or ''}".strip())
+    if world.location and (place := world.locations.get(world.location)):
+        lines.append(f"They are here: {place.name}")
+    if here := [p.name for p in world.characters.values() if p.here and p.alive]:
+        lines.append(f"With them: {', '.join(here)}")
+    if items := [i.name for i in world.inventory.values()]:
+        lines.append(f"They carry: {', '.join(items[:20])}")
+    rows = []
+    for q in world.quests.values():
+        if q.status == "active":
+            open_steps = [s for s in steps(q.objective) if s not in q.done]
+            rows.append(f"- {q.name}. " + " ".join([f"Still to do: {'; '.join(open_steps)}." if open_steps else "", *known(q)]).strip())
+    rows += [f"- {f.text}" for f in world.facts.values() if f.state == "open" and f.kind in TO_SETTLE][-3:]
+    if rows:
+        lines.append("What they are after. One of the three leads towards it:\n" + "\n".join(rows[:6]))
+    if about := [s for m in world.situations for s in known(m)]:
+        lines.append("What they were told: " + " ".join(about))
+    if before:
+        lines.append(f"Not these again: {' | '.join(before)}")
+    text = "\n\n".join(t["text"] if t["kind"] in ("narrator", "opening", "story") else f"[{player['name']}: {t['text']}]" for t in told(story["turns"]))
+    lines.append(f"The story so far, newest last:\n{text[-STORY:]}")
+    listed = f"one of {', '.join(skills)}; empty when it would need no roll." if skills else "always empty."
+    return [{"role": "system", "content": "\n\n".join(x for x in (WRITER.format(skills=listed), rules) if x)}, {"role": "user", "content": "\n\n".join(lines)}]
 
 
 def checked(options: Options, skills: list[str]) -> dict:
     """As actions the player could send: words alone in quotes are said, everything else is done."""
-    known, out = {s.casefold(): s for s in skills}, []
+    named, out = {s.casefold(): s for s in skills}, []
     for option in options.options:
         text = option.text.strip()
         said = QUOTE.fullmatch(text)
-        out.append({"kind": "say" if said else "do", "text": text[1:-1].strip() if said else text, "skill": known.get(option.skill.strip().casefold(), "")})
+        out.append({"kind": "say" if said else "do", "text": text[1:-1].strip() if said else text, "skill": named.get(option.skill.strip().casefold(), "")})
     return {"options": out}

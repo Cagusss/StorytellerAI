@@ -10,11 +10,14 @@ import re
 from pydantic import BaseModel, ConfigDict, Field
 
 from .memory import GROUPS, words
+from .roles import StructuredError
 from .rules import ask_for_everything
 from .speech import QUOTE
-from .world import Quest, World, plain
+from .world import Quest, Situation, World, new_id, plain
 
 OPEN = ("available", "active")
+THREADS = 3  # open matters at the same time; a fourth waits
+FADES = 12  # replies until something that came up by the way no longer counts as open
 AT_ONCE = 3  # explained to the narrator in one go
 LONGEST = 2600  # characters of either text
 ROUNDS = 2  # how often a text is read and put right
@@ -83,14 +86,47 @@ class ReadAsStranger(BaseModel):
     faults: list[Stumble] = []
 
 
+async def work_out(roles, story_id: str, prompt: str, shape: type[Facts], about: str, task: str, at: dict) -> None:
+    """Writes the facts, has them read by somebody who knows nothing, and puts them right. `at` keeps what was reached when the player goes on meanwhile."""
+    at["tries"] += 1
+    if at["tries"] > 8:  # interrupted again and again
+        at["over"] = True
+    try:
+        if not at["over"] and not at["text"][0]:
+            at["text"] = written(await roles.ask(story_id, prompt, f"{about}\n\n{task}", shape, 1100))
+            at["over"] = not at["text"][0]
+        while not at["over"] and at["round"] < ROUNDS:
+            text = as_read(*at["text"])
+            if at["faults"] is None:
+                found = await roles.ask(story_id, READER, f"The text:\n{text}", ReadAsStranger, 600)
+                simpler = [Stumble(words=found.simpler, wrong="This would be simpler. Say what stands against it, or change what they want.")] if found.simpler.strip() else []
+                at["faults"] = [*undecided(at["text"][0]), *simpler, *(f for f in found.faults if f.wrong.strip())][:8]
+            if not at["faults"]:
+                break
+            listed = "\n".join(f"- “{f.words}”: {f.wrong}" for f in at["faults"])
+            better = written(await roles.ask(
+                story_id, prompt, f"{about}\n\nYour text:\n{text}\n\nSomebody who had never heard of it read this and stumbled here:\n{listed}\n\n{task} Write the text again: settle each of these, and keep everything else as it is.", shape, 1100))
+            at["text"] = better if better[0] else at["text"]
+            at["faults"], at["round"] = None, at["round"] + 1
+        at["over"] = True
+    except StructuredError:
+        at["over"] = True  # a text nobody has checked is better than a new reason in every reply
+
+
+def fresh() -> dict:
+    return {"id": new_id(), "text": ("", ""), "faults": None, "round": 0, "tries": 0, "over": False}
+
+
 # --- while the story goes on ---
 
-KEEPER = """You keep the facts behind an interactive story. Read the facts, the player's newest words and the reply, and say two things.
+KEEPER = """You keep the facts behind an interactive story. Read the facts, the player's newest words and the reply, and say three things.
 
 - asked_why: when the player asks for a reason or an explanation that the facts don't give, although it belongs to them: the answer, as one or two short, literal sentences. If the reply gives one that fits all the facts, take that one. If the people concerned don't know it, say so. Decide, without "or" and "perhaps". Empty when the facts answer it already, when nothing was asked, or when it has nothing to do with them.
 - belongs_to: the number of the facts the answer belongs to.
 - secret: true when the reply kept the answer back.
-- left_behind: true only when the player has clearly turned to something else and the reply is about people and matters that none of the facts are about. A walk, a rest, small talk or a step towards one of them is not enough."""
+- left_behind: true only when the player has clearly turned to something else and the reply is about people and matters that none of the facts are about. A walk, a rest, small talk or a step towards one of them is not enough.
+- brought_up: something new in the reply that needs an explanation the facts don't give: somebody wants something of the player's character, hides something from them, or something strange happened that they are meant to wonder about. Say what it is in one sentence, only what the reply told. A mere detail, a mood, weather, a passer-by or anything the facts explain is nothing of the kind. Usually empty.
+- brought_up_quote: the words of the reply that show it, copied exactly, at most fifteen."""
 
 
 class Kept(BaseModel):
@@ -100,6 +136,8 @@ class Kept(BaseModel):
     belongs_to: int = 1
     secret: bool = False
     left_behind: bool = False
+    brought_up: str = Field("", description="At most 25 words, or empty")
+    brought_up_quote: str = Field("", description="Copied exactly, or empty")
 
 
 # --- the texts ---
@@ -176,11 +214,50 @@ def in_use(world: World) -> bool:
     return world.house("world.matter", "on") != "off"
 
 
+def current(world: World) -> Situation | None:
+    """What the story as a whole is in."""
+    return next((s for s in reversed(world.situations) if not s.kind), None)
+
+
+def threads(world: World, count: int) -> int:
+    """How many matters are open now."""
+    return sum(q.status in OPEN for q in world.quests.values()) + sum(bool(s.kind) and count - s.at < FADES for s in world.situations)
+
+
+def add_thread(world: World, new: Situation) -> None:
+    """Beside the situation, never in its place."""
+    beside = [s for s in world.situations if s.kind][-3:]
+    world.situations = [*(s for s in world.situations if not s.kind), *beside, new]
+
+
+def room(state: dict) -> int:
+    """Tokens for facts that are added after the prompt was built: those of a request or an event that waits."""
+    waiting = [x for x in (state.get("coming"), state.get("random_event")) if x]
+    return max((len((x.get("matter") or "") + (x.get("truth") or "")) // 3 for x in waiting), default=0)
+
+
+def behind(m) -> str:
+    """For a request or an event that is told with the next reply."""
+    return (f" What is behind it is settled; add no other cause, number, name or step: {m.matter}" + (f" SECRET, never stated outright: {m.truth}" if m.truth else "")) if m.matter else ""
+
+
+def hand_over(world: World) -> None:
+    """Somebody has asked for what was worked out before: the quest made from it takes the facts along."""
+    if not (due := world.coming):
+        return
+    for q in world.quests.values():
+        if q.giver and q.giver == due.giver and q.status in OPEN:
+            if not q.matter.strip() and due.matter:
+                q.matter, q.truth = due.matter, due.truth
+            world.coming = None
+
+
 def settled(world: World) -> list:
     """Everything whose facts are worked out: the newest situation first, then the open quests, then what the story has left behind."""
     if not in_use(world):
         return []
-    now, *before = [s for s in reversed(world.situations) if s.matter.strip()] or [None]
+    now = s if (s := current(world)) and s.matter.strip() else None
+    before = [s for s in reversed(world.situations) if s is not now and s.matter.strip()]
     return [*([now] if now else []), *(q for q in world.quests.values() if q.status in OPEN and q.matter.strip()), *before]
 
 
@@ -189,8 +266,9 @@ def unexplained(world: World) -> list[str]:
     if not in_use(world):
         return []
     quests = [k for k, q in world.quests.items() if q.status in OPEN and not q.matter.strip()]
-    nothing = not world.situations and not any(q.status in OPEN for q in world.quests.values())
-    return [*quests[:2], *(["situation"] if nothing or world.left_behind else [])]
+    nothing = not current(world) and not any(q.status in OPEN for q in world.quests.values())
+    new = world.brought_up and threads(world, world._replies) < THREADS
+    return [*quests[:2], *(["situation"] if nothing or world.left_behind else []), *(["brought_up"] if new else [])]
 
 
 def explained(world: World, said: str = "", told: str = "") -> list:
@@ -198,9 +276,20 @@ def explained(world: World, said: str = "", told: str = "") -> list:
     here = {p.name for p in world.characters.values() if p.here}
     talk = words(f"{said} {told}") - words(world.house("name", ""))
     rows = settled(world)
-    now = [s for s in world.situations if s.matter.strip()][-1:]
-    near = [m for m in rows if m in now or m.giver and m.giver in here or isinstance(m, Quest) and len(words(m.name) & talk) >= min(2, len(words(m.name)) or 1) or len(words(m.matter) & talk) >= 4]
+    now = current(world)
+    near = [m for m in rows if m is now or m.giver and m.giver in here or isinstance(m, Quest) and len(words(m.name) & talk) >= min(2, len(words(m.name)) or 1) or len(words(m.matter) & talk) >= 4]
     return near[:AT_ONCE] or [m for m in rows if isinstance(m, Quest) and m.status == "active"][-1:]
+
+
+def gives_away(world: World, text: str, passage: str) -> bool:
+    """The record keeper reads the secrets too. Does this say one that the passage doesn't tell?"""
+    said, shown = words(text), alike(words(passage))
+    for m in [*settled(world), *([world.coming] if world.coming else [])]:
+        for s in sentences(m.truth):
+            shared = said & words(s)
+            if s not in m.told and len(shared) >= 2 and shared - shown:
+                return True
+    return False
 
 
 def for_narrator(rows: list) -> str:
@@ -238,6 +327,17 @@ def hear(world: World, passage: str) -> None:
 def known(m) -> list[str]:
     """What the player has been told of it, in the order of the text."""
     return [s for s in sentences(f"{m.matter}\n{m.truth}") if s in m.told]
+
+
+def note_new(world: World, found: Kept, passage: str) -> bool:
+    """The narrator has come up with something by itself. It is explained before it is told any further."""
+    text, quote = " ".join(found.brought_up.split())[:240], plain(found.brought_up_quote)
+    if not text or len(quote.split()) < 3 or f" {quote} " not in f" {plain(passage)} " or len(words(text) & words(passage)) < 2:
+        return False
+    if any(len(words(text) & words(m)) > len(words(text)) * 0.6 for m in [*world.brought_up, *(f"{s.name} {s.matter} {s.truth}" for s in settled(world))]):
+        return False
+    world.brought_up = [*world.brought_up, text][-2:]
+    return True
 
 
 def add_reason(world: World, found: Kept, rows: list) -> bool:

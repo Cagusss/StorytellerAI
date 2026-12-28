@@ -20,7 +20,7 @@ from .settings import Values
 from .store import Invalid, NotFound, Store
 from .systems import built
 from .thinkfilter import ThinkFilter
-from .world import World, change, keep_edited, take_to_heart, world_of
+from .world import Situation, World, change, new_id, keep_edited, take_to_heart, world_of
 
 log = logging.getLogger("storyteller")
 
@@ -61,6 +61,11 @@ def as_counted(context: dict, real: int | None) -> dict:
     if not real or not total or real < total / 3:  # some versions tell only what they read anew
         return context
     return {**context, "parts": {k: round(n * real / total) for k, n in context["parts"].items()}, "counted": True}
+
+
+def matter_ready(world: World, event) -> bool:
+    """What has consequences is told only once it is settled what is behind it. Small things need nothing."""
+    return event.size == "small" or event.ready or not matter.in_use(world)
 
 
 class Generator:
@@ -211,7 +216,9 @@ class Generator:
                 calm = bool(fighting) and not roll and not world.fight_round
                 if roll:
                     request.messages[-1]["content"] += "\n\n" + tell(roll, story["player"]["name"])
-                if (event := world.random_event) and event.what and not (world.fight_round or world.fight or world.dead) and not (action and action["kind"] == "story"):
+                    if action and (action["kind"] == "say" or speech.QUOTE.search(action["text"])):
+                        request.messages[-1]["content"] += "\n[What the player says is said and heard first, word for word as they wrote it, and whoever it is meant for answers it. Then comes what the dice decided.]"
+                if (event := world.random_event) and event.what and matter_ready(world, event) and not (world.fight_round or world.fight or world.dead) and not (action and action["kind"] == "story"):
                     if values["world.random_events"]:
                         chanced = event
                         request.messages[-1]["content"] += "\n\n" + chance.note(event, story["player"]["name"])
@@ -270,7 +277,9 @@ class Generator:
                     changes = [*changes, change(f"Random event: {chanced.name}")]
                     if chanced.kind == "world" and chanced.id not in world.happened:
                         world.happened.append(chanced.id)
-                    if chanced.size != "small" and world.plan and len(world.plan.open) < THREADS:
+                    if chanced.matter:
+                        matter.add_thread(world, Situation(id=new_id(), kind="event", name=chanced.name, matter=chanced.matter, truth=chanced.truth, at=sum(t["kind"] == "narrator" for t in story["turns"])))
+                    elif chanced.size != "small" and world.plan and len(world.plan.open) < THREADS:
                         world.plan.threads.append(Thread(setup=chanced.what))
                 else:
                     world.random_event = chanced.model_copy(update={"tries": chanced.tries + 1}) if chanced.tries + 1 < chance.TRIES else None
@@ -330,6 +339,10 @@ class Generator:
             return "", False
         if self.ahead.no_moment(story["id"], story["turns"]):
             return "", True
+        if matter.in_use(world):  # nobody asks for something before it is settled what it is and why
+            people = [p for p in people if world.coming and p.name == world.coming.giver]
+            if not people:
+                return "", False
         who = await offers.right_moment(self.game.roles, story, world, people)
         return who, not who
 
@@ -403,6 +416,9 @@ class Generator:
             world = World(**self.store.get_story(story["id"])["state"])
             recorded = {"note": "What changed couldn't be recorded, so the world stays as it was."}
         self.cards.finish(story["id"], world)
+        if world.coming:
+            matter.hand_over(world)
+            matter.hear(world, text)
         recorded["changes"] = meta.get("changes", []) + recorded.get("changes", [])
         self.store.save_state(story["id"], world.model_dump(), {**meta, **recorded})
         self.cards.share(story["id"])
@@ -411,7 +427,7 @@ class Generator:
     @staticmethod
     def _room(story: dict, values: Values) -> int:
         """Kept free for what is added to the last message after the prompt was built."""
-        return (ROUND_ROOM if built(world_of(story)) else RESULT_ROOM) + max(offers.ROOM if values["world.offers"] != "off" else 0, chance.ROOM if values["world.random_events"] else 0)
+        return (ROUND_ROOM if built(world_of(story)) else RESULT_ROOM) + max(offers.ROOM if values["world.offers"] != "off" else 0, chance.ROOM if values["world.random_events"] else 0) + matter.room(story["state"])
 
     def _work_ahead(self, story_id: str, recorded: bool) -> None:
         try:

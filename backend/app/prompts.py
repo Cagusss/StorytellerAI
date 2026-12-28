@@ -30,6 +30,8 @@ SENSE = """How the story moves:
 - Every event has a cause that already exists in the story or the notes. Don't bring in a new mystery, threat or stranger unless the notes ask for it. Settle an open question before you raise another.
 - When the player searches for something hidden or valuable, tell what is there, or clearly that nothing is. No vague hints, such as something moving in the dark, unless the notes say what it is.
 - People answer questions as far as they know and want to, in their own words. What someone says fits what they said before: they don't claim not to know what they just told, and don't ask the player what the player asked them.
+- When someone explains a matter, they say it literally, so that a stranger understands it at first hearing: who, what, where, why. They call people people, and don't say "the list" or "the two" before they have said what it is. If something is only pretended, they say so in the same sentence. A sharp or witty character is sharp before and after the explanation, not inside it, whatever their sample lines sound like.
+- Nothing is hinted at whose explanation the notes don't give. Whoever is asked something they don't know says so plainly, and who might know.
 - Someone who asks for the player's help says plainly what is to be done and why, at the latest when the player asks, and stays with it. The one who gave an open quest may tell everything its objectives name.
 - A master, parent or employer who is noted by name is that very person, not somebody else.
 - Describe weather, wounds and carried things only when they change or matter now."""

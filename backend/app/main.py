@@ -14,7 +14,6 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from pydantic import BaseModel, Field, StringConstraints, ValidationError, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .ahead import goals_of
 from .cards import CardMaker, card_of
 from .config import Config
 from .facts import TO_SETTLE, Fact, Kind, State
@@ -34,7 +33,7 @@ from .comfy import ComfyHost
 from .images import ForgeHost, ImageError, ImageQueue, read_picture, write_prompt
 from .llm import ChatRequest, LLMClient, LLMError
 from .ollama import OllamaClient
-from .prompts import CONTINUE, SetupTooLong, build_prompt, last_first
+from .prompts import SetupTooLong, build_prompt, last_first
 from .roles import Profile, Roles
 from .rules import SKILL_NAMES, Difficulty, Edge, Judgement, Mode
 from . import picture_styles, retell, styles
@@ -785,12 +784,12 @@ def create_app(
         try:
             story, values = store.get_story(story_id), roles.values(story_id)
             info, profile = await roles.pick("narrator", story_id)
-            story["memories"] = store.memories(story_id)
-            prompt = build_prompt(story, values, story["turns"], profile.num_ctx, 700, info.name)
             skills = list(SKILL_NAMES[world_of(story).rules_mode])
-            asked = ways.ask(skills, body.before[-9:], goals_of(world_of(story)))
-            *before, newest = prompt.messages
-            messages = [*before, {"role": "user", "content": f"{newest['content'].removesuffix(CONTINUE).rstrip()}\n\n{asked}"}]
+            messages = ways.ask(story, world_of(story), skills, body.before[-9:], f"{restrictions.content(values)}\n{restrictions.ADULTS_ONLY}")
+            newest, keep = next((t for t in reversed(story["turns"]) if t["kind"] == "narrator"), None), values["interface.keep_prompts"]
+            if newest and keep != "none":  # listed in the log with the reply it was asked after
+                calls.current.set(kept := calls.Calls(store, story_id, None if keep == "all" else int(keep)))
+                kept.belongs_to(newest["id"], newest["active_version"])
             return ways.checked(await roles.suggest(info, profile, messages, ways.Options, 400), skills)
         finally:
             generator.resume_cards(story_id)

@@ -525,15 +525,20 @@ def put_back(world: World, key: str, part: str) -> bool:
 
 def settle(world: World, key: str, id_: str, text: tuple[str, str], anew: bool = False, old: str = "") -> bool:
     """Never replaces what is there, unless the player asked for it."""
-    if key == "situation":
-        if any(s.id == id_ for s in world.situations) or world.situations and not (world.left_behind or anew):
+    if key == "brought_up":
+        if not world.brought_up or any(s.id == id_ for s in world.situations):
             return False
-        if anew and world.situations:  # in the place of the one that was asked for, and only where that is
+        matter.add_thread(world, Situation(id=id_, kind="own", name=world.brought_up.pop(0), matter=text[0], truth=text[1], at=world._replies))
+        return True
+    if key == "situation":
+        if any(s.id == id_ for s in world.situations) or matter.current(world) and not (world.left_behind or anew):
+            return False
+        if anew and matter.current(world):  # in the place of the one that was asked for, and only where that is
             if all(s.id != old for s in world.situations):
                 return False
             world.situations = [Situation(id=id_, matter=text[0], truth=text[1]) if s.id == old else s for s in world.situations]
             return True
-        world.situations = [*world.situations, Situation(id=id_, matter=text[0], truth=text[1])][-4:]
+        world.situations = [*world.situations, Situation(id=id_, matter=text[0], truth=text[1], at=world._replies)][-6:]
         world.left_behind = False
         return True
     quest = world.quests.get(key)
@@ -554,10 +559,12 @@ def fact_sources(story: dict, world: World, quest, key: str) -> str:
             lines.append(f"What the world says, which is true:\n{about}")
     if quest:
         lines.append(f"The quest: {quest.name}. What is to be done: {quest.objective or 'not said yet'}. Asked by: {quest.giver or 'nobody'}. Reward: {quest.reward or 'none'}.")
-    others = [m for m in matter.settled(world) if m is not quest and not (key == "situation" and not world.left_behind and m in world.situations)][:3]
+    others = [m for m in matter.settled(world) if m is not quest and not (key == "situation" and not world.left_behind and m is matter.current(world))][:4]
     if others:
         lines.append("Settled already. It stays true, and yours has to fit it:\n" + "\n".join(f"- {m.name or 'The situation'}: {matter.as_read(m.matter, m.truth)}" for m in others))
-    if world.left_behind and not quest:
+    if key == "brought_up":
+        lines.append("The new matter was told as it stands in the story. Keep every word of that, and explain only what is behind it.")
+    elif world.left_behind and not quest:
         lines.append("The player has turned away from what is settled already. That goes on without them. Yours is about what they have turned to.")
     people = [p for p in world.characters.values() if quest and p.name in (quest.giver, *quest.people) or p.here][:6]
     if people:
@@ -776,8 +783,13 @@ class CardMaker:
         if self.ahead:
             try:
                 await self.ahead.catch_up(story_id)
+                story = self.store.get_story(story_id)
+                if any(t["kind"] == "narrator" for t in story["turns"]):  # what that found to be new
+                    await self._work_out(story_id, self._unexplained(story))
             except NotFound:
                 return
+            except LLMError as exc:
+                log.warning("Working out the facts failed: %s", exc)
         try:
             await self._give_voices(story_id)
         except NotFound:
@@ -825,39 +837,22 @@ class CardMaker:
         for key in keys:
             story = self.store.get_story(story_id)
             world = world_of(story)
-            if key != "situation" and key not in world.quests:
+            if key not in ("situation", "brought_up") and key not in world.quests or key == "brought_up" and not world.brought_up:
                 continue
-            old = world.situations[-1].id if world.situations else ""
+            old = s.id if (s := matter.current(world)) else ""
             quest, begun = world.quests.get(key), any(t["kind"] == "narrator" for t in story["turns"])
             if anew:
                 self._matters.pop((story_id, key), None)
-            at = self._matters.setdefault((story_id, key), {"id": uuid.uuid4().hex[:8], "text": ("", ""), "faults": None, "round": 0, "tries": 0, "over": False})
-            at["tries"] += 1
-            if at["tries"] > 8:  # interrupted again and again
-                at["over"] = True
+            at = self._matters.setdefault((story_id, key), matter.fresh())
             about, prompt, shape = fact_sources(story, world, quest, key), matter.QUEST_WRITER if quest else matter.SITUATION_WRITER, matter.QuestFacts if quest else matter.SituationFacts
-            task = f'Settle the facts of the quest "{quest.name}".' if quest else "Settle the facts of the situation the story is in now."
-            try:
-                if not at["over"] and not at["text"][0]:
-                    at["text"] = matter.written(await self.roles.ask(story_id, prompt, f"{about}\n\n{task}", shape, 1100))
-                    at["over"] = not at["text"][0]
-                while not at["over"] and at["round"] < matter.ROUNDS:
-                    text = matter.as_read(*at["text"])
-                    if at["faults"] is None:
-                        found = await self.roles.ask(story_id, matter.READER, f"The text:\n{text}", matter.ReadAsStranger, 600)
-                        at["faults"] = [*matter.undecided(at["text"][0]), *([matter.Stumble(words=found.simpler, wrong="This would be simpler. Say what stands against it, or change what they want.")] if found.simpler.strip() else []),
-                                        *(f for f in found.faults if f.wrong.strip())][:8]
-                    if not at["faults"]:
-                        break
-                    listed = "\n".join(f"- “{f.words}”: {f.wrong}" for f in at["faults"])
-                    better = matter.written(await self.roles.ask(
-                        story_id, prompt, f"{about}\n\nYour text:\n{text}\n\nSomebody who had never heard of it read this and stumbled here:\n{listed}\n\n{task} Write the text again: settle each of these, and keep everything else as it is.", shape, 1100))
-                    at["text"] = better if better[0] else at["text"]
-                    at["faults"], at["round"] = None, at["round"] + 1
-                at["over"] = True
-            except StructuredError:
-                at["over"] = True  # a text nobody has checked is better than a new reason in every reply
+            task = f'Settle the facts of the quest "{quest.name}".' if quest else f"Settle the facts behind this, which the story has just brought up: {world.brought_up[0]}" if key == "brought_up" else "Settle the facts of the situation the story is in now."
+            await matter.work_out(self.roles, story_id, prompt, shape, about, task, at)
             if not at["text"][0]:
+                if key == "brought_up":  # not asked for again after every reply
+                    now = world_of(self.store.get_story(story_id))
+                    now.brought_up = now.brought_up[1:]
+                    self.store.save_state(story_id, now.model_dump())
+                    self._matters.pop((story_id, key), None)
                 continue
             done = True
 
@@ -865,7 +860,7 @@ class CardMaker:
                 world = World(**state)
                 return world.model_dump() if settle(world, key, at["id"], at["text"], anew, old) else None
 
-            if begun and key == "situation" and not anew:  # what the player turned to later was not there before
+            if begun and key in ("situation", "brought_up") and not anew:  # what the player turned to later was not there before
                 now = world_of(self.store.get_story(story_id))
                 if settle(now, key, at["id"], at["text"]):
                     self.store.save_state(story_id, now.model_dump())
@@ -909,14 +904,14 @@ class CardMaker:
         now = world_of(self.store.get_story(story_id))
         if key != "situation" and key not in now.quests:
             raise NotFound("That quest no longer exists.")
-        last = now.situations[-1].id if now.situations else ""
+        last = s.id if (s := matter.current(now)) else ""
         new = uuid.uuid4().hex[:8]
 
         def change(world: World) -> bool:
             if key != "situation":
                 found = world.quests.get(key)
-            elif not last and not world.situations:
-                world.situations = [found := Situation(id=new)]
+            elif not last and not matter.current(world):
+                world.situations.append(found := Situation(id=new))
             else:
                 found = next((s for s in world.situations if s.id == last), None)
             if not found:

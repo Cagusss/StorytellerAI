@@ -35,6 +35,9 @@ class RandomEvent(BaseModel):
     size: Size = "small"
     what: str = ""
     why: str = ""
+    matter: str = ""  # what is behind it, see matter.py
+    truth: str = ""
+    ready: bool = False  # was that worked out?
     tries: int = 0
     waits: int = 0
 
@@ -166,8 +169,9 @@ NOTE = """[For you only: with this reply something happens that nobody here plan
 
 
 def note(event: RandomEvent, player: str) -> str:
+    from .matter import behind  # it needs the world, and the world needs this file
     dot = lambda text: text.rstrip(". ") + "."  # noqa: E731
-    return NOTE.format(what=dot(event.what), why=dot(event.why or "chance"), size=MEANS[event.size], player=player, again="If it has already been told, go on from there. " if event.tries else "")
+    return NOTE.format(what=dot(event.what), why=dot(event.why or "chance") + behind(event), size=MEANS[event.size], player=player, again="If it has already been told, go on from there. " if event.tries else "")
 
 
 COMMON = set("about after again against along another around because before behind being between could every everyone first from have here into itself just later more near nobody nothing other over player should some somebody someone something still suddenly than that their them then there these they this those through under until very were what when where which while will with without would your".split())
@@ -184,3 +188,47 @@ def was_told(event: RandomEvent, text: str, known: str = "") -> bool:
     if new := words - _telling(known):
         words = new
     return len(words & _telling(text)) >= min(len(words), max(2, math.ceil(len(words) / 4)))
+
+
+# --- what a failed roll told ---
+
+SPOKEN = re.compile(r'“[^“”]+”|„[^„“”]+[“”]|»[^»«]+«|«[^«»]+»|"[^"\n]+"')
+
+
+def failed(roll: dict | None) -> bool:
+    """Did something the player tried go wrong, outside a fight?"""
+    if not roll or roll.get("in_fight") or roll.get("against") or (roll.get("plan") or {}).get("foes") or roll.get("standing"):
+        return False
+    return "failure" in str(roll.get("outcome", "")) or any((e.get("roll") or {}).get("ok") is False for e in roll.get("events") or [] if isinstance(e, dict))
+
+
+def told_of_failure(roll: dict | None, text: str) -> str:
+    """The sentences of a reply that say how a roll failed. They are bad luck or poor skill, and nothing is behind them. What people say doesn't count."""
+    if not failed(roll):
+        return ""
+    from .memory import words  # it needs the world, and the world needs this file
+    tried = words(" ".join([str(roll.get("skill", "")), *(str(e.get("text", "")) for e in roll.get("events") or [] if isinstance(e, dict))]))
+    out: list[str] = []
+    for part in text.split("\n"):
+        after = 0
+        for s in re.split(r"(?<=[.!?])\s+", SPOKEN.sub(" ", part).strip()):
+            if s and (after or words(s) & tried):
+                out.append(s)
+                after = 4 if words(s) & tried else after - 1  # what follows tells more of the same
+    if not out:
+        out = [s for s in re.split(r"(?<=[.!?])\s+", SPOKEN.sub(" ", text).strip()) if s][:2]
+    return " ".join([*out, *(str(e.get("text", "")) for e in roll.get("events") or [] if isinstance(e, dict))])
+
+
+def failures(turns: list[dict], last: int = 6) -> str:
+    """The same for the newest replies."""
+    return " ".join(x for t in [t for t in turns if t["kind"] == "narrator"][-last:] if (x := told_of_failure(_meta(t).get("roll"), t["text"])))
+
+
+def rests_on(text: str, unlucky: str, names: list[str]) -> bool:
+    """Is this about how a roll failed? Names prove nothing."""
+    if not unlucky:
+        return False
+    from .memory import words
+    about = words(text) - words(" ".join(names))
+    return (shared := len(about & words(unlucky))) >= 3 or shared >= max(2, len(about) * 0.3)

@@ -448,6 +448,12 @@ class Atlas:
                 out.append(id_)
         return [*sure, *out][:4]  # a connection the world states counts more than a name in a text
 
+    def offered_by(self, world: World, name: str) -> dict | None:
+        """A quest of the world this person gives and that hasn't come up in the story."""
+        met = {q.world_card for q in world.quests.values()}
+        giver = next((p.world_card for p in world.characters.values() if p.name == name), "")
+        return next((self.cards[k] for k in self.by_type.get("quest", {}) if giver and self.data(k).get("giver") == giver and self.data(k).get("status") != "hidden" and k not in met), None)
+
     def truths(self, world: World) -> str:
         """What the world itself says about the open quests and the people in them, secrets too. For the plan only, never for the player."""
         explained = self._explained(world)

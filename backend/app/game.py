@@ -6,13 +6,13 @@ import re
 from pydantic import BaseModel, Field, create_model
 
 from .cards import brief, clothes_now, looks_now, setting, story_brief
-from . import bonds, facts, offers, party, referee, restrictions
+from . import bonds, chance, facts, offers, party, referee, restrictions
 from .llm import LLMError
 from .memory import in_play
 from .roles import Roles
 from .rules import ABILITIES, D6_FOR, D6_SKILLS, INFLUENCE, RULE_SETS, SIMPLE_SKILLS, SKILL_NAMES, CwnSheet, D6Sheet, FiveSheet, Judgement, PfSheet, Rules, SimpleSheet, bring_back
 from .settings import Values
-from .speech import asks, numbered, speakers
+from .speech import asks, numbered, only_talk, speakers
 from .systems import built, engine
 from .world import DEATH, LIVING, UPDATER, WOUNDS_COUNTED, WOUNDS_TOLD, BondUpdate, Fate, LivingBondUpdate, LivingUpdate, Person, World, WorldUpdate, apply_update, change, find_person, meet, new_id, plain, world_of
 
@@ -223,7 +223,7 @@ class Game:
             if fighting or plan:
                 return turn(plan or {"uses": [], "foes": []}), "The helper model couldn't judge this action, so only what was picked counts."
             return None, "The helper model couldn't judge this action, so nothing was rolled."
-        made = referee.planned(world, name, shown, ruling, plain(f"{recent} {text}"), cards=values["world.cards"], said=text)
+        made = referee.planned(world, name, shown, ruling, plain(f"{recent} {text}"), cards=values["world.cards"], said=text, only_talk=only_talk(kind, text))
         if not hint and asks(kind, text):  # nobody fails to ask
             made["uses"] = [u for u in made["uses"] if u["id"] != "check" or u["skill"].casefold() in INFLUENCE]
         for use in made["uses"]:
@@ -384,6 +384,7 @@ class Game:
         if known is not None:
             learns = values["memory.knowers"] and known
             form = create_model(f"{form.__name__}Facts", __base__=(*([facts.Learning] if learns else []), facts.Lasting, form))
+        unlucky = chance.told_of_failure(roll, passage)
         record = brief(world, name, player_text, passage, values["world.card_budget"], limits(values), min(1200, values["world.lore_budget"])).text
         try:
             update = await self.roles.ask(
@@ -395,6 +396,7 @@ class Game:
                 + (f"Facts on record:\n{facts.listed([world.facts[k] for k in known])}\n\n" if known is not None else "")
                 + (f"What the player told as story. It happened just before the newest passage and counts exactly like it, so report what it changed too, and who dealt with the player's character in it:\n{told}\n\n" if told
                    else f"The player's action: {player_text}\n\n" if player_text else "")
+                + (f"This part only tells how a roll of the player failed. It was bad luck or poor skill, so nothing lasting is learned from it: {unlucky[:500]}\n\n" if unlucky else "")
                 + (f"Newest passage:\n{passage}" if passage else "There is no newer passage.")
                 + (f"\n\nQuotes in it:\n{listed}" if (listed := numbered(passage)) else ""),
                 form, (3000 if bonded else 2500) + (400 if known is not None else 0),
@@ -407,7 +409,7 @@ class Game:
         settled = roll if roll and roll["kind"] == "turn" else None
         if settled:
             referee.leave_settled(update, settled, world)
-        changes, refused = apply_update(world, update, f"{player_text}\n{passage}", name, hurt, struck, values["world.cards"], limits(values), told, asked, minds, roll, known, entry)
+        changes, refused = apply_update(world, update, f"{player_text}\n{passage}", name, hurt, struck, values["world.cards"], limits(values), told, asked, minds, roll, known, entry, unlucky)
         if mortal and update.player_died and DEATH.search(passage):
             world.dead = True
             changes.append(change(f"{name} died", character="player"))
@@ -503,6 +505,7 @@ DEFEAT = {
 }
 
 
+BAD_LUCK = "What failed is bad luck or poor skill. Nobody and nothing caused it, and nobody takes it for a sign."
 NOT_LOST = ("Failing costs time, attention, position or trust. It never destroys or hides for good what the story needs: "
             "the player's character learns part of it, or another way to it shows.")
 
@@ -513,7 +516,7 @@ def tell(roll: dict, name: str = "The player") -> str:
         return f"[Already decided: {roll['against']['name']} is helpless and the player's character kills them. Tell exactly this as story, and how those present take it. Nobody else is wounded or killed.]"
     if roll["kind"] == "turn":
         lost = "failure" in roll.get("outcome", "") and any(u.get("id") == "check" for u in roll["plan"].get("uses", [])) and not roll["plan"].get("foes") and not roll.get("standing")
-        parts = [referee.tell(roll, name), NOT_LOST if lost else "", DEFEAT.get(roll.get("defeat", ""), "")]
+        parts = [referee.tell(roll, name), BAD_LUCK if chance.failed(roll) else "", NOT_LOST if lost else "", DEFEAT.get(roll.get("defeat", ""), "")]
         return (
             "[Already decided by the dice. " + " ".join(p for p in parts if p) + " Tell exactly this as story, with everyone's part in it. "
             "Nobody else acts, is wounded or is killed. What someone couldn't do doesn't happen. Don't mention dice, numbers or rules terms.]"

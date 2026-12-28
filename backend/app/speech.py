@@ -19,7 +19,21 @@ _ASKED = re.compile(r"""\W*(?:(?:then|and|so|now|next),?\s+)?i\s+(?:\w+ly\s+|the
 
 def asks(kind: str, text: str) -> bool:
     """Is what the player typed a question to somebody, and nothing else beside it?"""
-    return kind == "say" and "?" in text or kind == "do" and bool(_ASKED.fullmatch(text))
+    return kind == "say" and "?" in text or kind == "do" and (bool(_ASKED.fullmatch(text)) or only_talk(kind, text) and any("?" in q for q in quotes(text)))
+
+
+# "What do you need?" I ask, keeping my voice flat: what is left beside the words only says how they are said.
+_HOW = r"(?:my|a|the)?\s*(?:\w+\s+){0,2}(?:voice|tone|eyes?|gaze|face|expression|chin|arms|head|look|smile|brow|eyebrow|words|breath)\b(?:\s+(?:\w+ly|and|flat|steady|low|calm|even|quiet|cold|level|soft|down|up|high|crossed|still|on|at|to|into|him|her|them|his|hers|their|eyes|face|neutral|light|dry)\b)*"
+_TAG = re.compile(rf"""\W*(?:(?:and|then|so)\s+)?(?:i\s+(?:\w+ly\s+)?(?:ask|say|tell|answer|reply|whisper|murmur|mutter|call|shout|demand|add|repeat|snap|begin|continue|go\s+on)\b
+    (?:\s+(?:to\s+)?(?:him|her|them|it|the\s+\w+|[A-Z]\w+)(?:\s+[A-Z]\w+)?)?(?:\s+(?:back|again|quietly|softly|\w+ly))*)?
+    (?:\s*,?\s*(?:and\s+)?(?:(?:while|with)\s+)?(?:keep(?:ing)?|hold(?:ing)?|raising|raise|lowering|lower|narrowing|narrow|tilting|tilt|crossing|cross|meeting|meet|with|in)?\s*{_HOW})*\W*""", re.I | re.X)
+
+
+def only_talk(kind: str, text: str) -> bool:
+    """Is everything the player typed said to somebody? How it is said doesn't make it a deed."""
+    if kind == "say":
+        return True
+    return kind == "do" and bool(QUOTE.search(text)) and all(_TAG.fullmatch(rest) for rest in QUOTE.split(text))
 
 
 def quotes(text: str) -> list[str]:

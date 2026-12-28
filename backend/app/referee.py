@@ -15,6 +15,7 @@ JUDGE = """You are the referee of a {game} game. Read the player's action and sa
 {frequency}
 - uses: the attacks, spells and abilities from the list below that the player clearly uses in this action, in order. Copy each name exactly as listed. Attacking someone always means one of the attacks. Never add one the player didn't mean. Empty when the action is something else.
 - targets of a use: the names of those it is aimed at, as recorded or as the story calls them; "me" for the player.
+- Words the player says to somebody are never a use, even if they speak of a power, a weapon or a spell, unless they name it in order to use it.
 - needs_roll with skill and difficulty: only for something else that is risky, such as sneaking, climbing or persuading. Never for a use from the list, talk without stakes, looking around, or things anyone could do.
 - edge: advantage or disadvantage only for a clear reason in the scene.
 - surroundings: whether the recorded weather, light, terrain or hazards help or hinder this very skill check. Count them here, not in difficulty or edge.
@@ -90,7 +91,16 @@ def meant(rider: dict, said: str | None) -> bool:
     return any(w[:4] in spoken for w in re.findall(r"[a-z]{4,}", rider["name"].casefold()) if w not in COMMON)
 
 
-def planned(world, story_name: str, shown: dict, ruling: Ruling, text: str, *, cards: bool, said: str | None = None) -> dict:
+USES = re.compile(r"\b(?:use|using|cast|casting|invoke|activate|call(?:ing)? on|reach(?:ing)? (?:for|out with|into) the force)\b", re.I)
+
+
+def named(power: str, spoken: str) -> bool:
+    """Do these words name the power itself, or say that it is used?"""
+    name, text = plain(power.partition(":")[2] or power), f" {plain(spoken)} "
+    return f" {name} " in text or bool(USES.search(spoken)) and any(f" {w}" in text for w in name.split() if len(w) > 3)
+
+
+def planned(world, story_name: str, shown: dict, ruling: Ruling, text: str, *, cards: bool, said: str | None = None, only_talk: bool = False) -> dict:
     """A plan the table can play, from the model's ruling. Names it made up are dropped."""
     foes = newcomers(world, story_name, ruling.enemies, text, cards=cards)
     down = [(k, p.name) for k, p in world.characters.items() if p.here and p.alive and fallen(world, p)]
@@ -102,9 +112,17 @@ def planned(world, story_name: str, shown: dict, ruling: Ruling, text: str, *, c
     extras = {plain(r["name"]): r for a in shown["actions"] for r in a.get("riders") or []}
     uses: list[dict] = []
     riders: list[str] = []
+    skills, tried, talk = {plain(s["name"]): s["name"] for s in shown["skills"]}, "", said if only_talk else ""
     for u in ruling.uses:
         wanted = plain(u.name)
-        action = by_name.get(wanted) or next((a for n, a in by_name.items() if len(wanted) > 3 and (wanted in n or n in wanted)), None)
+        action = by_name.get(wanted)
+        if not action and wanted in skills:  # "Sense" is a skill, and not a part of the name "Danger Sense"
+            tried = tried or skills[wanted]
+            continue
+        if not action and len(near := [a for n, a in by_name.items() if len(wanted) > 3 and (f" {wanted} " in f" {n} " or f" {n} " in f" {wanted} ")]) == 1:
+            action = near[0]
+        if talk and action and not named(action["name"], talk):
+            continue  # words to somebody are only words
         if wanted in extras and wanted not in by_name:
             if not extras[wanted]["ready"] or not meant(extras[wanted], said):
                 continue
@@ -139,8 +157,8 @@ def planned(world, story_name: str, shown: dict, ruling: Ruling, text: str, *, c
         if carrier:
             carrier.setdefault("riders", []).append(r)
     check = None
-    if ruling.needs_roll and not uses and not finish:
-        check = {"id": "check", "skill": skill_name(shown, ruling.skill), "dc": engine(world).difficulty(ruling.difficulty, world.current_sheet.level), "edge": ruling.edge, "harm": engine(world).HARM.get(ruling.danger, "")}
+    if (ruling.needs_roll or tried and not only_talk) and not uses and not finish:
+        check = {"id": "check", "skill": skill_name(shown, ruling.skill if ruling.needs_roll and ruling.skill else tried), "dc": engine(world).difficulty(ruling.difficulty, world.current_sheet.level), "edge": ruling.edge, "harm": engine(world).HARM.get(ruling.danger, "")}
         if ruling.surroundings != "none" and (place := world.place) and any((place.weather, place.temperature, place.light, place.terrain, place.hazards)):
             check["extra"] = [{"name": ruling.surroundings_reason.strip()[:40] or "surroundings", "value": engine(world).WORTH[ruling.surroundings]}]
         if loose:

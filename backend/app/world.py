@@ -168,12 +168,14 @@ class Situation(BaseModel):
     """The same for a story, or a part of it, that no quest explains."""
 
     id: str = ""
+    kind: str = ""  # empty: what the story as a whole is in. "event", "own": something that came up beside it. "request": what somebody is about to ask
     name: str = ""
     giver: str = ""
     people: list[str] = []
     matter: str = ""
     truth: str = ""
     told: list[str] = []
+    at: int = 0  # how many replies the story had
 
 
 class Faction(Linked):
@@ -232,6 +234,8 @@ class World(BaseModel):
     inventory: dict[str, Item] = {}
     quests: dict[str, Quest] = {}
     situations: list[Situation] = []  # the newest last
+    coming: Situation | None = None  # what somebody will ask for as soon as the moment is right
+    brought_up: list[str] = []  # what the narrator came up with, and nobody has explained yet
     left_behind: bool = False  # the player has turned to something else, so the next situation is to be worked out
     factions: dict[str, Faction] = {}
     found: dict[str, Found] = {}
@@ -242,6 +246,7 @@ class World(BaseModel):
     scene: ScenePlan | None = None
     random_event: RandomEvent | None = None  # rolled while the player reads, and waiting to be told, see chance.py
     fix: list[str] = []  # what the last reply got wrong, for the next one
+    _replies: int = PrivateAttr(0)  # how many the story has, for what is dated by them
     _house: dict = PrivateAttr({})  # settings that change the rules themselves
     _atlas: Any = PrivateAttr(None)  # the shared world this story is played in, if any
 
@@ -523,6 +528,7 @@ def world_of(story: dict) -> World:
     world = World(**story["state"])
     world._atlas = story.get("atlas")
     world._house = {**(story.get("house") or {}), "name": (story.get("player") or {}).get("name", "")}
+    world._replies = sum(t["kind"] == "narrator" for t in story.get("turns") or [])
     return world
 
 
@@ -849,7 +855,7 @@ def take_to_heart(world: World, minds: dict) -> list[dict]:
 def apply_update(
     world: World, update: WorldUpdate, passage: str, player_name: str, hurt: bool, struck: tuple[str, ...] = (), new_cards: bool = True,
     limits: tuple[int, int] = (50, 4), told: str = "", asked: bool = False, minds: dict | None = None, roll: dict | None = None,
-    known: list[str] | None = None, entry: int = 0,
+    known: list[str] | None = None, entry: int = 0, unlucky: str = "",
 ) -> tuple[list[dict], list[str]]:
     """Change `world` in place. Returns (what changed, what was refused).
 
@@ -1009,7 +1015,7 @@ def apply_update(
     if world._atlas and isinstance(update, LivingUpdate):
         _apply_facts(world, update, quoted, note, refused, passage)
     if known is not None and isinstance(update, Lasting):
-        apply_lasting(world, update, known, passage, player_name, entry, note, refused)
+        apply_lasting(world, update, known, passage, player_name, entry, note, refused, unlucky=unlucky)
 
     conditions = world.current_sheet.conditions
     for name in update.conditions_gained:
@@ -1029,6 +1035,7 @@ def apply_update(
 
 
 def _apply_facts(world: World, update: LivingUpdate, quoted, note, refused: list[str], passage: str) -> None:
+    from .matter import gives_away
     for fact in update.discoveries[:2]:
         name = _short(fact.name, 80)
         if not name or not fact.fact.strip() or any(world._atlas.find(t, name) for t in world._atlas.by_type) or _find(world.found, name) \
@@ -1036,6 +1043,8 @@ def _apply_facts(world: World, update: LivingUpdate, quoted, note, refused: list
             continue
         if not quoted(fact.quote):
             refused.append(f"{name} isn't in the passage")
+            continue
+        if gives_away(world, fact.fact, passage):
             continue
         if _supposed(fact.quote, passage):
             refused.append(f"{name} is only what somebody supposes")
@@ -1080,10 +1089,12 @@ def awake_here(world: World) -> list[str]:
     return [p.name for p in world.characters.values() if p.here and p.alive and p.health != "down" and not any(re.search(r"asleep|sleeping|unconscious", c, re.I) for c in p.conditions)]
 
 
-def apply_lasting(world: World, update, known: list[str], passage: str, player_name: str, entry: int, note, refused: list[str], at: int | None = None, there: list[str] | None = None, most: int = A_REPLY) -> None:
+def apply_lasting(world: World, update, known: list[str], passage: str, player_name: str, entry: int, note, refused: list[str], at: int | None = None, there: list[str] | None = None, most: int = A_REPLY, unlucky: str = "") -> None:
     """Checks what the helper found and saves it. `at` and `there`, for an old part of the story: when it was, and who was with the player."""
     from .memory import words  # it needs the world itself
     text, at = plain(passage), world.now if at is None else at
+    from .chance import rests_on
+    from .matter import gives_away
     # Models shorten long quotes with dots; one real piece is enough.
     quoted = lambda q: any(len(p := plain(part)) >= 6 and p in text for part in re.split(r"\.\.\.|…", q))  # noqa: E731
     present = awake_here(world) if there is None else there
@@ -1101,7 +1112,7 @@ def apply_lasting(world: World, update, known: list[str], passage: str, player_n
             refused.append(f"“{fact.text}” is still so, because the passage doesn't show the change")
             continue
         now = change_.instead.strip() if change_.how == "replaced" else ""
-        if now and words(now) == words(fact.text):
+        if now and (words(now) == words(fact.text) or gives_away(world, now, passage)):
             continue
         fact.state, fact.ended = change_.how if fact.state == "open" else "replaced", at
         if now:
@@ -1123,6 +1134,13 @@ def apply_lasting(world: World, update, known: list[str], passage: str, player_n
             continue
         if any(len(about & (old := words(f.text) - words(player_name))) > (0.7 if f.live else 0.9) * min(len(about), len(old) or 1) for f in world.facts.values()):
             continue  # known already
+        if gives_away(world, told, passage):
+            continue  # not even listed as refused, because the player reads that list
+        if gives_away(world, new.reason, passage):
+            new.reason = ""
+        if new.kind in ("other", "rule") and rests_on(f"{told} {new.quote}", unlucky, [player_name, *(p.name for p in world.characters.values())]):
+            refused.append(f"“{_short(told, 120)}” only tells how a roll failed")
+            continue
         if not quoted(new.quote) or not about & words(passage):
             refused.append(f"“{_short(told, 120)}” isn't in the passage")
             continue
