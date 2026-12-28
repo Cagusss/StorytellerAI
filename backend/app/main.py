@@ -120,6 +120,13 @@ class Action(BaseModel):
         return self
 
 
+class FactsBody(BaseModel):
+    """What is really going on: what is said openly, and what the player still has to find out."""
+
+    matter: str = Field(max_length=6000)
+    truth: str = Field("", max_length=6000)
+
+
 class TextBody(BaseModel):
     text: NonBlank
 
@@ -891,6 +898,24 @@ def create_app(
         if world.current_sheet.hp > 0 and world.rules_mode != "none":  # there, bringing someone back is a change of its own
             world.dead = False
         return save_world(story_id, world)
+
+    @app.post("/api/stories/{story_id}/matter/{key}")
+    async def work_out_facts(story_id: str, key: str):
+        """Settle anew what is really going on. `key` is a quest or "situation"."""
+        generator.require_idle(story_id)
+        await cards.pause(story_id)  # the player waits for this one
+        try:
+            await cards.work_out(story_id, key)
+        finally:
+            generator.resume_cards(story_id)
+        return view(store.get_story(story_id))
+
+    @app.put("/api/stories/{story_id}/matter/{key}")
+    async def write_facts(story_id: str, key: str, body: FactsBody):
+        generator.require_idle(story_id)
+        await cards.pause(story_id)
+        cards.write_facts(story_id, key, body.matter, body.truth)
+        return view(store.get_story(story_id))
 
     def existing(world: World, *keys: str) -> None:
         if any(k not in world.characters for k in keys):

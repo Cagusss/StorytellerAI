@@ -4,7 +4,7 @@
  "world": {
   "id": "green-years",
   "name": "The Green Years",
-  "version": "1.1",
+  "version": "1.2",
   "language": "en",
   "summary": "Sixty-one years after the Quiet, forests grow through the cities. Nobody alive under seventy has ever seen a working television. Small settlements trade seed, salt and medicine along the broken roads of the Marrow Valley. The river is rising, the last antibiotics are running out, and a radio that has been silent for decades has started to count down.",
   "genre": "Post-apocalyptic survival and adventure",
@@ -2750,7 +2750,7 @@
    ],
    "secrets": [
     {
-     "text": "She was a baby pulled out at Ember Creek, and Widow Marr is her aunt.",
+     "text": "She was born in Ember Creek and given away as a baby, and Widow Marr is her aunt.",
      "reveal_when": "Halina sees the blanket, or Thistle tells Nettle why there is no birthday"
     }
    ]
@@ -3418,8 +3418,8 @@
    "name": "Burning of Ember Creek",
    "summary": "Column and Riders fought over a village until there wasn't one.",
    "data": {
-    "date": "Year 49",
-    "order": 8,
+    "date": "Year 57",
+    "order": 9,
     "effects_today": "They are rebuilding it together"
    }
   },
@@ -3430,7 +3430,7 @@
    "summary": "Coldwater switched on forty lamps, and people walked for days to look.",
    "data": {
     "date": "Year 52",
-    "order": 9,
+    "order": 8,
     "effects_today": "Envy"
    }
   },
@@ -3869,7 +3869,9 @@
      "Get mould, vessels and patience together"
     ],
     "reward": "A cure that can be made again",
-    "if_ignored": "Fever reaches the Crossing"
+    "if_ignored": "Fever reaches the Crossing",
+    "matter": "Doctor Imani Osei treats four hundred people in Ferrow's Crossing and everybody who comes by boat. She learned medicine from one book from the time before. Eleven pages are missing in it: the chapter on how to make penicillin. This is a medicine from mould that kills infections. She has eight old tablets left. In spring, when the river rises, wounds and lung infections always increase. Last year she lost nine people whom these pages could have saved. She can't go to the dead city herself, because nobody else here can operate. The player isn't tied to a post and can come back alive, or so she hopes. Steps: go to the National Archive in Halden and ask the keeper Silas Wren for another copy; if he has none, look in the Museum of Tomorrow, which had an exhibition on it; bring back the method, mould and glass vessels. First step: show her what you can carry, and take a letter to Wren from her. It is two days' walk. A book must be given for every book borrowed there.",
+    "truth": "Wren has nine of the eleven pages. He tore them out himself thirty years ago to copy them, and is ashamed. The last two aren't in any book. The basement of the museum holds a complete, working penicillin workshop as an exhibit, with a sign that explains each step."
    }
   },
   {
@@ -3887,7 +3889,9 @@
      "Find out what zero means"
     ],
     "reward": "Terminal's maps",
-    "if_ignored": "Zero"
+    "if_ignored": "Zero",
+    "matter": "In Terminal, the town in the old airport, people listen to the radio for one hour each evening. For sixty-one years one frequency carried only noise. Four days ago a woman's voice said on it: \"Forty\". Every evening since then the number has been one lower. Today it is thirty-six. It is a recording, not a living person. The signal comes from Station Kestrel, a listening post on a mountain in the north. Nobody knows what happens at zero. It could be nothing, or a weapon, or a door. Chief Okoro wants to know before it happens. The way takes ten to fourteen days, with snow at the top. The Walker June Adeyemi knows it but is fifty-nine, and she needs company. The player is healthy and nobody in Terminal depends on them. Steps: go with June to the mountain hut; climb to the station; read the logbook there; find out what the countdown belongs to; send the answer by radio. First step: get warm clothes and food for fourteen days by tomorrow morning.",
+    "truth": "The countdown belongs to an automatic flood release at Coldwater Dam. At zero the gates open completely, and the wave destroys every town on the river. It started because the water level measured in the dam passed a limit. It can be stopped in the station with a key that hangs in the office of Warden Halloran, who doesn't know what it is for. If it is stopped without repairing the dam, the dam breaks within a year."
    }
   },
   {
@@ -3905,7 +3909,9 @@
      "Hang it in time"
     ],
     "reward": "A house on the bridge",
-    "if_ignored": "The town must be evacuated"
+    "if_ignored": "The town must be evacuated",
+    "matter": "Ferrow's Crossing hangs under a motorway bridge. Four hundred people live there. The main pillar in the river has a crack. Engineer Pavel Sund has measured it every day since Frost: it has become a hand's width longer. The spring flood comes in about five weeks. If the pillar isn't tied with steel cable by then, it can break, and the town falls into the river. He needs two hundred metres of steel cable, without rust. Such a drum exists, according to an old list, in the lift shaft of Meridian Tower in Halden. It weighs a tonne. Only the mayor and Sund know about this, and now the player. The mayor wants no panic: people would leave in the cold, and some would die on the road. The council would notice if she sent townspeople. Steps: go to Halden; find the drum; bring it to the river with a cart or a barge; help to put it round the pillar. First step: let Sund show you the crack from the boat at dusk.",
+    "truth": "The cable is still in use: the beekeeper Oren's basket lift on the tower hangs from it. Without it he can't get down or be supplied. Sund has worked out that even with the cable the bridge will last only three more years. He has written this down and not told the mayor."
    }
   },
   {
@@ -3929,7 +3935,9 @@
      "Decide what to tell the valley"
     ],
     "reward": "A green lamp of your own",
-    "if_ignored": "Somebody else opens the doors"
+    "if_ignored": "Somebody else opens the doors",
+    "matter": "Reservoir Nine is a settlement of about two hundred people in the hills. It stopped answering the radio four months ago, in Frost. The Walker Simeon Pell went there to look. He came back after nine days, unhurt, and hasn't spoken a word since. When one asks him, he shakes his head. June Adeyemi has known him for twenty years. She thinks that he has made a promise. The road is free of snow now. In two weeks the traders will go there, about thirty people with carts, because the settlement still owes them seed. If it is a disease, they will carry it through the whole valley. June wants to know before that. She has two gas masks. She asks the player because the other Walkers would first ask Simeon's permission. Steps: walk there, four days; stay outside the fence at first; look for red rags on the doors, which mean fever; read what was written on walls or paper; speak through a window if somebody is alive; then decide what the traders are told. First step: look at Simeon's boots, which he hasn't cleaned.",
+    "truth": "The Quiet came back there, the fever that killed nine out of ten people sixty-one years ago. A hundred and eighty-one died. Nineteen survivors have locked themselves in so that nobody else catches it. Simeon promised to keep silent. They are healthy again, but they still pass on the disease. Oldest Rosalind in Halden knows how long this lasts."
    }
   },
   {
@@ -3947,7 +3955,9 @@
      "Prepare three hundred people for sunlight"
     ],
     "reward": "An intact workshop and three hundred friends",
-    "if_ignored": "Their air fails"
+    "if_ignored": "Their air fails",
+    "matter": "Under a hill near the Glasslands lies a shelter that was closed from inside sixty-one years ago. Three hundred people live there. They were born there. A young woman called Alma speaks for them on the radio. The player answered by chance. They are the first voice from outside that she has ever heard. She has been taught that the air outside is deadly. The instruments beside the door show it. But the filters of the shelter are worn out. According to her sums the air will last for about fifty days. Then they must open the door or suffocate. The elders forbid it, and most of the people believe them. Alma wants proof that one can live outside. She can't go out herself, since the door opens only when seven elders turn their keys. Steps: answer her questions honestly; describe things that can be checked; let something from outside come in through the air duct, for example a living plant; prepare her people for sunlight and germs. First step: describe the sky exactly.",
+    "truth": "The air outside has never been deadly since year one. The instruments have been showing false numbers for forty years. The elders, among them Alma's teacher Benedikt, did it because they were afraid of a panic at the door. Benedikt would like to confess. A child, Little Bird, already got out through the air duct last year and lives in Low Nine."
    }
   },
   {
@@ -3965,7 +3975,9 @@
      "Bring him home, or his reasons"
     ],
     "reward": "Wren's company",
-    "if_ignored": "She goes alone"
+    "if_ignored": "She goes alone",
+    "matter": "Wren Castellan, 28, searches the dead city of Halden for useful things. Her partner Tam Hollis has been missing for twenty-three days. He went down alone into Undertown, the flooded metro tunnels, because he had seen lights moving there. He had food for three days. The Finder's rule says that after thirty days a missing person counts as dead, and his building claims go to others. The chief, Judge Moreau, promised a search party, but every time something more urgent comes up. Wren has gone in twice up to the second station. There the water is too deep for one person alone, because somebody must hold the rope. She trusts the player since they came from outside and don't want Tam's claims. Steps: follow his chalk marks, small hollies; go past the second station with rope and lamp; talk with the people to whom the lights belong; bring him home, or find out why he stays. First step: pack two lamps, fifty metres of rope and something to trade.",
+    "truth": "Tam is alive. About sixty people live in Pump Village and keep half the city from flooding. None of them can read. Tam can read the manuals for the pumps, so they don't let him go. He was angry at first, and by now he half wants to stay, because he has seen what will happen if the pumps stop."
    }
   },
   {
@@ -3983,7 +3995,9 @@
      "Stand by your answer if caught"
     ],
     "reward": "A midwife's thanks",
-    "if_ignored": "The second cellar"
+    "if_ignored": "The second cellar",
+    "matter": "Hopewell is a farming village with a religious leader, Shepherd Amos Hale. Whoever has joined may not leave without his blessing, and he never gives it. Three people want to go tonight: Issachar, who tried it once and now has a bad leg from it; a girl of nineteen called Prue, who is to be married against her will on Sunday; and her brother Daniel. The midwife Leah Hale, the Shepherd's daughter, will leave the small gate at the orchard unlocked from midnight until the bell at four. She must be in church when it rings, or she will be suspected. So somebody else must guide the three. It is six kilometres across open fields to the river, and a boat is waiting there. The player is a guest and hasn't sworn the oath. Steps: be at the orchard wall at midnight; carry or support Issachar; avoid the scarecrow, because a guard often stands there; reach the river before the bell. First step: put on your boots and don't light a lamp.",
+    "truth": "People who have been caught are locked in a second cellar under the meeting barn. Two are there now, and Leah doesn't know that one of them is alive. Brother Enoch knows about the gate and has never reported it, because he once wanted to go himself. Goodwife Tamsin bakes messages into bread, and Marisol Oduya is the person in the boat."
    }
   },
   {
@@ -4001,7 +4015,9 @@
      "Broker a price, or break a family"
     ],
     "reward": "Salt for life",
-    "if_ignored": "The Column is invited to restore order"
+    "if_ignored": "The Column is invited to restore order",
+    "matter": "Saint Brine produces nearly all the salt in the valley. Without salt nobody can preserve meat for the winter. A hundred workers rake it for the Crane family. Joss Marlowe has learned to count and has read the account book: for each bag that the workers are paid, Madam Crane gets eleven. Since this morning they have stopped working. They want three bags in eleven and a doctor. Madam Crane has sent a rider to the Gray Column, an army, to restore order. The army needs three days to get here. When the soldiers come, there will be deaths, and the Column will keep the salt for itself. Joss has never led anything. The player has seen more of the world and belongs to neither side. Steps: check the numbers in the book, so that nobody can deny them; keep the workers from burning the house; speak with Madam Crane and with her granddaughter; reach an agreement before the third day. First step: read the book with Joss in the rake shed.",
+    "truth": "The granddaughter Cordelia gave Joss the book. She wants to share but doesn't dare to say it. Madam Crane isn't as rich as the book makes her look: she has paid the Column two bags in eleven for nine years so that it stays away. The overseer Mags would join the strike if somebody asked her respectfully."
    }
   },
   {
@@ -4019,7 +4035,9 @@
      "Face her grandfather"
     ],
     "reward": "Light",
-    "if_ignored": "She does it alone and badly"
+    "if_ignored": "She does it alone and badly",
+    "matter": "Coldwater Dam makes electricity. Forty lamps burn there, and the town sells light at high prices. One turbine produces much more than is used. Mika Halloran, 22, is an engineer and the granddaughter of the warden. She has worked out that a cable of eleven kilometres would be enough to light Bellweather and the clinic boat's landing place. Her grandfather has forbidden it. He has given no reason. In the store lies a spare transformer that nobody uses. On Thursday, in three days, he will have it taken apart for the copper. She can lay the cable but can't carry a transformer of ninety kilos alone, and everybody at the dam knows her. Steps: get the transformer out on Wednesday night; bring it to the forest path on a sled; choose the first village; lay the cable along the old poles; then tell her grandfather. First step: go through the turbine hall with her as a visitor and look at the store door.",
+    "truth": "The warden forbids it because the dam is failing. He has ordered the lamps to be kept low to use less water pressure, and he wants nobody to look at the machines. The seepage book in the lower gallery shows it. The old turbine master Rolf writes it and would show it to Mika if she asked him the right question."
    }
   },
   {
@@ -4037,7 +4055,9 @@
      "Choose: open, repair or destroy"
     ],
     "reward": "A valley that survives",
-    "if_ignored": "It breaks by itself"
+    "if_ignored": "It breaks by itself",
+    "matter": "Mother Thistle, 57, leads the Green Return, people who live in the forest and blow up power lines. She wants to blow a hole in Coldwater Dam. She shows the player why: she has drawings from which one can see that the wall has a fault. According to her the dam will break by itself this spring or the next. Then a wave twelve metres high would hit the river towns at night, without warning. Six thousand people live there. If one makes a small hole at the right place now, the lake runs out within nine days, and everybody can get away before that. The dam town would lose its light for ever. Nobody believes her, because she has destroyed so much. The player is somebody people might listen to. Steps: check the drawings at the dam itself; warn the river towns; then decide with those who are affected: open the gates slowly, repair the wall, or blow it up. First step: compare her drawing with the water marks in the lower gallery of the dam. She will wait eleven days.",
+    "truth": "She was the chief engineer at Coldwater. She warned the warden twenty years ago, and he sent her away. He knows that she is right. The gates could be opened slowly, but one of the two has been stuck for years, and he hides it. Nettle has already gone to the dam with explosives without Thistle's permission."
    }
   },
   {
@@ -4055,7 +4075,9 @@
      "Survive the toast"
     ],
     "reward": "Free crossing for ever",
-    "if_ignored": "Another burning"
+    "if_ignored": "Another burning",
+    "matter": "The Chain Riders are about two hundred people with horses. They hold the bridges and take a toll. Last winter they lost sixty horses and eleven children, because they have no land with grass and shelter. Red Tova, their leader, makes an offer: they will give up all bridges for ever if they get land for the winter. She will say it in public at the meeting in Lockhaven in twelve days. If the answer is no, her people will take a village in Smoke, and she won't be able to stop them. She can't look for land herself, because wherever she appears, people shoot. The player has no quarrel with either side. Steps: find land that nobody uses: the meadows round the lost village of Amity in the forest are said to be free; ask the nearest settlements; get both sides to one table; be present and make sure that nobody poisons or shoots anybody. First step: ride with a guide to Amity and look at the grass and the water. The payment is free crossing for life.",
+    "truth": "Commander Voight of the Gray Column wants the meeting to fail, because the Riders tie up the river towns' guards. His helper in Ferrow's Crossing, Deputy Brice, will bring the poisoned wine without knowing it. Tova's second, Marek, is against the peace as long as the people who burned Ember Creek haven't been named."
    }
   },
   {
@@ -4073,7 +4095,9 @@
      "Deal with Stamm"
     ],
     "reward": "Testimony about Gallow Reach",
-    "if_ignored": "He's hanged at the crossroads"
+    "if_ignored": "He's hanged at the crossroads",
+    "matter": "Jonah Pike, 25, has deserted from the Gray Column, an army with strict laws. Deserters are hanged. He has lived in the tent town Low Nine for five months and peels onions for the cook. Sergeant Stamm has arrived with six soldiers and a list of eleven names. Jonah is the third. Stamm will search the camp tonight, tent by tent, and leave tomorrow. Two hundred people live here. The camp has no wall. If they hide a deserter, the Column can take away the food. The cook wants to help Jonah but is being watched. The player is new, and nobody has written down where they sleep. Steps: hide Jonah for one night, or refuse; hear from him why he ran away; decide whether you believe him; deal with Stamm, who is tired and not cruel. First step: exchange coats with him, because the rain is washing the brown dye out of his.",
+    "truth": "Jonah was in the squad that burned the village of Ember Creek. He lit one of the roofs. He ran when he understood that people were inside. He tells it only if somebody asks directly. Stamm taught him as a boy and would like not to find him. Jonah could testify that Commander Voight gave the order in writing."
    }
   },
   {
@@ -4091,7 +4115,9 @@
      "Decide"
     ],
     "reward": "20 bullets",
-    "if_ignored": "An innocent is blamed"
+    "if_ignored": "An innocent is blamed",
+    "matter": "Three times in two months medicine has been stolen from the store of the trader Silk Moretti on the Bridge Market. Each time a note lay there: \"Thank you. It helped.\" No lock was broken. He has lost forty tablets, bandages and a bottle of disinfectant, worth about 80 bullets. He suspects the sailmaker's boy, whom somebody saw near the store. On the market day, in four days, he will accuse him before the council. The boy would be sent away, and he is thirteen. Moretti prefers the true thief, because the boy's father owes him money. His own guards all have relatives in the camps. The player has none here. He pays 20 bullets. Steps: compare the notes: same paper, neat handwriting; spend two nights in the store; follow whoever comes; find out what the medicine is for; then decide what to tell him. First step: look at the window above the awning, which can be opened from outside with a comb.",
+    "truth": "The Night Pickers take it, led by Marisol Oduya, the laundress of Low Nine. It goes to the fever tent, where thirty-one people are lying. The Walker June Adeyemi knows it and is silent. Moretti's own clerk leaves the window open for them. Moretti would never miss the medicine, half of which he had bought from thieves himself."
    }
   },
   {
@@ -4109,7 +4135,9 @@
      "Carry a queen down eighty floors"
     ],
     "reward": "Honey, the only sugar",
-    "if_ignored": "The orchards go without"
+    "if_ignored": "The orchards go without",
+    "matter": "On the roof of Meridian Tower in Halden stand forty beehives. They pollinate the orchards on the edge of the city, and the honey is the only sugar and the best wound medicine in the valley. Oren, 51, has looked after them alone for nine years and has never come down. He is going blind. He can still see light and shadow. In three weeks, he thinks, not even that. If nobody takes over, the hives will die in the first winter. He sends messages by pigeon and basket. Many people have offered to help, and nobody has climbed the eighty floors and stayed. Steps: climb up through the lift shaft, which takes a whole day; stay for a week and learn how one works with bees; then carry a queen down in a matchbox, close to the body, because she must stay warm, so that there is a second colony on the ground; find somebody who will live on the roof. First step: go to Halden and send up a message in the basket that you are coming.",
+    "truth": "Oren hasn't come down for nine years because his wife died on the street below while he was on the roof, and he saw it. He could come down now, as he can no longer see the place. The basket hangs from a steel cable that other people urgently need. Mother Thistle, an old friend, could take half of the hives."
    }
   },
   {
@@ -4127,7 +4155,9 @@
      "Follow it"
     ],
     "reward": "Her first word",
-    "if_ignored": "She runs away"
+    "if_ignored": "She runs away",
+    "matter": "About eight months ago a child came to the tent town Low Nine alone. She is about nine and doesn't speak. People call her Little Bird. She draws the same thing on every surface: a round steel door with seven locks and a small opening above it. The cook Barnaby Oduya gives her food and a place under his table. She has nightmares and is afraid of the open sky. For a few days she has been drawing the door with small figures behind it, lying down. She pulls at people's sleeves and points to the west. Barnaby thinks that somebody there needs help and that it is getting urgent. He can't go away, because he cooks for two hundred people. The player has time, and she has taken their hand. Steps: win her trust; compare the drawing with old maps in the Archive; go west with her if she wants to; find the door. First step: sit down beside her with a piece of charcoal and draw something yourself.",
+    "truth": "She comes from the Nursery Bunker, a closed shelter with three hundred people. She crawled out through the air duct, because she wanted to see what the outside was like. She doesn't speak because she was told that whoever speaks outside breathes in death. The air in the bunker is running out. Alma, who speaks on the radio, is her sister."
    }
   },
   {
@@ -4145,7 +4175,9 @@
      "Hold the roof"
     ],
     "reward": "Unlimited loans",
-    "if_ignored": "Medicine burns, or drowns"
+    "if_ignored": "Medicine burns, or drowns",
+    "matter": "The National Archive in Halden holds forty kilometres of books and papers. The roof over the east wing is rotten. Engineer Sund looked at it in Thaw and said: the next big storm. It could come any day now, in the season of Seed. Below it stand nine thousand books on medicine and chemistry, some of which exist nowhere else. There are eleven keepers, most of them over sixty. They can carry about a hundred books each day. That isn't enough. Silas Wren has asked the towns for helpers, and three came. Steps: carry the books to the west wing, about two hundred metres; decide which shelf goes first, because there will not be time for all of them; support the roof with beams from the reading room; if the storm comes earlier, save what can be saved. First step: walk along the shelves with Wren and make a list. In return the player may borrow as many books as they like, without bringing one.",
+    "truth": "Wren has already chosen his order, and it isn't the best one: he wants to save the old first editions before the manuals. Nine pages of the medical book that Doctor Imani needs lie in his own desk. The west wing is safe only if somebody closes the drain, which a scavenger opened last year."
    }
   },
   {
@@ -4163,7 +4195,9 @@
      "Row out"
     ],
     "reward": "News from beyond the horizon",
-    "if_ignored": "The ship turns away"
+    "if_ignored": "The ship turns away",
+    "matter": "Noor, 38, has been keeping the lighthouse at Tern Point burning for a year. She says that a ship is answering. Every night at about two, white flashes come from beyond the reef, always in the same order. Nobody else has seen them, because nobody else is up. The people of Wreckers' Rest live from ships that run aground. They want her light to be put out. They will come in a week and break the lamp. If there is a ship with living people, it would be the first news from beyond the sea for sixty-one years. She needs a witness who isn't from the coast, and somebody who can write down the signals while she works the lamp. Steps: watch for three nights; write down the flashes, long and short; decode them with an old signal book, which the Archive should have; answer; then row out through the gap in the reef at low water. First step: sleep this afternoon, because the night is long.",
+    "truth": "The ship is real and healthy. It has flown a yellow flag for three weeks, which means: we are healthy and ask to be let in. The people here think that yellow means disease. It comes from an island with four thousand inhabitants and is looking for a harbour without fever. If the captain hears of Reservoir Nine, the ship will turn back."
    }
   },
   {
@@ -4181,7 +4215,9 @@
      "Take only what's needed"
     ],
     "reward": "Wheat without rust",
-    "if_ignored": "The rust takes this year's harvest"
+    "if_ignored": "The rust takes this year's harvest",
+    "matter": "In the seed vault of Tern Hill lie seeds from the time before. This year the wheat in the valley has rust, a disease. Teacher Ruth Abara has seen it on the winter fields of four villages. If nothing resistant is sown within five weeks, about half of the harvest will be lost. The vault has two locks, eleven metres apart, which must be turned at the same time. Ruth has one key. The other belongs to a thief, or to somebody who was called one: Silas Rook, 62, who now makes explosives for the Green Return. The two haven't spoken for thirty years, because she reported him then. He would never open a letter from her. The player isn't part of it. Steps: find Rook in the forest and listen to his side; get him to come to the hill; stand between them if necessary; open the vault; take only what is needed for this year. First step: let Ruth tell you what he is supposed to have stolen.",
+    "truth": "He stole the key so that the Gray Column couldn't get it. Ruth found out twenty years ago that he had been right and never told him. The vault is colder than it should be, and it isn't empty of people: somebody slept there last winter. One shelf with the best wheat is already missing. The Column has it and will let it be sown only in its own fields."
    }
   },
   {
@@ -4199,7 +4235,9 @@
      "Choose what the fuel is for"
     ],
     "reward": "Two hundred litres",
-    "if_ignored": "The Column wins it"
+    "if_ignored": "The Column wins it",
+    "matter": "Rustmouth, the town of the scrapyard, has the right to a tank with two hundred litres of real petrol from the old refinery. The guild can't agree who gets it. So there will be a race in six days, three laps round the pit. Whoever wins decides. Anybody may enter. The Gray Column has registered two trucks. With the fuel it could move its big gun to Ferrow's Crossing. Pip Kroll, 21, the best driver, has a car with a cracked axle and no second person. In each car there must be two: one drives and one works the pump and the ballast. Her aunt Wanda leads the guild and may not help her. The player isn't known here, so nobody has bet against them or bought them. Steps: help Pip to repair the car, for which she needs an axle; practise; survive three laps; decide afterwards what the fuel is for. First step: go with her to the magnet yard and look for an axle.",
+    "truth": "One of the two trucks of the Column will not try to win but to push others into the pit. The driver is a young soldier who doesn't want to do it. The welder Gus knows that someone has been paid to loosen a wheel on Pip's car. The tank contains only half as much as people think, the rest is water."
    }
   },
   {
@@ -4217,7 +4255,9 @@
      "Settle it"
     ],
     "reward": "Wolves that let you pass",
-    "if_ignored": "The wolves stop keeping away"
+    "if_ignored": "The wolves stop keeping away",
+    "matter": "For two weeks poisoned meat has been lying in the woods north of Low Nine. Nine wolves are dead. Kestrel Dane, a hunter, has known this pack for eleven years. It avoids people because it has enough to eat and because its leader is old and careful. If she dies, the young ones will come to the villages. Yesterday two children found a piece of the meat, and one of them put it in her mouth. She lives. Kestrel wants the person who does it to be found before market day in five days, when more poison can be bought. She is no good at talking with people. She threatens them. The player can talk. Steps: collect the bait with gloves and count it; follow the boot prints: one heel has a nail missing; find the person; settle it so that it stops, and not only this week. First step: go with her to the place where the children found it.",
+    "truth": "It is Fenno, a shepherd from Hopewell's outer fields, who has lost nineteen sheep. He would be punished for it. But the wolves didn't take the sheep. A lion did, which has come out of the city. The poison comes from the trader Moretti, who knew what it was for."
    }
   },
   {
@@ -4235,7 +4275,9 @@
      "Decide whether to close them again"
     ],
     "reward": "Something the Column would kill for",
-    "if_ignored": "The Column hears of it"
+    "if_ignored": "The Column hears of it",
+    "matter": "On Old Highway Nine lie nineteen army trucks from the last days before the end. Seventeen were emptied long ago. Two have never been opened. On them is a sign that nobody can read any more, and all the old scavengers walk past. The trader Finn has bought a book in which the sign is explained. It means either \"do not open: disease\" or \"do not open: cold\". The page is torn there. The Gray Column is building a camp nearby and will arrive in nine days. It opens everything. Finn thinks that somebody sensible should look first. He himself is a coward, he says, and has only one good eye for small print. Steps: find the missing half of the page, or somebody who knows the sign, for example Oldest Rosalind in Halden; go there with a mask and gloves; open one hatch; look; then close it again or empty it. First step: read the page with him and copy the sign.",
+    "truth": "In one truck are four thousand doses of a vaccine against the Quiet that came too late. They were kept cold and are spoiled, but the papers beside them explain how to make it. In the other are weapons: sealed containers with a gas. If the Column gets these, no town can defend itself. The papers name a Doctor Rosalind Hale."
    }
   },
   {
@@ -4253,7 +4295,9 @@
      "Bring the passengers in before night"
     ],
     "reward": "A free seat for ever",
-    "if_ignored": "Raiders find it first"
+    "if_ignored": "Raiders find it first",
+    "matter": "Matilda is the only steam train in the valley. She comes to Waystation Four every Tuesday at five. Today she didn't. It is a quarter past six, and it is getting dark. She carries about thirty passengers, the post and salt for four villages. The horse of a Walker who had been travelling alongside came back without its rider. The Walker is young Dov Lindgren, 20, the grandson of the innkeeper Auntie Bo. The train must be somewhere on the forty kilometres between the viaduct and here. The night will be below freezing. Raiders watch the line too. Bo can't leave the inn, because it must have a light for whoever comes. She asks everybody who has eaten to go. Steps: walk or ride along the rails with lamps; find the train; look after the injured; bring the passengers in before it gets too cold; find out why it stopped. First step: take the horse, two lamps and the blankets from the straw room.",
+    "truth": "The train stands in the forest eleven kilometres away. A tree lay across the rails, and it had been sawn. Four Riders did it, without Red Tova's order. They wanted the salt and now don't know what to do with thirty people. Dov is with the passengers and has a broken leg. The driver Cass has let the fire go out so that nobody can take the train."
    }
   },
   {
@@ -4271,7 +4315,9 @@
      "Reach the coast in six days"
     ],
     "reward": "Forty families' friendship",
-    "if_ignored": "Teeth, then graves"
+    "if_ignored": "Teeth, then graves",
+    "matter": "In Wreckers' Rest on the coast forty families have scurvy. Their gums bleed, old wounds open, and two children have died. The cause is that they have eaten no fresh plants all winter. Lemons cure it within a few days. The only ones in the valley grow in the glasshouse of Orchard: nineteen trees, guarded by the gardener Ysolde Finch with a shotgun. The ferrywoman Ada Two-Rivers has been on the coast and has seen the children. The trip takes six days. After about eight days the fruit goes bad if it gets warm. In two weeks, she thinks, ten more people will die. The people of the coast have a bad reputation, because they plunder ships, so nobody wants to help them. The player has no bad history with anybody. Steps: get at least two hundred lemons from Ysolde; keep them cool in wet moss; travel down the river with Ada; hand them out in the right amount. First step: go to Orchard and leave your weapon at the gate.",
+    "truth": "Ysolde refused the coast once because their people had asked for the \"yellow medicine\" and threatened her. She doesn't know that children are dying. Her own sister lives there. Pine needle tea works too, though more slowly, and there are pines in the dunes. Rosalind or Doctor Imani could tell them that."
    }
   },
   {
@@ -4289,7 +4335,9 @@
      "Answer him honestly"
     ],
     "reward": "The codes of an old world",
-    "if_ignored": "He walks out into the glass"
+    "if_ignored": "He walks out into the glass",
+    "matter": "Hollis Grey, 72, lives alone in a bus in the Glasslands, a desert of melted sand. For sixty-one years he has written down each sunrise: about twenty-two thousand short notes. Traders bring him notebooks. He has told the last trader that he wants somebody to read them all from the first page, somebody who wasn't alive then. When it is done, he will answer any question. He is ill, his lungs are bad, and he thinks that he has perhaps three weeks. Many old people know him and don't want to speak with him. They don't say why. The player is too young to have a reason. Steps: cross the Glasslands, which takes three days and one spring with water on the way; read the notebooks beginning with the first; note where something other than the sun is mentioned; answer him honestly when he asks what you think. First step: fill all the water bottles and walk only at night.",
+    "truth": "He was the technician who switched off the power for the whole country in the eleventh week, on orders, so that the reactors wouldn't melt. Hospitals went dark, and people died. On the first page is the number that he worked out. He wants to be judged. He knows the codes that still open automatic buildings, and the one that stops the countdown at Station Kestrel."
    }
   },
   {
@@ -4307,7 +4355,9 @@
      "Live with the Commander's answer"
     ],
     "reward": "An officer's conscience",
-    "if_ignored": "She obeys"
+    "if_ignored": "She obeys",
+    "matter": "In the prison at Gallow Reach a man is to be hanged on Thursday at noon, in three days. He is Emmett Vane, 57, a clockmaker. He is said to have set fire to a grain store of the Gray Column on the night of the 20th of Thaw. Captain Nadia Brandt has to give the order. She has read the file: the only witness saw a man with a hat from two hundred metres away in the dark. Vane says that he was mending a clock but won't say where, because it would harm somebody. She has asked the Commander for a delay, and he refused. If she openly helps the prisoner, she will hang beside him. She asks the player because they can go where a grey coat can't. Steps: speak with Vane; find the clock and the person for whom he mended it; bring proof or a witness before Thursday noon; if that fails, she will leave a door open, and then she must leave as well. First step: go to the prison tomorrow with bread for the prisoners and ask for the hangman Lyle.",
+    "truth": "The clock hangs in the Crane house in Saint Brine and belongs to Cordelia Crane. She had secretly invited workers there that night. If it came out, her grandmother would be told. The grain store burned because Commander Voight ordered it: it was already empty, and nobody was to know that the army has food for only nineteen days."
    }
   },
   {
@@ -4325,7 +4375,9 @@
      "Notice what they leave out"
     ],
     "reward": "The truth about the Quiet",
-    "if_ignored": "Eight remain"
+    "if_ignored": "Eight remain",
+    "matter": "There are nine people left in the valley who were alive before the Quiet and remember it. Old Peregrine Shaw, 75, is one of them. He was fourteen. He has noticed that the nine describe the last day differently. One says that the radio warned people. One says that it was forbidden to warn them. Two mention a date that was a week earlier than the first death. He believes that somebody has been lying for sixty-one years or has forgotten something important. One of the nine is dying. Peregrine can't travel any more, because of his knee. Nobody has ever written the nine stories down side by side. Steps: visit each of them; ask all of them the same five questions; write down the answers word for word; compare what is missing. First step: start with Peregrine himself, this evening, and don't let him make the story prettier. The rest live in Halden, in Bellweather, at Quietwater, in the Glasslands and on the tanker.",
+    "truth": "The fever escaped from a laboratory at the university in Halden. Rosalind, 94, worked there. Those in charge knew it a week earlier and kept silent, because they hoped to have a vaccine in time. Three of the nine know parts of it. Rosalind knows everything and also that the fever can come back. Hollis Grey switched off the power."
    }
   },
   {
@@ -7462,7 +7514,9 @@
      "Take over the shift, or relieve them"
     ],
     "reward": "A working ward",
-    "if_ignored": "They bar the door"
+    "if_ignored": "They bar the door",
+    "matter": "Saint Orla's Hospital in Halden has twelve floors. Seven have been searched. The eighth has a steel door that is locked from inside. Wren Castellan, a scavenger, smelled fresh soup behind it. So people are living there. Through the slot in the door a voice asked her: \"Are you the day shift?\" She didn't know what to answer. The next day a note lay there with eleven questions, about the rota and the laundry among other things. Everybody else in the camp wants to break open the door, because there must be medicine behind it. Judge Moreau has given Wren until Sunday, five days, to do it peacefully. She doesn't know anything about hospitals and gets impatient. The player may be better at it. Steps: knock politely; answer the questions honestly; prove that there are people outside who aren't ill; find out what they need; then relieve them or work with them. First step: read the note with Wren and write an answer.",
+    "truth": "Behind the door live eleven descendants of three nurses who stayed at their posts. They have kept forty beds ready for sixty-one years. The matron Eunice Grant will hand over the ward only to somebody who shows her a duty roster. They have a garden on the roof terrace, a power line from the cellar and four hundred doses of old but good medicine."
    }
   },
   {
@@ -7480,7 +7534,9 @@
      "Decide who gets to know"
     ],
     "reward": "Something that can save a generation",
-    "if_ignored": "The power goes"
+    "if_ignored": "The power goes",
+    "matter": "In the second basement of Saint Orla's Hospital there is a steel door covered with frost, although the cellar is warm. Tobiah Grant, 34, a nurse who lives in the hospital, found it when he was looking for the cause of a power failure. A warm cable leads there. So something is still being cooled after sixty-one years. The electricity comes from somewhere, and it has begun to fail: it goes off every night for an hour, and yesterday for two. If it stops, whatever is inside will thaw. He has never been outside and doesn't dare to follow the cable into the street. The player can. Steps: follow the cable to its source; secure the power; only then open the door, quickly and with a plan, so that nothing is spoiled; write down what lies inside; decide together who may know about it. First step: touch the cable in the stairwell and find out in which direction it is warmer.",
+    "truth": "In the cold store lie seed for forty kinds of grain and vegetables and vaccines against measles, tetanus and three other diseases. The power comes from the pumps in Undertown. The pump people have been switching it off for an hour each night because one of their pumps is failing. Judge Moreau would share it, but the Column would take everything."
    }
   },
   {
@@ -7498,7 +7554,9 @@
      "Teach someone"
     ],
     "reward": "Safe paths under the city",
-    "if_ignored": "The Sunken Quarter grows"
+    "if_ignored": "The Sunken Quarter grows",
+    "matter": "Under Halden, in the old metro, live sixty people on dry platforms. They keep nine big pumps running. Without them half the city would be flooded within a week. Pump three is broken. The manual lies there, four volumes, and nobody can read it. Pumpwarden Isolde, 45, tells the player openly what they did: a scavenger named Tam fell into their tunnel, he can read, and they haven't let him go. She is ashamed of it, but she would do it again. If pump three isn't running in ten days, when the spring water comes, the first platform will flood. There are eleven children on it. She wants an exchange: somebody who teaches two of her people to read, and then Tam may go. Steps: repair pump three with Tam and the manual; negotiate his freedom; find a teacher or teach yourself; agree that people above ground pay for the pumps. First step: hold the lamp for Tam, who has got to page ninety.",
+    "truth": "Page ninety says that all nine pumps must be switched off for one day every sixty years to clean the main shaft, otherwise it breaks. This is due this year. Tam hasn't told Isolde yet. He isn't sure any more whether he wants to leave. The teacher Ruth Abara would come at once."
    }
   },
   {
@@ -7516,7 +7574,9 @@
      "Bring them home dry"
     ],
     "reward": "A librarian on your side",
-    "if_ignored": "She goes to Gallow Reach by herself"
+    "if_ignored": "She goes to Gallow Reach by herself",
+    "matter": "The National Archive lends books to anybody who leaves one in return. Nineteen have not come back. Sister Verity Bloom, 33, fetches them. She has a list with names, places and crossed-out excuses. Seventeen are only annoying. Two are important: a manual on dams, which Warden Halloran has had for twenty years, and a book on how empires are governed, which Commander Voight has. In the second one lies a map as a bookmark, and it shows a tunnel into the Archive. She wants to have it back before he notices what it is. She can't go to him herself, because she is known at Gallow Reach for having shot a hole in a lieutenant's hat. The player can visit him as a chess partner or a trader. Steps: choose three or four borrowers; negotiate, read aloud to them, exchange or steal; bring the books home dry. First step: go through the list with her and start with the nearest one, in Lockhaven. Each book returned counts as one free loan.",
+    "truth": "Voight has already noticed the map. He is waiting to see who comes for it. The dam manual contains a chapter on what to do when concrete sings, and the warden tore it out. The keeper Silas Wren lent Voight the book himself forty years ago, when Voight was his favourite pupil."
    }
   },
   {
@@ -7534,7 +7594,9 @@
      "Land"
     ],
     "reward": "The valley seen from above",
-    "if_ignored": "She flies alone"
+    "if_ignored": "She flies alone",
+    "matter": "Marguerite Okoro, 28, has built an aeroplane out of three wrecks in the airport town Terminal. It has never flown. She has fuel for nine minutes. The seven members of her club know about it, and her father, the chief, doesn't. She needs three things: an aluminium sheet for the left wing, a day without wind, and a second person who works the fuel pump by hand. The young man who was to do it is stuck in Ferrow's Crossing. The weather man expects two calm days next week, after which the storm season begins and lasts for two months. By then the fuel will have gone off. Steps: get the aluminium, for example from the fallen airliner in the beech wood; help to rivet it; learn how the pump works; take the second seat; land again. First step: go into the hangar with her and look at the hole in the wing. In the air one could see the whole valley, including the dam and the camps of the Column.",
+    "truth": "Her father knows about it. He has kept the runway swept for her for four years. She keeps back that the engine stopped twice in the test and that she would fly alone if nobody came. From above one can see a wet, dark patch on the outside of Coldwater Dam and a white ship beyond the reef."
    }
   },
   {
@@ -7552,7 +7614,9 @@
      "Judge a frightened man"
     ],
     "reward": "The council's trust",
-    "if_ignored": "The gate opens one night"
+    "if_ignored": "The gate opens one night",
+    "matter": "Gatekeeper Joan at Ferrow's Crossing reads people's letters, which isn't allowed. She admits it to the player. Somebody in the town plays chess by letter with Commander Voight of the Gray Column. That isn't forbidden. But the last move is impossible: a knight can't get to this square. She compared the earlier ones. The impossible moves always came on the day before the times of the guard were changed, and the numbers fit. So somebody is telling the army when the gate is badly guarded. The letters have no sender. Three hundred soldiers are camped two days away. The next change of guard is in six days. If she tells the council, the traitor will hear it too, because he could be sitting there. Steps: read the four letters with her; plant a false time that only one person knows; watch who writes it down; then judge him, or let him choose. First step: copy the letters and put the originals back before the evening.",
+    "truth": "It is Deputy Hal Brice, a council member. He owes the trader Moretti more than he can ever pay, and Voight bought the debt. He believes that the Column will come in any case and that a peaceful handover saves lives. The trader knows about it and has said nothing. If Brice confesses, he can lead Voight into a trap."
    }
   },
   {
@@ -7570,7 +7634,9 @@
      "Get there by noon"
     ],
     "reward": "A clock that never stops",
-    "if_ignored": "Friday comes without him"
+    "if_ignored": "Friday comes without him",
+    "matter": "Lyle is the hangman of the Gray Column. On Thursday at noon he is to hang the clockmaker Emmett Vane. That is in two days. Vane has told him that on the night of the fire he was mending a clock in a white house on a hill, about forty kilometres away, until three in the morning. He won't name the lady of the house, because he gave her his word. Lyle believes him: Vane described the clock, and one can't invent such a thing. A hangman may not speak on behalf of a prisoner. The player may. Steps: find the house: a clock with a ship that rocks and a cracked bell; talk with the lady and show her what her silence costs; bring her here, or a letter with a seal, by Thursday noon. First step: ride tonight along the coast road, because there is only one white house on a hill by the sea. He lends a horse. He will let the preparations take as long as possible, but not longer than an hour.",
+    "truth": "The house is Crane House in Saint Brine. The lady is Cordelia Crane, 25. That night she had a secret meeting with salt workers and used the clock as an excuse. If she testifies, she loses her inheritance. She does it if somebody tells her that he has kept silent for her sake. Lyle wants to give up his post and doesn't dare to."
    }
   },
   {
@@ -7588,7 +7654,9 @@
      "Keep them at one table"
     ],
     "reward": "A house with your name on it",
-    "if_ignored": "Thirteen roofs, then none"
+    "if_ignored": "Thirteen roofs, then none",
+    "matter": "Ember Creek was burned down four years ago in a battle between the Gray Column and the Chain Riders. Now people from both sides and three former inhabitants are rebuilding it. Fourteen houses are planned, and six have roofs. Joachim Bell, a former soldier, leads the work. In the last two weeks somebody has set fire at night three times: twice the timber, once a roof. Nobody was hurt. The old enemies suspect each other. The roofs must be finished before the rains in five weeks, or the families have to leave. If there is one more fire, the Riders' people will go, and that is half of the workers. Everybody here was involved in the past. The player wasn't. Steps: guard the timber with one person from each side; catch the person with the torch alive; hold a talk at one table; finish the roofs. First step: look at the burned timber and smell which oil was used.",
+    "truth": "It is a boy of sixteen, Kit Marr, Halina's grandson. He wants nobody to live where his parents died. Halina knows it and lies awake. Joachim himself lit the first fire four years ago, on orders. He has told nobody. If he says it at the table, the village either breaks up or holds together for good."
    }
   },
   {
@@ -7606,7 +7674,9 @@
      "Hang it before the flood"
     ],
     "reward": "A town that wakes in time",
-    "if_ignored": "No warning"
+    "if_ignored": "No warning",
+    "matter": "The spring flood comes in about five weeks, and it can come at night. The river towns have no warning. Last year nineteen people drowned in their beds. Hedda Kroll, the best smith in Rustmouth, wants to cast a bell so big that one can hear it for eleven kilometres. It should hang at Lockhaven. She needs four hundred kilos of bronze and has ninety. It takes nine days to dig the mould, cast and cool it. Her sister, who runs the guild, needs the furnace for repairs and gives it to her only on Mondays. On Mondays Hedda doesn't work; nobody knows why. Steps: collect bronze: door handles, statues, propellers, for example from Halden and the coast; get Hedda to work on two Mondays; bring the bell to Lockhaven by barge; hang it before the flood. First step: ask her why she doesn't work on Mondays, and accept the answer. The player's name will be cast on the inside.",
+    "truth": "On a Monday eleven years ago a gun that she had made blew up and killed her husband. She has sworn not to make weapons, and people have misunderstood it. The Gray Column has the biggest bronze bell in the valley in its yard. Captain Brandt would have it \"stolen\" if it meant that no order had to be given."
    }
   },
   {
@@ -7624,7 +7694,9 @@
      "Bring it home or end it"
     ],
     "reward": "An unusual friendship",
-    "if_ignored": "A shepherd is missing"
+    "if_ignored": "A shepherd is missing",
+    "matter": "A lioness has lived in the ruins of Halden's zoo for years. Annie, 63, feeds her with waste meat, and in return she stays in the city. Four days ago she disappeared. Tracks lead out over the Bridge of Cars. A shepherd from the outer fields hasn't come home since yesterday. Hunters from three villages are getting ready and will set out in two days. Annie says that the lioness never leaves by herself. Something has driven her out: noise, fire or hunger. If they shoot her, whatever drove her out will still be there. Annie can't walk that far. She asks the player because they aren't after the reward of 30 bullets. Steps: follow the tracks before the hunters do; look for the shepherd; find out what happened at the zoo; lure her back with meat, or kill her if there is no other way. First step: look at the cage in which she slept. There is soot on the bars.",
+    "truth": "The Gray Column blew open a tunnel under the zoo five nights ago, because it is looking for a way into the Archive. The lioness has two cubs, and one of them was buried by it. She is looking for a new den. The shepherd is alive; he is sitting in a tree. The poisoned meat that is lying about for wolves could kill her."
    }
   },
   {
@@ -7642,7 +7714,9 @@
      "Put a letter in one"
     ],
     "reward": "The first proof",
-    "if_ignored": "The last number arrives"
+    "if_ignored": "The last number arrives",
+    "matter": "Beachcomber Tim, 18, collects useful things on the coast. For fourteen months empty lifeboats have been drifting ashore. They are freshly painted, white with a blue stripe. Each has a number. The first was 212, the last, yesterday, 24. They count down, two or three each month. In each lies the same: a blanket, a full water bottle and a clean cup. Never a person, never a letter. The people in the village burn them because they are afraid of disease. Tim thinks that somebody out there is trying something out. He has worked out from the currents that they come from the northwest, about nine days away. If the number reaches one, he believes, somebody will come himself, or nobody will ever come again. Steps: read the numbers and dates in his list; look for traces in the newest boat before it is burned tonight; put a letter into it and send it back with the tide. First step: help him to hide boat 24 under the nets.",
+    "truth": "An island with four thousand people sends them to find out where the current goes and whether somebody takes the water. An empty bottle would be the sign that people live here. The villagers have always burned everything. The last boat will have a crew. The ship that answers the lighthouse belongs to them."
    }
   },
   {
@@ -7660,7 +7734,9 @@
      "Be there on time"
     ],
     "reward": "Nine lives",
-    "if_ignored": "Enoch bakes the next loaf"
+    "if_ignored": "Enoch bakes the next loaf",
+    "matter": "The singer Delphine Low travels from town to town. She gives the player a loaf of bread from Hopewell with a strip of paper in it: nine names and \"the night of the new moon\". That is in six days. Hopewell is a village that people may not leave. Someone inside helps them to get out. Until now it was always one or two. Nine at once is a lot: there are two children and a pregnant woman among them. Delphine can carry messages, but everybody knows her face, and on that night she must be singing at the gate, so that the guards listen. She needs somebody for the river side. Steps: get two boats that hold eleven people; be at the willow by the river before midnight; bring them to Lockhaven before it gets light; find beds for them. First step: burn the strip after you have learned the nine names by heart, and go to Lockmaster Moss about the boats.",
+    "truth": "Goodwife Tamsin bakes the bread. Her own son is one of the nine, and her name isn't on it. Brother Enoch has found one of the strips. He hasn't yet decided whether to report it. The Shepherd plans to move all \"doubters\" to the second cellar on the day after new moon, and that is why it has to be nine at once."
    }
   },
   {
@@ -7678,7 +7754,9 @@
      "Choose a buyer"
     ],
     "reward": "A third of it",
-    "if_ignored": "The coast burns for a week"
+    "if_ignored": "The coast burns for a week",
+    "matter": "In the dead refinery at Greywater one tank is not empty. Two hundred litres of petrol are in it, perhaps the last in the valley. The Rust Guild found it. Wanda Kroll, its boss, wants to get it out in the next five days, because the Gray Column has heard about it too. A single spark there would set off an explosion: gas lies in the pits. Her people are smiths. They wear nails in their boots and smoke. She trusts none of them in there. She offers the player a third of it. Steps: go in without iron, in cloth shoes, by day and without a lamp; test the petrol, which may be spoiled; pump it by hand into forty cans; bring them out; then choose a buyer: the clinic boat, the pilot in Terminal, the racers or the Column, which pays most. First step: take off everything that is made of metal and practise with the hand pump.",
+    "truth": "The tank stands above a second, much bigger one that isn't marked on any plan: crude oil, forty thousand litres. If it catches fire, the coast will burn for a week. Lieutenant Ash of the Column has orders to set it on fire if his side can't get the petrol. Wanda knows about the second tank and mentions it only when asked why she is so afraid."
    }
   },
   {
@@ -7696,7 +7774,9 @@
      "Learn what he's afraid of"
     ],
     "reward": "A look at his map",
-    "if_ignored": "He comes to fetch it"
+    "if_ignored": "He comes to fetch it",
+    "matter": "Commander Elias Voight, who leads the Gray Column, has written to the National Archive. He wants a certain book: \"Supplying Large Armies in Winter\". He has sent four horses as a deposit. That is a very high price. If he doesn't get it within ten days, he will come and fetch it himself, with three hundred soldiers. The keeper Silas Wren doesn't want to give him anything. But he can't defend the Archive, and he is curious why Voight needs exactly this book in spring. He asks the player to deliver it. A keeper would be held as a hostage. A stranger may be interesting to Voight: he likes to play chess with people who aren't afraid of him. Steps: bring the book to Gallow Reach; accept the invitation to a game; let him talk; look at the map on his wall; come back and report. First step: read the third chapter of the book on the way.",
+    "truth": "The Column has food for nineteen days. Voight must conquer a town before Harvest or his army will fall apart. On the map Ferrow's Crossing is marked, with a date in four weeks. He is afraid of his own soldiers. He would accept a contract, grain in exchange for protection, if it were offered in a way that doesn't make him look weak. He was Wren's pupil once."
    }
   },
   {
@@ -7714,7 +7794,9 @@
      "Untie the right knot"
     ],
     "reward": "Family on nine barges",
-    "if_ignored": "A feud with oars"
+    "if_ignored": "A feud with oars",
+    "matter": "Barge Mother Oona leads nine barges with thirty relatives. On Saturday, in four days, her granddaughter Pia is to marry a man from the barge family Tarn. With this wedding a quarrel ends that has lasted for eleven years and cost two lives. Two hundred guests are on their way. Pia, 22, has told Oona that she won't do it. She wants somebody else, but she won't say who. If the wedding is called off without a good reason, the Tarns will feel insulted, and the fighting will start again. Oona has shouted at Pia, and now Pia doesn't speak to her any more. A stranger can go from barge to barge and ask. Steps: speak with Pia; speak with the bridegroom Jory Tarn; find out what each of them really wants; find a solution before Saturday with which both families keep their honour. First step: bring Pia breakfast on the ninth barge.",
+    "truth": "Pia loves Jory's sister Wen, 23. Jory knows it and wouldn't mind being free himself. A marriage between Pia and Wen would connect the families just as well. Nobody has dared to propose it to Oona. She would first be silent for an hour and then ask who is going to pay for the second dress."
    }
   },
   {
@@ -7732,7 +7814,9 @@
      "Keep quiet about it"
     ],
     "reward": "Three words from Miriam",
-    "if_ignored": "The lake level falls overnight"
+    "if_ignored": "The lake level falls overnight",
+    "matter": "Quietwater is a village by a lake. The people don't speak before noon. In the lake stands the bell tower of a drowned village. For nine days its bell has been ringing under water, always at night. The elder Miriam, 80, has written on a slate for the player what she thinks: something moves the water, and a lake without a river shouldn't move. The level has fallen by the width of a hand. The village lives on the fish and drinks the water. Its young people have begun to whisper in the mornings. Miriam is afraid that they will leave. Nobody in the village can dive. The player can, or knows the diver Dariel. Steps: go out in a boat at night without speaking; dive down to the bell, eleven metres; find out what moves it; look for a hole at the bottom; report to Miriam and nobody else at first. First step: be at the jetty before sunrise, and don't say good morning.",
+    "truth": "An old water tunnel, the Dry Pipe, runs under the lake. Its hatch has cracked, and the water runs off towards Coldwater. The lake could be empty within six weeks. The hatch can be closed by hand from above if two divers turn at the same time. In the pipe there are fresh footprints: the Gray Column uses it to move soldiers unseen."
    }
   },
   {
@@ -7750,7 +7834,9 @@
      "Deliver ninety copies"
     ],
     "reward": "Your name in print",
-    "if_ignored": "Silence costs more salt"
+    "if_ignored": "Silence costs more salt",
+    "matter": "Odile Marsh prints the Halden Leaf, the only newspaper, ninety copies per issue. She has received pages from the account book of the salt town Saint Brine. They show how little the workers get and who is paid for keeping silent. She wants to print them on Friday, in three days, because the salt price for the whole year is fixed on Saturday. Last night somebody poured sand into the press. Only four people have a key: she, two helpers and the paper supplier. She is alone with the cleaning, and she can't watch the door at the same time. The player isn't one of the four. Steps: take the press apart and clean it, which takes a day; find out who did it; print through Thursday night; deliver ninety copies to eleven places before the market opens. First step: collect the sand and look at it. It is pink, and river sand isn't.",
+    "truth": "The pink sand comes from Saint Brine. The paper supplier did it. He owes the trader Silk Moretti money, and Moretti earns more from the salt than anybody else. The pages come from Cordelia Crane. On one of them stands a payment to a member of the council of Ferrow's Crossing. Odile's brother is the prisoner Emmett Vane, and she has kept this out of the paper so far."
    }
   },
   {
@@ -7768,14 +7854,16 @@
      "Choose between tunnel and ridge"
     ],
     "reward": "Friends in Pine Hollow",
-    "if_ignored": "A cairn"
+    "if_ignored": "A cairn",
+    "matter": "In Snowshed Pass a family is stuck: Anders and Mina Holt and their son Peter, 6, who has pneumonia. Their dogs ran away in the storm two days ago. A hunter saw their smoke from the other side. They sit in the old shed on the railway line and are burning its boards. The young Walker Dov Lindgren, 20, has taken the job, his first alone. He has medicine from Doctor Imani, eight tablets, the last ones. A new storm will come in about thirty hours. He is honest: he has never been up there in winter, and with a second person the chance is much better. Steps: climb up, nine hours; keep the family warm and give the boy the medicine every six hours; then choose: go back through the old railway tunnel, which may have collapsed, or over the ridge in the wind. First step: borrow a sled in Pine Hollow and leave before three in the morning.",
+    "truth": "The tunnel is open, but a bear is sleeping in it. The ridge is safe only until noon. The boy is allergic to the tablets, and his mother will mention it only if she is asked. Then honey and warm steam must be enough until Pine Hollow. Dov's grandmother Bo doesn't know that he is up there."
    }
   },
   {
    "type": "quest",
    "id": "quest.letter-magnus-can-read",
    "name": "Letter Magnus can read",
-   "summary": "A letter has waited fifty years for a man who couldn't read it.",
+   "summary": "A letter has waited four years for a man who couldn't read it.",
    "data": {
     "status": "available",
     "giver": "character.old-pupil-magnus-bay",
@@ -7786,7 +7874,9 @@
      "Travel with the answer"
     ],
     "reward": "A lesson",
-    "if_ignored": "He never knows"
+    "if_ignored": "He never knows",
+    "matter": "Magnus Bay, 70, is learning to read at the school in Bellweather. He has had a letter for a long time. It came after the burning of the village Ember Creek. He couldn't read it, and he told nobody, because he was ashamed. He has only said that it was probably a bill. Now he knows all the letters except four. He wants to read it himself, and not to have it read to him. He would like help with the last letters and with whatever comes afterwards. The teacher has thirty other pupils. He has a bad heart, and Doctor Imani has told him not to wait for too many more springs. Steps: practise the last four letters with him, about five evenings; sit beside him when he reads; look for the woman who wrote it, if he wants to answer; go with him. First step: write his name together with him. He pays with a lesson in fishing, which he does know.",
+    "truth": "The letter is from Halina Marr. He was engaged to her. On the night of the fire he ran away and thought that she was dead. She wrote to him that she was alive and would wait for him for one year. Halina lives in Ember Creek again and rebuilds her house. She thinks that he didn't want to answer. She will be angry for a day and then ask whether he can hold a hammer."
    }
   },
   {
@@ -7804,7 +7894,9 @@
      "Keep the secret, or don't"
     ],
     "reward": "Knowledge no book has",
-    "if_ignored": "The ninth voice falls silent"
+    "if_ignored": "The ninth voice falls silent",
+    "matter": "In a dead street of Halden stands a house with clean curtains. It seems that nine people live there: one hears a man, two children, an old woman and others. The diver Dariel sells soap there. She has noticed that they buy one piece each month. Nine people would need more. She has looked at the snow: there is only one pair of small footprints. So an old woman lives alone there and pretends to be nine, so that nobody robs her. For a week only eight voices have been heard. Dariel thinks that she is ill or getting weak. She wouldn't open the door to somebody from the scavengers' camp. The player isn't from there. Steps: knock with something useful, not with a question; come more than once; let her decide what she tells; keep it secret that she is alone. First step: bring firewood and put it in front of the door.",
+    "truth": "She is Rosalind, 94. She was a virologist and worked in the laboratory from which the Quiet escaped. The voices belong to her family, whom she lost then. She knows how the fever spreads, that it can return and how one makes a vaccine. She has never told anybody, because she thinks that people would kill her. She forgets things now, and with every voice that is missing a part of it is gone."
    }
   },
   {
@@ -7822,7 +7914,9 @@
      "Tell the town"
     ],
     "reward": "Bread, and a clean conscience",
-    "if_ignored": "The first theft"
+    "if_ignored": "The first theft",
+    "matter": "Tobias Renn is the baker of Ferrow's Crossing. He bakes for four hundred people. This morning he counted the sacks. According to the council's list the flour lasts for fifty days, until the first early barley. In reality it lasts for sixteen. Either somebody has written down the wrong number, or eleven sacks have been taken away. He hasn't told the council yet. When it becomes known, people will hoard, and then it will last for only eight days. He can't investigate, because he stands at the oven from two in the morning on. The player is new, so nobody will be surprised if they ask how things work here. Steps: compare the sacks with the list; find out who had the key; find grain: the Stadium farm has potatoes, Hopewell has full barns; decide how to share; tell the town in a way that nobody panics. First step: count the sacks again with Tobias before sunrise.",
+    "truth": "Deputy Hal Brice sold the eleven sacks to the Gray Column to pay a part of his debts, and changed the list. The Column needs them because it is itself hungry. Tobias bakes sawdust into the bread already and is ashamed. His sister Tamsin is a baker in Hopewell and could get grain out if somebody brought her son to safety."
    }
   },
   {
@@ -7840,7 +7934,9 @@
      "Hide her from both sides"
     ],
     "reward": "All she knows",
-    "if_ignored": "A hole in the railing"
+    "if_ignored": "A hole in the railing",
+    "matter": "Nettle, 23, belongs to the Green Return. She carried explosives to Coldwater Dam in order to blow a hole in it. Now, on the wall, she doesn't want to do it any more. She has seen the houses below, with light in the windows and children. She has told nobody at home that she went. In the rucksack are eleven kilos of old mining explosive. It sweats, which means that it can go off by itself, from a knock or from warmth. The sun rises in five hours, and then it gets warm. If the guards find her, she will be shot. If she goes back, she has to explain why it didn't work. She asks the player, who is standing there by chance. Steps: carry the rucksack down from the wall without shaking it; keep it cool; sink it in deep water or take out the detonator; hide Nettle from the guards and from her own people. First step: put your hand under it and take the weight off her shoulders, slowly.",
+    "truth": "The detonator is a clock that is already running: Silas Rook, who built it, set it to six in the morning in case she lost her nerve. She doesn't know that. Her foster mother Thistle doesn't know that she is here. The guard captain Freya Lund has seen both of them and is waiting to see what they do. She won't shoot if the rucksack goes into the water."
    }
   },
   {
@@ -8566,7 +8662,9 @@
    "quests": [
     "quest.crack-in-the-pillar"
    ],
-   "player_hint": "You arrive at the largest free town as a stranger. Decide where you come from and what you can do."
+   "player_hint": "You arrive at the largest free town as a stranger. Decide where you come from and what you can do.",
+   "matter": "The player has come to Ferrow's Crossing, a town of four hundred people that hangs under an old motorway bridge. They come from somewhere further along the road and are looking for food, safety, work or a certain person; the player decides. The rule here is the same for every stranger: three nights with a bed and soup, no questions asked. After that one must work, pay or leave. Knives are allowed as long as they stay in the belt. The bridge cracks often. It is made of concrete and moves with the cold. But the engineer Pavel Sund has heard something that he doesn't like. The mayor saw his sign and saw that the player saw it. She doesn't want the town to panic. That is why she will speak to the player this evening: they know now that something is wrong, and they aren't on any list. Until then they can look for a bed, trade on the market, visit the doctor or ask the engineer directly.",
+   "truth": "The main pillar in the river is breaking, and only the mayor and the engineer know it. The spring flood comes in five weeks. She will ask the player to get steel cable from the dead city in secret."
   },
   {
    "name": "Numbers",
@@ -8581,7 +8679,9 @@
    "quests": [
     "quest.voice-that-counts-down"
    ],
-   "player_hint": "You live in the airport town or are passing through on the night the radio speaks."
+   "player_hint": "You live in the airport town or are passing through on the night the radio speaks.",
+   "matter": "The player is in Terminal, a town of three hundred people in an old airport. They live here, or they arrived today with a trader. Every evening there is electricity for the radio for one hour, and everybody listens. On one frequency there has never been anything but noise. Now a recorded voice has said \"forty days\". Nobody knows what happens then. The operator can tell the direction: the signal comes from Station Kestrel, a listening post on a mountain in the north, which was abandoned before anybody here was born. The way takes up to fourteen days. June Adeyemi, 59, is a Lantern Walker: these are messengers whom nobody may rob. She will go, but not alone, because of the snow and because of her age. She looks at the player for a simple reason: they are the only grown-up in the room who has good boots and no child in their arms. The player can say yes, ask her more, or say no. If they say no, she asks the next person.",
+   "truth": "The countdown belongs to an automatic flood release at Coldwater Dam. At zero its gates open, and the wave would destroy the river towns."
   },
   {
    "name": "Eighth floor",
@@ -8596,7 +8696,9 @@
     "quest.eleven-missing-pages",
     "quest.wrens-partner"
    ],
-   "player_hint": "You're a scavenger, or somebody desperate enough to become one, looking for medicine in the dead city."
+   "player_hint": "You're a scavenger, or somebody desperate enough to become one, looking for medicine in the dead city.",
+   "matter": "The player is in Saint Orla's Hospital in the dead city of Halden. They are looking for medicine: to sell it, or because somebody at home is ill. The player decides who. Wren Castellan, 28, is a scavenger. She has taken them along because two people are needed on the rope and her partner Tam is missing. They share what they find. Seven floors are empty. The eighth has a steel door, locked from inside for sixty-one years. Everybody thought that there was nobody behind it any more. But somebody has tried to open it lately from outside, and somebody behind it is cooking soup. The little machine is called Doris and cleans the floor. She is harmless; somebody oils her, though nobody knows who. The player can knock, listen, look at the scratches or go back down. Whoever breaks open the door should know that people live there now. Medicine for the sick person at home could be on this floor.",
+   "truth": "Nurses' descendants live behind the door and are still waiting for the day shift. The fresh scratches are from Tam: he wanted to surprise Wren and gave up when a voice answered. He then followed the power cable down into the metro tunnels and was held there."
   },
   {
    "name": "The boy with the grey coat",
@@ -8612,7 +8714,9 @@
    "quests": [
     "quest.name-on-the-list"
    ],
-   "player_hint": "You live in the tent town that nobody wants, by bad luck or on purpose."
+   "player_hint": "You live in the tent town that nobody wants, by bad luck or on purpose.",
+   "matter": "The player lives in Low Nine, a tent town under the motorway for people whom no other town has let in. How they got here they decide: no money, an illness, a quarrel, or because they want to help. There is one ladle of soup each day. The soldiers belong to the Gray Column, an army that controls the south of the valley. Whoever runs away from it is hanged. Sergeant Stamm has a list with eleven names. The young man beside the player is Jonah Pike, 25. He is on it. He dyed his grey soldier's coat brown five months ago, and the rain is washing out the colour. He looks at the player because they are sitting next to him and the sergeant hasn't yet looked in this direction. In about a minute he will. The player can put their own blanket over him, distract the sergeant, do nothing or point at him. The reward for information is dry socks and a bag of beans. The punishment for hiding a deserter is three days without soup for the whole camp.",
+   "truth": "Jonah ran away after his squad had burned a village with people in it. He lit one of the roofs. Stamm has recognised him already and is giving him time to get away, as long as nobody forces him to notice."
   },
   {
    "name": "What colour is the sky",
@@ -8626,7 +8730,9 @@
    "quests": [
     "quest.door-that-listens"
    ],
-   "player_hint": "You own, have found or have been lent a radio, and you have made camp above a door in the hill."
+   "player_hint": "You own, have found or have been lent a radio, and you have made camp above a door in the hill.",
+   "matter": "The player is camping on a green hill at the edge of the Glasslands. They have a radio: bought, found or lent. They only wanted to test the batteries. By chance they used a frequency on which somebody has been listening for a long time. The voice belongs to Alma, 26. She lives in a shelter under exactly this hill, with three hundred people. It was closed from inside sixty-one years ago, during the Quiet, the disease that killed nine out of ten people. Her people believe that the air outside is still deadly. She is forbidden to use the radio for calls. She does it at night, because the air filters are getting old and she wants to know whether there is a way out. The player is the first person who has ever answered. So it matters what they say: her people will vote on it. The player can describe the sky, ask her questions, look for the door in the hill or switch off the radio. The hum under the ground is the ventilation.",
+   "truth": "The elders know that the air is good. They have been faking the instruments for forty years because they are afraid of a panic. The filters will last about fifty more days."
   },
   {
    "name": "Orchard wall",
@@ -8641,7 +8747,9 @@
    "quests": [
     "quest.gate-left-open"
    ],
-   "player_hint": "You're a guest in Hopewell, or have lived there all your life. Tonight that will change."
+   "player_hint": "You're a guest in Hopewell, or have lived there all your life. Tonight that will change.",
+   "matter": "The player is in Hopewell, a farming village with a wall. They came as a guest four days ago because there was good food and a bed, or they grew up here. The leader is Shepherd Amos Hale. He is friendly. He says that nobody is a prisoner. But the boots of guests are taken \"for cleaning\" and don't come back, and whoever has taken the oath may not leave without his blessing. On Sunday the player is to take the oath in front of everybody. The Shepherd said so this evening. The midwife Leah is his daughter. She secretly helps people to get out. Tonight two are waiting at the orchard wall, and one of them can hardly walk. She has to be in the barn at four, when the bell rings, or she will be found out. She asks the player because they are young or strong enough to support somebody, and because it is their last chance to leave as well. The river is six kilometres away, and a boat is waiting. The player can go, stay, or ask her about the wall first.",
+   "truth": "People who are caught are locked in a cellar under the meeting barn. Leah's cousin Enoch is standing at his window, sees the lantern and isn't raising the alarm."
   },
   {
    "name": "Matilda is late",
@@ -8657,7 +8765,9 @@
    "quests": [
     "quest.matilda-is-late"
    ],
-   "player_hint": "You are waiting at a waystation for the weekly train, and so is everybody else."
+   "player_hint": "You are waiting at a waystation for the weekly train, and so is everybody else.",
+   "matter": "The player is at Waystation Four, an inn in an old petrol station on the railway line. They wanted to take the weekly steam train to the south, are expecting somebody on it, or are only passing through. The train is called Matilda. She should have been here at five and is more than an hour late. That has never happened. About thirty people are on board. The horse belongs to a young messenger, Dov Lindgren, who was riding beside the train. He is the grandson of Auntie Bo, who runs the inn. She doesn't say that aloud. It will freeze tonight, and the train has no heating when it stands still. The next help would be a day away. So those who are in the room now are the only ones who can go. Finn, the book trader, and Ada, the ferrywoman, are coming. Bo has a cart, blankets, two lamps and one shotgun. The player can go with them, ride ahead on the horse, or stay and keep the fire burning.",
+   "truth": "The train was stopped by a tree that somebody had sawn down: four Riders who wanted the salt. Dov is alive and has a broken leg. The raiders are themselves afraid now."
   },
   {
    "name": "Salt",
@@ -8672,7 +8782,9 @@
    "quests": [
     "quest.price-of-salt"
    ],
-   "player_hint": "You're a worker, trader, guard or relative in the salt town on the morning it goes wrong."
+   "player_hint": "You're a worker, trader, guard or relative in the salt town on the morning it goes wrong.",
+   "matter": "The player is in Saint Brine, the town that supplies the whole valley with salt. They are a worker, a trader, a guard or a relative of somebody here; the player decides. This morning Joss Marlowe has read aloud from the account book of the owner, Madam Crane. For each bag of salt that the workers get, she gets eleven. The workers have stopped. It isn't planned: until an hour ago nobody knew of it. Madam Crane has sent for the Gray Column, an army that is one and a half days away. In three days the soldiers will be here. In this town everybody is on one side by birth. Joss has no plan and asks everybody who is listening. The player can advise the workers, speak with Madam Crane, ride after the messenger, or keep out of it. Even whoever keeps out needs salt before winter. The first question is how to prevent anybody from setting the house on fire tonight, because then no one would talk any more.",
+   "truth": "Cordelia Crane, the owner's granddaughter, gave Joss the book. Her grandmother pays the army to stay away, and if it comes, it will keep the salt works. Neither side knows this."
   },
   {
    "name": "Green against light",
@@ -8688,7 +8800,9 @@
     "quest.a-light-for-everyone",
     "quest.before-the-dam-breaks"
    ],
-   "player_hint": "You're on the wall of the great dam at night. You decide whether as a guard, guest, thief or saboteur."
+   "player_hint": "You're on the wall of the great dam at night. You decide whether as a guard, guest, thief or saboteur.",
+   "matter": "It is night, and the player is on top of Coldwater Dam. Why, they decide: they are a new guard, a guest of the town who couldn't sleep, a thief looking for copper, or a saboteur. The dam makes electricity for a single town, which doesn't share it. Mika Halloran, 22, is an engineer here. She was about to steal cable, because she wants to bring light to other villages against the will of her grandfather, the warden. The young woman in green is Nettle, 23. She belongs to a group in the forest that wants to destroy the dam. Explosives are in her rucksack. None of the three may be here, so none of them calls the guard. The singing in the concrete is bad. It happens when water presses through a crack. Mika knows it only from books. On this side the wall should be dry. The guard makes the next round in twenty minutes. The player can look at the crack with Mika, talk Nettle out of her plan, or leave.",
+   "truth": "The dam has been failing for years, and the warden hides it. The rucksack will explode at six in the morning, and Nettle doesn't know it. The woman who sends her people against the dam was once its chief engineer."
   },
   {
    "name": "Night of the film",
@@ -8706,7 +8820,9 @@
     "quest.hanging-at-noon",
     "quest.winter-pasture"
    ],
-   "player_hint": "Everybody in the valley is under truce for one night. Choose whom you've come with."
+   "player_hint": "Everybody in the valley is under truce for one night. Choose whom you've come with.",
+   "matter": "The player is at the Drive-In. Twice a year an old film is shown on a big wall, and for one night nobody may fight anybody. They came with one of the groups: with traders, the Riders, the Column, a town, or alone. The player decides. Captain Nadia Brandt is an officer of the Gray Column, an army with strict laws. On Thursday, in three days, she must have the clockmaker Emmett Vane hanged. He is said to have burned a grain store. She has read the file and is sure that he is innocent. She can't help him openly, because then she would be hanged as well. She chose the player because she has seen them trade honestly this afternoon and because they don't wear any side's colours. Red Tova, the leader of the Riders, has overheard it. She could use it against the captain, or help. After sunrise the truce is over. The player can ask Brandt what she needs, speak with Tova, or watch the film to the end and say no.",
+   "truth": "Vane was at the house of Cordelia Crane that night and is silent to protect her. The grain store was burned on the orders of the army's own Commander, to hide that it was empty."
   }
  ]
 }

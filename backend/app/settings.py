@@ -171,6 +171,10 @@ ALL = (
     S("world.speech", "Everyone gets a way of speaking", "bool", True,
       "The helper notes once, between turns, how each person you meet talks, with a sample line, so that they don't all sound like the narrator. "
       "What a world or you have written on a card stays. Off: only what is written there counts."),
+    S("world.matter", "Work out what is going on", "bool", True,
+      "Before the first reply, the helper settles the facts behind the story: what happened, who wants what, why, and why it concerns your character. Then it reads them like a stranger and puts right what doesn't add up. "
+      "It does the same for each new quest while you read. Everyone in the story goes by these facts, so that they don't make up a new reason each time you ask. The first reply may take up to a minute longer. "
+      "What a world brings along is used as it is. You find what your character knows of it under Quests."),
     S("world.offers", "People ask you for help", "choice", "sometimes", options=(
         ("off", "Never by themselves"), ("seldom", "Seldom"), ("sometimes", "Sometimes"), ("often", "Often")),
       help="When it has been quiet for a while, someone in the scene may offer you a quest, if it fits what they want and what "

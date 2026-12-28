@@ -4,7 +4,7 @@
  "world": {
   "id": "gravenport",
   "name": "Gravenport: The Fog Years",
-  "version": "1.1",
+  "version": "1.2",
   "language": "en",
   "summary": "Gravenport, 1894. Gaslight, fog and a river that gives back only what it wants to. By day it is the proudest harbour of the empire. By night a hidden society of the undying keeps its own laws behind good curtains. People vanish, séances answer too accurately, and the police prefer simple explanations. The player has just noticed something that respectable people don't mention.",
   "genre": "Gothic horror and mystery",
@@ -3888,7 +3888,9 @@
      "Find the tenth before the fog does"
     ],
     "reward": "A true ally in the police",
-    "if_ignored": "A tenth folder, with a name you know"
+    "if_ignored": "A tenth folder, with a name you know",
+    "matter": "Since the first week of September nine people have been found dead in Gravenport, one each week. There was hardly any blood left in the bodies and none on the ground. Each had two small wounds at the neck. The police surgeon was told to write \"anaemia\". Inspector Judith Arkwright was given the nine cases because nobody else wants them. She may not call them murder. She doesn't know who or what kills. The bodies lay in five different places: the docks, the Rookery, Theatre Mile, the river steps and Fogman's Alley. The next one is expected within a week. She needs somebody from outside, because Superintendent Crane reads what her own people write and stops it. The player isn't on any list. Steps: read the second, true autopsy reports of Doctor Ames; mark on a map where and on which day each body was found; look for what the places have in common; be there before the next death. First step: go to the mortuary of Saint Aldhelm tonight and ask Doctor Winifred Ames for the copies. If nobody does it, the folders will be burned at the end of the year.",
+    "truth": "All five places are within a short walk of Fever House in the Rookery. Tommy Wicks, a young docker who was buried in early September, is hiding there. He was turned into a vampire by Lucan Thorne and then left alone without explanation. He kills because he is starving, and cries afterwards. Lucan did it on purpose, so that the Society of the undying would be embarrassed. Commissioner Royce orders the cases to be kept quiet, because the Society holds his gambling debts."
    }
   },
   {
@@ -3912,7 +3914,9 @@
      "Stay for what isn't one"
     ],
     "reward": "20 crowns and a name",
-    "if_ignored": "She stops waking up"
+    "if_ignored": "She stops waking up",
+    "matter": "Madame Celeste Oriane holds séances for rich people in her house, Thornfield Terrace Nine. She is a fraud, and she tells the player so: she uses threads, a hidden foot and an assistant behind the curtain. For three months something else has happened as well. In the middle of the evening she falls asleep, and a girl's voice speaks through her. She remembers nothing afterwards. Guests have written down the words. The girl says that someone must be warned before the end of November. Each time Madame Oriane sleeps longer. The last time it was two hours. She can't stop the evenings, because she lives from them, and she can't tell a guest, because she would lose everything. The player was there and noticed the difference. Steps: attend the next séance on Thursday; look at all the tricks beforehand, so that they can be excluded; when the girl speaks, ask her for her name and whom she wants to warn; find that person. First step: let Madame Oriane show you the threads under the table. She pays 20 crowns.",
+    "truth": "The girl is Isabeau Blackwood, the daughter of Lady Seraphine. Her mother made her a vampire against her will, and she walked into the sun. She wants to warn Theodora Blackwood, who is to be turned on her twenty-third birthday, the 30th of November. Isabeau can speak only through somebody who pretends to be asleep. When the warning has reached Theodora, she stops."
    }
   },
   {
@@ -3930,7 +3934,9 @@
      "Decide what to tell her"
     ],
     "reward": "A month without rent",
-    "if_ignored": "The hunters hear of him first"
+    "if_ignored": "The hunters hear of him first",
+    "matter": "Mrs. Abernethy runs a boarding house with six lodgers. Mr. Silas Pale has had the room on the third floor for four years. He is polite, pays on the first of the month and says that he is a night clerk. He has never eaten a meal in the house. He goes out at about half past eleven and comes back before sunrise. This week two men in dark coats stood across the street and asked the maid about him. Mrs. Abernethy wants to know whether she must be afraid of him, or for him. She can't follow him herself: she is fifty-nine, has bad knees, and he knows her step. The player is new and lives on the same landing. Steps: follow him one night without being seen; note where he goes and what he buys; find out what the two men want; decide what to tell her. First step: be dressed at a quarter past eleven and leave the door open by an inch. In return there is a month without rent.",
+    "truth": "Mr. Pale is a vampire, about 140 years old. He harms nobody. He buys blood from a butcher near the docks and catches rats. He hides from the Society of the undying, because he won't join it. The two men are from the Ember Lodge, a secret order of hunters. They think that he is the fog killer. Miss Blunt has guessed what he is and says nothing."
    }
   },
   {
@@ -3948,7 +3954,9 @@
      "Find where they are emptied"
     ],
     "reward": "A handsome funeral, or cash",
-    "if_ignored": "The trade turns to the living"
+    "if_ignored": "The trade turns to the living",
+    "matter": "The undertaker Phineas Gore brings the dead of Gravenport by night train to the Great Eastern Cemetery. He weighs each coffin before departure. On the last train three of them, numbers twelve, fifteen and twenty, weighed about forty pounds less than on the day before. All three were third class, which means poor people without families. The lids were closed. Opening a coffin is forbidden, and he would lose his licence. The police sergeant whom he told believes him but got no permission to look. The next train leaves tomorrow at eleven at night with eighteen coffins. Gore has to stay at the front with the mourners. He needs somebody in the last carriage who isn't employed by him. Steps: ride in the last carriage; weigh again halfway; open one that is too light, under a blanket so that nobody sees it; find out where on the way they are emptied and by whom. First step: come to Necropolis Station tomorrow at ten and look at the scales. He pays 15 crowns or a funeral.",
+    "truth": "The coffins are exchanged on the open stretch near Wychmoor, where somebody swings a green lamp. In place of the bodies there are living people who have been drugged, usually women from the Rookery. The body snatcher Barnaby Crouch does it, and Warden Grice of Merridew Asylum pays him. The people are brought to the asylum and serve as a blood supply for the Society of the undying. The station master Gideon Hale signs for the coffins and doesn't look."
    }
   },
   {
@@ -3966,7 +3974,9 @@
      "Offer her a real choice"
     ],
     "reward": "A key that opens Ashgate",
-    "if_ignored": "She smiles without a reflection"
+    "if_ignored": "She smiles without a reflection",
+    "matter": "Theodora Blackwood, 22, is the ward of Lady Seraphine. On the 30th of November she turns twenty-three, and there will be a ball with four hundred guests. The butler Jonas has served the house for thirty years. He asks the player to get her out of the city before that evening. He says that something will be done to her at midnight that she can never undo, and that nobody has asked her. He may not say what it is. His family has sworn silence for nine generations. She has been told only that there is a surprise. She trusts her guardian and wouldn't believe him. The player is new, and she likes new people. Steps: win her trust; get the key of the locked nursery on the second floor and read what lies under the floor there; show it to her; let her decide for herself; if she wants to go, bring her away by day. First step: talk with her tonight and ask her when she was last outside at noon. The payment is a key that opens every house in Ashgate.",
+    "truth": "Lady Seraphine is a vampire and rules the undying of the city. She will turn Theodora at midnight, because she wants a daughter again. Her own daughter Isabeau was turned in the same way and walked into the sun. Her diary under the floor of the nursery tells it. A brass plate with Theodora's name for a coffin has already been made. Jonas would lose his life if it became known that he helped."
    }
   },
   {
@@ -3984,7 +3994,9 @@
      "Get two people out"
     ],
     "reward": "The front page",
-    "if_ignored": "She is patient forty-one"
+    "if_ignored": "She is patient forty-one",
+    "matter": "Merridew Asylum has sixty more patients on paper than beds. Relatives who ask are told that visits are harmful. The reporter Beatrice Quill, 27, wants to see it from inside. She will pretend to be mad and have herself locked in on Friday, in three days, for one week. She needs somebody outside, because an asylum doesn't let people go merely because they ask. Two doctors' signatures lock a person up, and two are needed to get out. Her editor knows of the plan but is known to the director. The player isn't. Steps: get two signatures for her admission, forged or tricked; agree on a sign for danger: a red ribbon on her window; collect her notes from the rose garden each night at ten; visit her as a brother or a sister; after a week bring her out, together with a woman who is known only as Patient Forty. First step: go with her to the forger in the Rookery for the two papers. If she isn't out by the eighth day, nobody will be able to prove that she is sane.",
+    "truth": "The director, Doctor Merridew, serves the Society of the undying. People who have seen the Society are kept here so that nobody believes them. He has already read about Beatrice and expects her. Patient Forty is Lucy Royce, the commissioner's niece, who is officially drowned. The young doctor Hester Lowe slips notes to Beatrice and will sign for the release if she is asked."
    }
   },
   {
@@ -4008,7 +4020,9 @@
      "Return, sell or destroy it"
     ],
     "reward": "Nell's loyalty",
-    "if_ignored": "She is found with a peaceful smile"
+    "if_ignored": "She is found with a peaceful smile",
+    "matter": "Nell Tarrant, 24, lives from picking pockets. Eight days ago, in the crowd on Theatre Mile, she took a heavy black ring from a small bag that a woman in a dancer's coat was carrying. The ring beats like a heart, slowly by day and faster at night. She can't sell it. The pawnbroker wouldn't touch it. Since then people have been searching for her: her attic was turned upside down, and a woman asks for her in every tavern. Whoever has the ring can be found, because it beats louder the closer its owner is. She has no family and can't go to the police. The player has seen the ring and hasn't run away. Steps: hide Nell for two nights; find out whose ring it is; then decide: give it back, sell it or destroy it; make sure that they leave Nell alone. First step: get her out of here unseen before the night watchman comes back.",
+    "truth": "The ring holds the heart of Viktor Dragan, a vampire of about 250 years, who has come to the city as an envoy. Whoever owns it can command him; if it is destroyed, he dies. Vesper Lane had stolen it for Lucan Thorne, who wanted to use it against the Society. So two sides are searching: Vesper, who will kill, and Dragan himself, who would pay almost any price and keep his word."
    }
   },
   {
@@ -4026,7 +4040,9 @@
      "Close the book correctly"
     ],
     "reward": "A library's gratitude",
-    "if_ignored": "Rosalind walks to the minster in her sleep"
+    "if_ignored": "Rosalind walks to the minster in her sleep",
+    "matter": "The bookseller Edmund Hollis bought a small old book three weeks ago from a man with clay on his shoes. His daughter Rosalind, 32, opened it and cut her finger on the edge of the first page. The blood was gone from the paper a moment later. Since that night she dreams in a language that she has never learned, and in the morning she writes down whole sentences. Two nights ago her father found her at the street door in her nightdress, asleep, with the book under her arm. She had been walking towards the minster. Edmund wants the book closed for good. He is sixty-seven and can't stay awake every night. One page has been cut out. He thinks that it says how one closes the book. Steps: watch over Rosalind at night; bring her notes to the linguist Professor Rausch, who can read them; find the missing page; do what it says. First step: read the first page of her notes with her this evening. The payment is free use of the library.",
+    "truth": "The book belongs to the seventh crypt beneath the minster. It was written by Father Anselm, the first vampire, who is held there. He calls the reader through it, so that she opens the door for him. Canon Whitlock sold it forty years ago out of fear and has cut out the page; it lies in his prayer book. On it stands that the reader must read the last sentence aloud backwards at the closed door. The man with clay on his shoes was the verger Simon Oak."
    }
   },
   {
@@ -4044,7 +4060,9 @@
      "Learn what the dying are promised"
     ],
     "reward": "The Grey Ladies' network",
-    "if_ignored": "Another smiling death"
+    "if_ignored": "Another smiling death",
+    "matter": "In the cold ward of the Royal Hospital lie twelve people who can't be cured. Since the end of August fourteen have died there, more than twice as many as usual. All of them died at about three o'clock in the morning, and all with a happy smile. Sister Philippa Grey has nursed for thirty years and has never seen that. The clock in the ward is covered with a cloth each night shortly before three. Nobody says who does it. The nurses on duty fall asleep at that time and remember nothing. She herself did, too. The doctors say that it is mercy. She thinks that somebody comes. She needs a person who doesn't work there and hasn't drunk the evening tea. Steps: hide in the linen cupboard tonight; stay awake; see who comes in at three and what they say to the patients; don't look into their eyes; talk with a patient afterwards. First step: come to the side door at one o'clock and eat and drink nothing in the building.",
+    "truth": "The visitor is Baroness Ilse von Tarn, a vampire. She sits down with the dying, promises them a last beautiful dream and drinks. They agree to it. She thinks that she is doing them a kindness. The head porter puts a powder into the tea and is paid by the Society of the undying. Two of the fourteen weren't dying at all."
    }
   },
   {
@@ -4062,7 +4080,9 @@
      "Speak or fight"
     ],
     "reward": "Safe passage underground",
-    "if_ignored": "Something follows the rats up"
+    "if_ignored": "Something follows the rats up",
+    "matter": "For four days the rats of Gravenport have been leaving the deepest tunnels. They go in rows, all in the same direction, up towards the river. Old Nan Tickell, 70, has led the ratcatchers for forty years and has seen rats flee from water, fire and poison, but never like that. One of the rats carried a brass tag: 7, Metropolitan Line, 1871. In 1871 nineteen workers disappeared during the building of an underground railway. The line was bricked up. Nan thinks that the wall is broken now. From below come knocking sounds and voices. In two days a gang of drain workers will be sent down, twelve men who know nothing about it. Nobody at the town office believes her. Her own people are afraid, and she can't manage the ladders any more. Steps: go down against the direction of the rats; find the wall; see what is behind it; stop it, or speak with it; report before the drain workers go down. First step: get tobacco and a lamp from Nan and follow the ledge to the left. She offers safe passage underground for life.",
+    "truth": "Behind the wall are the nineteen workers. In the older tunnel they came upon something that joined them into one body with nineteen voices. It wants to go home. It isn't evil, but it crushes whatever comes close. If somebody reads the nineteen names aloud, it stops and listens. The list hangs in the workers' chapel on Minster Street. Hector Gaunt, a hunter, is down there and wants to blow up the tunnel."
    }
   },
   {
@@ -4080,7 +4100,9 @@
      "Reach him before the switch"
     ],
     "reward": "A clever friend",
-    "if_ignored": "The lights of the city dim, and something screams"
+    "if_ignored": "The lights of the city dim, and something screams",
+    "matter": "Magnus Steinbach, 60, owns the biggest iron foundry in the city. His wife Eleonora died six years ago. In Laboratory Four he has built a machine that is supposed to bring her back to life with lightning. His daughter Klara, 26, is an engineer and helped with it until spring. She wants it stopped. There has been a test, and she says that it was terrible. The machine takes the life of somebody else for it. Her father doesn't hear that. He needs a thunderstorm. The observatory expects one in three days. Klara has been banned from the laboratory, and the guards know her. The player can go in with a delivery. Steps: get past the guards; take the test notebook from the desk; read it with Klara; show her father the last pages before he throws the switch; if he doesn't listen, take out the copper rod on which the machine depends. First step: meet Klara tonight behind the workers' baths, where she will draw a plan.",
+    "truth": "The first test worked. What came back spoke with Eleonora's voice, but it wasn't her, and it asked to be allowed to go. A stoker died for it, and the company called it an accident. Foreman Otto Kruse was there and drinks since then. The being is still alive and lives in the cellar of the foundry. It is gentle and very sad. Magnus knows it and calls it a mistake."
    }
   },
   {
@@ -4098,7 +4120,9 @@
      "Don't answer it"
     ],
     "reward": "Absolution and an old map",
-    "if_ignored": "The door is open by Christmas"
+    "if_ignored": "The door is open by Christmas",
+    "matter": "Below the minster lie seven crypts, one under another. Each has a door and a key. Canon Whitlock, 71, has kept the seven keys for thirty years and counts them every night. For four nights there have been only six. The seventh is missing, the one for the bronze door at the bottom. This door has been closed for six hundred years. The canon doesn't know what lies behind it. He knows the rule: never open, never answer. The day before yesterday somebody knocked from inside. There is no broken lock, so the thief must be somebody from the house. The canon doesn't dare to tell the bishop, because he has made a mistake with this door once before. He can't climb down any more, because it is four hundred steps. Steps: find out which of the nine people in the house had an opportunity; get the key back; go down and check that the door is still closed; whatever speaks there, don't answer. First step: look at the shoes in the vestry for fresh clay.",
+    "truth": "The verger Simon Oak took the key. His son is very ill, and Vesper Lane paid 60 crowns for it. She will sell it at the Bone Market on Friday. Behind the door is Father Anselm, the first vampire, who is about seven hundred years old and mad. In 1850 the canon, then a young man, answered him. His sister Lavinia has known it ever since."
    }
   },
   {
@@ -4116,7 +4140,9 @@
      "Find the hour that is wrong"
     ],
     "reward": "The tenth of October",
-    "if_ignored": "You wake up on the ninth"
+    "if_ignored": "You wake up on the ninth",
+    "matter": "Abel Strand is the keeper of the lighthouse at Harrow Point. He writes to the health office every day. For more than a year each letter has had the same date, the ninth of October 1893, and almost the same words: calm sea, one ship at noon, a herring for supper. Today is the end of October 1894. The light burns regularly. A messenger who was to look after him came back after a day and claimed that it had been the ninth of October there. Doctor Winifred Ames has been asked by the office whether the man is insane. If he is, he will be fetched next week and brought to Merridew Asylum. She can't leave her work in the city, and she doesn't want to sign something that she hasn't seen. Steps: travel to Harrow's End by train and cart; walk over the rocks to the lighthouse at low tide; spend a whole day with him; compare his day with his log; find the hour that is different. First step: take the train at eight tomorrow. She pays the ticket and 10 crowns.",
+    "truth": "The lighthouse really repeats that day. On the evening of the ninth of October 1893 Abel saw a small boat in trouble and didn't go out because he was afraid. A boy drowned. At ten past six in the evening one can hear him call. If Abel goes out this time, the tenth of October comes. Whoever stays overnight without doing anything wakes up on the ninth as well."
    }
   },
   {
@@ -4134,7 +4160,9 @@
      "Break it or find another way"
     ],
     "reward": "A life",
-    "if_ignored": "The sea is calm, and there is one plate less on the table"
+    "if_ignored": "The sea is calm, and there is one plate less on the table",
+    "matter": "Mercy Harrow, 20, lives in the fishing village Harrow's End. She wants to leave. On Friday, in three days, is new moon. On that evening the village will bring her to the steps by the sea and leave her there. She says that once in each generation one person is given to the sea so that no boat is lost. The lot fell on her in spring. Her grandfather is the elder and drew it. Every house has an eye on her. The one road goes past his window. The only cart belongs to the village, and the railway halt is nine miles away. She has 9 shillings. She asks the player because strangers are watched but not touched: the village fears questions from the city. Steps: get her out before Friday; Tom Garrow has hidden a boat with two pairs of oars; avoid the elders at the bridge; or find out whether the bargain can be ended, so that nobody else has to go in her place. First step: keep walking and meet her after dark behind the net house.",
+    "truth": "The bargain is real. In 1834 the village lost forty men, and an old man promised the sea one life in each generation. Something sleeps below the tidal steps. If nobody comes, it turns over, and the wave would destroy the village. The elder cheated with the lot: it should have been himself, and Mercy's name was put in its place by his brother, the vicar, on his order. The bargain accepts anybody who goes of their own free will, and it ends if the elder who owes the debt goes."
    }
   },
   {
@@ -4152,7 +4180,9 @@
      "Hear what the house wants"
     ],
     "reward": "100 crowns or a manor",
-    "if_ignored": "The next guests are found in 1840"
+    "if_ignored": "The next guests are found in 1840",
+    "matter": "Sir Jasper Hollin, 39, has inherited Hollin Manor. He wants to sell it. For five months he hasn't been able to find the front door from inside. The rooms change their order at night. One can get in through the kitchen window. To get out one needs the housekeeper, Mrs. Orne, and she shows the way only when she wants to. A buyer from the city is coming in six days. If he can't leave by the front door, there will be no sale, and Sir Jasper has debts of 900 crowns that are due on the first of the month. Three architects have already given up. He pays 100 crowns to whoever finds the door. Steps: draw a plan and check it every morning; mark each room with a thread; find the one room that never moves; from there count the doors to the hall. First step: tie the end of a ball of wool to the kitchen table. Be out of the corridors when the clock strikes one.",
+    "truth": "The house is alive in a way. It grieves for a girl, Sir Jasper's great-aunt Clemency, who died alone in 1840 in a room that was then walled up. Since then the house grows a room for each guest who dies in it, and it doesn't want to be left. The room that never moves is hers. Mrs. Orne knows it and keeps Sir Jasper there so that the house isn't alone. If Clemency is buried in the chapel, the front door stays in its place."
    }
   },
   {
@@ -4170,7 +4200,9 @@
      "Get out through the workshop"
     ],
     "reward": "A reference in excellent handwriting",
-    "if_ignored": "Two new figures by spring"
+    "if_ignored": "Two new figures by spring",
+    "matter": "The governess Euphemia Blunt visited Madame Oriel's Waxworks with her pupil Alice, 8, last Saturday. The child held the hand of a wax bride. She says that the hand was warm and held hers back. Miss Blunt doesn't believe in imagination without a cause. She went back the next day. The bride stood in another place and wore gloves. A week before, a shop girl named Lily Marr had disappeared from the same street. The bride resembles her. The police looked at the waxworks for five minutes and got a free ticket. Miss Blunt is known there now and is not admitted any more. Steps: get in as a visitor and hide until it closes at nine; compare the figures with the catalogue: forty-one are listed; touch the ones that aren't; look at the workshop in the cellar; get out through the coal hatch. First step: buy the catalogue and count. She pays with a reference and 5 crowns, and she waits outside with an umbrella.",
+    "truth": "Three of the figures are dead people who have been covered with wax. The bride is Lily Marr, and she isn't dead yet: Madame Oriel has given her a poison that makes her stiff. In two days she will be finished in the vat. Madame Oriel wants to preserve beautiful people for ever. The assistant Wilhelmina Thrale has suspected it for a month and would unlock the workshop."
    }
   },
   {
@@ -4194,7 +4226,9 @@
      "Speak with the lady"
     ],
     "reward": "Free entry behind the curtain",
-    "if_ignored": "His last ovation"
+    "if_ignored": "His last ovation",
+    "matter": "Hugo Pellerin, 28, sings the main part at the Grand Orpheum. The newspapers have never praised a tenor more. But he has lost thirty pounds since September, he falls asleep during rehearsals, and he has bruises on his neck. The stage manager Gaston Verne is afraid that he will die on stage. The doctor says that it is exhaustion. Hugo refuses to rest. After every performance black flowers without a name lie in his dressing room, and on those nights he locks the door. Box five is always sold and always dark. Verne doesn't know who sits there. He has worked at the theatre for thirty years and would lose his post if he asked. The player may move around as an extra. Steps: watch box five during the performance tomorrow; follow whoever brings the flowers; stay near the dressing room after midnight; speak with the soprano Dorothea Lisle, who sees more than others. First step: let Verne give you a costume and the key to the side corridor.",
+    "truth": "Hugo is being visited by a vampire who drinks from him. He believes that it is Dorothea, whom he loves, but he has never seen the face. It is Lucan Thorne. He wants Dorothea to be blamed, because she refuses to join him. Dorothea is a vampire as well and has never harmed anybody at the theatre. Box five is hers on the evenings when she doesn't sing. Verne has known what she is for years and would admit it to protect her."
    }
   },
   {
@@ -4212,7 +4246,9 @@
      "Visit the last K"
     ],
     "reward": "A name that frightens the powerful",
-    "if_ignored": "The archive floods"
+    "if_ignored": "The archive floods",
+    "matter": "In the city archive lies the register of all deaths since 1600. The pages with the letter K have been cut out, for all years. The reporter Beatrice Quill noticed it when she was looking for a woman called Kessler. An archivist doesn't lose one letter from three hundred books by accident. Somebody wanted a family name to disappear. The archivist Cornelius Mould refuses to speak about it and has forbidden her to come back. In a week the rest of the registers will be brought to the palace, officially because of the damp. The player hasn't been in the archive yet. Steps: win Mould over: he needs dry paper and suffers from the wet cellar; find out who gave the order and when; look for copies, for example in parish books or at undertakers; find somebody whose name begins with K and whose family is old. First step: go there with ten sheets of dry blotting paper and ask for something harmless.",
+    "truth": "The Society of the undying had it cut out. The name is Kestrel. Lady Seraphine was called Seraphine Kestrel before she became Lady Blackwood, and the register would show that she was buried in 1617. Augustus Fane, the Society's secretary, gave the order in writing, and Mould has kept the letter behind the stove. A copy exists in the books of the undertaker Phineas Gore. The last living Kestrel is a laundress in the Rookery."
    }
   },
   {
@@ -4230,7 +4266,9 @@
      "Make him lose honestly"
     ],
     "reward": "His winnings",
-    "if_ignored": "He wins once more"
+    "if_ignored": "He wins once more",
+    "matter": "Lord Percival Ashcombe, 34, was ruined two years ago. Then he met a gentleman at a card table after midnight, and they shook hands on a contract. Since then he has won every game. He has paid back everything. Now he wants to lose and can't. He has tried it with bad cards on purpose. He has read the contract again. It ends on Friday, in three days, at midnight, and then he has to \"pay the stake\", but the paper doesn't say what the stake is. The gentleman hasn't been seen again. A clause says that the contract is void if he loses one game honestly before that date. His friends play with him for his money and don't want him to stop. He needs a player who owes him nothing and wants nothing from him. Steps: read the contract with him; find out who the other signature belongs to; find a game in which luck counts for nothing; make him lose. First step: come to Ashcombe House this afternoon and hold the paper against the light.",
+    "truth": "The other signature is that of Augustus Fane, secretary of the Society of the undying. The stake is Ashcombe's own life: he is to serve the Society as a steward and never be free again. The luck comes from the fact that the Society's people sat at the tables and lost on purpose. So he can lose at once if he plays with somebody who isn't theirs and if he doesn't choose the place himself."
    }
   },
   {
@@ -4248,7 +4286,9 @@
      "Judge mercifully or not"
     ],
     "reward": "The Lodge's future",
-    "if_ignored": "Gaunt settles it alone"
+    "if_ignored": "Gaunt settles it alone",
+    "matter": "Hector Gaunt, 40, hunts monsters. He belongs, as a guest, to the Ember Lodge, a small secret order of hunters in Gravenport. Its leader is Harriet Vale, 64, who has a clock shop. Gaunt says that something growls in her shop at night, behind the wall with the seventh clock. She buys two pints of blood every week from the butcher. When he asked, she offered him tea. He thinks that she hides a creature. If so, she has been lying to the Lodge for fourteen years. In three days the Lodge meets. He wants to break open the wall in front of everybody then. Before that he wants proof, because the hunters' law says: no accusation without it. She won't let him in alone. The player can go in as a customer. Steps: bring a watch to be repaired; look at the seventh clock; hear both sides; wait for the moment when all the clocks stop; then decide what you tell the Lodge. First step: go to Clockmaker's Close tomorrow at four in the afternoon. He pays 25 crowns.",
+    "truth": "Behind the clock is Harriet's husband Gregor. He was bitten in 1880 and is a vampire. She couldn't kill him. He is gentle and asks her every year to let him die. To save him, she gave the undying the address of the hunters' house in Lodge Street. It burned, and twelve people died. Nobody knows it but the two of them. Gaunt doesn't know about this, only about the growling."
    }
   },
   {
@@ -4266,7 +4306,9 @@
      "Tell the truth, or something better"
     ],
     "reward": "A favour from the undying",
-    "if_ignored": "War in the fog"
+    "if_ignored": "War in the fog",
+    "matter": "The player is known in Gravenport as somebody who has seen something. Lady Seraphine Blackwood tells them the rest, because she needs them: there are undying people in the city, about forty, and they have a Society with laws. She leads it. Once in a hundred years an envoy from Castle Valdrek examines whether the Society may continue. He is called Viktor Dragan and has arrived. The nine bodies in the fog count against her. The verdict is on Friday, after three evenings. If it is bad, the forty may do what they like, and people in the city will die. The law requires a witness who is mortal, not a servant and not paid. That could be the player. Steps: come to the Lychgate Club on three evenings after sunset; answer Dragan's questions about what the player has seen; don't give your word lightly; leave before sunrise. First step: wear a collar and bring the guest card. Whoever refuses must return the card unbent before sunset. She offers a favour.",
+    "truth": "Dragan has already decided to keep the Society but to replace Seraphine with the secretary Augustus Fane. Fane has collected her mistakes for sixty years. The killings in the fog come from Lucan Thorne, whom she made, so she is responsible, and she is afraid that it will be said aloud. Dragan himself is weak: his heart, in a ring, has been stolen, and he hides this."
    }
   },
   {
@@ -4284,7 +4326,9 @@
      "Measure the dawn"
     ],
     "reward": "Hope, bottled",
-    "if_ignored": "The notes are stolen"
+    "if_ignored": "The notes are stolen",
+    "matter": "The chemist Ottilie Brandt, 36, works on a medicine for people who have been bitten. She tells the player that vampires exist and that she can prove it. A person who has been bitten changes over three nights. Once, a year ago, her formula stopped it for one man, and only for one night. Then he died. She knows the recipe except for one ingredient: the bottle that she used then came from another chemist and had no label. She has four doses left. Three people in the Rookery were bitten this week, Doctor Sen says. The first will change on Sunday, in three days. She is watched because she buys too much silver. The player isn't. Steps: find out what was in the bottle: the seller was the pawnbroker Crooked Lil; get more of it; find a volunteer who understands the danger; measure what happens until dawn. First step: go to the pawnshop at the Salt Stairs and ask about a blue bottle without a label.",
+    "truth": "The ingredient is the juice of the blood orchid from the university's hothouse, which opens only near warm blood. Ottilie supplies the Ember Lodge, a secret order of hunters, with silver, which is why she is watched. The man who died was her brother. The formula also works on people who have already been turned: it makes them mortal for one night, and by day they die of it. Mr. Pale would volunteer for that."
    }
   },
   {
@@ -4302,7 +4346,9 @@
      "Trace his wages"
     ],
     "reward": "Four hundred friends",
-    "if_ignored": "The strike breaks, from fear"
+    "if_ignored": "The strike breaks, from fear",
+    "matter": "The women in Bright's match factory have been on strike for nine days, about four hundred of them. They want the poisonous white phosphorus to be replaced and higher pay. Annie Doyle, 29, leads them. For five days women have been followed on the way home at night by men with dark coats. Two haven't come home: Rose Tierney and Meg Dunn. The police say that they went to the country. Many women are afraid now. On Saturday, in three days, they vote on whether to go on. Annie thinks that somebody pays the men. She herself is always recognised, and she can't be in the hall and on the street at the same time. The player isn't from the union. Steps: walk the way from the hall to the Ironworks Side at night with a group; catch one of the men; find out who pays him; look for Rose and Meg. First step: be at Matchgirls' Hall tonight at ten, when the meeting ends.",
+    "truth": "The factory owner Josiah Bright pays the men, but only to frighten people. One of them, Barnaby Crouch, took money from a second side and sold Rose and Meg to Merridew Asylum. They are alive and in the locked ward. Bright doesn't know this and would be horrified, because it could be proved against him. His account book shows the wages under the heading \"cats\"."
    }
   },
   {
@@ -4320,7 +4366,9 @@
      "Take the fifth picture"
     ],
     "reward": "A photograph nobody else has",
-    "if_ignored": "A fire in the studio"
+    "if_ignored": "A fire in the studio",
+    "matter": "The photographer Sebastian Crowe, 30, owns four glass plates. On each is the same woman, about thirty-five, with a garnet choker. One was taken last Thursday, one in 1871 by his teacher, one in 1858 by his teacher's teacher, one around 1844. She hasn't got older. Comparing them, he found the same small scar over the left eye. He took the last picture at a charity bazaar and doesn't know her name. Since he showed the plates to a colleague, somebody has broken into his studio, and an unknown buyer has written to him. He is afraid and wants the pictures printed in the Courier, because then it wouldn't be worth killing him. The editor wants a fifth picture, taken before witnesses. Steps: hide the plates in a safe place; find out who has asked for them; find the woman; photograph her once more with flash powder. First step: carry the plates away from here tonight, wrapped in a tablecloth.",
+    "truth": "She is Lady Seraphine Blackwood. She is over three hundred years old and a vampire. In the picture with flash powder she would look the way she looked when she died. The buyer is Baroness Ilse von Tarn, who wants to use the plates against her. The guests at the ball on the 30th of November could be the witnesses. Lady Seraphine herself would rather buy Crowe's silence than have him killed."
    }
   },
   {
@@ -7491,7 +7539,9 @@
      "Decide between hunters, police and mercy"
     ],
     "reward": "The Rookery's trust",
-    "if_ignored": "He gets hungrier"
+    "if_ignored": "He gets hungrier",
+    "matter": "Fever House is a boarded-up building in the Rookery. Typhoid killed everybody in it eleven years ago. For seven weeks somebody has been crying there at night. The cook Blind Annie, 65, lives next door. She has put meat before the boards three times, and in the morning it was gone. It was raw. She recognises people by their steps. This person has none, but she knows the voice and can't remember from where. The neighbours want to set fire to the house on Sunday, in four days, because they are afraid. Hunters have also asked about it. Annie thinks that somebody who cries like that needs help first. She can't climb. The player can, and isn't afraid of a rumour. Steps: get in through the roof without breaking the boards; speak before you go closer; find out who it is; decide who should know. First step: come at dusk, eat something and take a lamp with you. Wear a scarf round the neck, she says, and not because of the cold.",
+    "truth": "It is Tommy Wicks, 20, a docker. Annie knew him as a child. He was buried in early September and woke up three nights later. Lucan Thorne had turned him into a vampire and left him alone. He has killed nine people because of hunger, and he remembers each of them. He thinks that he is in hell. If somebody teaches him, as Mr. Silas Pale could, he needn't kill again."
    }
   },
   {
@@ -7509,7 +7559,9 @@
      "Deliver, refuse or deceive"
     ],
     "reward": "500 crowns and a pardon",
-    "if_ignored": "Others accept"
+    "if_ignored": "Others accept",
+    "matter": "Cornelia Marsh, 39, works for the private office of the Queen Dowager. She has a list with forty names of people who, according to old papers, haven't aged for a hundred years or more. Most of them are guests of the Lychgate Club. The Queen is 74 and ill. She wants to speak with one of them, alive. Miss Marsh offers 500 crowns and a pardon for any crime. She can't go in: the club admits no women and nobody from the palace. She can't use the police either, because the commissioner dines there. The player has been given a guest card. The Queen comes to the opera in two weeks, and by then the person must be found. Steps: visit the club; put a name to a face; think about what an empire would do with somebody who doesn't die; then deliver the person, refuse or send her after somebody false. First step: read the list in the Duchess Tea Rooms and learn five names by heart. She burns it afterwards.",
+    "truth": "The Queen doesn't want to talk. She wants to be made immortal, and she would lock up the person until it is done. Miss Marsh has begun to suspect this and is ashamed. At the top of the list stands Lady Seraphine Blackwood. One of the forty, Mr. Silas Pale, would come voluntarily and tell the Queen what it is like. That might change her mind."
    }
   },
   {
@@ -7533,7 +7585,9 @@
      "Prove what he didn't do"
     ],
     "reward": "A grateful home with a spare room",
-    "if_ignored": "They move out, and the eighth tenants move in"
+    "if_ignored": "They move out, and the eighth tenants move in",
+    "matter": "Mr. and Mrs. Penhallow have rented the villa at number thirteen, Larkspur Crescent, for five weeks. It is cheap, and now they know why. Every Friday at eleven at night a man hangs from the banister in the hall. He is transparent, moves his lips and points at the front door. Then he is gone. The six tenants before them moved out within a year. The Penhallows have paid the rent until spring and have no money for a second flat. She is expecting a child. The landlord says that they drink. The priest came on a Tuesday and found nothing. Friday is the day after tomorrow. They need somebody who stays and looks where they themselves run away. Steps: sit in the hall on Friday; read his lips and see exactly where he points; find out who he was; the house stands on the old execution ground; find out what he wants. First step: count the stairs. There are thirteen, like the steps of a scaffold.",
+    "truth": "He is Silas Rudd, a gardener who was hanged in 1861 for the murder of a kitchen maid. His employer, Mr. Bright the elder, had done it. The hangman Obadiah Crick knew that he was innocent, because the employer had told him while drunk, and he has never said it. Rudd points to the oak across the road, where he is buried without a stone. He wants his name to be cleared aloud. Crick is 81 and would do it if somebody asked him."
    }
   },
   {
@@ -7551,7 +7605,9 @@
      "Bear the answer"
     ],
     "reward": "A silver blade with a name",
-    "if_ignored": "The traitor chooses the next hunter"
+    "if_ignored": "The traitor chooses the next hunter",
+    "matter": "In 1880 the house of the hunters in Lodge Street burned down. Twelve people died in it. Agnes Brand, the silversmith, is the only one who got out. The house was secret. Somebody must have told the undying where it was. She has looked for this person for fourteen years. Last week, when the ruins were cleared, a metal box was found. In it was half of a letter with the address and the words \"in return for him\". The signature is missing. In four days the Ember Lodge chooses a new leader, and Agnes wants to know before that whether the traitor is among those who vote. She can't ask her friends, since any of them could be the one. The player belongs to no side. Steps: read the reports of the fire brigade in the archive; compare the handwriting; ask Augustus Fane, the secretary of the undying, who keeps every letter; bear what he says. First step: look at the half letter with Agnes under a lamp.",
+    "truth": "Harriet Vale, the leader of the Lodge and Agnes's best friend, wrote it. The undying held her husband Gregor. She gave the address and got him back, already turned into a vampire. She didn't know that people would be in the house that night. He sits behind the seventh clock in her shop. Fane has the other half and would sell it for a favour. Harriet has wanted to confess for years."
    }
   },
   {
@@ -7569,7 +7625,9 @@
      "Stop, follow or burn the cargo"
     ],
     "reward": "A captain's debt",
-    "if_ignored": "Forty new guests in the city"
+    "if_ignored": "Forty new guests in the city",
+    "matter": "Captain Bjorn Halvard has brought forty crates from abroad on his steamer Skadi. According to the papers they contain coffins for a dealer. During the voyage two of his sailors disappeared. At night there were steps in the hold, and he had bolts put on the outside of the door. The crates are to be collected on Thursday after dark, tomorrow, from Warehouse Nineteen. He doesn't want them on board any longer, and he doesn't want to be there when they are opened. He has been paid 300 crowns and has debts on the ship. The customs officer has stamped the papers without looking. The harbour police would take away his licence. The player can come on board as a carpenter. Steps: board the ship before noon; open one crate at noon, in full light, never later; then decide: let them be collected and follow the carts, or burn them, or push them into the sea. First step: be at the harbour at eleven with a crowbar. Captain Halvard waits on deck and won't come down with you.",
+    "truth": "In the crates lie forty vampires from the province of Valdrek, sleeping. Viktor Dragan has ordered them. If his verdict on the Society of Gravenport is bad, they will take over the city. They come from villages and were promised a better life; about half of them would rather go back. Sunlight at noon kills them. The two sailors were eaten. Customs officer Pike has had bad dreams since then and would confirm everything."
    }
   },
   {
@@ -7587,7 +7645,9 @@
      "Read them all, and the twelfth"
     ],
     "reward": "A safe path over the moor",
-    "if_ignored": "Lights over the city's northern roofs"
+    "if_ignored": "Lights over the city's northern roofs",
+    "matter": "In 1689 twelve women were drowned as witches in a pool on Wychmoor. The shepherd Colm, 55, looks after the twelve stones there. For a month a voice has spoken from the pool at dusk. It says that it is Alice Wyn, and that eleven of the women were innocent. She wants their names to be read out in the minster, from the pulpit, on All Souls' Day. That is in eight days. Until then she holds off the lights on the moor, which lead people into the bog. After that she won't any longer. Seven have already been lost there this year. Colm can't read, and in the city nobody listens to a shepherd. Steps: find the records of the trial in the city archive; copy the names; find a priest who has the courage, for example Father Kell or Canon Whitlock; read all of them aloud. First step: go with Colm to the pool this evening and listen for yourself. He offers a safe way over the moor for ever.",
+    "truth": "The twelfth name is Alice Wyn herself. She really was a witch and she wants to be named as well, but she is too proud to ask. The other eleven were accused by a man called Matthew Whitlock, an ancestor of the canon. The canon knows it from family letters, which his sister Lavinia is burning one by one. If only eleven names are read, the lights go out for a year and then return."
    }
   },
   {
@@ -7605,7 +7665,9 @@
      "Take it where it can't come back from"
     ],
     "reward": "Best seats for life",
-    "if_ignored": "The doll goes solo"
+    "if_ignored": "The doll goes solo",
+    "matter": "Leopold Brass, 46, appears as a ventriloquist at the Gaiety Rooms. He is famous for his doll, Little Lord Toby. He begs the player to steal it. He says that he hasn't moved its mouth for a year. It speaks by itself. It says things about people in the audience that he can't know. If he locks it away, it sits on his bed in the morning. He has tried to burn it and woke up with burned hands. On Saturday, in four days, he is to sign a contract for a tour, and the doll wants him to sign for both of them. He can't give it away. He thinks that it must be taken from him by somebody who really wants to have it gone. Steps: watch the performance tonight; find out where the doll comes from: he bought it from a dead colleague's widow; steal it when it isn't looking; bring it to a place from which it can't come back. First step: sit in the third row and don't laugh at its jokes, because it notices who laughs.",
+    "truth": "Nobody carved the doll. It has no maker's mark and no flaw. Something that never was a person lives in it and wants a body. With his signature Leopold would give it his. It has had four owners, and all of them ended as empty, smiling people at Merridew Asylum. It can't cross running water by itself. Madame Oriane was Leopold's stage partner and saw what happened to the owner before him."
    }
   },
   {
@@ -7623,7 +7685,9 @@
      "Find the ones who can still be found"
     ],
     "reward": "References for any house in the city",
-    "if_ignored": "A sixth advertisement"
+    "if_ignored": "A sixth advertisement",
+    "matter": "Lettice Pym runs an agency for servants. Since January she has placed five maids in good houses in Ashgate, for three times the usual pay: Ellen Marsh, Ruth Cope, Dinah Fry, Kate Sallow and Joan Beck. None of them has written to her or to their family. The houses say that the girls left. Today she received a sixth request with the same handwriting. The new maid is to begin on Monday, in five days. Miss Pym can't refuse without a reason, and she can't go into these houses. The police say that maids run away. She feels guilty, because she took the money. The player could take the post or accompany the person who does. Steps: look at the five addresses: they belong to three houses; speak with the servants there at the back door; take the sixth post; look for the five; bring out those who can be found. First step: go through her book with her and compare the handwriting on the six orders.",
+    "truth": "All six orders come from Augustus Fane, who recruits servants for the Society of the undying. The houses are Blackwood House, the house of Baroness von Tarn and the Lychgate Club. Two of the five, Ellen and Ruth, are alive and work there with high collars, too weak to leave. Dinah is dead. Kate escaped and hides at Saint Jude's Mission. Joan agreed to it and has become a vampire."
    }
   },
   {
@@ -7641,7 +7705,9 @@
      "Learn what it wants"
     ],
     "reward": "Thirty friends, or thirty-one",
-    "if_ignored": "Thirty-two"
+    "if_ignored": "Thirty-two",
+    "matter": "Saint Agatha's Infants' Home has thirty beds and takes thirty children. For nine days there have been thirty-one at supper. Matron Constance Bell, 49, has counted them again and again. In the evening there are thirty in the beds. Every child has a name, and she knows them all, or thinks so. Two of the smaller ones have become ill since then: they are tired and cold. No doctor finds anything. She doesn't dare to tell the board, because it wants to close the home and is coming on Friday, in three days. The children say that everything is as always. She thinks that she herself can't see it any more, because she lives with them. Somebody from outside perhaps can. Steps: have supper with them and count; write down the names and compare them with the book; find the child whom nobody remembers arriving; speak with it alone; find out what it wants and where it sleeps. First step: come at six this evening and sit at the end of the long table.",
+    "truth": "The thirty-first is a pale child with no name. It has died, long ago, in the same building, when it was a workhouse. It feeds on warmth and doesn't mean to harm anybody. It wants to be counted, that is, to have a bed, a name and a place in the book. When it gets these it stops making others ill. If it is driven out, it takes one child along as a friend. It came in Ignatius Bell's cab from the cemetery, where the paupers' graves were moved."
    }
   },
   {
@@ -7659,7 +7725,9 @@
      "Confront the sender"
     ],
     "reward": "Ondine's company",
-    "if_ignored": "They notice that the coffin is empty"
+    "if_ignored": "They notice that the coffin is empty",
+    "matter": "Ondine Vey, 25, is an acrobat. Three weeks ago she fell asleep in her dressing room and woke up in a coffin in the Great Eastern Cemetery. Two body snatchers dug her out by chance and ran away screaming. She had been buried for nine hours. A doctor had signed her death certificate: heart failure. The name of the doctor is illegible. Officially she is dead. Her pay goes to nobody, and her flat has been rented out. Somebody puts white lilies on the grave every Sunday. So that person doesn't know that the coffin is empty, or wants to check. She sleeps in the attic of a friend and doesn't dare to go to the police. The player is one of three people who know that she lives. Steps: find the death certificate in the archive or at the undertaker's; find the doctor; watch the grave on Sunday, the day after tomorrow; follow the person with the lilies. First step: go to the undertaker Phineas Gore and ask who paid for the funeral.",
+    "truth": "Doctor Merridew signed. The lilies come from Vesper Lane. She danced with Ondine in the same troupe and wanted to turn her into a vampire, so that she would have a friend. For that Ondine had to die and be buried for three nights. The body snatchers disturbed it on the first. The bite had already been made. Ondine is therefore ill in sunlight and doesn't understand why. She recovers if Vesper doesn't bite her twice more."
    }
   },
   {
@@ -7677,7 +7745,9 @@
      "Find the whistle"
     ],
     "reward": "A clean conscience and a police whistle",
-    "if_ignored": "He goes alone"
+    "if_ignored": "He goes alone",
+    "matter": "Sergeant Amos Tull, 44, has avoided Fogman's Alley for six years. He tells the player why. In November 1888 he was on patrol there with a young colleague, Will Garrity. A dog made of fog came towards them. Tull ran. Garrity blew his whistle, twice, and then not any more. He was never found. Tull reported that they had been separated. Everybody believed him. Now one of the bodies from Inspector Arkwright's cases was found in this alley. She wants to go there alone on Thursday, in two days. He must tell her the truth or go in before her. He can't do it alone. The player isn't a policeman and won't report him. Steps: go with him into the alley at night with two lamps; don't run, because it follows people who run; call the dog by its name; find the whistle and what is left of Garrity. First step: drink a coffee with him and have him tell you what exactly he heard.",
+    "truth": "The dog's name is Mercy. Garrity called it that before he died, and Tull heard it and has never told anybody. When it is called by its name it has to stop. It isn't the killer from the folders. It guards Garrity's bones behind a loose wall and has waited for somebody to fetch them. When they are buried it follows Tull like an ordinary dog."
    }
   },
   {
@@ -7695,7 +7765,9 @@
      "Tell him"
     ],
     "reward": "A blessing against drowning",
-    "if_ignored": "He goes on waiting"
+    "if_ignored": "He goes on waiting",
+    "matter": "On the small quarantine island in the harbour sits a sailor called Joao, 31. He asks everybody who comes by boat for a stamp. He has a letter to his mother in a village on the southern coast. He says that he came with fever on the ship Santa Rita and is only waiting for the doctor to let him go, for a few days now. The letter is dated the 3rd of November 1888. That was six years ago. He doesn't notice that nobody else is on the island. The river sergeant Moll Dent has known him for a long time and brings nobody there any more, because it makes people sad. In autumn the hut on the island is to be torn down. Steps: read the date and the address; don't frighten him; find out whether his mother is alive, for example through the tavern Mermaid's Rest, where there is a letter for him; bring him the answer; tell him gently. First step: sit down beside him and ask him what he has written.",
+    "truth": "Joao died on the 5th of November 1888 of fever. He is a ghost and doesn't know it. The hut was never cleaned, and his body lies in lime behind it. Bess Harker's letter comes from his mother. She writes that she dreamed of his death and forgives him for leaving. When it is read to him, he can go. He then blesses whoever read it, and that person will never drown."
    }
   },
   {
@@ -7713,7 +7785,9 @@
      "Protect the witnesses"
     ],
     "reward": "The union's fists",
-    "if_ignored": "Kitty can't sing any more"
+    "if_ignored": "Kitty can't sing any more",
+    "matter": "In Bright's match factory about four hundred women work with white phosphorus. It gets into the teeth and destroys the jawbone. The company's doctor has examined them for years. He wrote reports with names and numbers: sixty-two ill, nineteen dead. The factory hides these reports. Officially there is no illness. Kitty Doyle, 20, saw the folder when she was cleaning the office. Her own jaw has ached for three weeks. In six days a committee of the parliament visits the factory. If the reports are printed by then, white phosphorus could be forbidden. If not, the committee will be shown clean rooms. Kitty was dismissed because of the strike and can't get in any more. Her sister Annie is known everywhere. The player isn't. Steps: get into the office; take the reports out of the locked cabinet; bring them to the editor of the Courier; protect the women who will testify. First step: speak with Kitty in the hall and let her draw the way to the office.",
+    "truth": "Kitty hasn't told her sister about her jaw. Doctor Sen could still help her if the tooth is taken out this week. The company's doctor kept a copy of everything out of a bad conscience and would testify if he were guaranteed that he wouldn't go to prison. Josiah Bright's niece, the singer Dolly Bright, has a key to the house in which the owner keeps the second folder."
    }
   },
   {
@@ -7731,7 +7805,9 @@
      "Listen"
     ],
     "reward": "A song nobody else will ever hear",
-    "if_ignored": "An understudy"
+    "if_ignored": "An understudy",
+    "matter": "Dorothea Lisle is the soprano of the Grand Orpheum. She has asked the player to come and has told them the truth about herself: she is 88, looks 40, and doesn't age, because on the evening of her first success an admirer turned her into a vampire. Sunlight kills her within a few minutes. She has sung at night for forty-eight years. On Sunday, in five days, she wants to sing on the steps of the opera at noon, one song, in the sun. She knows that it will be the last. She isn't sad, she says, only finished. The Society of the undying, to which she belongs, will try to prevent it, because everybody would see what she is. The stage manager loves her too much to help. The player doesn't belong to anybody. Steps: speak with her and find out whether she is certain; decide whether to help or to dissuade her; keep the Society's people away from the steps until the song is over; listen. First step: sit with her tonight in the dressing room and ask why now.",
+    "truth": "She has heard that Hugo Pellerin is being drained and that people suspect her. She thinks that it will stop if she is gone. If she learns that Lucan Thorne does it, she has a reason to stay. In thick fog she could sing at noon for almost half an hour without dying. The admirer who turned her was the critic Ambrose Lytton's grandfather, and nobody knows it."
    }
   },
   {
@@ -7749,7 +7825,9 @@
      "Decide who may know"
     ],
     "reward": "Leverage over everybody",
-    "if_ignored": "It is moved"
+    "if_ignored": "It is moved",
+    "matter": "Josephine Voss, 44, is the wife of a banker. In her husband's account books she found payments since 1690 on the basis of a charter with the royal seal. According to it a \"Nocturne Society\" may own houses and is exempt from every search. The original lies in the palace archive at Kingsmere. It must contain the names of the founders. Some of them still sign for money today, with the same handwriting. She wants to have the names, because she wants a divorce, and her husband's clients won't allow it. The charter will be moved to an unknown place at the end of the week, since somebody else has asked for it. She can't go to the palace without her husband hearing of it. The player can. Steps: get an audience or a permit for the archive, for example through Miss Cornelia Marsh; read the charter; copy the names; decide who may know them. First step: look at the two signatures from 1690 and 1894 that she has cut out.",
+    "truth": "There are seven founders. Three still exist: Lady Seraphine Blackwood, Colonel Rufus Stroud and Baroness von Tarn. The charter also has a clause: it ends if a member kills a subject of the crown and it is proved. So the nine dead in the fog could cost the Society everything. Josephine's husband knows that she reads the books. He hasn't told anybody, because he is afraid for her."
    }
   },
   {
@@ -7767,7 +7845,9 @@
      "Get away underground"
     ],
     "reward": "The canon's confession",
-    "if_ignored": "Vesper Lane has the key"
+    "if_ignored": "Vesper Lane has the key",
+    "matter": "Twice a month a secret market is held under the city, the Bone Market. Everybody wears a mask, and one doesn't say names. On Friday, tomorrow, a key will be sold there. Lavinia Whitlock, 68, the sister of Canon Whitlock, wants it back. It belongs to the bronze door in the lowest crypt of the minster. It must not be opened, she says. A new customer has been asking for such a door for a week and has a lot of money. Lavinia has 40 crowns, all that she has. That won't be enough. She is known to some of the traders because she has burned letters that they wanted. The player isn't known there. Steps: get a mask; find the entrance through the Quiet Gallery; offer more than the others, or exchange the key for a copy; get away through the tunnels, because the way back is watched. First step: fetch a mask from the pawnbroker Crooked Lil. She asks no questions. Whoever takes off the mask pays for everybody's purchases.",
+    "truth": "The seller is Vesper Lane, who got the key from the verger. The new customer is Professor Emil Rausch, the linguist. He doesn't know what is behind the door. He has heard that somebody there speaks a dead language, and he wants to hear one sentence. Lavinia's brother answered the voice in 1850, and she held the door shut then. If Rausch gets in, Father Anselm, the first vampire, will be free."
    }
   },
   {
@@ -7785,7 +7865,9 @@
      "Get her a new name"
     ],
     "reward": "Everything a maid has seen",
-    "if_ignored": "The house needs a new maid"
+    "if_ignored": "The house needs a new maid",
+    "matter": "Molly Fenn, 19, is a kitchen maid in Blackwood House. She saw how a mirror was carried past Lady Seraphine, and in it was only the dress. She screamed. Since then the housekeeper has been friendly to her, and that frightens her. A maid who saw something in spring has \"gone to the country\", and her box is still in the attic. Molly wants to go to an aunt in the north. She must leave by daylight, because the people whom she fears never go out by day. The only train leaves at noon tomorrow. The coachman, the steward's nephew, a policeman and the agency's messenger have been told to bring her back. At night she would have no chance. Steps: plan the way from the back door to the station, two miles, without the shadow of the arcades; get her out with the laundry; give her a new name and other clothes; stay until the train leaves. First step: speak with the laundress Hannah Crewe, whose cart comes at eleven.",
+    "truth": "Lady Seraphine is a vampire. She hasn't ordered Molly's death; she wanted to make her forget and send her away with money. The order came from the secretary Augustus Fane. The butler Jonas will look the other way and leave the back door open. The policeman is Constable Dale, who has only been told that she stole spoons, and he will believe her if she tells him the truth."
    }
   },
   {
@@ -7803,7 +7885,9 @@
      "Set a trap with flash powder"
     ],
     "reward": "A portrait that shows the truth",
-    "if_ignored": "He accepts"
+    "if_ignored": "He accepts",
+    "matter": "The photographer Sebastian Crowe has received a letter. Somebody offers him 400 crowns for his whole darkroom, with all plates, on the condition that he leaves the city. That is ten times its value. The buyer comes tomorrow after sunset and will not give a name. Crowe has four plates that show the same woman over fifty years. He is sure that this is what it is about. If he sells, the proof is gone. If he doesn't, he expects a fire: two other studios have burned this year after such letters. He has no money and is tempted. He asks the player to be there and to stop him from saying yes. Steps: copy the four plates today, while there is light; bring the copies to somebody safe; prepare flash powder behind the curtain; when the buyer is in the room, take a picture; let them go or question them. First step: help him mix the chemicals before three o'clock.",
+    "truth": "The buyer is Baroness Ilse von Tarn, a vampire. She doesn't want to destroy the plates but to own them, because the woman in them is Lady Seraphine Blackwood, her rival. The flash hurts her eyes, and in the picture she can be seen as she is. The two fires were set by Hobb, Lady Seraphine's coachman. So there are two parties, and only one of them burns things."
    }
   },
   {
@@ -7821,7 +7905,9 @@
      "Get her out"
     ],
     "reward": "The Society's money trail",
-    "if_ignored": "She takes a quiet rest at Merridew"
+    "if_ignored": "She takes a quiet rest at Merridew",
+    "matter": "Josephine Voss, 44, has been reading her husband's account books in secret for three months. She found an account that was opened in 1690 and has never been closed. Each month it pays the same florist and each quarter Merridew Asylum, 200 crowns \"for lodgers\". It also pays a butcher. The person who signs has had the same handwriting for two hundred years. She believes that people are being held at the asylum for money. Yesterday her husband came home and suggested that she should take a rest there. The carriage has been ordered for Monday, in four days. She has nobody whom she can tell, because all her friends bank with him. The player isn't a customer. Steps: copy the pages of the account while her husband is at the club, from nine to midnight; follow the flowers and see where they are delivered; then get her out of the house before Monday. First step: come to the garden door tonight at nine with a candle and paper.",
+    "truth": "The flowers go to the grave of Isabeau Blackwood. The account belongs to Lady Seraphine Blackwood, a vampire. The \"lodgers\" are people in the locked ward from whom the Society of the undying takes blood. Her husband, Sir Alaric, proposed the rest because the secretary Fane demanded something much worse. He wanted to save her life and doesn't dare to tell her."
    }
   },
   {
@@ -7839,7 +7925,9 @@
      "Survive the first lesson"
     ],
     "reward": "Two unusual friends",
-    "if_ignored": "The boy learns from Lucan instead"
+    "if_ignored": "The boy learns from Lucan instead",
+    "matter": "Silas Pale lives in Mrs. Abernethy's boarding house. He tells the player what he is: a vampire, about 140 years old, who hasn't killed anybody for a hundred years. He lives on rats and butcher's blood. He has heard that there is a boy in Fever House who has only recently been turned and doesn't know how to live like that. The boy has killed people. Mr. Pale wants to teach him. The first weeks decide whether somebody learns it. He can't simply go there: hunters watch the house at night, and others of his kind look for the boy too. By day he himself can't go outside. The player can walk past everybody. Steps: bring the boy a note and a bottle of blood by day; find a place where the two can meet; keep the hunters away for one evening; be there at the first lesson, with a lamp. First step: take the bottle to Fever House tomorrow before three o'clock and say through the boards that a friend sends it.",
+    "truth": "The boy is Tommy Wicks, 20. He is the fog killer with nine dead. Lucan Thorne made him and will come for him when the city is frightened enough. Mr. Pale keeps back that he himself was once such a boy and that he killed his own brother during the first week. He is afraid that he isn't strong enough to hold Tommy."
    }
   },
   {
@@ -7857,7 +7945,9 @@
      "Keep the sample"
     ],
     "reward": "A true report",
-    "if_ignored": "She is suspended"
+    "if_ignored": "She is suspended",
+    "matter": "Doctor Winifred Ames is a police surgeon. This afternoon a dead woman was brought to the mortuary, the tenth of a series. Her name is Agnes Lowry, a seamstress. She smiles. She has almost no blood left. The hospital wants to bury her at six tomorrow morning, before anybody examines her, and the certificate with the word \"anaemia\" is already lying there, only the signature is missing. Doctor Ames wants to open her tonight and keep a sample that can't be explained away. If she is caught, she will lose her post. Her assistant has been sent home. She needs two more hands and somebody who holds up the porters. Steps: delay the two porters until one o'clock; hold the lamp at midnight and write down what she dictates; bring the sample to the chemist Ottilie Brandt; keep the second report safe. First step: change the number on the drawer, so that the porters look in the wrong place.",
+    "truth": "In the wounds there is saliva of a kind that dissolves in sunlight. The chemist can prove it. Agnes Lowry isn't quite dead: she has been bitten three times by Tommy Wicks and could wake up on the third night. Doctor Ames hides her true reports with the undertaker Gore, in an empty coffin with her own name on it."
    }
   },
   {
@@ -9071,7 +9161,9 @@
    "quests": [
     "quest.a-lodger-who-doesnt-eat"
    ],
-   "player_hint": "You have rented a room in a respectable boarding house and can't sleep."
+   "player_hint": "You have rented a room in a respectable boarding house and can't sleep.",
+   "matter": "The player moved into Mrs. Abernethy's boarding house three days ago. They needed a cheap, respectable room in Gravenport; why, the player decides: a new job, a place at the university or something they left behind. The house has six lodgers. Mr. Silas Pale, on the third floor, has lived there for four years. He says that he works as a night clerk. He has never been seen eating, and every night at twenty past eleven he goes out very quietly. The governess Miss Blunt has noticed how he covers the silver tray on the hall table before he passes it. She has an idea about the reason and won't say it. She speaks to the player because they are awake and because their door was open by an inch. Two strangers asked about Mr. Pale this week, and the landlady is worried. The player can follow him now, he has a lead of four minutes; ask Miss Blunt; or go back to bed. If they stay in bed, nothing happens to them.",
+   "truth": "Mr. Pale covers the tray because he has no reflection in silver. He is a vampire who harms nobody. The two strangers are hunters who believe that he has killed nine people in the fog."
   },
   {
    "name": "Tenth folder",
@@ -9087,7 +9179,9 @@
    "quests": [
     "quest.nine-folders-marked-fog"
    ],
-   "player_hint": "You found the body, knew the dead man or were called as an expert."
+   "player_hint": "You found the body, knew the dead man or were called as an expert.",
+   "matter": "It is late October, about one in the morning, at the river steps called Dead Man's Stairs. The player found a dead man there on their way home and called a policeman. Or they knew him, or were fetched as an expert. The player decides. The man was called Edwin Strake, a pianist at a supper club. He is the tenth person since September to be found like this: almost without blood, with a happy face. The police say that it is anaemia, an illness. Inspector Judith Arkwright was told to write that. She doesn't believe it. She believes the player isn't the murderer, because the man has been dead for hours and the player's boots are clean. But the player was the first at the place and may have seen something: a cab, a person, footprints. That is why she wants to talk to them now, before her superior hears about it in the morning. The player can go with her for coffee, refuse, or ask her why she is lying in the report.",
+   "truth": "Sergeant Tull has recognised the wounds from the other nine. The dead man was brought here from the Rookery and laid down carefully by the killer, Tommy Wicks, who was crying. The cab driver Ignatius Bell saw a barefoot young man on the steps."
   },
   {
    "name": "Word from the dead",
@@ -9103,7 +9197,9 @@
    "quests": [
     "quest.seance-that-answered"
    ],
-   "player_hint": "You are at a séance as a believer, a sceptic, a relative or an assistant behind the curtain."
+   "player_hint": "You are at a séance as a believer, a sceptic, a relative or an assistant behind the curtain.",
+   "matter": "The player is a guest at a séance in Thornfield Terrace Nine. They came because they have lost somebody, because they don't believe in it, or because they help behind the curtain for money. The player decides. The ticket cost 2 crowns. Madame Celeste Oriane is a fraud: everything until now was done with threads. Professor Ada Lindqvist sits beside the player to prove that. What has just happened isn't a trick. For three months a girl's voice has sometimes spoken through Madame Oriane, and she remembers nothing of it afterwards. The girl wants to warn someone. The voice chose this evening because nobody at the table is laughing, and it chose the player's hand because they were the only one who didn't let go when the candle turned. The player can hold on and ask her for her name, let go, or light the lamp. If they let go, she disappears for today.",
+   "truth": "The girl is Isabeau Blackwood. She is dead, was once made a vampire by her own mother, and wants to prevent the same thing from happening to Theodora Blackwood on the 30th of November. Clara Whitcombe, who is sitting at the table, knows Theodora."
   },
   {
    "name": "The empty dress",
@@ -9120,7 +9216,9 @@
    "quests": [
     "quest.birthday-at-blackwood-house"
    ],
-   "player_hint": "You are a guest, musician or servant at the grandest house in Ashgate."
+   "player_hint": "You are a guest, musician or servant at the grandest house in Ashgate.",
+   "matter": "It is the 27th of October, and there is a dinner with dancing in Blackwood House, the grandest house in Ashgate. The player is a guest with an invitation, a musician who replaced somebody, or a servant hired for one evening. The player decides. Lady Seraphine invites new people every autumn. There is no mirror in the house. The servants have been told that it is because of a death in the family long ago. This afternoon the kitchen maid Molly Fenn saw something: Lady Seraphine walked past a big mirror, and in it there was only her dress. Molly has told nobody. She tells the player because they don't belong to the house and might take her out of it. Theodora, the ward, is friendly to the player since she never meets anybody new. She will be twenty-three on the 30th of November, and people make a secret of it. The butler Jonas trembles because he hears her talking about it. The player can stay, ask Molly, dance with Theodora, or leave.",
+   "truth": "Lady Seraphine is a vampire, and she will turn Theodora into one on her birthday without asking her. Jonas wants to prevent it and is looking this evening for a stranger who could take her away. He has already chosen the player."
   },
   {
    "name": "Third class",
@@ -9135,7 +9233,9 @@
    "quests": [
     "quest.too-light"
    ],
-   "player_hint": "You are travelling on the funeral train: as a mourner, a worker or something in between."
+   "player_hint": "You are travelling on the funeral train: as a mourner, a worker or something in between.",
+   "matter": "The player is on the night train from Necropolis Station to the Great Eastern Cemetery. They are accompanying a coffin, work for the undertaker, or have taken the cheapest train out of the city. The player decides. The train carries eighteen dead people and twenty-odd living ones. The undertaker Phineas Gore weighs each coffin. Three of them were too light on the last trip, and today three are again. He tells the player because they were sitting there and look as if they could keep a secret, and because the police didn't help him. The stop on the open stretch isn't in the timetable. Gore doesn't know why the train stops here. Somebody in the last carriage is unloading or loading something. The voice said \"she\", so there is a living person in a coffin. The player can go to the last carriage now, pull the emergency cord, or stay seated. The train will go on in about four minutes. The door between the carriages isn't locked.",
+   "truth": "The body snatcher Barnaby Crouch exchanges dead people for drugged living ones, who are taken to Merridew Asylum. The woman is Rose Tierney, a match worker who has been missing for four days. The train driver gets 5 crowns for the stop. The person with the green lamp is Warden Grice."
   },
   {
    "name": "Two signatures",
@@ -9150,7 +9250,9 @@
    "quests": [
     "quest.into-merridew"
    ],
-   "player_hint": "You wake up in an asylum, or you have come to get somebody out. You decide which."
+   "player_hint": "You wake up in an asylum, or you have come to get somebody out. You decide which.",
+   "matter": "The player is in Merridew Asylum. There are two possibilities, and the player chooses. Either they were brought here last night: two doctors have signed that they are insane. They remember what they saw the evening before: in a round room under the city people sat in judgement on a man who had sharp teeth, and then he burned in the morning light. The director, Doctor Merridew, says that it was a dream. Or they have come to get somebody out and are pretending to be a patient. The asylum is legal. Two signatures are enough to keep somebody there, and one gets out only with two others. In the next room is a woman who is known only as Patient Forty. She draws the same door every day. She writes to the player because their bed was free until yesterday and because she heard through the wall what they told the doctor. She saw the same thing. The player can answer her, pretend to agree with the doctor, or look for a way out. The doctor comes back at noon.",
+   "truth": "What the player saw was a court of the Society of the undying in the Court of Bones. Doctor Merridew works for it and locks up all witnesses. Patient Forty is Lucy Royce, the commissioner's niece. The young doctor Hester Lowe would sign for a release and knows a second doctor."
   },
   {
    "name": "Night at the waxworks",
@@ -9166,7 +9268,9 @@
     "quest.warm-hand",
     "quest.ring-with-a-pulse"
    ],
-   "player_hint": "You have been locked in after closing time, by accident or on purpose."
+   "player_hint": "You have been locked in after closing time, by accident or on purpose.",
+   "matter": "The player is in Madame Oriel's Waxworks after closing time. They fell asleep on a bench, were locked in by mistake, or hid because they want to see something here. The player decides. The doors are locked until eight in the morning. The night watchman comes round once an hour. Nell Tarrant, 24, a pickpocket, was hiding among the figures, because she is being followed. Eight days ago she stole a black ring that beats like a heart. The people to whom it belongs are looking for her. The owner of the waxworks, Madame Oriel, was here until a moment ago and sniffed at the figures, as if she were looking for something. Nell shows the player the ring because she is frightened and has been alone with it for eight days. The wax bride really has turned her head. The catalogue lists forty-one figures, and she isn't in it. The player can go to the bride, look for a way out with Nell, or hide. There is a coal hatch in the cellar, behind the workshop.",
+   "truth": "The bride is Lily Marr, a shop girl who was poisoned and covered with wax and is still alive. The ring holds the heart of Viktor Dragan, a vampire. His people are searching outside and can hear the ring if they come close."
   },
   {
    "name": "A telegram from the lighthouse",
@@ -9182,7 +9286,9 @@
     "quest.shutters-at-harrows-end",
     "quest.ninth-of-october"
    ],
-   "player_hint": "You have come to a remote fishing village because of a letter, a corpse or an inheritance."
+   "player_hint": "You have come to a remote fishing village because of a letter, a corpse or an inheritance.",
+   "matter": "The player has come to the fishing village Harrow's End by the last cart. The reason lies with them: a strange letter from the lighthouse keeper Abel Strand, who has written the same date for a year; a dead relative; or a small inheritance. The next train goes tomorrow evening from the halt, nine miles away. Strangers are rare here. The village has a secret and is afraid of questions from the city, so people are polite and watch everybody. At five all shutters are closed at the same time. It is a rule of the village: nobody is to look at the sea after dark in the week before new moon. The old man is Josiah Harrow, the elder. The young woman is his granddaughter Mercy, 20. She speaks to the player because they are the first stranger in four months, and she wants to get away before Friday. She can't explain it in the street, because somebody is listening behind every shutter. The player can follow her at a distance, ask for a bed at the vicarage, or walk to the lighthouse, which is possible until eight because of the tide.",
+   "truth": "On Friday Mercy is to be given to something that sleeps under the sea. The village did this once in every generation. Her grandfather cheated when the lot was drawn: it was his own turn."
   },
   {
    "name": "What the rats run from",
@@ -9197,7 +9303,9 @@
    "quests": [
     "quest.what-the-rats-run-from"
    ],
-   "player_hint": "You're below the city, as a sewer worker, fugitive, hunter or a guest of the ratcatchers."
+   "player_hint": "You're below the city, as a sewer worker, fugitive, hunter or a guest of the ratcatchers.",
+   "matter": "The player is in the old tunnels under Gravenport. They work in the sewers, are hiding from somebody, or came down with the ratcatchers for pay. The player decides. For four days the rats have been moving from the deep tunnels up to the river. Old Nan Tickell, 70, leads the ratcatchers. She has come down to see it for herself and has taken the player along as a second pair of eyes, or has found them here. The brass tag belonged to a worker of an underground railway. In 1871 nineteen of these workers disappeared, and the tunnel was bricked up. Hector Gaunt is a hunter from abroad who kills things that others don't believe in. Nan has let him come along because he pays. He wants to go down and shoot. Nan wants to know first what it is. Both look at the player, since they could tip the balance. The player can go down with Gaunt, stay with Nan, or go up to the street, which takes twenty minutes.",
+   "truth": "The voices belong to the nineteen workers, who have been joined into one creature. It wants to go home and stops if somebody reads out its names. Gaunt has explosives with him and hasn't told Nan. They would bring down a street with three hundred people."
   },
   {
    "name": "Proof",
@@ -9214,7 +9322,9 @@
     "quest.portrait-of-the-same-lady",
     "quest.letter-k"
    ],
-   "player_hint": "You work for a newspaper, or you are bringing it a story that nobody else will touch."
+   "player_hint": "You work for a newspaper, or you are bringing it a story that nobody else will touch.",
+   "matter": "The player is in the office of the newspaper Gravenport Courier, shortly before midnight. They work there, or they brought a story that no one else will print. The player decides. The photographer Sebastian Crowe has just arrived, out of breath. He has four plates of the same woman, taken over a period of fifty years, and she hasn't aged. On the way here he was followed. The editor Horace Pym wants to print them. Beatrice Quill is his best reporter. The black-edged card on the floor is an invitation to the Lychgate Club, a gentlemen's club, for one guest, once, after sunset. The door was locked and there is no gap under it. It is addressed to the player because they are the only person in the room whose name isn't known in the city: somebody wants to find out what this new person knows. A card that isn't returned unbent before the next sunset counts as a yes. The player can take it, burn it, or ask Beatrice, who has heard of such cards twice before.",
+   "truth": "The woman in the pictures is Lady Seraphine Blackwood. The card is hers as well. Both persons who received one before are now at Merridew Asylum. She doesn't want to harm the player: she needs a mortal witness for the envoy Viktor Dragan, somebody who isn't dependent on anybody."
   }
  ]
 }

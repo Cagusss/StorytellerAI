@@ -4,7 +4,7 @@
  "world": {
   "id": "ondrath",
   "name": "Ondrath: The Lantern Realms",
-  "version": "1.1",
+  "version": "1.2",
   "language": "en",
   "summary": "Ondrath is a wide, old world of rival kingdoms, buried empires and gods who answer. Forty years ago the lights went out for nine nights, and since then doors have been opening: into the Underdark, the Nine Hells, the Abyss and the lands of the fae. Merchants, knights, mages and thieves all want what lies behind them. The player is a new adventurer with their own story, and nothing in the future is fixed.",
   "genre": "Epic fantasy",
@@ -8600,7 +8600,7 @@
      "reveal_when": "the player offers to share the blame"
     },
     {
-     "text": "The thing he trapped is locked in Granny Blackwater's chest, and she holds the key as security for his debt.",
+     "text": "The thing he trapped is locked in a chest under the mill that belongs to Granny Blackwater, and she holds the key as security for his debt.",
      "reveal_when": "The player asks who sold him the chest"
     }
    ],
@@ -21513,7 +21513,9 @@
      "Find what calls them"
     ],
     "reward": "80 gold and a village's thanks",
-    "if_ignored": "A fourth child vanishes, then the village empties"
+    "if_ignored": "A fourth child vanishes, then the village empties",
+    "matter": "The church bell of Bellhollow rings every night, nine strokes, although nobody is in the tower. It started two weeks ago. After the ninth stroke a child gets out of bed, still asleep, and walks away. Three children are gone: Wim, 7, Elsie, 9, and Jory, 6. Doors were locked, and the children opened them. The mayor, Marta Bellwether, has followed their footprints to the old mill by the river, where they stop. She fears that a fourth child will go tonight. The other families will leave the village tomorrow if it happens. She asks the player because they are armed and new, and because nobody in the village can stay awake after the bell. Strangers hear it without falling asleep. Steps: stay awake tonight, listen where the sound comes from, follow the next child without waking it, find the three others. First step: go into the bell tower before the ninth stroke. The village pays 80 gold.",
+    "truth": "Under the altar of the church a door to another plane is closed. The bell was made to keep it closed. Two weeks ago the bell cracked, and now something behind the door calls whoever sleeps nearby. A tunnel leads from the mill to the crypt under the church. The three children sit there, asleep and alive. The priest, Father Osric Pell, cracked the bell himself with a hammer while he was asleep. He knows it from his injured hands and is ashamed. The door closes again if the bell is repaired or the stone in the crypt floor is put back."
    }
   },
   {
@@ -21537,7 +21539,9 @@
      "Decide what to do with King Whisker"
     ],
     "reward": "100 gold",
-    "if_ignored": "The Watch burns the lower cellars with people inside"
+    "if_ignored": "The Watch burns the lower cellars with people inside",
+    "matter": "In the last month nine rich houses in Merrowgate were robbed. No door was broken. The thieves had keys. Watchmen saw large rats and, once, a man who turned into one. They are wererats from the cellars under the lower town. Captain Hester Vane of the Harbour Watch wants to know who gives them the keys. In five days the city council will order the Watch to burn out the lower cellars. About two hundred poor people live down there who have nothing to do with it. If she finds the source before then, she can stop the order. She can't use her own officers, because only eleven of them are honest and the thieves know all eleven. Steps: watch one house that hasn't been robbed yet, follow the rats back, find the copied keys and the person who made them, then decide what to do with the wererats' lord, King Whisker. First step: spend tonight in the cellar of the wool merchant Dahl on Crown Island, whose key was copied last week. The Watch pays 100 gold.",
+    "truth": "Keyholder Ambrose Finch, one of the seven rulers of the city, is bankrupt. He borrows house keys from his guests at his parties, has them copied by the locksmith Perrin Coyle and sells the copies to King Whisker. Coyle will talk if he is promised protection. Whisker has letters that prove Finch's part."
    }
   },
   {
@@ -21555,7 +21559,9 @@
      "Get out alive"
     ],
     "reward": "An equal share",
-    "if_ignored": "Joss tries it alone and is caught"
+    "if_ignored": "Joss tries it alone and is caught",
+    "matter": "Joss Threefinger is a thief who can open almost any lock. One lock in Merrowgate has beaten him three times. It is on a private door in the house of a rich family on Crown Island. He wants to open it and see what is behind it. In four days the owner gives a big party, and half of the guards will be at the front gate. After the party the lock will be replaced. The lock has two keyholes nine steps apart that must be turned at the same moment. That is why he needs a second person. He asks the player because all the thieves he knows would sell him to the Watch, and he owes them money. Steps: look at the house by day, get in as party servants, open the door together, get out through the laundry. Whatever they find is divided in half. If the player refuses, he will try with a wooden machine that he has built, and it will probably fail. First step: meet him at the crane in the Gullet and practise turning two keys at the same time.",
+    "truth": "The door belongs to the seventh Keyholder, Isolde Quint, and Joss admits this only when asked whose house it is. Behind it is no treasure. There is one of the seven city keys and a stair to a door under the island. One of the seven keys is a forgery. It is this one, and Isolde doesn't know it."
    }
   },
   {
@@ -21573,7 +21579,9 @@
      "Come back with everybody"
     ],
     "reward": "A guild card and 50 gold",
-    "if_ignored": "An unlucky crew goes instead"
+    "if_ignored": "An unlucky crew goes instead",
+    "matter": "The Delvers' Guild in Merrowgate gives work to people who explore ruins. New members must first pass a test in Undermerrow, the old cellars under the city. This is normally safe: the upper halls have been known for a hundred years. Two days ago a wall fell down in the third hall. Behind it is a passage that is on no map. Guildmaster Orrin Tull wants to know where it leads before other people go in. He has lost eleven members this year and doesn't want to send an experienced group, because all of them are away. He offers the task to the player because the player needs work and looks careful. Steps: go down with two torches, rope and chalk; find the third hall; draw the passage up to its end or for four hours, whichever comes first; come back with everybody. The pay is a guild card and 50 gold. If the player refuses, a group of three beginners with bad luck goes tomorrow. First step: sign the list at the Broken Compass and get the old map from Tull.",
+    "truth": "The passage leads to a guardroom with three goblins, who are hiding there from the wererats and are more afraid than dangerous. Behind them is a door with seven keyholes under the central island. Tull knows that such a door is mentioned in old papers and will be alarmed when he hears about it."
    }
   },
   {
@@ -21591,7 +21599,9 @@
      "Bring back the witch's glasses"
     ],
     "reward": "A spell and soup",
-    "if_ignored": "The tower sits down on a bridge"
+    "if_ignored": "The tower sits down on a bridge",
+    "matter": "Mistress Quillon is an old witch in the Vale of Bells. Her house is a stone tower that can walk. Until now it always came back in the evening. Four days ago it left while she was in the garden and hasn't returned. All her books, medicines and her only pair of glasses are inside. Without glasses she can't read or cast most spells. She can't walk far either. The tower leaves footprints as big as a cart. They lead north towards the river. If it steps onto the bridge at Stonebridge, the bridge will break, and it is the only one for forty miles. The player can walk, has good eyes and hasn't been insulted by the tower yet, which some neighbours have. Steps: follow the footprints, reach it before the bridge, which it will probably come to in two days, find out what it wants, talk it into coming home, bring back the glasses. First step: start at the garden gate, where the first footprint is. She pays with one spell and as much soup as the player likes.",
+    "truth": "The tower isn't angry. It heard another walking tower far in the north and wants to visit it. Quillon forgot that she promised this trip thirty years ago. It will come home if somebody promises it a visit, and it understands speech but answers only with its shutters."
    }
   },
   {
@@ -21609,7 +21619,9 @@
      "Save the feast"
     ],
     "reward": "Pie for life",
-    "if_ignored": "The guests begin to sprout butterfly wings"
+    "if_ignored": "The guests begin to sprout butterfly wings",
+    "matter": "The halfling village Little Pudding holds a pie contest every year, with nine rounds in three days. Today is the second day. Yesterday three pies were spoiled: one was full of salt, one exploded, and everybody who ate the third got green hair. The baker Posy Butterbur, who has won nine contests, is suspected, because all three belonged to her rivals. Her own pies are fine. Old Barnaby Thrupp, one of the judges, wants to know who did it before the last round tomorrow evening. Four hundred guests are coming. Thrupp fears that the next spoiled pie could hurt somebody. He can't ask questions himself, because the judges may not speak with the bakers. The player is a guest and may talk to everybody. Steps: taste the remains of the three pies, speak with the bakers, watch the pantry tonight, name the person. If nobody finds out, the contest is stopped and the village loses its income for the winter. First step: go to the pantry behind the big oven and look at the three pies. The reward is free pie for life.",
+    "truth": "Posy uses a secret ingredient from the lands of the fae, which the satyr Bramblehoof sells her in small jars. One jar is missing. Her kitchen boy, Tolly Reed, 19, took it for baking powder and gave some of it to three other bakers as a present. In large amounts it makes people grow butterfly wings. Posy has understood this and says nothing, because then everybody would know how she won. She is tired of winning and is almost glad to be suspected. Thrupp was once an archmage, recognised the magic and keeps this back, because nobody in the village is to know what he was."
    }
   },
   {
@@ -21633,7 +21645,9 @@
      "Give it to the queen alone"
     ],
     "reward": "200 gold and a royal favour",
-    "if_ignored": "The duke reads the letters"
+    "if_ignored": "The duke reads the letters",
+    "matter": "Queen Maerwyn of Halvard gets secret reports about Duke Aldric of Aldermoor, who wants her throne. Yesterday the courier who carried the newest reports was shot on the Queen's Road. Before he died he hid his bag in a hollow milestone. The duke's riders are looking for it. The queen's own knights wear the white hart, and everybody knows their faces. If they search the road, the duke's people will follow them. The player is unknown and may walk there. Steps: find the hollow milestone, take the bag, don't open the letters, avoid the riders in green, bring the bag to Kingsmere and give it to the queen herself. It must not go to the council, because one of its members works for the duke. Nobody knows which one. In six days the duke comes to court and will ask for the regency. The queen needs the letters before then. Ser Tobin Oakhurst, the commander of her guard, will let the player in at the kitchen gate. First step: walk along the road from the crossroads and check each milestone for a loose stone. The reward is 200 gold and a favour from the queen.",
+    "truth": "The letters come from Lady Rosamund Aldric, the duke's own granddaughter, 20. If the duke reads them, he will know her handwriting. The seal is hers, a small heron. The council member who works for the duke is the treasurer, Lord Wace. The letters name him."
    }
   },
   {
@@ -21651,7 +21665,9 @@
      "Keep the army from marching"
     ],
     "reward": "A horse of your choice",
-    "if_ignored": "The unpaid soldiers loot a village"
+    "if_ignored": "The unpaid soldiers loot a village",
+    "matter": "Duchess Odile, 19, has an army of six hundred soldiers and hasn't paid them for three months. She borrowed 4,000 gold and had it brought to Hartsfield in a wagon. The wagon left the village of Upper Mill the day before yesterday in the evening and should have reached Lower Mill, two hours away, the same night. It never did. The driver and two guards are missing too. The soldiers have given her until the end of the week, five days from now. Then they will take what they are owed from the villages. She can't send soldiers to look for it, because then they would know that the money is gone. The player isn't one of her people and can ask questions. Steps: go along the road between the two villages, find the wheel tracks, find the wagon and the three men, bring the money to Hartsfield. The reward is a horse of the player's choice. First step: go to Upper Mill and ask who saw the wagon leave.",
+    "truth": "The wagon turned into the forest after the second bridge. The driver, Hal Gorse, has the money and hides in a charcoal burner's hut with the two guards. They are brothers, and their own pay is owed for a year. They took it because they heard that the duchess's steward, Marrick, wanted to keep half of it. That is true, and the steward's list in Hartsfield proves it."
    }
   },
   {
@@ -21675,7 +21691,9 @@
      "Find who calls"
     ],
     "reward": "60 gold and a free grave",
-    "if_ignored": "The dead reach the border of Othrys"
+    "if_ignored": "The dead reach the border of Othrys",
+    "matter": "Desmond Krull is the gravedigger of Greyhollow. For three weeks he has found open, empty graves in the morning. There are fourteen now. The earth lies around them as if it had been pushed up from below. The coffins are open from the inside. The people of the village think that their dead relatives are walking about and bar their doors. Krull wants to know where they go. Every time it happens at night when there is fog. He once stayed awake and saw a grey figure walk towards the closed mine. He didn't dare to follow, because he has a bad leg and is sixty. The player can walk fast and has no relative in this cemetery. Four new graves were dug this week, so it will probably happen again tonight. Steps: watch the cemetery from the tool shed, follow the dead without touching them, find who calls them, stop it. First step: come to the tool shed before sunset. The pay is 60 gold and a free grave.",
+    "truth": "A man rings a small bell at the entrance of the old mine and the dead walk to him. He is Silas Moth, a clerk of the Ossuary Exchange in Othrys, where skeletons are used as workers. He loads them into a covered wagon and brings them over the border. He pays the village elder, Hob Tarn, 5 gold for each and Tarn keeps quiet. The wagon leaves in two days."
    }
   },
   {
@@ -21693,7 +21711,9 @@
      "Hold it for one night"
     ],
     "reward": "A warden's lamp",
-    "if_ignored": "A door opens in the hills"
+    "if_ignored": "A door opens in the hills",
+    "matter": "The Lanternwardens keep a chain of lamps burning in the hills. Where the lamps burn, doors to other planes stay closed. Three nights ago the lamp at the post of Cold Tor went out. Its keeper, Brother Alder, doesn't answer. The post lies two days from the cathedral. If the lamp stays dark for nine nights, a door can open there, so six nights are left. Dame Roswyn, who leads the order, has sent her last free wardens to another place. She asks the player because the task needs courage and no magic. Steps: carry a covered flame from the cathedral to Cold Tor, look for Alder, clean and fill the lamp, light it, and keep it burning for one whole night until sunrise. Something will probably try to put it out. The carried flame must not go out on the way either. First step: get the flame, oil and a map from the sacristy of the cathedral. The reward is a warden's lamp of one's own.",
+    "truth": "Brother Alder put the lamp out himself. He heard his dead wife's voice outside and was told that she could come in if it was dark. He is alive and sits in the cellar. The voice comes at midnight and will speak to the player as well, with the voice of somebody whom they miss. Dame Roswyn keeps back that her own brother walked through such a door as a child and that she has seen him since."
    }
   },
   {
@@ -21711,7 +21731,9 @@
      "Keep the peace"
     ],
     "reward": "Safe passage in the Thornwold",
-    "if_ignored": "Axes and arrows"
+    "if_ignored": "Axes and arrows",
+    "matter": "The village Woodcutter's Truce stands at the edge of the Thornwold. The wood elves and the villagers have had an agreement for sixty years: the villagers may cut only trees that both sides have marked with white paint, and must plant a new one for each. This week a white mark appeared on the oldest oak, which is a holy tree for the elves. The woodcutters want to cut it tomorrow, because it has the mark and would bring money for the winter. The elves say that they never agreed and will shoot at anybody who touches it. Thirty archers are already in the trees. Lirael Windmere, an elf who lives between both sides, wants to stop it. The elves don't listen to her, because she is exiled, and the villagers don't trust elves. The player is neutral. Steps: hear the head woodcutter Berta Holm and the elf captain Taeris, look at the paint, find out who made the mark, tell both sides before tomorrow noon. First step: look at the mark on the oak with Lirael. The reward is safe passage through the forest.",
+    "truth": "The mark is made with a different paint that contains lead. It was bought in the city by the timber merchant Corvin Strake. He wants the agreement to break, because then the duke would let him cut the whole edge of the forest. The village boy who painted it for a silver coin, Nat, saw his face. Lirael has recognised the boy's footprints and keeps this back, because she doesn't want him to be hurt."
    }
   },
   {
@@ -21735,7 +21757,9 @@
      "Decide who should know"
     ],
     "reward": "An elven name",
-    "if_ignored": "The leaf is burned"
+    "if_ignored": "The leaf is burned",
+    "matter": "The high elves of Ilthalas keep memories in silver leaves. Whoever touches such a leaf sees what another person once saw. One leaf in the Silver Archive is forbidden to all elves. Faelar Dawnquill, a poet, works there. He has found his dead grandmother's note, which says that the forbidden leaf explains why a whole elven city was abandoned in one night. The council will burn the leaf at the next full moon, in eight days. The law forbids elves to touch it and says nothing about others. So he asks the player. He will let them in, stand guard and take the blame if they are caught. Steps: enter the archive during the evening singing, when only two guards stay; find the leaf in the lowest room; touch it; tell Faelar what they saw; then decide together who should know. First step: meet him at the west door when the singing starts. The reward is an elven name, which opens every elven door.",
+    "truth": "The leaf holds a memory of Lady Saelwen, who rules Ilthalas. She gave the order to close the city Vael Tirion with the people inside, because all of them had been replaced by perfect copies. Then she had her memory of it removed. She doesn't know today that she did it. Burning the leaf was her adviser Calenor's idea, and he remembers everything."
    }
   },
   {
@@ -21753,7 +21777,9 @@
      "Survive the celebration"
     ],
     "reward": "A goblin knighthood",
-    "if_ignored": "The king starts annexing maps"
+    "if_ignored": "The king starts annexing maps",
+    "matter": "Thicket Hollow is a goblin town with about nine hundred inhabitants. It is on no map. Because of this no merchant comes, no letter arrives, and the neighbouring baron treats the land as empty. In three weeks he will start to build a road through the middle of the town. King Snaggle, who rules the goblins, wants to be on the official map of the kingdom before that. Then the baron would need a permit. A goblin who comes to the mapmakers' office in Stonebridge is thrown out, so he needs somebody else. Steps: measure the town, with its three streets, its market and its bridge; draw it; bring the drawing to the mapmaker Edda Quarrel in Stonebridge and convince her to enter it; come back for the celebration. She wants to see proof that the town pays taxes or has a law. The king has laws, but he makes a new one every morning. First step: walk around the town with the king's daughter Mudge and a measuring rope. The reward is a goblin knighthood.",
+    "truth": "Edda Quarrel already knows about the town. The baron paid her 50 gold to leave it out. She is ashamed of it and will change her mind if the player shows her that children live there. The baron's letter lies in her drawer."
    }
   },
   {
@@ -21771,7 +21797,9 @@
      "Learn the truth"
     ],
     "reward": "Dwarven steel",
-    "if_ignored": "The seal breaks from the other side"
+    "if_ignored": "The seal breaks from the other side",
+    "matter": "Dun Barrak is a dwarf city with nine levels. Twenty years ago deep dwarves dug their way into the ninth level from below. The king had the gate at the ninth stair closed. Since then nobody has gone down. Officially everybody had left the level before that. Brannoch Ironlake was a soldier at the gate on that day. He refused an order there and left the army. He wants to know what happened behind the gate. He can't stop thinking about it, and last week knocking was heard at the gate, three times, at the same hour each night. The guards think that the enemy is digging. In ten days they will pour molten iron behind the gate. After that nobody will ever know. He asks the player because no dwarf is allowed near the gate and a stranger may ask the king for permission. Steps: ask King Borgrim, or go through an old air shaft that Brannoch knows; pass the gate; find out who knocks. First step: speak with the king in the Hammer Hall. The reward is a weapon of dwarven steel.",
+    "truth": "Brannoch was ordered to close the gate while about seventy people were still inside. He refused, and another soldier did it. He tells this when the player asks what the order was. Forty of the seventy survived. They live beyond the level together with deserters of the deep dwarves, and their children knock. King Borgrim's lost son Baldur went through the gate later and isn't among them."
    }
   },
   {
@@ -21789,7 +21817,9 @@
      "Learn who sings"
     ],
     "reward": "One order from the master smith",
-    "if_ignored": "The song reaches the next city"
+    "if_ignored": "The song reaches the next city",
+    "matter": "Karn Mourne is a dwarf city that has been empty for two hundred years. Its gates were barred from the outside, and nobody remembers why. Nine days ago seven dwarves from Dun Barrak went there to measure the old halls. The last message came by raven six days ago: \"Singing below. Beautiful. Going to look.\" Hilda Copperhand's nephew Orm is one of the seven. She wants the player to find them. The dwarves' army won't go, because the place is forbidden. Since yesterday people in the nearest mine have heard the singing too, and two of them walked off towards it. So it is spreading. Hilda has made wax plugs that keep the sound out. With them the player can't hear warnings either. Steps: travel one day to the gate, enter through the hole that the group made, put in the plugs, find the seven, bring them out, find out who sings. First step: get the plugs and Orm's picture from Hilda's forge. The reward is one piece of work by the best smith of the city.",
+    "truth": "The singer is a stone spirit that was chained in the lowest hall to work the bellows. It sings because it wants to be found. Whoever hears it walks to it and can't leave. Its keepers starved beside it two hundred years ago. That is why the gate was barred. The seven are alive but weak. If its chain is opened, the singing stops."
    }
   },
   {
@@ -21807,7 +21837,9 @@
      "Find the real cheat"
     ],
     "reward": "Trading rights",
-    "if_ignored": "The market breaks into a brawl"
+    "if_ignored": "The market breaks into a brawl",
+    "matter": "Old Mother Tusk is a troll who sells iron pots on the Troll Market. Yesterday three customers said that her scales are false and that she cheated them. They are right that the weights are wrong. She says that somebody changed them in the night. By the law of the market a cheat loses one hand. The court of nine trolls meets tomorrow at noon. The accused may bring a speaker or a fighter. No troll wants to do it, because a speaker who loses pays the fine as well. The player isn't a troll and pays nothing. Steps: look at the scales and the weights; ask the neighbours who was at the stall in the night; find the real cheat; speak before the court or fight its champion, a troll named Gorb. If she loses, her family will not accept it, and the two hundred trolls on the market will fight. First step: weigh one of her iron pots on another merchant's scales. The reward is the right to trade on the market.",
+    "truth": "The weights were changed by Snorrig, the salt seller at the next stall. He wants her place, because it is beside the only warm spring. One of his own weights is now missing, and he has hers in his salt barrel. Mother Tusk keeps back that she did cheat, once, forty years ago, and the oldest judge remembers it."
    }
   },
   {
@@ -21831,7 +21863,9 @@
      "Face the beast"
     ],
     "reward": "The ship and a song",
-    "if_ignored": "Astrid rows out alone"
+    "if_ignored": "Astrid rows out alone",
+    "matter": "A huge sea animal has sunk five boats near the village Last Oar since the spring. The people call it the Grey King. In the first boat was Halvor, Astrid's father. Astrid Halvorsdottir, 24, builds boats and wants to kill it. The village has no fish for the winter as long as nobody dares to go out. In a week the autumn storms begin, and then it is too late until spring. She has a boat and a harpoon. She needs at least two more people: one to steer and one to watch. All men of the village are dead or refuse. The player has no family here who would hold them back. Steps: repair the big boat, follow the places of the five wrecks on her map, find the animal, and end the danger in one way or another. If the player doesn't come, she will row out alone. First step: help her to get the boat Sorrow into the water. The reward is the boat and a song about the player.",
+    "truth": "All five wrecks lie in a circle around one rock. In a cave under it is the animal's last egg. It attacks only boats that come near it. If somebody watches for a day without attacking, they can see this. The egg will hatch in about two weeks, and then the animal leaves. Astrid has suspected something like this, because her father's boat was the only one that carried nets into the cave."
    }
   },
   {
@@ -21849,7 +21883,9 @@
      "Learn the name"
     ],
     "reward": "An arm ring",
-    "if_ignored": "The guest leaves with something important"
+    "if_ignored": "The guest leaves with something important",
+    "matter": "In the hall of Hrafnhold one seat beside the fire is always kept free for a stranger. Whoever sits there is a guest for three nights. Nobody may ask a guest's name or hurt them. Tonight a tall pale man in summer clothes sits there. The door was barred, and nobody let him in. The snow doesn't melt on him. Since he came the fires burn lower, and the water in the well has started to freeze. Jarl Sigrun has to know who he is before the third night ends, because by custom a guest may then ask for one gift, and she must give it. If he is an enemy, that could be the hold itself. As the host she is not allowed to ask. The player is a stranger and a guest too, and guests may ask each other. Steps: sit down beside him, talk with him without offending him, watch what he eats and where he goes at night, learn his name, tell Sigrun. First step: bring him a cup of mead and introduce yourself. The reward is an arm ring, which makes the player a friend of the hold.",
+    "truth": "He is the King of Winter from the lands of the fae. He left his throne because he was tired of being feared. He doesn't want to harm anybody. If nobody asks him to stay, he will ask for the seat itself as his gift. If he remains there for good, the winter will not end in the north. He tells his name to the first person who tells him theirs without wanting something for it. The cook, Aunt Birla, has guessed it, because he asked her for a recipe that is two thousand years old."
    }
   },
   {
@@ -21867,7 +21903,9 @@
      "Choose a side"
     ],
     "reward": "Land",
-    "if_ignored": "War between the holds"
+    "if_ignored": "War between the holds",
+    "matter": "The north has ten holds, each with its own jarl. No king has ruled there for two hundred years. Jarl Hakon of Ironfjord wants to become king. In a month the jarls meet. An old law says that they must accept a king who brings three things: the crown of the last king, the word of four other jarls, and a victory. The crown lies in the barrow of King Hroald on an island. Nobody from Ironfjord may enter it, because Hakon's grandfather swore an oath. So he hires the player. Steps: get the iron crown from the barrow; visit the jarls and find out who would support Hakon and who would fight; report to him; decide whether to help him, warn the others or keep the crown. He says that a king could stop the yearly raids that kill about three hundred people. His enemies say that he only wants their iron. First step: take the boat to the island with Hakon's map. The reward is land.",
+    "truth": "Hakon has bought a victory. He paid pirates to attack one hold, Sealfang, in three weeks, so that he can save it. His wife, Ragna, knows it and is afraid. The dead king in the barrow will speak to whoever takes the crown, and he asks only one question: whom will it protect?"
    }
   },
   {
@@ -21885,7 +21923,9 @@
      "Decide what to tell her"
     ],
     "reward": "A lens of old glass",
-    "if_ignored": "Nothing changes, and that is the sad part"
+    "if_ignored": "Nothing changes, and that is the sad part",
+    "matter": "Keeper Solveig looks after the lighthouse on the Whale Road. She is three hundred and forty years old and looks sixty. Three hundred years ago her husband Aren sailed out in a boat called the Kittiwake and didn't return. She promised to keep the light burning until she had news of him. Since that day she hasn't died. She asks every traveller about the boat. This week a storm moved the sand, and a mast has appeared under the water half a mile north. It could be the Kittiwake. She can't dive, and she may not leave the light. The player is the first person who has come since the storm. Another storm is expected in three days and will cover the wreck again. Steps: row to the mast at low tide, dive, find the name or something of Aren's, find out what happened to him, then decide what to tell her. First step: wait for low tide tomorrow morning and take her small boat. The reward is a lens of old glass.",
+    "truth": "Solveig keeps back that she will die when she hears what happened to him. She knows this and wants it. It is the Kittiwake. In the wreck is a tin box with Aren's letter: the boat hit the rock because the light was out for one hour that night. Solveig had fallen asleep. She has never told anybody that hour."
    }
   },
   {
@@ -21903,7 +21943,9 @@
      "Dance"
     ],
     "reward": "Two villages' friendship",
-    "if_ignored": "The old war comes up at breakfast"
+    "if_ignored": "The old war comes up at breakfast",
+    "matter": "In Rimeholt humans and giants live together. They once fought a war. Since then they hold a wedding every year between one giant and one human. The marriage lasts one year and a day and is about friendship: the two live next door to each other and settle quarrels between their peoples. Romance is not expected. This year's human, Per Lowdoor, broke his leg and can't take part. The wedding is in four days. If there is none, the old peace treaty ends. The giants are already offended, and three families have started to pack weapons. Ingrid Lowdoor speaks for the humans. She has asked every adult in the village: they are married, too old or afraid. The player can take the place, or find somebody who does it of their own free will. Steps: find a willing adult; calm the giants' speaker, Hrungnir Half-Wall, who thinks that the humans look down on them; get through the feast and the dance. First step: visit Hrungnir with Ingrid and explain about Per's leg. The reward is the friendship of both peoples.",
+    "truth": "Per's leg isn't broken. He is in love with a woman in another village and didn't dare to say it. Ingrid is his mother, knows it and is ashamed. This year's giant, Skadri, 26, doesn't want the marriage either. The treaty only says that two people must promise to share a roof, so two friends or two old widows would do as well."
    }
   },
   {
@@ -21921,7 +21963,9 @@
      "Get her out"
     ],
     "reward": "A favour from every artist in town",
-    "if_ignored": "She gives her last concert"
+    "if_ignored": "She gives her last concert",
+    "matter": "Bianca Corvi sings at the opera house Teatro Notturno in Valdespero. Eight years ago, when she was poor, she signed a contract with patrons whom she has never seen by day. They pay for everything. The contract says that she must sing whenever they wish and may not leave the city. In six days it is renewed automatically, and the new version lasts \"for as long as her voice lasts\". She wants to be free before that. Lawyers who have looked at it gave the money back and moved away. Her friends are afraid. The player isn't from the city and has no family here. Steps: read the contract, which is kept in the director's office; visit the patrons in the third box during tomorrow's performance; find a way out of the contract or get Bianca out of the city. If nothing is done, she gives a concert on the sixth evening, and she believes that she won't survive it. First step: meet her in her dressing room after tonight's performance and get the key to the office.",
+    "truth": "The patrons are a family of vampires, the Morosavi, who have owned the third box for two hundred years. Bianca knows it and says so only when she trusts the player. They want to make her one of them, so that her voice never grows old. The contract has a gap: it is valid only for as long as the box belongs to them, and they haven't paid the rent for the box since the last war. The director, Ennio Falk, is afraid to mention it."
    }
   },
   {
@@ -21945,7 +21989,9 @@
      "Bring the books"
     ],
     "reward": "500 gold",
-    "if_ignored": "Someone less careful is sent"
+    "if_ignored": "Someone less careful is sent",
+    "matter": "The bank of the Serafine family lent money to the temple of the god Aurelin eleven years ago, 90,000 gold. As a security the temple wrote down the god himself, that is, all prayers and gifts he receives. The temple hasn't paid interest for a year. The bank's head, Lucrezia Serafine, wants proof that the temple can't pay. Then the city's court must give her the security. The hearing is in nine days. Her own people can't enter the vault of the temple, because the priests know them all. The player can come as a pilgrim. Steps: get into the vault under the temple, count what is there, copy the last two pages of the account book, get out without being noticed by the priests or by the god. If the player refuses, she sends somebody who will set the temple on fire as a distraction. First step: join the pilgrims' tour of the temple tomorrow at noon. The pay is 500 gold.",
+    "truth": "The vault is empty. The debt is real. The god has not answered a prayer for thirteen months. He is hiding as an old gardener in the temple's yard, because he is ashamed that he gambled away the money to another god. Brother Celio, the youngest priest, knows it and will say it if he is asked whether prayers are answered. Lucrezia wants the debt for one reason: she wants to order the god to give back her third husband."
    }
   },
   {
@@ -21963,7 +22009,9 @@
      "Protect the daughter"
     ],
     "reward": "A window that shows another place",
-    "if_ignored": "He tries it alone in winter"
+    "if_ignored": "He tries it alone in winter",
+    "matter": "The glassmakers of Valdespero live on Glass Island. They are well paid and may never leave, because their methods are a state secret. Whoever tries is brought back, and the second time they lose a hand. Maestro Vane Orsolo, 57, has decided to go with his daughter Lia, 19, who has never been on the mainland. In five nights there is no moon. After that the canal freezes, and no boat can pass until spring. All boats on the island belong to the guards. The player came to the island with a visitor's permit and can bring a boat. Steps: rent or steal a boat with a flat bottom in the city; find out when the guards change; meet the two at the old kiln on the fifth night; bring them to a farm on the mainland. The guards count the glassmakers every evening at nine, so somebody must answer for them. First step: rent the boat at the fish harbour. The reward is a window made by him that shows another place.",
+    "truth": "Lia doesn't know about the plan. She likes the island and is engaged to a guard, Marco. He suspects something and hasn't reported it. Orsolo keeps back the real reason: the council has ordered him to make a mirror that shows every room in the city, and he would rather lose his work than do it."
    }
   },
   {
@@ -21981,7 +22029,9 @@
      "Save both"
     ],
     "reward": "His sword arm",
-    "if_ignored": "One of them dies for a stranger's joke"
+    "if_ignored": "One of them dies for a stranger's joke",
+    "matter": "Luca Serafine fights duels for other people. Yesterday he took money to fight for a man who didn't give his name. He has to fight the notary Piero Danti at sunrise the day after tomorrow, because Danti is said to have insulted the unknown man's wife. Since then Luca has met Danti: he is a shy man of forty who has never held a sword and doesn't know what it is about. By the law of the city a duel that has been agreed must take place, or the one who withdraws loses his name and his property. Luca doesn't want to kill him and can't leave. Everybody in Valdespero knows Luca's face, so nobody will tell him who paid. The player is unknown. Steps: find out who ordered the duel; find a reason to delay or cancel it, because a false accusation makes it invalid; save both. First step: ask at the inn Black Swan, where the money was handed over, who sat at the corner table yesterday evening. Luca offers to fight for the player once, whenever they need it.",
+    "truth": "The order came from Luca's own cousin Dario Serafine. Danti has found a false will among his papers that Dario wrote. If Danti is dead, nobody will notice. If Luca dies, Dario inherits his share too. The waiter at the Black Swan, Tino, saw Dario's ring and is afraid of him."
    }
   },
   {
@@ -21999,7 +22049,9 @@
      "Don't read the fourth"
     ],
     "reward": "Lifelong library card",
-    "if_ignored": "One of the books opens"
+    "if_ignored": "One of the books opens",
+    "matter": "The House of All Books is the great library of Zahir-am-Nur. Seven books have not been returned. The chief librarian, Hakim Farouk, knows where they are. Three are the most urgent: one lies in a tomb in the desert beside a dead king who borrowed it, one is with the sultan's sister in the palace, and one is with a pirate captain, Yara the Tall, in the harbour. Four are with less dangerous readers in the city. The books keep each other quiet. If they are apart for more than a hundred years, they start to open by themselves. The hundred years end in twelve days. Farouk can't go, because he is the only one who can hold the other books. The player is a traveller and can enter a tomb, a palace and a harbour bar. Steps: collect the seven books in any order, bring them back within twelve days, and never read the fourth one, which has a green cover. First step: go to the pirate, because her ship leaves tomorrow evening. The reward is a library card for life.",
+    "truth": "The green book contains a creature that was locked into the text. Whoever reads it aloud lets it out. The sultan's sister, Princess Adila, has already read the first page and can't sleep since then. The dead king will give his book back if somebody tells him how the story ends. A sleeping sphinx under the reading room knows it."
    }
   },
   {
@@ -22023,7 +22075,9 @@
      "Read the inscription"
     ],
     "reward": "Truth and a sultan's gratitude, or anger",
-    "if_ignored": "She goes with worse company"
+    "if_ignored": "She goes with worse company",
+    "matter": "Princess Yasmin, 29, studies the ruins of Keth. At the temple of the Two Suns, five days away in the desert, there is an inscription that nobody has been able to read. She can. Her father, the sultan, has forbidden the journey and doesn't say why. In spring she turns thirty. Then she has to take over duties at court and can't travel any more. Sand covers the inscription more every week. She wants to leave in secret with one reliable companion. The palace guards would tell her father, so she asks a stranger. She pays 200 gold herself. Steps: get her out of the palace over the garden wall; cross the Red Sands with camels, five days there and five back; protect her from robbers; let her read and copy the inscription. If the player refuses, she goes with two men from the market whom she doesn't trust. First step: buy three camels and water for twelve days and wait behind the garden wall tomorrow at midnight.",
+    "truth": "Before Yasmin was born, her father made a contract with the efreet Azarkhan, a powerful fire spirit: his city would have water for thirty years, and in return the efreet gets his eldest child on her thirtieth birthday. The date is in the spring. The inscription explains how such a contract can be ended: the one who was promised must say no in the efreet's presence, before the day. The sultan has never told anybody."
    }
   },
   {
@@ -22041,7 +22095,9 @@
      "Face what drank it"
     ],
     "reward": "Water rights and a camel",
-    "if_ignored": "The tribe sells its children's labour for water"
+    "if_ignored": "The tribe sells its children's labour for water",
+    "matter": "Khalid's tribe, about three hundred people, lives in Wadi Sahr. Two of its three wells have been dry since last year, and the last one gives water for about twelve more days. An old song tells of another well, the Third Well, that was buried by sand ninety years ago. If they don't find it, they must go to the salt merchants, who give water only if the children work for them. Khalid is a guide and knows the desert, but he needs a second person, because one must go down on the rope while the other holds it. The men of the tribe are digging at the last well and can't leave. Steps: listen to the song, which gives directions by stars and rocks; find the place, about two days south; dig; go down and see why the well was given up. First step: visit Khalid's grandmother Umm Rahal in the big tent and let her sing the whole song. The reward is the right to drink at every well of the tribe, and a camel.",
+    "truth": "The well didn't dry out. A water spirit lives in it that drank everything after somebody threw a murdered man into it. The man was the brother of Khalid's great-grandfather, who killed him. The song leaves out this verse. Umm Rahal knows it. The spirit gives the water back if the bones are buried and the name is spoken aloud."
    }
   },
   {
@@ -22059,7 +22115,9 @@
      "Don't touch the breakfast"
     ],
     "reward": "A tenth of the find",
-    "if_ignored": "The tomb opens from inside"
+    "if_ignored": "The tomb opens from inside",
+    "matter": "Sitt Zubayda's Tomb Trust opens old tombs at Qasr Khemet and sells what is found. On Tuesday a crew of four went into tomb eighty-one with food for one day. Today is Friday. The entrance has closed behind them. This morning somebody inside knocked three times and asked in the old language of Keth whether the people outside would like to come to breakfast. None of the four speaks this language. Zubayda wants to know whether her crew is alive, and she wants them back. The stone can be moved for one hour after sunset, when it cools. Her other workers refuse. She takes the player because they came to her for work and have no debts with her yet. Steps: enter this evening with the guide Khalid; follow the crew's chalk marks; find the four; don't eat or drink anything that is offered inside; come out the next evening after sunset. First step: sign the contract and pack water for two days. The pay is a tenth of everything that is found.",
+    "truth": "The tomb belongs to Queen Neferu-Ta. She has woken up and is lonely. She invites every visitor to breakfast. Whoever eats with her stays and becomes a servant. Three of the crew have eaten. The fourth, Dalia, has hidden and is hungry. The three are free again if a guest beats the queen at the board game on her table or invites her to a meal outside. Zubayda has known since the first knock that the queen is awake, because it is written over the door."
    }
   },
   {
@@ -22077,7 +22135,9 @@
      "Free or keep him"
     ],
     "reward": "One honest wish",
-    "if_ignored": "An efreet buys him"
+    "if_ignored": "An efreet buys him",
+    "matter": "On the highest tower of the city of Zahir-am-Nur a light has been burning for nine hundred and ninety-two years. It is a djinn, Zhar, who was bound there. He must shine for a thousand years. Eight are left. Now the owner of the tower, the merchant Qasim, has debts and will sell the lamp with him in it at an auction in seven days. An efreet, a fire spirit named Azhak, will bid. He hates Zhar and would keep him for ever. Zhar can't leave the room. He speaks only with people who find the hidden stair, and the player did. Steps: hear his conditions; find out how the binding can be ended before the auction, or buy the lamp, or stop the sale; then decide whether to free him. He offers one honest wish: he will fulfil it as it is meant and not twist the words. If the city loses the lamp, ships will lose their way too. First step: climb the hidden stair behind the baker's oven tonight and let him explain the contract.",
+    "truth": "The binding was made with nine wishes by the first sultan. Eight were used. The ninth was never spoken, and whoever knows it can end everything. It is written inside the lamp's lid: \"that he may forgive me\". The sultan was Zhar's friend and betrayed him. Zhar knows about the ninth wish and keeps it back, because he is afraid that it is another trick."
    }
   },
   {
@@ -22095,7 +22155,9 @@
      "Get her out"
     ],
     "reward": "His notes and friendship",
-    "if_ignored": "He is arrested at the border"
+    "if_ignored": "He is arrested at the border",
+    "matter": "In Othrys the dead work. Everybody signs a contract that gives their bones to the state. Skeletons plough the fields for a hundred years. Emeric Ashdown, 21, studied there. He refused to sign and ran away to Fenwick. His grandmother Odette died two years ago. Her skeleton works in Field Six, a wheat field with about ten thousand skeletons, one day behind the border. In twelve days the harvest ends, and the skeletons of this field will be sold abroad. Then he can't find her any more. He wants to bring her home and bury her. He can't go alone, because the border guards have his picture. Three of them are already in Fenwick, in this inn, and look for him. Steps: get him out of the inn; cross the border at a place that he knows, the old ferry; find one skeleton among ten thousand; bring her out in a sack or on her own feet. He can recognise her, because her left hand has only four fingers. First step: leave through the kitchen before the three men reach the table. He has 15 gold and offers his notes on magic.",
+    "truth": "His grandmother signed the contract to pay for his studies. He knows this and is ashamed. In the field the skeletons remember more than the state admits. If he hums the song that she sang to him, she stops working and turns round. When she does it, others stop too, and the overseer will notice."
    }
   },
   {
@@ -22119,7 +22181,9 @@
      "Hide it"
     ],
     "reward": "Friends in every lecture hall",
-    "if_ignored": "It is ground to meal"
+    "if_ignored": "It is ground to meal",
+    "matter": "In Othrymar skeletons load the ships. They are said to feel and remember nothing. This is important, because the whole state lives from their work. Four days ago one skeleton on the docks, known as Old Forty-One, began to hum a song. The dockers heard it. A foreman has reported it. In three days an inspector of the Senate comes. A skeleton that isn't quiet is ground to meal. Lisbet Crane, a student, wants to save it and find out who it was. Then people would have to admit that the dead remember. The student group is watched by the police, so she needs somebody who isn't on their list. Steps: listen to the song at night on the quay and learn it; find out in the city who knows it; bring the family there; hide the skeleton in the cellar of the printing shop before the inspector comes. First step: go to Skeleton Quay after midnight, when the guard, Bruno, drinks his soup. The students can offer friendship and a place to hide.",
+    "truth": "The song is a lullaby that a fisherman, Joris Venn, made up for his daughter. His widow Katrin sells buttons near the harbour and knows every line. More skeletons will soon begin to hum, because the dead remember more every year. The Senate has known this for nine years and hides it. The report is in the inspector's bag."
    }
   },
   {
@@ -22137,7 +22201,9 @@
      "Make somebody listen"
     ],
     "reward": "A medal nobody else wants",
-    "if_ignored": "The fort falls in one night"
+    "if_ignored": "The fort falls in one night",
+    "matter": "Fort Resolute stands on the border of the Ashen Marches. It has a hundred and ten soldiers. Corporal Dunstan counts the campfires in the north every night. A month ago there were twelve. Last night there were three hundred and six. He has reported it four times. His commander, Captain Lorne, says that they are nomads and has forbidden him to write to the capital. Dunstan believes that an army is gathering and will attack at the new moon, in five days. He may not leave his post. The player isn't a soldier and may go where they like. Steps: go north tonight, about six miles; count the people around the fires and see who they are; be back before dawn; then convince Captain Lorne or bring the news to somebody above him. If nobody listens, the fort will fall and the three villages behind it too. First step: meet Dunstan at the north gate after the second watch; he opens it for a moment. He can only offer his own medal.",
+    "truth": "There are about nine hundred skeletons and forty living officers from Othrys. The fires are for the living, and most of them burn with nobody beside them, to look like more. The real army will come from the east, through the marsh. Captain Lorne has been paid 600 gold to say nothing, and he believes that only a raid is planned. The letters are in his boot chest."
    }
   },
   {
@@ -22155,7 +22221,9 @@
      "Leave by daylight"
     ],
     "reward": "100 gold and garlic",
-    "if_ignored": "The next clerk is sent"
+    "if_ignored": "The next clerk is sent",
+    "matter": "Lord Dreadmorne lives in a castle in the Ashen Marches. Everybody knows that he is a vampire. The kingdom leaves him alone, because he pays his taxes. Nine days ago a tax clerk, Osbert Finley, went to him to check a number. He should have been back after one day. Yesterday a letter came from him: he is very happy there and won't return. Osbert has a wife and hates travelling. Captain Ysolt of the castle Rookwatch thinks that he is a prisoner. If she sends soldiers, it means war, and she has thirty men. The lord has invited \"any person of good manners\" to dinner tomorrow evening. So she asks the player. By old custom the lord doesn't hurt a guest between the first and the last course. Steps: accept the invitation; behave politely; find Osbert during the evening; find out whether he stays of his own free will; leave with or without him after sunrise. First step: get the invitation, clean clothes and garlic from Ysolt at Rookwatch. The pay is 100 gold.",
+    "truth": "Osbert isn't bitten. He found out that the kingdom has cheated Dreadmorne for sixty years and owes him 40,000 gold. The lord offered him a good post as his accountant, and he really is happy. But he may not leave the castle, because he knows now how much gold is there. Captain Ysolt keeps back that Dreadmorne pays her as well."
    }
   },
   {
@@ -22173,7 +22241,9 @@
      "Stand with her"
     ],
     "reward": "The castle, if anyone wants it",
-    "if_ignored": "She goes alone and becomes like him"
+    "if_ignored": "She goes alone and becomes like him",
+    "matter": "Isaura Dreadmorne, 33, is the daughter of the vampire lord Dreadmorne and a human mother. She wants to kill her father. Forty years ago he promised to take no more people from the villages. He broke the promise: this autumn eleven have disappeared. A vampire can only be killed in his true resting place, during the day. He has seven coffins, and six of them are false. The real one is in none of the places she knows. In eight days he will move to a new hiding place, as he does every ten years. During the move all seven coffins are on the road, so before that is the last good chance for ten years. She can't enter the castle, because its guards feel her blood. They don't notice the player. Steps: enter the castle by day through the kitchen; find a hint to the seventh place; deal with his guards, four grey hounds that don't sleep; stand beside her when she does it. She wants him to know why. First step: meet her in the ruined mill at the edge of the marches. She offers the castle as a reward.",
+    "truth": "The seventh resting place is the grave of Isaura's mother, Ellin, in the village cemetery. He lies beside her. Isaura has never looked there. The eleven people were not taken by him. His steward, Varn, took them to feed himself. Dreadmorne knows it and is too proud to say that he has lost control of his house. Isaura keeps back that she herself is getting hungrier and is afraid of becoming like him."
    }
   },
   {
@@ -22191,7 +22261,9 @@
      "Bring it back fresh"
     ],
     "reward": "The clan's guest right",
-    "if_ignored": "The sickness spreads through the herds and the children"
+    "if_ignored": "The sickness spreads through the herds and the children",
+    "matter": "In the winter camp of the Emberwolf orcs an illness has broken out. First the animals shook and fell down, then people. Nineteen people are ill, seven of them children. Two old men have died. Throk Emberwolf, the healer, has found a cure in his teacher's notes: a white flower called dragonweep. It grows only where a dragon has cried, it opens only at night, and it works only if it is used within two days. Such a place is on the mountain Cinder Shoulder, one and a half days from here. Throk can't leave the sick. The warriors would go, but the way leads through the land of a human count who shoots orcs. The player can pass. Steps: go to Cinder Shoulder; find a place with black glass on the ground; pick seven flowers at night; be back within two days after picking. The weakest child has about five days left. First step: get the drawing of the flower and a cold box from Throk's tent. The reward is the guest right of the clan.",
+    "truth": "The place on Cinder Shoulder is guarded by a young dragon, Ysmere, who cries there because her brother was killed by hunters. She doesn't let anybody take flowers without telling her for whom. The sickness comes from the water: a dead horse lies in the spring above the camp. If it isn't removed, the illness returns. Throk keeps back that he healed an enemy soldier, who was already ill, and let him go. He is afraid that this man brought it."
    }
   },
   {
@@ -22209,7 +22281,9 @@
      "Get out of the forest again"
     ],
     "reward": "Half the winnings",
-    "if_ignored": "Batu disappears among the trees"
+    "if_ignored": "Batu disappears among the trees",
+    "matter": "The Wandering Wood is a forest that moves. Once a year it crosses the plain near Three Rivers, about as fast as a galloping horse, for one afternoon. Batu Greyfalcon, a centaur, has bet that he can run in front of it from the red stone to the river, twelve miles, without being caught. The bet is 2,000 gold, his saddle and his good name. The race is in three days. Whoever is caught by the forest is inside it when it stops, and often not found again. Two runners disappeared last year. Batu needs a partner who marks the course with flags, rides beside him with water and pulls him out if he falls. His friends have all bet against him, so he can't trust them with the flags. The player hasn't bet. Steps: ride the course tomorrow and mark holes and stones; check the flags on the morning of the race; ride; get everybody out if the forest is faster. First step: meet Batu at the red stone with two horses. The player gets half of the winnings.",
+    "truth": "Somebody will move the flags in the night before the race, so that Batu runs into a bog. It is his friend Dorgon, who has bet 500 gold against him. Batu keeps back why he does it: his younger sister Sarnai is one of the two runners who disappeared, and he wants to be caught, so that he can look for her. She is alive, and the forest will let people go if they ask it by the oldest tree."
    }
   },
   {
@@ -22227,7 +22301,9 @@
      "Speak at the signing"
     ],
     "reward": "Swamp guides for life",
-    "if_ignored": "The drainage of the marsh begins"
+    "if_ignored": "The drainage of the marsh begins",
+    "matter": "Queen Ssarrak rules about two thousand lizardfolk in the marsh around Black Reed Fort. The human Baron Aldous Fenn has offered her a peace treaty. It is written in the language of the lawyers. She can read letters but not this language. She doesn't trust it, because the baron's men have already brought shovels and pumps to the edge of the marsh. The treaty will be signed in four days at the fort. If she doesn't sign, the baron calls it an insult and attacks. If she signs something wrong, she could lose the marsh. No human whom she knows can explain it, because all of them work for the baron. The player can read and has nothing to gain from it. Steps: read all nineteen pages; compare them with what the baron's envoy said aloud; find out who changed the text; speak at the signing. First step: sit down with the queen and the treaty in the fort tonight. The reward is guides through the marsh for the player's whole life.",
+    "truth": "On page fourteen the word \"use\" was replaced by \"dry\". By signing, she would allow the baron to drain the marsh. The baron doesn't know it. His lawyer, Lucan Pry, changed it for a peat company that paid him. The baron's honest copy is in the envoy's bag. The envoy, Maud Carrow, noticed the difference and is afraid to speak."
    }
   },
   {
@@ -22245,14 +22321,16 @@
      "Win or steal the jar"
     ],
     "reward": "Remedies and her true name",
-    "if_ignored": "She forgets herself by winter"
+    "if_ignored": "She forgets herself by winter",
+    "matter": "Tansy Reed is a herb seller in Tarrowfen. Eleven years ago she sold her true name to three hags in the swamp. In return they healed her son. Since then she has been slowly losing herself: first people forgot what she was called, now she forgets her son's face, and her house, and which herbs are poisonous. By the beginning of winter, in three weeks, nothing will be left of her. \"Tansy\" is only what people call her. The hags keep the name in a clay jar at their house, which is called Grandmother's Table. She can't go there, because whoever has sold something to them can't pass their fence. Steps: walk one day into the swamp with Ferryman Voss; go into the house; eat and drink nothing there, because whoever eats must stay; get the jar by a trade, a game or theft; bring it back closed. First step: let Tansy write down what she still remembers, and hire Ferryman Voss. She pays with her best medicines.",
+    "truth": "There are forty jars on the shelf. The hags have one weakness: they must tell the truth to anybody who sits at their table and doesn't eat. The right jar is the only one that is warm. They would trade it for another name or for a good secret. Tansy keeps back that she has also brought them two customers, one of whom died."
    }
   },
   {
    "type": "quest",
    "id": "quest.village-that-cant-die",
    "name": "Village that can't die",
-   "summary": "Nobody in Umbrawick has died for eighty years, and they are begging for it.",
+   "summary": "Nobody in Umbrawick has died for eleven years, and they are begging for it.",
    "data": {
     "status": "available",
     "giver": "character.elder-harrow",
@@ -22263,7 +22341,9 @@
      "Choose what mercy means"
     ],
     "reward": "Nothing but silence",
-    "if_ignored": "The curse spreads to the next valley"
+    "if_ignored": "The curse spreads to the next valley",
+    "matter": "In the village Umbrawick nobody has died for eleven years. That sounds good, but people still grow old, get ill and are hurt. Forty-one of its hundred and sixty inhabitants lie in bed in pain that doesn't end. One man was crushed by a tree nine years ago and is still conscious. Elder Harrow, 119, asks the player to end it. The effect is spreading: last week an ox in the next valley had its throat cut and got up again. The villagers can't solve it, because every one of them has a relative who would die at once, and they don't agree. Steps: find out what happened eleven years ago; find what is being held in the village; decide whether and how to release it, and what is done for the people who will die in that hour. First step: visit the sick house with Harrow, and then ask him what happened in the autumn eleven years ago. He can't offer a reward.",
+    "truth": "Harrow caught the spirit that leads the dead away, because it had come for his granddaughter Mila, then 8 and ill. He keeps this back at first. The spirit is locked in a chest under the mill. The chest belongs to the hag Granny Blackwater, who holds the key as a security for his debt. The elders of the village helped him and know it. Mila is 19 now and healthy. If the spirit is freed, she will not die, because her illness is long over. Harrow doesn't know this and is afraid of it."
    }
   },
   {
@@ -22281,7 +22361,9 @@
      "Speak in court"
     ],
     "reward": "The friendship of a people",
-    "if_ignored": "The golemborn are declared property"
+    "if_ignored": "The golemborn are declared property",
+    "matter": "In the gnome city Cogsworthy live about six hundred golemborn: people of brass and wood who think and feel. By law they are objects and belong to somebody. Seven of Brass, a golemborn who has studied law, has asked the court to make it a citizen. The hearing is in nine days. If it wins, all golemborn become citizens. If it loses, they are officially property for ever and can be sold or taken apart. The court wants at least five witnesses who are not golemborn. Seven has two. Many gnomes would speak, but they work for the factory owner Baron Cogwell, who opposes it and threatens to dismiss them. The player doesn't work for anybody here. Steps: speak with Seven's list of eleven possible witnesses; find three who are willing; protect them until the hearing, because one has already been beaten; speak in court. First step: go to the surgeon Gearwright Tilda, who is first on the list. Seven offers the friendship of its people.",
+    "truth": "The man in the expensive coat who writes everything down is Mister Lisk, who works for Baron Cogwell. He is a golemborn himself under a mask of skin and doesn't want anybody to know. If this comes out in court, the case is won, and his life is ruined. Professor Fizzlewick has invented a paper that proves that golemborn dream. He has lost it in his laboratory and doesn't dare to tell Seven."
    }
   },
   {
@@ -22299,7 +22381,9 @@
      "Explain why it isn't simple"
     ],
     "reward": "A paper medal",
-    "if_ignored": "Rivet tries number seven, dragon, alone"
+    "if_ignored": "Rivet tries number seven, dragon, alone",
+    "matter": "Rivet is a golemborn as big as a child, but forty years old, and it woke up a year ago in a toy shop in Thistledown. It wants to be a hero. It has read three adventure books and made a list of seven tasks: save a cat, stop a bully, find something lost, help an old person, tell the truth when it is hard, protect somebody weaker, fight a dragon. The toy shop owner, Mother Pim, is afraid that it will get broken. She allows it only if an experienced person goes along. The player is the first adventurer who has come to the town this month. In three days the caravan to the north leaves, and there is a dragon in the north. Rivet will go with it, whether the other tasks are done or not. Steps: do the first tasks with Rivet in the town, explain why some of them aren't simple, and talk about the seventh. First step: go to the bakery, where a cat has been sitting on the roof since yesterday. The pay is a paper medal.",
+    "truth": "The bully in the town, Garrick, 20, steals because his mother is ill and he has no money. If Rivet hits him, this comes out too late. Rivet keeps back why it is in such a hurry: its spring is wearing out, and it thinks that it has about a month left. The surgeon Tilda in Cogsworthy could replace it in one day. Nobody has told Rivet that this is possible."
    }
   },
   {
@@ -22317,7 +22401,9 @@
      "Bring back live eggs"
     ],
     "reward": "A griffon's trust, if it agrees",
-    "if_ignored": "The mothers attack the city"
+    "if_ignored": "The mothers attack the city",
+    "matter": "The sultan's riders at Qasr al-Riyah fly on griffons. Griffons lay eggs only every four years. In this month eggs have been stolen from the nests three times, five in all. Four are left. The mother animals are getting wild. They have already injured two riders. If one more egg disappears, they will attack the city, because that is where they smell their eggs. The eggs hatch in ten days, and stolen ones die if they get cold. Commander Thessaly Roe has questioned all her people without a result. Somebody in the fort must be helping, so she needs a person from outside. Steps: look at the empty nests on the cliff; find out how the thief gets there without being attacked; follow the trail to the five eggs; bring them back alive and warm. First step: climb to the lowest nest with her and look at the marks. A griffon will accept the player as a rider, if it wants to.",
+    "truth": "The griffons don't attack the thief, because they know him: he is Samir, 18, the stable hand who feeds them. He sells the eggs to a collector in the city, Lady Haddad, to buy his brother's freedom from debt work. The five eggs lie in her heated bathhouse. Samir doesn't know that the eggs will die there or that the mothers will attack the city. If he learns it, he will help."
    }
   },
   {
@@ -22335,7 +22421,9 @@
      "Don't wake him"
     ],
     "reward": "A gold dragon's favour",
-    "if_ignored": "The Accord ends in fire"
+    "if_ignored": "The Accord ends in fire",
+    "matter": "The dragons of the Wyrmspine have kept a peace agreement, the Accord, for four hundred years. The red dragon Skarn sleeps in the volcano Cinderpeak. If he wakes up angry, he will burn the towns below, and the other dragons will have to fight him. Somebody is making him dream of war. Every night he breathes more fire. The gold dragon Auratharion, who guards the peace, thinks that he will wake in about two weeks. She may not enter his mountain, because the Accord forbids it. She can't ask in the towns either: people fall on their knees. She suspects the Scaleless Sons, humans who worship dragons and have a house at the foot of the mountain. Steps: join a meeting of the Scaleless Sons as a new follower; find out what they do; climb Cinderpeak; stop what disturbs his sleep; under no circumstances wake him. First step: go to the evening meeting in the village of Ashford, three days from now. The reward is a favour from a gold dragon.",
+    "truth": "A man called Brother Cinder plays a horn every midnight in a crack of the mountain. Its sound brings the dreams. The horn was given to him by Auratharion's own daughter Vaelis, who wants the Accord to end, because she would like to rule. Auratharion suspects it and keeps it back. Without the horn Skarn calms down within three nights."
    }
   },
   {
@@ -22353,7 +22441,9 @@
      "Sink the ship or keep it"
     ],
     "reward": "Freedom's thanks",
-    "if_ignored": "Two hundred people are sold"
+    "if_ignored": "Two hundred people are sold",
+    "matter": "The Chainbearers catch people and sell them. Their ship, the Patience, leaves the harbour of Saltmarsh in four days with two hundred and eleven prisoners. After nine days at sea it reaches a market from which nobody comes back. The Red Sisters, pirates who free slaves, want to stop it. Their leader, Sister Carmine, has one fast ship with thirty women. The Patience has eighty guards and twelve cannons, so an open attack would kill many prisoners. She needs somebody on board first. The Chainbearers know her women. They are hiring sailors, and they don't know the player. Steps: sign on as a sailor in Saltmarsh; find the powder store and the keys; on the third night make the cannons useless and put a red lamp at the stern; open the chains when the Sisters come. Afterwards the ship is sunk or kept. First step: go to the harbour office of Saltmarsh and ask for work on the Patience. The reward is the thanks of two hundred and eleven people.",
+    "truth": "The first officer of the Patience, Joram Pell, was sold as a child himself. He stays because the company has his daughter. He has the only key. He would help if somebody promises to look for her. Among the prisoners is Carmine's younger sister Rosa. She keeps this back, because her crew would think that she risks them for her family."
    }
   },
   {
@@ -22377,7 +22467,9 @@
      "Bring him alive"
     ],
     "reward": "A ship",
-    "if_ignored": "She burns a harbour to find him"
+    "if_ignored": "She burns a harbour to find him",
+    "matter": "The Queen of Knives rules the pirate harbour Corsair's Crown. Thirty years ago, when she was fifteen, somebody sold her and nineteen other children of her village to a slave ship. She remembers his face and his ring with a blue ship, but not his name. She has looked for him since she became free. Last week a dying sailor told her that the sales were written in a ledger, and that the ledger still exists in the archive of the Spice Lane Company at Ashgrove Fort. In three weeks the company will burn its old papers. She would have to attack the fort to get it, and many would die. The player can go in as a merchant's clerk. Steps: get into the archive; find the ledger of that year; look for the entry of twenty children from the village Sandrey; follow the money to the man; bring him alive. If the player finds nothing, she will burn the harbour below the fort. First step: get a clerk's papers from her forger in Corsair's Crown. The reward is a ship.",
+    "truth": "The seller was Edmund Ashgrove, the father of the present governor, Pell Ashgrove. Edmund is dead. The governor wears the ring and knows how his family became rich. The ledger also shows that the village headman of Sandrey took money for it. He was the queen's uncle and is still alive."
    }
   },
   {
@@ -22395,7 +22487,9 @@
      "Arrive on time"
     ],
     "reward": "A bunk for life",
-    "if_ignored": "The ship is seized"
+    "if_ignored": "The ship is seized",
+    "matter": "Merrin Saltwhistle calls herself the captain of the Laughing Heron. She has borrowed the ship from the shipowner Dame Corliss Bray without asking her. She wants to buy it. For this she needs 3,000 gold. A customer pays exactly this sum if she brings one crate to the island Saint Orla in nine days. Her crew ran away when they heard about the borrowing. She needs somebody at once, because Harbourmaster Quill is on the quay and wants to check the ship's papers, which are false. In ten minutes the tide turns. Then they can sail. Steps: help her cast off; sail nine days with four people; stay ahead of the owner, who will send a faster ship; deliver the crate, which must not be opened and must be kept wet. First step: untie the rope at the stern and distract Quill until the ship is free. The player gets a place on the ship for life.",
+    "truth": "In the crate is a merfolk child, Oriel, 9, who sings when she is afraid. Merrin doesn't know this. The customer told her that it was a rare bird. He is a collector named Baltus Creed. Oriel's people are looking for her, and Saint Orla is only two hours from her home. The owner, Dame Bray, knows that Merrin took the ship. She is more curious than angry, because Merrin is her granddaughter and doesn't know it."
    }
   },
   {
@@ -22413,7 +22507,9 @@
      "Prevent a sea war"
     ],
     "reward": "A pearl that breathes for you",
-    "if_ignored": "Harbours find their ships holed"
+    "if_ignored": "Harbours find their ships holed",
+    "matter": "Coralsong is a city of merfolk under the Inner Sea, with about four thousand inhabitants. For two months big nets with iron weights have been dragged over it at night. Nineteen houses are broken, and six merfolk have died. The merfolk think that the fishers of the coast do it. The fishers say that their nets are small and that somebody is stealing their fish as well. In eight days the merfolk council decides on war. Then they will make holes in every ship in four harbours. Pearl-in-Shadow is their envoy. She has tried to speak with the fishers, but they ran away or laughed. The player can live above water and can be heard there. Steps: speak with the fishers of the village Gannet Bay; look at the pieces of net from the city; find the ship that has such nets; stop it; bring both sides to one table. First step: take a piece of the net with its iron weight to the net maker in Gannet Bay. The reward is a pearl that lets the player breathe under water.",
+    "truth": "The nets belong to three ships of the Spice Lane Company. They don't fish. They look for a sunken treasure ship that lies under the city's temple. The iron weights carry the company's sign under the rust. Pearl keeps back that the merfolk know about the treasure ship and have hidden it, because the dead on it were drowned by merfolk long ago."
    }
   },
   {
@@ -22431,7 +22527,9 @@
      "Reach someone who can use them"
     ],
     "reward": "A clean conscience and 300 gold",
-    "if_ignored": "She is discovered"
+    "if_ignored": "She is discovered",
+    "matter": "The Spice Lane Company says that it trades in pepper. In its warehouse in Zefira it also trades in people. Lieutenant Imogen Sharpe, 28, is an officer of the company. She has seen the secret account books. She wants to make it public. In eleven days a parliament committee in the capital Kingsmere will decide whether the company gets its rights for another twenty years. If the committee sees the books before that, it will refuse. All her letters are opened, and she may not leave Zefira. So somebody else has to carry the copies. She chose the player because they came on a ship that doesn't belong to the company. Steps: meet her unseen; take the copies out of the harbour, where all bags are searched; travel to Kingsmere, about eight days; give them to Lady Harriet Moss on the committee, whom she trusts. First step: come tonight at eleven to the chapel at the harbour and light one candle on the left side. She pays 300 gold.",
+    "truth": "Sharpe is copying the last book tonight and needs one more hour. Her superior, Major Creel, has noticed that candles are missing and watches her window. In the books is a name that she hasn't told the player: her own father bought two people. Lady Moss is honest, but her secretary, Mister Dunn, is paid by the company."
    }
   },
   {
@@ -22455,7 +22553,9 @@
      "Keep the crowds calm"
     ],
     "reward": "A place in the calendar",
-    "if_ignored": "Panic, then sacrifices"
+    "if_ignored": "Panic, then sacrifices",
+    "matter": "The people of Tzalan have a stone calendar. The priests carve one sign for each day. There is room for only forty more signs. Many believe that the world ends when it is full. Seven Heron, a priest, thinks that this is wrong. He has compared the calendar with the stars: it is forty days ahead. So forty days that were carved never existed, or forty that existed are missing. He needs proof, because the people are already selling their houses, and the high priest wants to sacrifice twenty prisoners on the tenth day from now to win more time. Seven Heron may not visit the other temples without permission, and the high priest refuses it. The player may, as a foreign pilgrim. Steps: compare the old tablets in three places: the Temple of the Last Number, the market archive, and the ruined temple at the lake; find where the count goes wrong; calm the crowd with the proof. First step: look at the tablets of King Jade Hand's time with Seven Heron tonight. The reward is that one day of the calendar will carry the player's name.",
+    "truth": "King Jade Hand lost a war three hundred years ago. It lasted forty days. He had them scraped off the stone, so that nobody would remember it. The scraped tablet is in the ruined temple at the lake. The high priest, Obsidian Hand, is his descendant and knows it. When the calendar is full, the world doesn't end, but a door opens under the largest pyramid. Seven Heron has read about it and is afraid to say so."
    }
   },
   {
@@ -22473,7 +22573,9 @@
      "Trade with the apes"
     ],
     "reward": "Medicine and gratitude",
-    "if_ignored": "Half the port falls sick"
+    "if_ignored": "Half the port falls sick",
+    "matter": "Port Mercy is a small port with nine hundred people. Red fever has broken out. Eighty are ill, and eleven have died. Doctor Amparo Reyes knows that the bark of the crimson fig tree helps. The only trees grow near the City of Apes, five days up the river. Her supply is enough for six more days. Without new bark about half of the town will catch it. She can't leave the sick. The people who know the river are ill themselves. The player is healthy. She has checked it. Steps: hire the guide Ixchi, who is still well; travel up the river by canoe, which takes three days if they also paddle at night; reach the grove; trade with the apes, who own it, and don't steal; bring back forty pounds of bark. The way back takes two days with the current. First step: find Ixchi at the landing place and hire her. The doctor offers medicine for life.",
+    "truth": "The apes can speak and want something in return: explorers stole a stone head from them, and it stands in the garden of the harbour master of Port Mercy, Don Esteban. He won't give it up willingly. Ixchi knows it and tells the player only on the way, because she wants to see how they treat the apes. The fever comes from the old water tank. The doctor suspects this. Don Esteban has forbidden her to say it."
    }
   },
   {
@@ -22491,7 +22593,9 @@
      "Watch the match"
     ],
     "reward": "The gold ball",
-    "if_ignored": "She wins, and the winner is chosen for something"
+    "if_ignored": "She wins, and the winner is chosen for something",
+    "matter": "Ameyali, 25, is the best ball player of Ixtal Mal. She has won every match for seven years. In six days is the solstice match in front of the whole city. Two days ago she got a letter: if she loses, her mother and her little brother will die. At the same time an old priest warned her secretly that she must not win. He didn't dare to say why. She doesn't know what to do. She may not leave the training house until the match, and everybody inside may be listening. The player came as a guest of the city and may visit her. Steps: find out who wrote the letter; find the priest and ask what happens to the winner; bring her mother and brother to a safe place; be there at the match. First step: get the letter from Ameyali and compare the paper with the paper of the temple. If the player does nothing, she will win, because she can't risk her family. She offers her golden ball.",
+    "truth": "This year the winner is to be sacrificed under the largest pyramid to open a door. It is an old custom that nobody has practised for two hundred years. The high priest Obsidian Hand has started it again and wrote the letter. The priest who warned her is Seven Heron. The queen, Ixquel, was a player herself and doesn't know about it. If she hears it with proof, she will stop it."
    }
   },
   {
@@ -22515,7 +22619,9 @@
      "Hear his wish"
     ],
     "reward": "Whatever a king can give",
-    "if_ignored": "The king marches"
+    "if_ignored": "The king marches",
+    "matter": "Prince Baldur, the son of King Borgrim of Dun Barrak, disappeared eleven years ago when he went down the ninth stair. Everybody thought that he was dead. Last month a dwarf envoy visited Grimhold, the city of the deep dwarves, and saw a man who looks exactly like him. The deep dwarves are the enemies of Dun Barrak. The king believes that they hold his son as a slave. He has given orders to prepare the army. It marches in twelve days. Thousands would die. His adviser has persuaded him to wait until somebody has looked. No dwarf from Dun Barrak would come back alive from Grimhold. The player can enter as a trader. Steps: travel four days down with a trading pass; find the man, who was seen at the steam hammers in the third district; speak with him alone; hear what he wants; bring the king an answer before the twelfth day. First step: get the pass and a picture of the prince from the king. He offers anything that a king can give.",
+    "truth": "Baldur isn't a prisoner. He married a deep dwarf, Hild, and they have a daughter, 6. He doesn't want to come back. He didn't write, because he was afraid that his father would attack. Hild's sister is Forewoman Gretta, who is planning a strike. The king keeps back that he and Baldur had a terrible quarrel on the last evening, and that he told him never to come back."
    }
   },
   {
@@ -22533,7 +22639,9 @@
      "Choose hammer or words"
     ],
     "reward": "A day off, historic",
-    "if_ignored": "It is drowned in blood"
+    "if_ignored": "It is drowned in blood",
+    "matter": "In Grimhold, the city of the deep dwarves, everybody works every day until they die. Forewoman Gretta wants one free day in ten. She plans a strike: in five days, at the morning signal, nine thousand workers will put down their tools. There has never been one. The Overking Durn will answer with soldiers. If all districts stop at the same moment, he can't arrest them all. If only one does, everybody in it will be hanged. The districts must agree on the signal, but workers may not leave their own district. Foreign traders may. That is why she asks the player. Steps: bring a message to the forges, the mines and the kitchens and bring back three answers; protect the three speakers, because the secret police are looking for them; decide with Gretta whether they fight or only stand still. First step: take the first message, baked into a loaf of bread, to the cook Old Berta in the kitchens. The reward is the first free day in the city's history.",
+    "truth": "One of the three speakers, the miner Kettil, reports to the secret police, because they hold his son. He hates it and has given them a wrong date, one day too late. The Overking himself sleeps four hours a night and is exhausted. His captain, Ulfra, has told him that he needs rest too. If somebody makes him the same offer, he may listen. Gretta keeps back that her brother-in-law is the lost prince of Dun Barrak."
    }
   },
   {
@@ -22551,7 +22659,9 @@
      "Pay the ferryman"
     ],
     "reward": "The Moonstair's trust",
-    "if_ignored": "They are caught at the second knot"
+    "if_ignored": "They are caught at the second knot",
+    "matter": "In the drow city Vel Sharath house servants belong to their masters. A group called the Moonstair helps them to escape to the surface. Tonight a family of three must leave: Ilvara, 34, her husband Dren and their son Tal, 8. The web priestesses have chosen Tal for a sacrifice in two days. They will notice at the morning count that he is gone. The way is marked with small knots of silver thread at corners and on bridges. It leads through the fungal forest to a lake, over it by ferry, and up to Lastlight, the first human outpost. It takes about two days. The usual guide was arrested yesterday. The player is a foreigner with a pass for the lower gate and may travel with \"servants\". Steps: fetch the three from the linen store at midnight; follow the knots; pay the ferryman with the token; don't light a lamp in the forest; bring them to Sergeant Maud Pike in Lastlight. First step: order a tablecloth from the weaver Sszin and ask for the pattern with the moon.",
+    "truth": "Weaver Sszin pretends to be half blind. She leads the escape route together with three daughters of noble houses, and she tells the player only what they need. The arrested guide has given away the second knot. Guards wait there. A knot tied in the other direction means danger, and Sszin forgot to mention it. The ferryman, Old Kesh, takes the token but will ask Tal for his name, and he remembers names for the priestesses."
    }
   },
   {
@@ -22569,7 +22679,9 @@
      "Leave with your host alive"
     ],
     "reward": "The favour of a noble",
-    "if_ignored": "She dies, or her sister does"
+    "if_ignored": "She dies, or her sister does",
+    "matter": "Zaera Zyrr is the youngest daughter of one of the ruling families of Vel Sharath. Tonight her mother, Matron Ilvraesh, gives a family dinner. In this family somebody is poisoned at such a dinner every few years, when the matron wants to choose a new heir. Zaera has learned that it will happen tonight. She knows three possible victims: herself, her sister Vierra and her uncle Malrik. She doesn't know who does it. Family members may not leave the table or change the plates. A guest may do both, as a foreigner who doesn't know the customs. That is why she needs one, and the matron likes foreign guests. Steps: come to the dinner as Zaera's guest; watch the servants, cups and rings; find out who is to be poisoned and by whom; prevent it; leave the house together with Zaera alive. First step: go with her now, get dressed and learn the five rules of the table. She pays with the favour of a noble.",
+    "truth": "The poison is in the salt. Uncle Malrik put it there, and it is meant for Zaera, because he found a silver thread in her room and knows that she helps servants to escape. He wants to get the matron's thanks. Zaera keeps the escape group back. The matron knows about the poison and only wants to see how Zaera behaves. An antidote is in the matron's left ring."
    }
   },
   {
@@ -22587,7 +22699,9 @@
      "Find the voice"
     ],
     "reward": "40 gold and a story",
-    "if_ignored": "More of the dead answer"
+    "if_ignored": "More of the dead answer",
+    "matter": "Lastlight is the last human outpost under the earth. Forty soldiers serve there. Each evening they light forty candles and read forty names. A soldier who is present answers. Five days ago the name of Corporal Edwin Marsh was read by mistake. He died two months ago in the tunnels below. And somebody answered \"Here\", from below. Since then he has answered every evening, each time a little nearer. Three soldiers have asked to be sent home. Two have gone down to look for him and haven't come back. Sergeant Maud Pike may not leave her post and doesn't want to lose more people. The player isn't on the list of names, so whatever answers doesn't know their name. Steps: listen tonight at the roll call where the voice comes from; go down the east tunnel; find the voice and the two missing soldiers; end it. First step: stand at the mouth of the east tunnel tonight when the names are read. The pay is 40 gold.",
+    "truth": "Edwin Marsh isn't dead. He fell into a deep shaft and broke both legs. A creature that copies voices, a cave mimic, found him. It feeds him and repeats what he says, because it wants to lure others. The two soldiers sit in its nest too. Sergeant Pike keeps back that she wrote Edwin's death report without having seen a body."
    }
   },
   {
@@ -22605,7 +22719,9 @@
      "Decide whether they may stay"
     ],
     "reward": "A gem that lies",
-    "if_ignored": "The false town replaces the true one"
+    "if_ignored": "The false town replaces the true one",
+    "matter": "The deep gnomes of Glimmerdeep hide from raiders. For this the illusionist Pebble has made a false town of light beside the real one. Raiders attack the false one and find nothing. For two weeks there have been people in it whom Pebble didn't make. They have names, sleep and buy bread that doesn't exist. There were three at first. Now there are about sixty. Yesterday a false baker walked into the real town, and the real baker has been missing since then. Pebble can't find the mistake, because the maker of an illusion always sees through it, and to Pebble all of them look alike. The player sees them as a visitor does. Steps: take the tour; tell which people cast no shadow; find out where they come from; find the real baker, Dorrin; then decide whether they may stay. First step: go with Pebble to the false market and count the shadows. The reward is a gem that shows a false picture.",
+    "truth": "The new people are the wishes of a crystal under the false town. It was lonely and started to copy the inhabitants. They don't know that they aren't real. Each copy pulls its original into the crystal, where the person sleeps. Dorrin and four others are there. If Pebble talks to the crystal and gives it a name, it lets them go. Pebble keeps back that the crystal was a present from a stranger with many faces, the Prince of Masks."
    }
   },
   {
@@ -22629,7 +22745,9 @@
      "Meet the benefactor"
     ],
     "reward": "Doors opened for free",
-    "if_ignored": "She dies a thirteenth time"
+    "if_ignored": "She dies a thirteenth time",
+    "matter": "Quick Tamsin is a courier in the Turning City. She has died twelve times: by knives, by falls, once by a fish. Every time she woke up the next morning in the same alley behind the Foundling Door, healthy. She never paid for it, and no priest knows anything about it. Magic that brings back the dead always costs somebody something. She wants to know who pays. There is a reason to hurry: the Dead Archive has told her that her file will be closed in five days, and that a thirteenth time would be \"the last, for both\". She doesn't know what \"both\" means. She has tried to find out herself, but whoever it is hides from her. They won't hide from the player. Steps: ask in the Dead Archive for the file, which costs a true memory; watch the alley behind the Foundling Door; find the benefactor; talk with them. First step: go to the Dead Archive with Tamsin and ask for file 12. She will open any door for the player for free.",
+    "truth": "It is a child from the orphanage called the Foundling Door: Linnet, 9, who looks forty years old and has grey hair. Tamsin once gave the child her gloves. Each time Tamsin dies, Linnet gives a few years of life so that she comes back. The thirteenth time would kill Linnet too. The director, Matron Dove, knows and has not stopped it. Linnet will stop if Tamsin herself asks."
    }
   },
   {
@@ -22647,7 +22765,9 @@
      "Survive the recess"
     ],
     "reward": "One soul, free",
-    "if_ignored": "The case is closed for eternity"
+    "if_ignored": "The case is closed for eternity",
+    "matter": "Marchosine is a devil and a lawyer. He represents mortals against Hell. His client is Agnes Pell, 58. Her husband Tomas signed a contract with Hell to save his mill. He died last winter, and his soul was taken. Agnes says that Tomas couldn't write and that the signature isn't his. If this is proved, his soul is free. The court meets in seven days. The original contract is needed, and Hell says that it can't be found. Marchosine may not enter the archive, because he was dismissed. A mortal witness may ask to see it. The player is a mortal who has just come to the Turning City and has signed nothing, so Hell has no power over them. Steps: speak with Agnes; go to the Counting House in the second Hell with a visitor's pass; find the contract; bring it back unchanged; testify in court. During the recess Hell will offer the player something. They must not accept it. First step: meet Agnes in Marchosine's office. The reward is Tomas's freedom.",
+    "truth": "The signature belongs to the neighbour, Harold Finch, who signed with a wrong name to save himself. He is alive and rich. The contract isn't lost. A clerk, Nine-and-Twenty, misplaced it together with another file and is afraid to say so. Marchosine keeps back that he lost his post because of a similar case that he should have won."
    }
   },
   {
@@ -22671,7 +22791,9 @@
      "Name a price"
     ],
     "reward": "A clause struck out",
-    "if_ignored": "An audit comes to the mortal world"
+    "if_ignored": "An audit comes to the mortal world",
+    "matter": "Clerk Nine-and-Twenty is a small devil who files papers in the second Hell. Three days ago a file was lost while he was responsible for it. In six days there is an audit. If the file is missing, he will be turned into ink. He has found out that it fell into a bag of mail for the mortal world. The bag went to the Dead Letter Office in Merrowgate. He can't travel there without a permit, and a permit would show that he lost something. The player can move between the worlds. He offers a lot: he will strike one clause from any contract that the player or somebody they love has signed with Hell. Steps: go through the door to Merrowgate; search the Dead Letter Office for a red folder with a black ribbon; bring it back in six days. He says that the player shouldn't read it and doesn't say why. If the file isn't found, auditors will come to the mortal world and search every house. First step: take the mail list from his desk and see which bag it was.",
+    "truth": "The file proves that the First Advocate, who rules all Hells, was once a mortal man and cheated his way into the post. It is also the case because of which the honest devil lawyer Marchosine was dismissed, and it proves that he was right. The clerk has read it and is terrified. The First Advocate knows that it is missing and has sent his own searcher, a quiet woman called Miss Quire."
    }
   },
   {
@@ -22689,7 +22811,9 @@
      "Leave before the encore"
     ],
     "reward": "Ten souls",
-    "if_ignored": "The offer goes to someone vain"
+    "if_ignored": "The offer goes to someone vain",
+    "matter": "Lady Vesperine rules the seventh Hell, the Gilded Ruin. Long ago she was a star in heaven and sang there. She was thrown out and can't forget it. She has made a public offer: whoever sings her a song that makes her forget heaven for as long as it lasts gets ten souls from her palace, chosen by the singer. Many have tried. Those who fail must stay as decoration. The next audience is in five days, and after that there is none for a hundred years. Her messenger chose the player because a relative or friend of theirs, or simply ten innocent people, are on the list. The player may refuse. Steps: find a singer, or sing; find out what she likes and what hurts her; perform; leave before she asks for a second song, because the promise covers only one. First step: read the list of the souls at the gate of the Gilded Ruin and choose ten. If nobody good comes, a vain tenor called Aurelio will try and take his whole choir with him.",
+    "truth": "She doesn't really want to forget. She wants to hear that somebody still remembers her. Nine thousand years ago she wrote a lullaby that is still sung to children in Merrowgate, and nobody there knows who made it. If she hears that, she will weep and keep her word. If the singer lies to her, she notices at once. Nan Copperpot of the Broken Compass sings this lullaby."
    }
   },
   {
@@ -22707,7 +22831,9 @@
      "Find out what you did there"
     ],
     "reward": "A year or a colour",
-    "if_ignored": "The hosts come to ask why"
+    "if_ignored": "The hosts come to ask why",
+    "matter": "The satyr Bramblehoof carries letters for the fae. He has brought the player a golden invitation to the ball of Queen Titaneth. The date on it is yesterday. The guest list at the gate says that the player was there, danced four times and left with something that belongs to the queen. The player remembers nothing of it. In the fae lands time doesn't run evenly, so it is possible that they will go there and arrive yesterday. The queen gives them until the next sunset there, about three of our days, to come and explain. Otherwise her knights will come to fetch the object and the player. Steps: go through the hedge gate with Bramblehoof; arrive at the ball; behave correctly, which means: thank nobody, eat only bread, give no name; find out what they did or will do there; give back the object or make sure that they never take it. First step: check your own pockets and bag for something that you don't know. The reward is one year of life or a colour.",
+    "truth": "In the player's bag is a small golden bell. Somebody who looked like the player took it: the Prince of Masks, who wears the faces of guests. The bell calls the queen's knights, and he wants her to be without them on midsummer night. Bramblehoof has opened the letter, as he opens all letters, and saw two people with the same face at the ball. He keeps it back until he is asked, because opening letters is forbidden."
    }
   },
   {
@@ -22731,7 +22857,9 @@
      "Bring word"
     ],
     "reward": "One debt cancelled",
-    "if_ignored": "A winter without end"
+    "if_ignored": "A winter without end",
+    "matter": "The Winter Court of the fae has no king. The King of Winter stood up from his throne one evening a hundred years ago and went to the mortal world. The Winter Regent has ruled for him since then. If the throne stays empty until the longest night, in three weeks, winter loses its order: it will begin everywhere and not end. She may not leave the court while he is away, and her servants melt in the mortal world. The player is a mortal and owes the court a small debt, for a night's shelter or a borrowed coat. She offers to cancel it. Steps: follow the places where frost appeared in summer: a well in Halvard, a mill, a lighthouse, a hall in the north; talk with people who met a tall pale man without a coat; find him; tell him what will happen. He must come back of his own free will, or name another king. First step: go to the well in Halvard that froze last midsummer. The regent tells honestly that nobody has succeeded yet.",
+    "truth": "The king is in Hrafnhold. He sits as a guest on the empty seat beside the fire. He left because he was tired of being feared. He would name the regent herself as queen if somebody told him that she wants it. She does want it. She keeps it back, because she thinks that it would be disloyal."
    }
   },
   {
@@ -22749,7 +22877,9 @@
      "Don't laugh"
     ],
     "reward": "A song and a bee",
-    "if_ignored": "She challenges a dragon"
+    "if_ignored": "She challenges a dragon",
+    "matter": "Lady Thistle is a fairy knight and three inches tall. At the Moonwell the fairy knights meet in nine days. Every knight must tell of one brave deed of this year. Whoever has none loses the title. She has none: whoever hears her offer laughs. She needs a large companion who carries her, opens doors and is a witness. The witness must not do the deed for her. She chose the player because they didn't laugh when she landed on their sleeve. Steps: find a problem that somebody of her size can solve and a big person can't; go there together; let her decide and lead; tell about it truthfully at the Moonwell. She suggests a dragon. In the nearest village, Dunley, a child has been shut in behind a collapsed wall since this morning, and the only gap is as wide as a hand. First step: go with her to Dunley and look at the wall. The reward is a song and a trained bee.",
+    "truth": "In the gap lives a nest of spiders as big as she is. She is terribly afraid of spiders and says so only when the player asks directly. The child, Bess, 6, has asthma and needs the medicine that Thistle can carry. The other knights know about the fear and have made fun of it for years. If she goes in anyway, that is the deed."
    }
   },
   {
@@ -22767,7 +22897,9 @@
      "Unmask the thief"
     ],
     "reward": "A hundred gold and a role",
-    "if_ignored": "The city stops recognising itself"
+    "if_ignored": "The city stops recognising itself",
+    "matter": "In Valdespero people have been losing their faces for two weeks. They wake up in the morning, and where the face was there is smooth skin. They live and can breathe, but nobody recognises them, and they can't speak. There are seven so far, among them two judges and an actor. Wren Hollis is an actress and a changeling, a person who can change her face. The police suspect her for that reason. If the real thief isn't found by the masked ball in four days, they will arrest her. She can't investigate, because everybody watches her. The player is new in the city. Steps: visit the seven in the hospital of the Grey Sisters and find out what they did on their last evening; find what connects them; go to the masked ball, where the thief will probably choose the next victim; unmask the thief. First step: go to the hospital with the list of names. She pays 100 gold and a part in a play.",
+    "truth": "All seven bought a mask from the mask maker Signor Vello and wore it for one night. The mask takes the face. Vello collects them for the Prince of Masks, who promised him that his dead wife will get a face again. The seven faces hang in the room behind his shop. If they are put on again before the ball ends, they grow back. Wren keeps back that she saw her own first face in that shop and hasn't told the police."
    }
   },
   {
@@ -22785,7 +22917,9 @@
      "Meet the assassin"
     ],
     "reward": "300 gold",
-    "if_ignored": "The letter keeps its word"
+    "if_ignored": "The letter keeps its word",
+    "matter": "The Black Feather is a guild of assassins. It sends a polite letter a week before it kills somebody. The coffee merchant Nour al-Din got such a letter five days ago. It says that he will die the day after tomorrow at sunset. He doesn't know who paid for it. The letter always gives the victim the chance to pay more, but he has asked, and they refused, and this has never happened before. The city guard doesn't interfere, because half of its officers owe the guild a favour. The player owes nobody anything here. Steps: go through his list of enemies and debtors, about ten people; find out who paid; protect him until the sunset is over, because the guild tries only once; speak with the assassin if possible. First step: sit down with him in his shop and read the letter and the list. He pays 300 gold.",
+    "truth": "His own daughter, Samira, 24, paid. She didn't want to kill him. She thought that he would get the letter, be frightened and finally leave the city, where a real enemy, the sultan's vizier, wants to arrest him for passing on secrets. She didn't know that this order can't be withdrawn once it is paid in full. The assassin is the old waiter in his shop, Yusuf, who has worked there for eight years and hates this job. Nour keeps back that he does pass on secrets between embassies."
    }
   },
   {
@@ -22803,7 +22937,9 @@
      "Stop the ritual"
     ],
     "reward": "The Lanternwardens' trust",
-    "if_ignored": "The tenth dark night comes early"
+    "if_ignored": "The tenth dark night comes early",
+    "matter": "In the Greywater Vale families have put out the lamps that keep doors to other planes closed. Forty-two houses in five villages are dark now. A kind voice asked them to do it: it comes in dreams and promises that they will see their dead again. A preacher called Brother Lume leads their meetings. In six days, at the dark moon, all of them will put out the last lamps together and sing. If a hundred houses are dark on the same night, a door can open, as it did forty years ago in the Nine Dark Nights. Dame Roswyn of the Lanternwardens can't go to the meeting, because everybody knows her eye patch and her order. The player can go as a grieving visitor. Steps: attend a meeting; learn what the people were promised and by whom; find out whether Lume lies or believes it; stop the common singing or light the lamps again. First step: go to the meeting tomorrow evening in the barn of the village Lower Mere. The reward is the trust of the Lanternwardens.",
+    "truth": "The voice belongs to the Hungry Prince, the lord of ghouls. He wants the door, because then he can eat. Brother Lume is honest. He lost his wife and four children and hears them every night. If he learns that the voice can't answer a question that only his wife could know, he will stop it himself."
    }
   },
   {
@@ -22821,7 +22957,9 @@
      "Decide who must know"
     ],
     "reward": "A teacher for life",
-    "if_ignored": "He is alone when he turns out to be right"
+    "if_ignored": "He is alone when he turns out to be right",
+    "matter": "Forty years ago the sun and all lights went out for nine nights, and many people died. Nobody knows why. Archmage Odalric, the head of the Astral College in Merrowgate, has calculated something about it. For two weeks he has locked himself in, burned papers and eaten nothing. A number is written on the wall of his study and covered with a cloth. The other professors want to dismiss him in five days, because they think that he has gone mad. He would talk to somebody who isn't a mage and has no position to lose. The player was hired as his helper by the caretaker, Mistress Oake, who is worried about him. Steps: win his trust, with tea, patience and honest questions; get him to explain the number; check his calculation at three thin places: a well, a hill and a cellar; then decide with him who has to know. First step: bring him breakfast and don't look at the cloth. He offers lessons for life.",
+    "truth": "The number is a date. In a hundred and eleven days the lights will go out again. He keeps it back, because he is afraid of a panic and hopes that he is wrong. The measurements at the three places will show that he is right. His deputy, Professor Lysander Crake, has already seen the date and sold it to a grain merchant, who is buying up candles and oil."
    }
   },
   {
@@ -22839,7 +22977,9 @@
      "Bring back the truth"
     ],
     "reward": "An elven oath",
-    "if_ignored": "Something walks out"
+    "if_ignored": "Something walks out",
+    "matter": "Vael Tirion was the second city of the high elves. It was abandoned in one night four hundred years ago. No elf can say why. Its gates have been closed since then. Three days ago they opened by themselves, and lights were seen inside. Lady Saelwen, who rules the elves of Ilthalas, wants to know who is there. Every elf who comes near the gate begins to cry and can't go on. So she asks somebody who isn't an elf. She thinks that a few of the old inhabitants may have survived and need help. Steps: travel two days to the city; go in by day; find out who lives there; talk with them; bring back the truth. Don't stay there overnight. The gates should be closed again if there is danger; it needs only one word, which she will give to the player. First step: get the word and a letter of greeting from Lady Saelwen. She offers an elven oath: her people will help the player once, whatever it costs.",
+    "truth": "All inhabitants had been replaced by perfect copies that didn't know that they were copies. Saelwen ordered the city to be closed with nine thousand of them inside, and had her memory of it removed. They are still alive, don't grow old, and believe that only one night has passed. They are friendly. When one of them leaves the city, it wants to replace the person it looks like. The first has already gone out: a copy of Saelwen herself."
    }
   },
   {
@@ -22857,7 +22997,9 @@
      "Get everybody off"
     ],
     "reward": "The jungle's gratitude",
-    "if_ignored": "It turns over"
+    "if_ignored": "It turns over",
+    "matter": "In the jungle of Tzalan there is a mountain that looks like a man lying down. Warm wind comes out of a cave where the mouth would be, in and out, about once an hour. The local people call it the Sleeping God. Lord Percy Vantongeren thinks that there is a volcano with gold in it. His expedition of forty people started to drill three days ago. Since then the mountain breathes faster, and there were two earthquakes. The drill will be through in five days. Ixchi, a guide, wants to stop it. She worked for him and was dismissed when she warned him. He listens to people from his own country, or to people who look important. The player can speak with him. Steps: go to the camp as a visitor; persuade him, sabotage the drill or win over his workers; go into the cave and find out what breathes; get all forty people off the mountain. First step: walk up to the camp with Ixchi before the afternoon rain. She offers safe passage in the jungle.",
+    "truth": "It really is a sleeping giant, older than the gods. It isn't evil. If the drill hurts it, it turns over in its sleep. That would destroy the camp, three villages and the City of Apes. The engineer, Greta Holz, has measured a heartbeat and told Lord Percy. He asked her to keep quiet, because his investors want results this month and he is ruined without them."
    }
   },
   {
@@ -22875,7 +23017,9 @@
      "Choose its owner"
     ],
     "reward": "A clan name",
-    "if_ignored": "The Overking forges new gates"
+    "if_ignored": "The Overking forges new gates",
+    "matter": "The First Smith made the first dwarven hammer. With it one can forge gates that nobody can break. He lived before the dwarves split into mountain dwarves and deep dwarves. His tomb was lost. An old map has been found in Dun Barrak, but a copy was stolen and has reached Grimhold. The Overking of Grimhold has sent thirty soldiers. They will be at the tomb in about six days. King Borgrim is afraid that they will forge gates and weapons with it that nobody can fight. By an old oath no mountain dwarf may enter the tomb armed. So he asks the player. Steps: travel three days with the map; find the entrance, which is under a waterfall; pass three tests of work: mend a chain, make a fire without wood, finish something that another person began; take the hammer; decide who should have it. First step: get the map and a dwarf guide, Brannoch, at Dun Barrak. The reward is a clan name.",
+    "truth": "The hammer works only if a mountain dwarf and a deep dwarf hold it together. This is written inside the tomb. The First Smith had two daughters, one founded each people. The map was stolen by the king's own archivist, Old Nori, who hopes that both peoples will meet there and have to talk. The king keeps back that he wants the hammer to close the ninth stair for ever."
    }
   },
   {
@@ -22893,7 +23037,9 @@
      "Get out of Othrys"
     ],
     "reward": "Protection of the teachers",
-    "if_ignored": "An army grows"
+    "if_ignored": "An army grows",
+    "matter": "In Othrys the citizens sell their bones to the state, and the skeletons work for it. The Ossuary Exchange manages this. It may only use bones from its own country. Magister Oona Fell, a teacher, has heard that it now buys bones abroad, in great numbers: about four thousand in three months. Nobody can say what they are for. She wants to see the account books. In ten days the Senate decides on the money for next year. If it hears about secret purchases before then, it must investigate. She is watched, because she helps students to leave the country. The player can visit the office as a foreign seller. Steps: go to the Exchange with a false offer of bones; find out where the books are; copy the pages of the last three months; find the name of the buyer; leave Othrys with the copies. First step: get the false papers from her in the back room of the Free Academy. The teachers' protection is the reward.",
+    "truth": "The buyer is General Ansgar Holt of Othrys. He is building an army of nine thousand skeletons without the Senate's knowledge and will attack Halvard at the next new moon through the marsh in the east. Director Pallas of the Exchange knows it and has been promised a ministry. One of the clerks, Silas Moth, collects the bones in the villages abroad."
    }
   },
   {
@@ -22911,7 +23057,9 @@
      "Find how it was sent"
     ],
     "reward": "Knowledge with a price",
-    "if_ignored": "Somebody else opens it"
+    "if_ignored": "Somebody else opens it",
+    "matter": "The Dead Letter Office in Merrowgate keeps letters that can't be delivered. The clerk Pip Tallow has found one there that is addressed to the player. The handwriting is the player's own. The date is one year from today. Pip hasn't opened it. By the rules an undelivered letter is burned after nine days, and this is the seventh. The player may take it, burn it or leave it. On the envelope is one line: \"Read the first sentence and test it before you read on.\" Somebody else has already asked about it: a woman in grey, who offered Pip 50 gold. He refused and thinks that she will come back. Steps: decide whether to read it; check whether the first sentence comes true; find out how a letter can come from next year; decide whether to read the rest. First step: go to the cellar of the Dead Letter Office with Pip and look at the envelope. Knowing the future has a price: whatever is read can't be changed as easily afterwards.",
+    "truth": "The first sentence is: \"Tomorrow at noon a red cart will lose a wheel in front of the Broken Compass, and you will be able to save the man beside it.\" It comes true. The letter was sent through a door in the Turning City that opens on another year. The player will really write it. The rest is a warning about the date on which the lights go out. The woman in grey is Miss Quire. She works for the First Advocate of Hell and doesn't want people to be warned."
    }
   },
   {
@@ -22929,7 +23077,9 @@
      "Reach Fenwick"
     ],
     "reward": "Free rooms and 40 gold",
-    "if_ignored": "The guest is taken on the road"
+    "if_ignored": "The guest is taken on the road",
+    "matter": "The Hearth Pact is a secret agreement between innkeepers. They hide people who are being hunted and pass them from inn to inn. A broom hung upside down beside the door is their sign. Nan Copperpot of the Broken Compass belongs to it. In her attic is a guest: Mirela, 26, who ran away from the vampires of Valdespero. They have sent three men, who are searching the inns of Merrowgate one after another and will be here tomorrow. She must be brought to Fenwick, two days away, to an inn called the Bent Quill. Nan can't leave her inn without being noticed. The regular escort has a fever. She has watched the player for a few days and trusts them. Steps: fetch Mirela tonight from the attic; travel by side roads, only by day; ask her nothing that she doesn't want to answer; hand her over at the inn with the upside-down broom. First step: go up to the attic at midnight with a warm coat for her. The pay is 40 gold and a free room for as long as the player likes.",
+    "truth": "Mirela has been bitten twice. A third bite would make her a vampire. She keeps this back and is afraid that the player would leave her if they knew. The three men can smell the bite. Garlic soap hides it, and Nan has some in the kitchen but forgot to mention it. In Fenwick a doctor can heal her if she arrives within four days."
    }
   },
   {
@@ -22947,7 +23097,9 @@
      "Advertise"
     ],
     "reward": "The best sleep of your life",
-    "if_ignored": "He sleeps on the street"
+    "if_ignored": "He sleeps on the street",
+    "matter": "Hob Tanglefoot is a bugbear, a big hairy creature that people are afraid of. He has always wanted to make beds. He has saved 120 gold for a shop. A small shop on Candle Street is free, but the owner wants to see his first mattress in ten days, or she will rent it to a butcher. He wants to make the best mattress in the world, so that people come in spite of his looks. For this he needs three things: down from a griffon's nest, wool from cloud sheep on the hill High Fell, and linen that has never been slept on. When he asks for something, people run away or call the guards. The player can ask for him. Steps: collect the three things; visit the shop owner, Widow Marl, with him; find the first customers. First step: go to the wool market with Hob's shopping list and ask who has seen the cloud sheep. The reward is the best sleep of the player's life and a bed whenever they need one. If it doesn't work, he will sleep under the bridge again.",
+    "truth": "The cloud sheep have a shepherd, Old Tam, who hasn't slept for a year since his brother died. He gives the wool to whoever can make him sleep. Widow Marl isn't afraid of Hob. The butcher, Gunnar Voss, threatened her and wants the shop because of its cellar, which leads to the Night Market. She will say so if she is asked in private."
    }
   },
   {
@@ -27768,7 +27920,9 @@
    "quests": [
     "quest.first-card"
    ],
-   "player_hint": "You are a new adventurer in Merrowgate with little money and one good reason to be here."
+   "player_hint": "You are a new adventurer in Merrowgate with little money and one good reason to be here.",
+   "matter": "The player came to Merrowgate a few days ago to begin a new life as an adventurer. The money is almost gone: it is enough for two more nights. The Broken Compass is the inn where expeditions hire people. That is why they are here tonight. The brass compass over the bar is magic and old. It points at somebody about once a year. Nobody knows what makes it do so. Of the last four people it pointed at, two became rich and two are dead. So everybody looks at the player now. The innkeeper Nan Copperpot gives such people a free drink. Guildmaster Orrin Tull, the dwarf, needs somebody for a small job tomorrow: a new passage in the old cellars under the city. He would have asked anybody who can hold a torch, but the compass makes him ask the player first. The job pays 50 gold and a guild card. They can say no and look for other work.",
+   "truth": "The compass points at people who will come near one of the doors to other planes. Nan has worked this out from the list of names on her wall and tells nobody, because it would frighten customers. The new passage leads to such a door."
   },
   {
    "name": "Children of Bellhollow",
@@ -27783,7 +27937,9 @@
    "quests": [
     "quest.bell-that-rings-by-itself"
    ],
-   "player_hint": "You are passing through a frightened village at the end of the day."
+   "player_hint": "You are passing through a frightened village at the end of the day.",
+   "matter": "The player is on the road and wanted to spend the night in Bellhollow, because the next village is a day away. They arrive at sunset. The village has been afraid for two weeks: the church bell rings at night by itself, and after the ninth stroke a child gets up in its sleep and walks away. Three children are gone. The small shoes in front of the houses are theirs. The chalk circles are meant to protect the others. Marta Bellwether, the mayor, speaks to the player because everybody in the village falls asleep when the bell rings, even if they fight it. Strangers don't. Last week a passing tinker stayed awake and saw a child walk by, but he was too frightened to follow it and left. The player can refuse and get a bed anyway. But the bell has already begun to ring for tonight, and there are eight strokes left.",
+   "truth": "The villagers fall asleep because all of them were baptised under this bell. The priest, Father Osric Pell, whose hands are bandaged, cracked it in his sleep with a hammer. The bandages hide the wounds from that."
   },
   {
    "name": "Letter on the Queen's Road",
@@ -27797,7 +27953,9 @@
    "quests": [
     "quest.letters-for-the-queen"
    ],
-   "player_hint": "You are travelling to Kingsmere when somebody else's trouble falls at your feet."
+   "player_hint": "You are travelling to Kingsmere when somebody else's trouble falls at your feet.",
+   "matter": "The player is walking to Kingsmere for work, for a visit or to see the capital. They have nothing to do with politics. The dying man is Alard Wynn, a secret courier of the queen. Two riders of Duke Aldric of Aldermoor shot him an hour ago, because he carries letters that are dangerous for the duke. He reached the player because his horse followed the road and the player was the first person on it. He had no choice about whom to trust. The two riders have now seen that he spoke with the player. They don't know what he said. They will ask, politely at first. If the player says nothing or lies well, the riders will search the milestones themselves. If they believe that the player knows something, they won't let them go. The player can hand over the secret, run, fight, or find the bag first and bring it to the queen. There are eleven milestones between here and the crossroads.",
+   "truth": "One of the two riders, Corwin Hale, didn't want to shoot and aimed too high. The other one, Sergeant Brask, did it. Corwin will look away if the player gives him a chance. The letters are from the duke's granddaughter, and Corwin is in love with her."
   },
   {
    "name": "Bones on the border",
@@ -27811,7 +27969,9 @@
    "quests": [
     "quest.grandmother-in-field-six"
    ],
-   "player_hint": "You are in a border town where people help runaways or sell them."
+   "player_hint": "You are in a border town where people help runaways or sell them.",
+   "matter": "The player is in Fenwick, a town near the border of Othrys, and lives in its cheapest inn, the Wet Quill. They have told people that they take jobs that need travelling, or the innkeeper has said it for them. Emeric Ashdown, 21, heard this. He is a student who ran away from Othrys nine days ago. He wants to go back for one thing: his dead grandmother works there as a skeleton in a wheat field, and he wants to bury her. He sat down at this table because the player is the only guest who hasn't tried to sell him to the border guards. The guards of Othrys pay 20 gold for each runaway. The three men with the bone badges are such guards. In Fenwick they may arrest only people from Othrys, so they can't touch the player. But whoever helps a runaway must pay a fine of 100 gold. The player has a few seconds to decide whether they know this young man.",
+   "truth": "The innkeeper told the guards about Emeric. He has a debt with them. A back door through the kitchen is open, because the cook, Marga, is on the side of the runaways and has put a stool in front of it as a sign."
   },
   {
    "name": "Silver thread",
@@ -27827,7 +27987,9 @@
     "quest.dinner-with-house-zyrr",
     "quest.thread-upward"
    ],
-   "player_hint": "You are below the earth in the city of the drow, as a guest, a trader, a captive or a native. You decide which."
+   "player_hint": "You are below the earth in the city of the drow, as a guest, a trader, a captive or a native. You decide which.",
+   "matter": "The player is in Vel Sharath, the city of the drow deep under the earth. They decide why: as a trader with a pass, as a guest, as a captive who has been given a little freedom, or because they were born there. The noble Zaera Zyrr needs a guest for a family dinner tonight. At this table somebody is going to be poisoned, and she may be the victim. Family members must stay in their seats. A guest is allowed to stand up, ask silly questions and exchange cups. She chose the player because they don't belong to any of the great houses and looked away when the crowd applauded a cruelty. This showed her that they have a heart. A noble may take any foreigner as a guest, and refusing is an insult. But she whispers that they may still say no and that she would then claim that they were ill. She offers a favour, which in this city is worth more than gold.",
+   "truth": "The silver thread on her wrist is the sign of the Moonstair, a group that helps slaves to escape. The weaver who saw it is Sszin, who belongs to it too and is frightened because Zaera shows it so openly. Zaera's uncle Malrik knows the sign as well."
   },
   {
    "name": "Dig eighty-one",
@@ -27842,7 +28004,9 @@
    "quests": [
     "quest.dig-number-eighty-one"
    ],
-   "player_hint": "You have come to the edge of the desert to get rich, learn something or disappear."
+   "player_hint": "You have come to the edge of the desert to get rich, learn something or disappear.",
+   "matter": "The player came to Qasr Khemet at the edge of the desert, because they want money, knowledge or a place where nobody knows them. In this town there is only one employer for strangers: the Tomb Trust of Sitt Zubayda. It pays a tenth of what is found in a tomb, and that can be a fortune. Zubayda needs people today. Her last crew of four has been in tomb eighty-one since Tuesday, with food for one day, and all other workers refuse to go in. This morning somebody knocked from inside. She takes everybody who can walk. The paper for the next of kin is the usual contract: if a digger dies, the family gets 50 gold. The guide Khalid comes along to the entrance and holds the rope. The stone in front of the tomb can be moved only in the hour after sunset. That is in about one hour. If the player doesn't sign, there is no other work and no ship, and the next caravan leaves in six days.",
+   "truth": "Zubayda keeps back that the text above the door says: \"Here Queen Neferu-Ta waits for guests\". She read it before she sent the first crew and thought that it was only a phrase."
   },
   {
    "name": "Empty seat",
@@ -27859,7 +28023,9 @@
     "quest.empty-seat",
     "quest.harpoon-for-the-grey-king"
    ],
-   "player_hint": "You have reached the northern hold through a blizzard and are owed a place by the fire."
+   "player_hint": "You have reached the northern hold through a blizzard and are owed a place by the fire.",
+   "matter": "The player was travelling along the coast of the north when a blizzard came. Hrafnhold was the only light. The law of the north says that nobody may be turned away in a storm, so they are safe here. One seat beside the high fire is always kept free for a stranger, and by right it would be theirs tonight. But an hour earlier a pale man in summer clothes was suddenly sitting there. The door was barred from inside. Nobody had let him in. Jarl Sigrun rules this hall. A host may not ask a guest who he is. The player is a guest too, and guests may ask each other. That is the only reason why she speaks to them. She will thank them for it, and it is not an order. The storm will last at least three days. Nobody can leave until then, neither the player nor the pale man.",
+   "truth": "The storm came with him. It will last for as long as he doesn't know where he belongs. Aunt Birla has noticed that the soup on his table freezes and has told nobody but the jarl."
   },
   {
    "name": "Citizens and clockwork",
@@ -27875,7 +28041,9 @@
    "quests": [
     "quest.citizenship-hearing"
    ],
-   "player_hint": "You are in the gnomish city, where a trial will decide whether a people exists."
+   "player_hint": "You are in the gnomish city, where a trial will decide whether a people exists.",
+   "matter": "The player has just arrived in the gnome city Cogsworthy, to have something repaired, to sell something or to see it. Explosions are normal here. Professor Fizzlewick, whose laboratory has just exploded, is one of two witnesses for Seven of Brass. Seven is a golemborn, a thinking person of brass and wood. In nine days a court decides whether golemborn are citizens or property. Seven needs five witnesses who aren't golemborn and don't work for the factory owner Baron Cogwell. Almost everybody in this city works for him. The player doesn't. They only have to say truthfully in court that they have met Seven and what they saw. Fizzlewick thought of it the moment he shook their hand. The player isn't obliged. If they agree, they should get to know Seven first, because the court will ask questions. The man in the expensive coat across the square belongs to the other side.",
+   "truth": "The man is Mister Lisk. He writes down every person who speaks with Seven. Tomorrow each of them gets an offer of money and the day after tomorrow a threat. Two earlier witnesses withdrew after that."
   },
   {
    "name": "Ship with a borrowed name",
@@ -27890,7 +28058,9 @@
    "quests": [
     "quest.laughing-heron"
    ],
-   "player_hint": "You need to leave port quickly, and one captain doesn't ask why."
+   "player_hint": "You need to leave port quickly, and one captain doesn't ask why.",
+   "matter": "The player has to leave Port Verrin today. They decide why: a debt, a wrong word to a powerful person, or a ship that they missed. No other ship leaves before the day after tomorrow. Merrin Saltwhistle takes them without asking, because she needs a fourth person at once. Her crew left her this morning when they found out that the ship isn't hers. She has borrowed it without permission and painted a new name on it. Harbourmaster Quill has noticed the wet paint and wants to see the papers. If he does, the ship is taken away, and the player stays here with their own trouble. The tide turns in ten minutes, and then the ship can leave. She pays nothing now but offers food, a bunk and a share of 3,000 gold when a crate has been delivered in nine days.",
+   "truth": "Quill knows exactly whose ship it is. The owner, Dame Bray, has paid him to make trouble and then let the ship go, because she wants to see what Merrin does with it. In the crate is a merfolk child who sings when she is afraid."
   },
   {
    "name": "Door between two houses",
@@ -27906,7 +28076,9 @@
     "quest.twelve-deaths",
     "quest.case-against-hell"
    ],
-   "player_hint": "You opened a perfectly ordinary door, and it was not that."
+   "player_hint": "You opened a perfectly ordinary door, and it was not that.",
+   "matter": "The player was somewhere quite ordinary, in an inn or in a cellar, and opened a door. On rare days a normal door leads to the Turning City, a city between all worlds. For this three things have to come together: the right door, the right minute, and something in the person's hand that comes from another world. The player held such a thing without knowing it: a coin, a ring or a key that they had got as change or as a gift. That is why the guide Quick Tamsin asks about it. The way back exists. The same door opens again in nine days, or earlier if somebody finds a second object from the player's world. Until then they need a place to sleep and some money. Tamsin offers a bed for help with a question of her own: she has died twelve times and wants to know who brings her back. The devil Marchosine, a lawyer, is looking for a mortal who has never signed a contract with Hell, as a witness. He pays honestly. The lady in the veil collects people who kneel before her. One should simply go on walking.",
+   "truth": "The object didn't come to the player by chance. Clerk Nine-and-Twenty in Hell lost a mail bag, and the coin was in it. He would recognise it and pay for it. The lady in the veil is Lady Vesperine's recruiter."
   }
  ]
 }

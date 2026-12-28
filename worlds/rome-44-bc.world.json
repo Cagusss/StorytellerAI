@@ -4,7 +4,7 @@
  "world": {
   "id": "rome-44-bc",
   "name": "Rome, 44 BC: The Dictator's Year",
-  "version": "1.1",
+  "version": "1.2",
   "language": "en",
   "summary": "January, 44 BC. Gaius Julius Caesar has won every war and holds every office that matters. He plans to leave for Parthia in the middle of March. Rome is full of veterans without land, senators without power, slaves without names and foreigners without friends. Everyone wants something from Caesar. A few of them want him dead. Nothing that history books say about this year has happened yet, and nothing of it has to happen.",
   "genre": "Historical drama, intrigue and war",
@@ -4599,7 +4599,9 @@
      "Tell her what it means"
     ],
     "reward": "Entry to Brutus's house",
-    "if_ignored": "The notes do their work"
+    "if_ignored": "The notes do their work",
+    "matter": "Every few nights somebody lays a note on the judge's chair of Marcus Brutus in the Forum. The notes say: \"Are you asleep, Brutus?\" or \"You are no Brutus\". They refer to his ancestor, who drove out the last king of Rome 465 years ago. Caesar has just been given power without an end date, so everybody understands what is meant. There have been six notes. Brutus sleeps badly, eats little and tells his wife Porcia nothing. She is Cato's daughter and wants to know who is trying to push her husband, and towards what. She can't stand in the Forum at night, and the servants of the house would tell her husband. The player isn't part of the household. Steps: watch the chair at night from the steps of the temple; follow whoever comes; compare the six notes, because the handwriting differs, but the ink may be the same; tell only Porcia what you have found. First step: come to the side door tomorrow and copy the six notes. If nothing happens, he will do something that he hasn't discussed with her.",
+    "truth": "The notes come from Gaius Cassius, his brother-in-law, who is gathering senators to kill Caesar and needs Brutus's name. He dictates them to Hesper, a young clerk in Ostia, who writes in several disguised hands and doesn't know what they are for. A freedman of Cassius lays them down. Brutus hasn't agreed yet."
    }
   },
   {
@@ -4617,7 +4619,9 @@
      "Warn, wait or join"
     ],
     "reward": "An honest prophecy",
-    "if_ignored": "The Ides arrive"
+    "if_ignored": "The Ides arrive",
+    "matter": "Spurinna, 66, reads signs from the livers of sacrificed animals. He has warned Caesar publicly of a danger in the thirty days that end on the Ides of March. Caesar laughed. Spurinna admits something to the player: he saw a bad sign, but he also heard things. On three evenings senators who usually avoid each other passed his house, without torches. He doesn't know any more whether the sign or the rumour spoke through him. If it is only an omen, one can do nothing. If people are planning something, one could prevent it. He would prefer to be wrong. He is known in the whole city, so nobody speaks when he comes near. Steps: watch the lane at the Velabrum for three nights; write down who comes and where they go; find out whether they have a harmless reason; then decide: warn Caesar, wait, or listen to what they want. First step: stand in the doorway of the oil shop tonight after the second watch.",
+    "truth": "The men are on their way to Cassius. About twenty have agreed so far to kill Caesar before he leaves for the war in the middle of March. The sign in the liver was real as far as Spurinna can tell: one part was missing. One of the men who pass is his own patron, Quintus Ligarius, and he recognised him and says so only when he is asked."
    }
   },
   {
@@ -4635,7 +4639,9 @@
      "Persuade Caesar to rest"
     ],
     "reward": "Calpurnia's lasting trust",
-    "if_ignored": "He collapses in public"
+    "if_ignored": "He collapses in public",
+    "matter": "Caesar is 55 and has seizures. He falls down, shakes, and afterwards doesn't remember it. In the last month it happened four times, once almost in front of the Senate. He forbids everybody to speak about it. In the middle of March he wants to leave for a war in the east that will last for three years. His wife Calpurnia thinks that he won't survive it. The army doctors tell him what he wants to hear. She wants Philonides of Cos to examine him, a Greek doctor from the Tiber Island. If it becomes known that the dictator is ill, his enemies will act, and his friends will quarrel about who comes after him. All the servants of the house are watched. The player saw the last attack and hasn't talked. Steps: bring Philonides into the house without anybody seeing it; stay at the door; keep the result secret or tell her if he orders you to be silent; persuade Caesar to rest. First step: go to the Tiber Island today as a patient.",
+    "truth": "Caesar knows how bad it is. That is why he is in a hurry, and why he has made his great-nephew Octavius his heir in a secret will. Philonides can make the attacks rarer, but not on a campaign. Balbus, his secretary, reads all letters and would stop the visit if he heard of it. Mark Antony has already begun to ask questions about the will."
    }
   },
   {
@@ -4653,7 +4659,9 @@
      "Find justice for both sides"
     ],
     "reward": "Forty swords at a call",
-    "if_ignored": "They take it by force"
+    "if_ignored": "They take it by force",
+    "matter": "Forty veterans of the Tenth Legion fought for Caesar for thirteen years. Each was promised six acres of land. They have a bronze tablet with the seal: a piece of land in Campania, north of Capua. When they got there, a farmer was living on it with his family. He says that the land has belonged to his grandfather, and he has a stone boundary to prove it. The veterans have been living in a tavern in the Subura since autumn, and their money lasts until the end of the month. Some want to take the farm by force. Their old centurion Marcus Flavius Corvus doesn't want that, but he won't be able to hold them back for more than two weeks. He can fight and not read contracts. Steps: read the tablet with him; compare it with the copy in the state archive; visit the farm and hear the farmer; find land that is really free, or an exchange. First step: come to the corner table and look at the tablet, whose last line has been changed.",
+    "truth": "The last line was scratched out and engraved again. The land that was meant lies next to it and is much better. A tax contractor, Pansa Minor, took it for himself and had the farmer's land put into the text. Caesar doesn't know it. He remembers Corvus by name and would be furious. The farmer is Gnaeus Opimius."
    }
   },
   {
@@ -4671,7 +4679,9 @@
      "Find who sold her"
     ],
     "reward": "The gratitude of a family",
-    "if_ignored": "She's sold to the mines"
+    "if_ignored": "She's sold to the mines",
+    "matter": "Syra, 23, works as a slave in the kitchen of the Sergii Longi. She says that she was born free, as Claudia Marcella, the daughter of a Roman citizen. Three years ago she was dragged from a cart on the Appian Way and sold. Selling a citizen is a crime. But she must prove it, and before the law a slave's word counts for nothing. She has one witness: her old nurse Baucis, who recognised her at the market in December and began to cry. She said that she would come back with a relative, and she hasn't been seen since. In six days the praetor hears cases about freedom. After that he won't do so again before May. Her owner, a senator, wants to sell her to pay debts. The player is a free person and may speak for her in court. Steps: find Baucis; keep Syra from being sold until then; find out who sold her; be at the hearing. First step: go to the market of the Velabrum and ask the oil seller where the old woman lived.",
+    "truth": "The slave dealer Quintus Toranius Flaccus had her kidnapped. He heard about the nurse and has had her locked up in the lower cellar of Philo's warehouse. The senator's sister, Sergia Longa, has noticed Syra's perfect Latin and has kept silent out of shame about the money. She would testify."
    }
   },
   {
@@ -4689,7 +4699,9 @@
      "Free them before the ship sails"
     ],
     "reward": "Free bread for life",
-    "if_ignored": "The ship sails on the Nones"
+    "if_ignored": "The ship sails on the Nones",
+    "matter": "The baker Eurysa delivers bread to the warehouse of the shipper Philo at the docks. Officially six men work there. Since November he has ordered sixty loaves each day. Her delivery boy heard voices under the floor. In the same months at least twenty travellers have disappeared on the Appian Way. A ship lies ready at the quay. It leaves on the Nones of February, in nine days, for the south, where the big estates buy workers and don't ask. She thinks that people are held under the warehouse. If she reports it and it isn't true, she will lose her business. If it is true, the officials at the docks have been paid. The player can go along as a delivery boy or girl and nobody will look twice. Steps: carry bread there for two days and count doors and guards; get into the lower cellar; find out who is there; get them out before the ship sails, or bring a magistrate who can't look away. First step: be at the bakery tomorrow at the fourth hour of the night.",
+    "truth": "Nineteen people sit there under the oil store, eleven of them Roman citizens. Among them is the nurse Baucis. The dealer Toranius Flaccus pays for it, and the tax contractor Pansa Minor gets a third and owns the ship. Philo has only rented out the cellar. He is terrified of Flaccus and would hand over the key if somebody protected him."
    }
   },
   {
@@ -4707,7 +4719,9 @@
      "Cross Italy by night"
     ],
     "reward": "Their names, which they'll tell you",
-    "if_ignored": "Crosses on the road"
+    "if_ignored": "Crosses on the road",
+    "matter": "Thessa, 34, has run away from three owners. She leads people who have fled from slavery. Two hundred of them hide among the graves on the Esquiline. In spring the field is to be cleared, because a rich man wants to lay out a garden there. In about five weeks the workers come, with soldiers. By then all of them must be gone. She wants to bring them over the mountains to the sea and by ship to where nobody asks for papers. If they are caught, the law says that they will be crucified along the road. She can't go to the harbour: she has a mark on her forehead, and there is a price of 5,000 sesterces on her. The player can walk in through every gate. Steps: hire a captain who sails in winter, for example Hermione of Rhodes; get travel papers from a forger; find a road and food for eleven nights; go with them. First step: travel to Puteoli and speak with the captain. Thessa pays with what two hundred people have saved.",
+    "truth": "There is an informer among the two hundred: a man whose child the slave catcher Titus Lartius holds. He is desperate and would confess if somebody asked why he never sleeps. The forger is Hesper, the clerk in Ostia, who would like to come along. Lartius has hunted Thessa for six years and is tired of it."
    }
   },
   {
@@ -4725,7 +4739,9 @@
      "Handle those who have bet on blood"
     ],
     "reward": "A friend with a net",
-    "if_ignored": "He refuses to fight"
+    "if_ignored": "He refuses to fight",
+    "matter": "Ajax of Thrace is a gladiator with nineteen victories. His owner Batiatus has sworn in front of witnesses that he will be free after the twentieth. The fight takes place at Caesar's farewell games in five weeks. Now the pairs have been announced. Ajax is to fight a friend from his own school: the player, or, if the player isn't a gladiator, the woman who fights as Amazonia. He has sworn never to fight a friend. If he refuses, he will be whipped and the promise is void. If he wins, he may have to kill. Somebody paid for this pairing. Ajax can't leave the school and isn't allowed to speak with the organisers. Steps: find out who changed the list; get another pairing, or arrange a fight that ends in a draw and pleases the crowd; make sure that the crowd asks for mercy; keep away those who have bet on blood. First step: look at the list in Batiatus's room, where the fourth line has been written in another ink.",
+    "truth": "Batiatus himself changed the list. He has bet 80,000 sesterces against Ajax through a middleman, because he is in debt and doesn't want to lose his best man. If it came out, he would be finished as an owner. Amazonia found the betting slip and is waiting for the right moment. A draw in which both are set free is allowed if Caesar raises his hand."
    }
   },
   {
@@ -4743,7 +4759,9 @@
      "Leave no trace"
     ],
     "reward": "Egypt's favour",
-    "if_ignored": "There's no plan on the day it is needed"
+    "if_ignored": "There's no plan on the day it is needed",
+    "matter": "Queen Cleopatra of Egypt lives in Caesar's gardens across the river with her small son. She is safe there as long as Caesar lives. Many senators hate her. Her lady Charmion plans for the case that something happens to him: then the Queen would have to be at sea within one night. There is no plan yet. Forty people belong to the court. The river is shallow, the harbour is watched, and in February hardly any captain sails. In the middle of March Caesar leaves for the war. By then everything must be ready. The Queen doesn't want to hear about it, so Charmion does it alone and secretly. Every Egyptian in the city is recognised. The player isn't. Steps: find a captain who can keep silent; test the way from the garden to Ostia at night, by boat, and measure the time; prepare a second way by land; pay in advance without anybody learning for whom. First step: go down the river tonight with a fisherman and count the bridges and the guards.",
+    "truth": "Charmion has heard that senators are planning something against Caesar, but not who or when. She hasn't told the Queen, because the Queen would tell Caesar, and he would laugh. Somebody in the court sells news to Fulvia, Antony's wife: the under-gardener. Captain Hermione would sail for them. She was once helped by Charmion's sister."
    }
   },
   {
@@ -4761,7 +4779,9 @@
      "Suppress, correct or spread it"
     ],
     "reward": "Pearls",
-    "if_ignored": "The Senate laughs"
+    "if_ignored": "The Senate laughs",
+    "matter": "In Rome pamphlets about Cleopatra's son Caesarion are being passed around. He is two and a half years old. One says that he is the son of a kitchen porter. The other says that he is Caesar's son and a god. Cleopatra has compared them: the same handwriting, the same ink, the same spelling mistake. So the same person writes both. Somebody is paying to have the quarrel go on. On the first of February the Senate debates whether foreign rulers may live inside the city at all. If the senators laugh at the boy then, she has to leave, and Egypt loses its protection. The Queen can't ask in taverns, and people lie to her servants. Steps: find the writer: the paper comes from a cheap shop in the Subura; find out who pays him; then decide with her: stop it, answer it or let him write a third version. First step: compare the paper with that of the shops in the Vicus Tuscus. She pays with pearls.",
+    "truth": "The poet Lentulus, who lives in the house of Felix the landlord, writes both, for 40 denarii each. He was paid by Gaius Oppius, one of Caesar's two secretaries, without Caesar's knowledge. Oppius wants the Queen to go home, because the people dislike her and that harms Caesar. The other secretary, Balbus, doesn't know about it."
    }
   },
   {
@@ -4779,7 +4799,9 @@
      "Decide how it ends"
     ],
     "reward": "A consul's friendship",
-    "if_ignored": "He does it anyway"
+    "if_ignored": "He does it anyway",
+    "matter": "On the 15th of February is the Lupercalia, a festival with a big crowd in the Forum. The consul Mark Antony wants to offer Caesar a diadem there in front of everybody, the white ribbon of a king. If the people cheer, Caesar can take it. If they don't, he can refuse it and look modest. Antony thinks that he wins in either case. But he isn't sure how the crowd will react, and those around him only say what he wants to hear. The Romans have hated the word \"king\" for 465 years. He wants a reliable opinion from somebody who goes to taverns and markets. He is generous and laughs a lot. Steps: ask in five places what people think about a king, without mentioning the plan; report honestly; perhaps place people who will cheer; advise him whether he should do it at all. First step: spend an evening in the tavern of the Two Asses. There are about three weeks left.",
+    "truth": "Antony hasn't told Caesar about it for certain; he says that he \"has hinted at it\". In fact he also wants to see what happens to a man who reaches for a crown, because he himself hopes to be the heir. The scene would push several hesitating senators over to Cassius, who plans to kill Caesar. His wife Fulvia thinks the plan is stupid."
    }
   },
   {
@@ -4797,7 +4819,9 @@
      "Don't read them, or do"
     ],
     "reward": "A speech in your defence, any time",
-    "if_ignored": "Antony reads them aloud"
+    "if_ignored": "Antony reads them aloud",
+    "matter": "Cicero, 62, writes letters every day. His secretary Tiro makes a copy of each. A bundle with thirty-one copies has disappeared from the library. In them Cicero says what he really thinks: about Caesar, about Mark Antony, about old friends. Some sentences could cost him his life if Caesar were in a bad mood. Tiro noticed it yesterday morning. He hasn't told Cicero yet. He thinks that they will be read out at the next big dinner of Lucretia Quarta, in four days, or sold before that. Tiro himself is known to everybody in every house. He asks the player because they have no reason to flatter Cicero and none to hate him. Steps: question the nine members of the household who had the key; find the buyer; get the letters back before the dinner; don't read them, or be honest that you did. First step: look at the shelf. The dust has been wiped away in one place only.",
+    "truth": "The young copyist Eros took them. He was promised his freedom for it by Lucretia Quarta, who wants to sell them to Antony. Tiro has kept something back: the worst letter wasn't in the bundle, because he had already shown it to Atticus, and it praises a man who calls Caesar a tyrant openly. It is safe with Atticus."
    }
   },
   {
@@ -4815,7 +4839,9 @@
      "Accuse someone powerful"
     ],
     "reward": "A post in the army",
-    "if_ignored": "A legion mutinies"
+    "if_ignored": "A legion mutinies",
+    "matter": "Three chests of silver bars were to go to the legions in Macedonia: pay for four months for six thousand men. The young tribune Lucius Vorenius Naso is responsible for the transport. When a mule slipped, a chest broke. The bars are lead with a thin coat of silver. The weight is right, and the seals are unbroken. So somebody who has access to the treasury has exchanged them. Naso has signed for real silver. If he reports it now, he will be the first to be accused. If the lead arrives, the legions will mutiny just before the war. The convoy must leave in five days. He trusts Corvus's veterans and the player because they were present when the chest broke. Steps: compare the seals; find out where the chests stood between the treasury and the yard; one night they were at the house of a tax company; find the silver; name the guilty person, who will be powerful. First step: close the door and look at all three chests.",
+    "truth": "The tax contractor Pansa Minor had the bars exchanged during the night at his warehouse. The silver is still there, in oil jars, because so much new silver would be noticed. The treasury officer who lent him the seal is Dolabella's man. Pansa paid Dolabella's debts with it. Dolabella himself really doesn't know where the money came from."
    }
   },
   {
@@ -4833,7 +4859,9 @@
      "Name the right one"
     ],
     "reward": "An antidote",
-    "if_ignored": "She's the one accused"
+    "if_ignored": "She's the one accused",
+    "matter": "The rich oil merchant Gaius Rutilius died five days ago, two hours after dinner. His face was grey, and he complained about yellow light. That points to foxglove. The herbalist Canidia, 60, sold foxglove to three women in that week. She has buried four husbands herself, so people will accuse her first. On the ninth day after the death there is a funeral feast, in four days, and there the family will name a guilty person. She wants the right one to be found before that. She knows the names of the three: Rutilius's wife Aemilia, her sister Aemilia the younger, and Livia, the wife of a neighbour. She has labels with the amounts. She isn't let into the house. The player could go as a guest of the dead man's business friends. Steps: read the labels and see how much each bought; find out who sat beside him; go to the feast; name the right one. First step: smell the three herbs, so that you recognise them in a cup.",
+    "truth": "Livia did it, but the cup wasn't meant for Rutilius. It was for her own husband, who beats her and sat beside him. The two men exchanged cups as a joke. The widow Aemilia suspects it and is silent, because she is happy about the death. Livia is nineteen. Canidia has guessed that much and wants somebody else to have to decide it."
    }
   },
   {
@@ -4851,7 +4879,9 @@
      "Prevent a mistake"
     ],
     "reward": "A line in a poem",
-    "if_ignored": "The mob can't read"
+    "if_ignored": "The mob can't read",
+    "matter": "There are two men called Cinna in Rome. Helvius Cinna is a poet and a friend of Caesar. Lucius Cornelius Cinna is a praetor who speaks against Caesar in public. People mix them up. The poet has received three threatening letters that weren't for him and one invitation to a dinner at which his friend Caesar was insulted. Last week somebody threw a stone at him. He finds it funny and is a little afraid. The other Cinna will give a speech on the first of February, in eleven days, and after that it will get worse. The poet has written to him politely and got no answer. He is bad at practical things. Steps: collect the wrong letters and look at who wrote them; visit the other Cinna and return his mail; persuade him to use his full name; make the poet's face known in the Forum, for example with a public reading. First step: read the four letters with him over a cup of wine.",
+    "truth": "One of the letters is an invitation to a secret meeting, meant for the praetor, whom Cassius wants to win for the plot against Caesar. The poet has understood it only halfway and hasn't told Caesar, because he thinks it is a joke. He would be a danger to the plotters if they knew that he has it. After a murder an angry crowd wouldn't ask which Cinna he is."
    }
   },
   {
@@ -4869,7 +4899,9 @@
      "Climb to the buyer"
     ],
     "reward": "A year's rent",
-    "if_ignored": "Yours is next"
+    "if_ignored": "Yours is next",
+    "matter": "In the last seven weeks three tenement houses in the Subura have burned down. In each case the owner had refused to sell shortly before. In each case Decius's private fire brigade stood in the street and waited until the owner sold the burning house for a tenth of its value. Eleven people died. Felix owns the fourth house, where the player lives. He has had two offers and has refused both. He expects a fire within the next nights. Thirty-one people live here. There is no public fire brigade. He is fifty-eight, coughs and can't watch the roof. The tenants have a common interest, but they distrust each other. Steps: organise a night watch with the tenants, two on the stairs and one on the roof; put water and wet blankets on every floor; catch the person with the torch alive; find out who buys the plots. First step: knock on every door this evening. The player pays no rent for a year.",
+    "truth": "A boy of the fire brigade sets the fires. He believes that it is on behalf of Decius. But Decius gets his orders from a middleman, and behind him stands the senator Gaius Trebonius's freedman, who is buying the whole block for a new hall. Decius wants to get out. A tenant on the third floor, Lentulus, has been paid to leave the back door open."
    }
   },
   {
@@ -4887,7 +4919,9 @@
      "Let her decide"
     ],
     "reward": "A clever ally",
-    "if_ignored": "She walks to the altar with a knife"
+    "if_ignored": "She walks to the altar with a knife",
+    "matter": "Sergia Longa, 27, belongs to an old noble family without money. Her brother owes 300,000 sesterces. In nine days she is to marry Lucius Pontius Aper, 68, who will pay the debts. She doesn't love him, and she isn't against him. She wants to decide for herself, and for this she needs the facts. Three things she doesn't know: why a man like Aper, who has had many offers, wants precisely her; whether there is another way to get the money; and what her brother has signed. She herself may not visit Aper alone. The player can. She thinks that they are sensible, since they don't belong to her class and don't give her advice. Steps: visit Aper in Tusculum and find out what he wants; look for another source for the 300,000; read the contract; tell her everything and let her decide. First step: read the contract, which her brother keeps under the mask of an ancestor.",
+    "truth": "Aper only wants not to eat alone. His wife and three children are dead. He would also pay if she came to dinner once a week without a marriage, but nobody has asked him. According to the contract the house goes to a creditor, the money changer Sura, if the wedding doesn't take place. Vorenius Naso, to whom she was once engaged, still writes to her, and her brother hides the letters."
    }
   },
   {
@@ -4905,7 +4939,9 @@
      "Find who gave the order"
     ],
     "reward": "Blessings and boatmen",
-    "if_ignored": "The hammers come at dawn"
+    "if_ignored": "The hammers come at dawn",
+    "matter": "The shrine of the Egyptian goddess Isis stands on a stairway in the Velabrum. It isn't allowed. The authorities have pulled it down four times, and the believers have built it up again. A new order has come: demolition in three days. This time it is worse, because somebody is hiding under the altar. Thessa brought her there: a young woman named Nubia, eight months pregnant, who has run away from a house on the Palatine. She can't walk far. She can't be moved by day. If she is found, the child will belong to her owner, and the priest will be sentenced. Thessa is wanted herself and can't come here again. The player looks harmless. Steps: gain time with the officials, for example with an error in the document; find a midwife and a safe house; move the woman at night in a closed litter; find out who gave the order. First step: read the order. It has no date.",
+    "truth": "The order comes from Fulvia, Antony's wife. Nubia belonged to her house, and Antony is the father of the child. Fulvia knows it and wants to have her found, not killed: she plans to give the child to a farm and send the woman away. The hairdresser Brigitta helped Nubia to escape. Without a date the order isn't valid, and the priest could appeal against it."
    }
   },
   {
@@ -4923,7 +4959,9 @@
      "Decide whose honour it is"
     ],
     "reward": "The gratitude of an army",
-    "if_ignored": "It's melted down"
+    "if_ignored": "It's melted down",
+    "matter": "A merchant from the East is staying in the Vicus Tuscus. He offers a legion's eagle for sale, a silver standard. He says that it is one of those lost at Carrhae nine years ago, when seven legions were destroyed. For soldiers an eagle is sacred. Corvus heard about it from an old comrade. If it is real, it belongs in a temple and not on a dealer's table. The sale is tomorrow night. There are three other buyers: a collector, a man from the Parthian side and somebody who doesn't give his name. The price begins at 200,000 sesterces. Corvus's veterans have 9,000. They want to steal it, and he fears a massacre in the shop. Steps: look at the eagle as an interested buyer and check whether it is genuine: the number of the legion must be engraved under the left wing; find out who the others are; get it by money, by a trick or by an appeal to honour; decide who will receive it. First step: visit the shop this afternoon in a good cloak.",
+    "truth": "It is genuine. The merchant is Arashk of Nisa, who spies for the Parthians. He sells it because Rome is to be made angry and careless: the army should set out early, before the wells in the desert fill up. The unnamed buyer is Cassius, who saved his men at Carrhae but lost this eagle, and nobody knows it."
    }
   },
   {
@@ -4941,7 +4979,9 @@
      "Hang the tablet"
     ],
     "reward": "Letters of credit in every port",
-    "if_ignored": "Promises are only air"
+    "if_ignored": "Promises are only air",
+    "matter": "Caesar has promised the Jewish community of Rome that they may meet, collect money for the temple and follow their own laws. All other clubs are forbidden. The promise exists only as a letter. Eleazar ben Simon, their spokesman, wants it engraved in bronze and hung up in public. Letters disappear when a government changes. In the middle of March Caesar leaves for three years. After that nobody will care about it. The text must be sealed by Caesar's office, be approved by a magistrate and then be engraved, which takes ten days. Three times Eleazar has been told at the office that the letter can't be found. He suspects that somebody wants money, or that somebody is against it. If he complains loudly, it will harm the community. Steps: find out in the archive where the letter has got to; get the seal from Balbus or Oppius; hire an engraver; hang the tablet up on the Capitol. First step: go to the office with him tomorrow and ask as if you knew where it is.",
+    "truth": "The letter lies on the desk of Pansa Minor, the tax contractor. He has borrowed it from a clerk and wants to have a sentence struck out, so that his company can tax the money for the temple. Caesar would sign a second copy at once if somebody handed it to him directly. The engraver Rufio's nephew is quick and says nothing."
    }
   },
   {
@@ -4959,7 +4999,9 @@
      "Keep the peace in the stands"
     ],
     "reward": "A seat of honour",
-    "if_ignored": "He takes them from the prison"
+    "if_ignored": "He takes them from the prison",
+    "matter": "At the end of February there are to be farewell games before Caesar's war: forty pairs of gladiators in the Forum. Gnaeus Batiatus has the contract, the biggest of his life. He has twenty pairs. If he doesn't deliver forty, he must pay a fine that will ruin him. His idea is to buy prisoners. They would be killed within a minute, and he knows it and doesn't feel good about it. If somebody finds him other fighters by the tenth of February, in about two weeks, he won't do it. The other schools won't lend him anybody, because of his name: his uncle's school was the one from which Spartacus escaped. The player could speak for him. Steps: find volunteers: veterans who need money, wrestlers, the riders from Gaul; agree that nobody fights to the death; keep an eye on the bets; keep the two fan groups apart in the stands. First step: go to Corvus's veterans in the tavern. The player gets a seat of honour.",
+    "truth": "Batiatus owes money to the slave dealer Toranius Flaccus, who offers him sixty people cheaply. They are kidnapped people from the cellar at the docks. If they appear on the sand, one of them could shout his name. Some of Cassius's friends want to use the noise of the games to test how close one can get to Caesar with a weapon under one's cloak."
    }
   },
   {
@@ -4977,7 +5019,9 @@
      "Notice who has stopped smiling"
     ],
     "reward": "A place in the corridor",
-    "if_ignored": "He has no one"
+    "if_ignored": "He has no one",
+    "matter": "Caesar has dismissed his bodyguard of two thousand Spaniards. He says that it is better to die once than to be always afraid. His secretary Balbus thinks that this is madness. He may not contradict him openly. So he is looking for a person who stands near Caesar and isn't recognised as a guard: as a scribe, a petitioner or a servant with a jug. The player saw at the morning visit that something was wrong and didn't make a fuss about it. That is why he chose them. It is for six weeks, until Caesar leaves for the war. If Caesar notices it, both of them will be sent away. Steps: pass a test: name everybody who came to the morning visit and what they had in their hands; get used to the household; watch who has stopped smiling; report each evening, only by word of mouth. First step: stand beside the door tomorrow from sunrise and count. The pay is 100 sesterces a day, and nobody will thank you.",
+    "truth": "Balbus has indications that several senators meet at Cassius's house. He hasn't told Caesar the names, because one of them is Marcus Brutus, whom Caesar loves like a son, and Decimus Brutus is another. He is waiting for proof. Balbus also keeps to himself that his colleague Oppius sees the player as a danger and will test them, too."
    }
   },
   {
@@ -4995,7 +5039,9 @@
      "Choose your side"
     ],
     "reward": "The trust of dangerous people",
-    "if_ignored": "You're considered dangerous"
+    "if_ignored": "You're considered dangerous",
+    "matter": "The praetor Gaius Cassius has invited the player to a small dinner on the Palatine, in three days. According to the invitation the subject is philosophy: may one obey a ruler who has made himself ruler for life? There will be seven guests. Cassius noticed the player because they gave an answer at another dinner that was neither cowardly nor stupid. He says that he values people who have no office and nothing to gain. One can refuse. Whoever comes will be asked for their opinion, and the others will remember it. Everybody in Rome has to take a side sooner or later. In the middle of March Caesar leaves for three years and has already named the officials for that time. Steps: think about what you want to say; look at who is there and who is missing; speak carefully; leave at the right time; then decide with whom you want to share what you heard. First step: accept or refuse in writing by tomorrow noon.",
+    "truth": "Cassius is looking for people to help him kill Caesar before he leaves. At this dinner nobody will say it. The question about the king is a test: whoever answers too eagerly is considered a spy, whoever defends Caesar is watched. Casca, Trebonius and Tillius Cimber are already in it. The player is meant to be a messenger who isn't known to anybody."
    }
   },
   {
@@ -5013,7 +5059,9 @@
      "Decide whose hand it reaches"
     ],
     "reward": "The fate of the Republic",
-    "if_ignored": "He stands in the crowd with a scroll"
+    "if_ignored": "He stands in the crowd with a scroll",
+    "matter": "The Greek teacher Artemidorus lives in the house of Marcus Brutus. He hears through thin walls. For weeks he has written down names of men who come at night and talk about killing. He has a list with twenty-three names. He wants it to reach Caesar. If he gives it to the wrong person, he will be dead the next day and the list will be burned. If it is right, up to sixty men and their families will be executed or banished. If a name on it is wrong, an innocent person dies. He heard some of the names only once. He himself is watched: his room has been searched. The player isn't known in the house. The matter is urgent, because the men have said that it must happen before the middle of March. Steps: hide him; check each name by finding out where the man was on the evenings in question; decide who gets the list: Caesar, Calpurnia, Antony, or nobody. First step: get him out of the house tonight under the pretext of a sick friend.",
+    "truth": "At least three names are wrong: Cicero, whom the plotters have deliberately not told; Favonius; and Dolabella. Brutus himself hasn't agreed yet, and Artemidorus is fond of him and marks his name with a question mark. Porcia searched the room. She has seen the list and hasn't told her husband. She is thinking about what she wants."
    }
   },
   {
@@ -5031,7 +5079,9 @@
      "Read the young man's face"
     ],
     "reward": "The attention of Octavius",
-    "if_ignored": "He hears it from strangers"
+    "if_ignored": "He hears it from strangers",
+    "matter": "Atia is Caesar's niece. Her son Octavius, 18, is studying in Apollonia, across the sea. She has a letter for him that he must have before the official post arrives in about twenty days. She says what is in it only in part: that he should come home quietly or stay where he is, depending on what the messenger sees there. She is afraid that something is changing in Rome and that people will try to use her son. The official messengers all belong to somebody: Balbus, Antony, the consuls. The player belongs to nobody. The sea is dangerous in January, and few ships sail. Steps: travel over the Appian Way to Brundisium, about nine days; find a captain who crosses; don't let anybody read the letter; give it to him personally; watch his face when he reads it; bring back his answer. First step: leave today before the gate is closed, and don't say in the inns where you are going.",
+    "truth": "Atia has learned from the Vestal Occia that Caesar has changed his will, but not what is in it. In truth Octavius is the main heir. If Antony learned this, the young man would be in danger. On the way a man called Milo, who works for Fulvia, travels with the player and is very friendly. Octavius already suspects it: he has counted who is suddenly polite to him."
    }
   },
   {
@@ -5049,7 +5099,9 @@
      "Get home past the horse archers"
     ],
     "reward": "Rank and a share",
-    "if_ignored": "The army marches blind"
+    "if_ignored": "The army marches blind",
+    "matter": "In spring Caesar wants to attack Parthia. Nine years ago seven legions marched into the desert beyond the Euphrates and died there, mostly of thirst first. This time the army needs to know where there is water. The legate Publius Varius Crassus has a list with nineteen wells, bought from a man who has since disappeared. Nobody has checked it. If it is wrong and the army relies on it, tens of thousands will die. He can't send a patrol, because that would be an act of war. A small group of merchants can travel. The player speaks well and doesn't walk like a soldier. Steps: travel as a glass merchant with a donkey; visit as many wells as possible in eighteen days; write down in a price list which have water: \"cheap\" means full; avoid the riders or trade with them; come back over the river before the new moon. First step: learn the prices of glass beads by tomorrow morning.",
+    "truth": "Eleven of the nineteen wells are dry or poisoned. The list was sold by Arashk of Nisa, a Parthian spy, on purpose. The rider on the other bank belongs to him. The tribune who comes along carries sealed orders to start the war early by provoking an attack, and he is ashamed of them. A caravan owner, Zenobia, knows six other wells and wants no war."
    }
   },
   {
@@ -5067,7 +5119,9 @@
      "Copy one overnight"
     ],
     "reward": "The first reader's card",
-    "if_ignored": "The plan dies with its patron"
+    "if_ignored": "The plan dies with its patron",
+    "matter": "Caesar has asked the scholar Varro, 72, to found the first public library of Rome. Everybody is to be allowed to read there. Until now books belong to rich people. Varro has a building and money for shelves, but the owners of rare books hide them. They are afraid that they won't get them back. In the middle of March Caesar leaves, and then the money will stop unless the library has been opened. Varro needs three rare works: a history of the kings by an unknown author, a Greek book on machines, and the poems of a woman from Lesbos. He has insulted all three owners in print. So he needs somebody else. Steps: find the three owners; persuade each of them to lend the book for one night; copy it with the forty copyists of Atticus; bring it back undamaged. First step: go to the fuller's yard, because one of the rolls is about to be washed clean for use as wrapping. The player gets the first reader's pass.",
+    "truth": "The historian Sallust owns the history of the kings and uses it for his own book without admitting it. The woman's poems belong to Clodia in Baiae, who would give them if somebody asked her for her own verses, too. In the back of the machine book are notes by a pupil of Archimedes, and the engineer Vitruvius would do almost anything to see them."
    }
   },
   {
@@ -7960,7 +8014,9 @@
      "Bring a magistrate who can't look away"
     ],
     "reward": "A farm that will always have a bed for you",
-    "if_ignored": "The ship to the south sails"
+    "if_ignored": "The ship to the south sails",
+    "matter": "Aulus Marcius is a farmer from the Appian hills. His daughter Marcia, 22, disappeared in October on the way to her aunt. Yesterday he saw her on the platform of the slave dealer Toranius Flaccus. She called his name. The dealer's men threw him out. The dealer has papers that say that she is a prisoner from Thrace. She called out something else, too: nineteen people under the oil. In five days she is to be sold to the south. Aulus has reported it. The official asked him for proof and for 500 sesterces. He has 60. As a free person the player may demand before the praetor that the sale be stopped until her status has been examined. Steps: file the objection, which gains eight days; find the cellar with the oil; bring a magistrate there who can't look away because there are witnesses; get all nineteen out. First step: go to the praetor's chair tomorrow at the second hour with Aulus and two neighbours who know her.",
+    "truth": "The cellar lies under Philo's warehouse at the docks. Marcia had herself put on the platform instead of staying below, so that somebody outside would learn of it. The magistrate who refused gets money from Pansa Minor. The praetor Marcus Brutus would act immediately if the case came before him personally. He would thereby make enemies among those who are wooing him."
    }
   },
   {
@@ -7978,7 +8034,9 @@
      "Decide what the birds have said"
     ],
     "reward": "A priest who owes you a flight of birds",
-    "if_ignored": "Another augur reads what he's paid to"
+    "if_ignored": "Another augur reads what he's paid to",
+    "matter": "Numa, 67, is an augur: before important decisions he watches the birds and says whether the gods agree. He has been blind for three years. Nobody knows it. Until now he has got by with memory and with the help of a boy, who has now died. Tomorrow at sunrise he has to observe the birds for the Senate. It is about whether the war against Parthia may begin in March. Caesar wants a yes. Others have offered him money for a no. He doesn't want to lie. He asks the player to stand behind him and to tell him quietly what they see: how many birds, which kind, from which side. If it comes out, he will lose his priesthood and his house. Steps: learn the signs tonight: left is good, right is bad, owls are always bad; be on the hill before dawn, dressed as a servant; describe honestly; deal with the people who want to pay. First step: walk up the stairs with him and count the steps aloud.",
+    "truth": "Both sides have asked him: Oppius for Caesar and a man of Cassius's, who needs time until the Ides of March and therefore wants the war to begin later, not earlier. The Vestal Occia has known about his blindness for a year. Numa lost his faith when he became blind and hopes to hear tomorrow that there is something there after all."
    }
   },
   {
@@ -7996,7 +8054,9 @@
      "Race, if need be"
     ],
     "reward": "A share in a stable",
-    "if_ignored": "Scorpus drives the next one"
+    "if_ignored": "Scorpus drives the next one",
+    "matter": "Vibia's husband Scorpus was the best charioteer in Rome. In October he fell in the last lap of a race and was dragged to death. People called it an accident. Now a stable boy has brought her a piece of the axle. It has been sawn through on two thirds. On that day somebody won a great deal by betting against him. Vibia runs the stable alone now. Her new driver Scorpus Minor, 20, is to start in the big race in twelve days. She fears that the same will happen again. The officials at the circus take money from both sides. The player isn't known in the stables. Steps: find the rest of the wreck, which is said to lie in a shed at the river; ask the bankers who won that day; find the person with the saw; protect the new chariot; if the driver doesn't dare to start, somebody else has to. First step: look at the cut with her. The saw had fine teeth, like those used for ivory.",
+    "truth": "The saw belongs to the doll carver Pertinax, who owed gambling debts at the House of the Nine Lamps. This gambling house belongs to the senator Dolabella, and he won 200,000 sesterces that day. He didn't order a death, only \"that he shouldn't win\". The banker Sura knows the names and is afraid. Vibia bets on the other team because she doesn't want to earn money from her own."
    }
   },
   {
@@ -8014,7 +8074,9 @@
      "Get the signature before he sobers up"
     ],
     "reward": "The best cloak in Rome",
-    "if_ignored": "She's sold to Baiae"
+    "if_ignored": "She's sold to Baiae",
+    "matter": "Berenike has a weaving workshop with nine women. All were once slaves, and she bought each of them free. The tenth is Chloe, her friend from childhood. For six years Berenike has saved the price, 4,000 sesterces. Yesterday she brought the money. The owner, a wine merchant named Furius, laughed and asked for 9,000. A buyer from Baiae has offered him that. He is coming on market day, in six days, and what Chloe would have to do there, everybody knows. Berenike has no patron who could speak for her, and Furius doesn't take her seriously. The player could get further. Steps: speak with Furius when he is sober, which means in the morning; find out where he is vulnerable; collect more money or press down the price; get his signature in front of witnesses and go to the praetor on the same day. First step: go to his shop tomorrow and drink a cup of his wine. The player will get the best cloak in Rome.",
+    "truth": "Furius has watered his wine for years with water from a private pipe that he illegally connected to the public aqueduct. The fine would be 100,000 sesterces. Two of Berenike's nine weavers are runaway slaves whom the hunter Titus Lartius is looking for. If there is a hearing, somebody could look at her papers, and she is afraid of that and doesn't say so."
    }
   },
   {
@@ -8032,7 +8094,9 @@
      "Bring them together"
     ],
     "reward": "A Gallic house will never be closed to you",
-    "if_ignored": "The lists are burned"
+    "if_ignored": "The lists are burned",
+    "matter": "Brigitta, 30, does the hair of Fulvia, Mark Antony's wife. She is a slave. She was a nobleman's daughter in Gaul. After the defeat at Alesia eight years ago the prisoners were sold. Her sister Nessa, 14 at the time, was sold in Massilia, and she herself was brought to Rome. She has learned from a sailor that the lists of the dealer in Massilia still exist. The dealer has died. His heir will burn the old papers at the end of February. A slave can't travel. Brigitta has saved 300 sesterces from tips and gives all of it to the player. Steps: travel to Massilia, about twelve days by road or five by ship; read the lists of that year: she remembers the number on the tablet round Nessa's neck, 412; follow the name from buyer to buyer; find her and bring the sisters together, or at least a message. First step: learn a Gallic song by heart by which Nessa will recognise that you come from her.",
+    "truth": "Nessa was sold to a vineyard near Narbo, was freed by the widow there and now runs it under the name Julia Nessa. She has been looking for Brigitta too and wrote to Fulvia two years ago. Fulvia kept the letter and hasn't told Brigitta. The cavalryman Dumnorix would accompany the player, and he feels guilty because he fought on the Roman side."
    }
   },
   {
@@ -8050,7 +8114,9 @@
      "Replace or refuse"
     ],
     "reward": "The gratitude of the priestesses",
-    "if_ignored": "The heir is known too early"
+    "if_ignored": "The heir is known too early",
+    "matter": "The Vestals keep the wills of important Romans. Gaius Oppius, one of Caesar's two secretaries, has learned that somebody has offered 50,000 sesterces for a copy of Caesar's will. It has been sealed since September. Whoever knows the heir can win him over or remove him. Oppius says that he himself doesn't know what is in it. The offer was made to the Vestal Occia, who refused it. But a servant of the house has suddenly bought new shoes. In six days the annual cleaning takes place, and for one night the chest stands in a side room. Men may not enter the house at night. Oppius can't let it be seen that Caesar's own office is worried. Steps: speak with Occia; find out who offered the money; watch the side room or put a false document in the place of the real one; protect the Vestal, because she would be punished for a broken seal. First step: bring her a harmless letter tomorrow and ask about the shoes.",
+    "truth": "Mark Antony is behind it. He thinks that he is the heir and wants to be certain. The heir is Caesar's great-nephew Octavius; Antony is mentioned only in second place. Oppius knows this very well. He wants to find out how much Antony will pay, and he uses the player for that. Occia knows the contents too, because she helped with the sealing."
    }
   },
   {
@@ -8068,7 +8134,9 @@
      "Turn him in, hire him or join in"
     ],
     "reward": "20 denarii or a poem",
-    "if_ignored": "He writes one about you"
+    "if_ignored": "He writes one about you",
+    "matter": "For four weeks rude poems about Caesar have been appearing on walls all over the city, about one each night. They are short and good, and everybody quotes them. Caesar laughed about the first three. The fourth was about his bald head and the fifth about the Queen. Now he wants to know who writes them. The lictor Tiberius, one of his official attendants, has been given the job because he had been standing next to him. He has flat feet and is recognised by everybody because of his rods. He offers 20 denarii out of his own pocket. If he hasn't found the poet in ten days, the job goes to somebody who beats people until one confesses. Steps: collect the poems in order; see in which district they appear first; look at the writing: it is done standing on something, very high up; wait for the poet at night; then decide: hand him over, warn him or hire him. First step: read the newest one, on the wall of the bathhouse.",
+    "truth": "Lentulus writes them. He lives in the house of the landlord Felix and stands on a borrowed baker's ladder. He wants to be banished to somewhere warm. Caesar would rather invite him to dinner than punish him. Oppius, the secretary, also uses Lentulus for secret pamphlets and would have him disappear before he can talk about that."
    }
   },
   {
@@ -8086,7 +8154,9 @@
      "Don't ask what's in the last crate"
     ],
     "reward": "A free passage at any time",
-    "if_ignored": "She sails with worse company"
+    "if_ignored": "She sails with worse company",
+    "matter": "Captain Hermione of Rhodes sails in winter, when all others stay in the harbour. She takes triple pay for it. In five days she wants to sail from Puteoli to Greece. She has nine crates of glass and is looking for more cargo and for two more hands, because three sailors have run away. They heard scratching from the last crate. A man with a full purse delivered it and said that nobody may open it before Corinth. Hermione doesn't ask questions about cargo as a matter of principle. But the crate has holes for air. She needs the money: her ship is mortgaged, and the payment is due at the end of February. Steps: help to find cargo; look at the weather signs with her; decide whether the crate is opened before it is loaded; survive the crossing, about nine days. First step: come on board and listen at the crate at night. Whoever sails with her now sails free for ever.",
+    "truth": "In the crate sits a boy of ten, the son of a Greek ambassador, who has been kidnapped. He is to be used to force his father to vote against Caesar's plans in Corinth. The man with the purse works for Pansa Minor, the tax contractor. The boy has been told that he will be killed if he speaks. He taps in rhythm, because he has learned that from sailors."
    }
   },
   {
@@ -8104,7 +8174,9 @@
      "Stand up in court"
     ],
     "reward": "Thirty grateful families",
-    "if_ignored": "The ladder is burned"
+    "if_ignored": "The ladder is burned",
+    "matter": "Junia, 40, teaches girls to read on the roof of a tenement in the Subura. She has twenty-nine pupils, daughters of bakers, washerwomen and two slaves. Clubs are forbidden since Caesar's law. Somebody has reported the school as a secret club. The hearing is in eight days. If it is judged to be one, she will have to pay 10,000 sesterces or leave the city, and the landlord who rents her the roof will be punished too. Schools are allowed; there is only no school for girls that anybody has heard of. She has no husband or brother who could speak for her in court. Women may not speak there for others. The player may, or knows somebody who can. Steps: find out who reported it; find a legal roof: a temple or a patron; prepare the speech; stand up in court with some of the pupils. First step: climb up tomorrow and listen to a lesson.",
+    "truth": "The informer is the father of a pupil, a money lender's clerk. His daughter read his accounts and asked why he had written down the same debt twice. The Vestal Occia pays for the ink and the rent. She could make it a school under the protection of the Vestals, but she would have to say it publicly, and she is afraid of the high priest. This is Caesar, and he would find it amusing."
    }
   },
   {
@@ -8122,7 +8194,9 @@
      "Find a judge without shares"
     ],
     "reward": "Free travel by caravan",
-    "if_ignored": "The village is empty by summer"
+    "if_ignored": "The village is empty by summer",
+    "matter": "The village of Beth Arba in Syria has paid its taxes three times this year. Each time a different man came with papers from the tax company in Rome. Now a fourth demand has come. If they can't pay by April, two hundred people will be taken away as slaves. The caravan owner Zenobia trades with them. She has collected eleven receipts from this and other villages. All of them bear the same seal. In Rome there is a court for such cases. But most of the judges own shares in the tax companies. It meets for the last time at the beginning of March, before Caesar leaves. Zenobia can't travel herself; without her the road would be closed. Steps: collect more receipts in three villages; bring them to Rome, about thirty days by ship and road; find a judge without shares, or the person who would profit from a scandal; speak for the village. First step: ride with her to Beth Arba and speak with the elder.",
+    "truth": "The company belongs to Pansa Minor. He knows of the double collection and calls it \"correction\". The receipts are signed by a real official, who thinks that it is war tax for Caesar. Caesar wants to abolish the tax companies in Syria anyway and is only looking for proof. Cicero would take the case because he once became famous with such a one."
    }
   },
   {
@@ -8845,7 +8919,9 @@
      "Get a message over the snow"
     ],
     "reward": "A crown of oak leaves",
-    "if_ignored": "Petreius' fort stops sending letters"
+    "if_ignored": "Petreius' fort stops sending letters",
+    "matter": "The fort at the Iron Pass lies in the mountains of Illyria. The centurion Aulus Petreius is there with eighty men. The snow has cut them off for two weeks. There is bread for three more. Since yesterday sixty campfires can be seen on the slopes, every night in the same places. At ten men per fire that would be six hundred enemies. They don't attack. Petreius doesn't understand what they are waiting for. If he sends a patrol and it is killed, the wall will be too weakly manned. The next Roman camp is four days away, over the snow. He asks the player because they came through the pass and are still alive, so they know the slope. Steps: go out with the scout Teuta at night and count the people, not the fires; report; then decide: hold the wall, negotiate or break out; send somebody with a message to the camp. First step: smear your face with soot and leave by the lower gate after midnight.",
+    "truth": "There are only about ninety people at the sixty fires, among them women and children. Chief Bato wants the fort to believe that there are many and to leave without a fight. His people are hungry themselves, because the Romans have closed the road to the winter pasture. Teuta is his niece. She knows it and hasn't told Petreius, because she wants neither side to die."
    }
   },
   {
@@ -8866,7 +8942,9 @@
      "Leave with a treaty, or at least leave"
     ],
     "reward": "An open road until autumn",
-    "if_ignored": "The snow melts, and with it all patience"
+    "if_ignored": "The snow melts, and with it all patience",
+    "matter": "Chief Bato has invited the officers of the Roman fort to dinner in the Village of the Nine Wells, tomorrow evening, without weapons. The invitation came with a loaf of bread broken in two. That is a promise of safety with these people. Six years ago Romans were killed at such a dinner. But that was in another valley. The scout Teuta says that it is meant honestly, but not by everybody. If nobody goes, it is an insult, and when the snow melts in three weeks, there will be war. If all go and it is a trap, the fort is lost. Teuta is Bato's niece, and the soldiers don't trust her completely. The player isn't a Roman officer. Steps: decide with the centurion who goes; watch where each person is asked to sit: whoever is placed with their back to the door is in danger; eat what the host eats; leave with an agreement, or at least leave. First step: learn from Teuta five words of greeting and what one must never refuse.",
+    "truth": "Bato wants peace: the road open for his flocks and no tax for five years. His son Pinnes wants to murder the guests and has eleven men behind the wall. Bato suspects it and has invited them all the same, because he needs witnesses who will make him act against his son. Teuta is supposed to marry one of the officers as a pledge. Nobody has told her yet."
    }
   },
   {
@@ -8887,7 +8965,9 @@
      "Look into the quartermaster's tent"
     ],
     "reward": "Real bandages and real wine",
-    "if_ignored": "The army goes hungry before the war"
+    "if_ignored": "The army goes hungry before the war",
+    "matter": "Four hundred mules a day bring supplies to the legions in Macedonia. Every day about twenty don't arrive. The papers say \"fell into the gorge\". The army surgeon Menecrates has been waiting for bandages, vinegar and wine for wounds for six weeks. Instead he gets sour water. Men die of small cuts. In five weeks Caesar comes with the main army. If the supplies don't arrive, the war begins with hunger. Menecrates has reported it, and the report came back unread. The quartermaster is a friend of the officer to whom he reports. The player can travel along as a mule driver. Steps: go with a convoy; count at every stop; catch the thieves, or see whether there are ambushes at all; have a look at the quartermaster's tent and his second account book. First step: be at the loading place in Dyrrhachium before sunrise and choose the mule with the crooked ear, which always disappears first.",
+    "truth": "There are no ambushes. The quartermaster Rullus sells the loads to a middleman in a side valley, and the mules come back with new marks. He does it because he was forced to pay the tax contractor Pansa for his post. A part goes to the two brothers Teuta knows in the mountains. Rullus kept a second book, since he wants to confess one day and is afraid of the penalty."
    }
   },
   {
@@ -8908,7 +8988,9 @@
      "Decide whether he wants to be rescued"
     ],
     "reward": "A senator's debt",
-    "if_ignored": "He joins them"
+    "if_ignored": "He joins them",
+    "matter": "Pirates have caught Quintus Lollius, 22, the son of a senator. They are holding him in the bay of Issa. The ransom is 100,000 sesterces and, in writing, \"a poem that doesn't bore us\". The father has lost his temper and wants to send warships. Then his son would be dead. Lucretia Quarta is his godmother, so to speak: she promised his dead mother to look after him. She has the money together. She needs somebody to bring it who can speak well, isn't a soldier and won't be recognised as rich. It must be there by the full moon, in thirteen days. Steps: take the money; write a poem or have one written; sail to Issa with a fisherman; survive the dinner, because the captain likes to talk; see how Quintus is; bring him home if he wants to come. First step: ask the poet Helvius Cinna for ten good lines, or write them yourself.",
+    "truth": "Quintus isn't suffering. He keeps the pirates' accounts, has a beard and is in love with the helmsman's daughter. He wrote the ransom letter himself. The captain, Artemisia, is Hermione of Rhodes's sister. She would let him go for nothing if he wanted to. The warships have already been ordered by the father, and Lucretia learned of it only after the player had left."
    }
   },
   {
@@ -8929,7 +9011,9 @@
      "Lead them out to the sea"
     ],
     "reward": "A name that's whispered with respect",
-    "if_ignored": "She goes alone"
+    "if_ignored": "She goes alone",
+    "matter": "In the silver mine near Carthago Nova in Spain thousands of slaves work underground. Few live longer than four years. Salvia, 24, was born there and escaped five months ago through a drain. She wants to go back to open the lower gate from inside, so that others can get out. In twenty days it is the festival of the overseers, and in that night only a third of the guards are on duty. After that the drain will be bricked up, because it has been found. Salvia would be recognised at the gate: she has a burned number on her arm. Sextus Pompeius has promised ships on the beach if the people reach it by dawn. The player can get in as a trader with the supply carts. Steps: get in with a cart of lamp oil; pass on the signal to a man called Gaetan on the third level; open the gate; lead the people eleven kilometres to the sea. First step: learn the plan of the galleries that Salvia draws in the sand.",
+    "truth": "About six hundred can walk that far. Sextus wants only the strong men, as rowers and soldiers, and has told his captain to leave the rest. Salvia doesn't know it. Admiral Menodoros, who was a slave himself, would refuse the order if he saw the children. Gaetan is Salvia's brother. The guards have told him that she is dead."
    }
   },
   {
@@ -8950,7 +9034,9 @@
      "Be back by sunrise"
     ],
     "reward": "A legion's silence and love",
-    "if_ignored": "One man in ten"
+    "if_ignored": "One man in ten",
+    "matter": "The Third Legion is in its winter camp in Macedonia. Last night riders stole its eagle, the silver standard. Without it a legion is without honour. The punishment can be that one man in ten is beaten to death by his comrades. Tomorrow at noon the legate comes for inspection. The standard bearer Quintus Fabricius was on guard. He says that he was drugged. Only he, the centurion Baculus and the player know that it is gone; in its place stands a pole with a cover. If a whole troop rides out, the camp will notice. Three people can go. The tracks in the snow are still fresh and lead north. Steps: follow the tracks to the village or camp of the thieves, about four hours; see how many there are; fight, steal it back or trade for it; be back before sunrise. First step: saddle three horses at the back gate and say that you are looking for a runaway mule.",
+    "truth": "Nine young Dacians stole it as a test of courage. They don't know what to do with it and are afraid of their own king, who wants no war before spring. They would give it back for a jar of wine and a story. Somebody in the camp gave Fabricius the drugged wine: the quartermaster Rullus, who wanted to have the inspection postponed."
    }
   },
   {
@@ -8971,7 +9057,9 @@
      "Hear the King's answer"
     ],
     "reward": "The first Parthian letter in nine years",
-    "if_ignored": "The war has one reason more"
+    "if_ignored": "The war has one reason more",
+    "matter": "Lady Rhodogune, 29, is a Parthian noblewoman. The Romans have kept her for three years in an inn on the caravan road in Syria. They call her a guest. She offers the player a deal: she wants a fast horse and one night's head start. In return she will bring the Parthian king an offer of peace and send back his answer. In spring Caesar wants to begin a war against Parthia with sixteen legions. If a letter arrives before that, he might negotiate. No Parthian letter has reached Rome for nine years. In twelve days she is to be brought to Antioch, into a real prison. She can't bribe the guards. They have been changed. Steps: check her story, for example with the caravan owner Zenobia; get her past the Roman guards in the yard and the Parthian spies at the well; ride with her as far as the river; wait three days for the answer. First step: let her write down the offer and read it.",
+    "truth": "She means it seriously. But she will also tell the king what she has seen in three years: how many legions and which roads. She says so if she is asked. Her brother is in favour of war and would have her intercepted. The Roman exile Labienus promised to rescue her and never came. The horse dealer Arashk is the spy at the well."
    }
   },
   {
@@ -8992,7 +9080,9 @@
      "Find a third way before the soldiers' friends arrive"
     ],
     "reward": "Bread, and a reputation for fairness",
-    "if_ignored": "A burned farm"
+    "if_ignored": "A burned farm",
+    "matter": "On a farm north of Capua live two families. One is that of Gnaeus Opimius, 50, whose grandfather is buried there. The other is that of the veteran Publius Sittius, who received the land as payment for eighteen years of war. He has a bronze tablet, and Opimius has a grave. Both have wives and children. They divided the house with a chalk line in autumn. Yesterday they went at each other with scythes, and Opimius's son was cut on the arm. In nine days forty comrades of the veteran are coming to \"help\". Opimius has sent for his cousins. The judge in Capua takes money from both. The player doesn't belong to either of them. Steps: hear both at one table; measure the land; look at the spring, which belongs to only one of them; find a third way, for example to share, to exchange or to demand the neighbouring field; have it written down before the comrades arrive. First step: ask who has bread and who has seed.",
+    "truth": "The two wives have been cooking together for weeks and have already made a plan: one farm, two houses, and the eldest children like each other. They haven't dared to say it. The neighbouring field, twice as big, was meant for the veterans. The tax contractor Pansa Minor has taken it with a forged line. Opimius saw how the surveyor was paid."
    }
   },
   {
@@ -9013,7 +9103,9 @@
      "Keep the young men from the grove"
     ],
     "reward": "Riders who'll come when you call",
-    "if_ignored": "A rising nobody can win"
+    "if_ignored": "A rising nobody can win",
+    "matter": "Eight years ago Caesar's army burned a town in Gaul. About three hundred people have come back and live between the ruins. They have planted beans because there was no other seed. Now a tax collector demands 40,000 sesterces: \"arrears\" for the eight years in which nobody lived there. He returns in fifteen days with soldiers. If they can't pay, he will take the young people. The young men want to fight and meet at night in the old oak grove. That would be a rising, and the legions would come. Dumnorix is a Gaul and serves in the Roman cavalry. He was born in this town. He can't openly side with them without losing his head. The player can speak with the collector as a stranger. Steps: read the tax demand and find the mistake in it; stop or delay the collector; find grain seed; persuade the young men in the grove to wait. First step: eat beans with the elder and let her show you the paper.",
+    "truth": "The demand is false: Caesar exempted the town for ten years, and the bronze copy of the decision lies under the ashes of the assembly hall. The collector knows it. The old druid leads the meetings in the grove; he doesn't want a rising but wants to hand on the old verses before he dies. Dumnorix himself rode with the troop that set fire to the town."
    }
   },
   {
@@ -9034,7 +9126,9 @@
      "Keep the city from rioting"
     ],
     "reward": "The city's thanks, in bread",
-    "if_ignored": "The crowd breaks down the granary doors"
+    "if_ignored": "The crowd breaks down the granary doors",
+    "matter": "Sextus Pompeius, a rebel with a fleet, has been stopping the grain ships from Africa for three weeks. Rome has grain for another nineteen days. A hundred and fifty thousand families get free grain; when it stops, there will be riots. The price of bread has doubled. The banker Sura has lent money for the grain and is honest: if the ships don't arrive, he is ruined, too. In Ostia eleven grain ships are waiting for an escort, and nobody dares to order one, because Caesar has said that there is no blockade. Steps: go to Ostia; choose between three ways: bring the ships through at night along the coast; sail to Sextus and negotiate; or find the grain that is being held back in Rome; keep the people at the granaries calm. First step: ask the clerk Hesper in the harbour office for the real numbers. Sura gives 5,000 sesterces for expenses.",
+    "truth": "In the granaries of Pansa Minor lies enough grain for forty days. He is holding it back because the price rises every day. Sextus doesn't want to starve Rome. He wants his father's house back, in which Mark Antony now lives, and would let the ships pass for a serious talk. His admiral Menodoros, on the other hand, is earning from the blockade. Sura knows about the granaries and is afraid to say it."
    }
   },
   {
@@ -9602,7 +9696,9 @@
     "quest.guard-for-a-man-without-guards",
     "quest.dictators-doctor"
    ],
-   "player_hint": "You've come to Caesar's door as a petitioner, officer, relative or servant."
+   "player_hint": "You've come to Caesar's door as a petitioner, officer, relative or servant.",
+   "matter": "It is January, 44 BC, about an hour after sunrise. The player is in Caesar's official house beside the Forum. Every morning powerful Romans receive people who want something. The player is here as a petitioner, an officer with a message, a distant relative or a servant; they decide what they want from Caesar. Caesar rules Rome. In the middle of March he will leave for a war that may last three years, so everybody wants to have things settled before then. What the player saw was a seizure: he couldn't move or speak for a moment. It isn't the first. Those who work here know about it and may not say so. Calpurnia, his wife, wants help for him from a doctor whom he hasn't chosen himself. She speaks to the player because they saw it, were frightened for him and didn't whisper to their neighbour. She will ask them to bring a doctor from the Tiber Island in secret. The player can help, refuse, or first ask for what they came for. Speaking about it outside would be dangerous.",
+   "truth": "Caesar knows how ill he is and has already made a secret will. The secretary Balbus has also seen that the player noticed it and will offer them a post near Caesar or have them watched."
   },
   {
    "name": "Chalk",
@@ -9618,7 +9714,9 @@
     "quest.a-free-name",
     "quest.voices-in-the-second-cellar"
    ],
-   "player_hint": "You're standing before the platform or on it. You decide which, and why."
+   "player_hint": "You're standing before the platform or on it. You decide which, and why.",
+   "matter": "The player is at the slave market behind the temple of Castor in Rome. They decide where they stand. If they are in front of the platform, they were passing by, are looking for somebody, or were sent to buy. If they are on it, they were captured or sold themselves and have a tablet round their neck. Slavery is legal here. But nobody may sell a free citizen. Whoever does is ruined if it is proved. The woman's name is Marcia, 22. She says her father's name again and again because only this can save her: if somebody knows him, he can testify. She chose the player because they met her eyes; most people look at the teeth and hands. \"Nineteen more under the oil\" means that other kidnapped people are being held somewhere. The dealer Flaccus has papers that say that she is from Thrace. The player can ask the price, look for the father, call the praetor, or walk on. In five days she will be sold to the south.",
+   "truth": "The nineteen sit in the lower cellar of Philo's warehouse at the docks. Her father Aulus Marcius has been in the city since yesterday. Flaccus noticed that the player listened to her and has them followed."
   },
   {
    "name": "Two Asses",
@@ -9635,7 +9733,9 @@
     "quest.six-acres",
     "quest.missing-legionary-pay"
    ],
-   "player_hint": "You're a veteran, a soldier on leave or somebody whose table is suddenly full of soldiers."
+   "player_hint": "You're a veteran, a soldier on leave or somebody whose table is suddenly full of soldiers.",
+   "matter": "The player is in a tavern in the Subura, a poor district of Rome. They are a veteran themselves, a soldier on leave, or a guest at whose table there was still room. The eleven men served in Caesar's Tenth Legion. They are waiting here for land that was promised to them. The young officer is Lucius Vorenius Naso. He was to bring three chests of silver to Macedonia as pay for six thousand soldiers. He came here because an old comrade of his commander told him that Corvus is honest and can keep a secret. The bar in front of the player is lead with a thin coat of silver. So somebody has stolen the pay and exchanged it. If the legions get lead, they will mutiny. Naso signed for silver and will be blamed. The door is to be bolted because everybody in this room now knows it, the player too. They can help to look for the thief, offer advice, or give their word to say nothing and leave.",
+   "truth": "The bars were exchanged during one night in the warehouse of the tax contractor Pansa Minor. The barber Davos, who is sitting there as well, sells news to several people. Before tomorrow noon he will have told somebody unless he is given a good reason not to."
   },
   {
    "name": "A garden across the river",
@@ -9653,7 +9753,9 @@
     "quest.whose-son",
     "quest.queens-safe-conduct"
    ],
-   "player_hint": "You are at the Egyptian court in Rome: as a servant, artist, scholar, guard or spy."
+   "player_hint": "You are at the Egyptian court in Rome: as a servant, artist, scholar, guard or spy.",
+   "matter": "The player belongs to the court of Queen Cleopatra. She has been living for more than a year in Caesar's gardens on the other side of the Tiber. The player decides what they do there: servant, artist, scholar, guard, or a spy for somebody in the city. Forty Egyptians live here. The small boy is her son Caesarion. She says that Caesar is his father. Caesar has neither confirmed nor denied it. This is dangerous, because a son of Caesar could one day claim power. The two pamphlets contradict each other and come from the same writer. So somebody pays for the quarrel itself. She gives them to the player because they can read, because they were near, and because she wants to see what they notice first. In a few days the Senate debates whether she may stay. The player can compare the sheets, propose where to look for the writer, or ask why she doesn't simply ignore it. The gate is closed so that no gardener listens.",
+   "truth": "The writer is the poet Lentulus in the Subura, paid by Caesar's own secretary Oppius, who wants her to go home. Charmion already has a suspicion that somebody in the garden passes on news: it is the under-gardener."
   },
   {
    "name": "Dinner for nine",
@@ -9672,7 +9774,9 @@
     "quest.one-question-about-kings",
     "quest.ciceros-letters"
    ],
-   "player_hint": "You've been invited to the most dangerous dinner in Rome and don't yet know why."
+   "player_hint": "You've been invited to the most dangerous dinner in Rome and don't yet know why.",
+   "matter": "The player is a guest at a dinner in the house of the widow Lucretia Quarta. How they earned the invitation, they decide: a book, a rumour, a beautiful voice, a debt, or a relative who couldn't come. Lucretia invites people who don't like each other and listens to what they say. She likes to have one guest whom nobody knows yet, because the others then talk more. That is the player. Everybody here knows that Caesar has all the power and will keep it for life. One may not say openly that this is wrong. That is why Cassius speaks of a ship and a captain. He wants to know what kind of person the player is. Whatever they answer will be repeated tomorrow. A clever answer can be a question in return or a joke. One can also praise Caesar or agree with Cassius. The one who is afraid of the answer is Cicero, because he once said too much himself. After dinner one goes home by torchlight.",
+   "truth": "Cassius is looking for people for a plot to kill Caesar. Lucretia sells what she hears to Caesar's man Balbus and since last month also to Cassius. Stolen letters by Cicero have been offered to her, and he suspects it. That is the real reason for his fear."
   },
   {
    "name": "Oath of the ludus",
@@ -9689,7 +9793,9 @@
     "quest.twentieth-victory",
     "quest.games-before-parthia"
    ],
-   "player_hint": "You're a gladiator, by sentence, sale or signature, or you work among them."
+   "player_hint": "You're a gladiator, by sentence, sale or signature, or you work among them.",
+   "matter": "The player is in the gladiator school of Batiatus in Rome. They fight there, because they were sentenced, sold, or signed a contract for money. Or they work there as a doctor's helper, a cook or a weapon keeper, and their name was put on the list by mistake or on purpose. The player decides. At the end of February there will be games in honour of Caesar's departure, in about five weeks. Ajax has nineteen victories. After the twentieth he will be free; the owner has sworn it before witnesses. He has also sworn never to fight a friend. Now he is to fight the player. In Rome a fight doesn't have to end in death: the loser can ask for mercy, and the crowd decides. But somebody has paid for exactly this pairing. Ajax pushes over his bowl because he wants to say that he won't harm the player. They have five weeks to train, to change the list, to plan a draw or to flee. Amazonia has an idea and is only waiting for the trainer to be out of earshot.",
+   "truth": "Batiatus himself made the pairing. He has secretly bet against Ajax and is in debt. Amazonia has found the betting slip."
   },
   {
    "name": "Under the tombs",
@@ -9705,7 +9811,9 @@
     "quest.two-hundred-to-the-sea",
     "quest.a-free-name"
    ],
-   "player_hint": "You're on the Appian Way at night. You are running away, hunting or helping."
+   "player_hint": "You're on the Appian Way at night. You are running away, hunting or helping.",
+   "matter": "It is night, and the player is on the Appian Way, the road to the south, outside the walls of Rome. They decide why: they have run away from an owner or a debt; they are looking for somebody; or they were hired by the slave catcher and got separated from him. Among the tombs about sixty people are hiding who have fled from slavery. Thessa leads them. She pulled the player to the ground because the riders with the dogs would have seen them, and then all the others too. The mark on her forehead is an F, for \"fugitive\": it is burned into runaways. For whoever hands her over there are 5,000 sesterces. That is why she asks what the player's name is worth: she needs to know whether they will betray her. Tonight she is bringing these sixty to a new hiding place on the Esquiline. The riders will be back in about an hour. The player can go with them, tell her the truth about why they are here, or take another way.",
+   "truth": "There is an informer among the runaways, because the catcher Titus Lartius is holding his child. That is why the riders are on this road tonight. Lartius himself has a bad conscience and has let her go twice already."
   },
   {
    "name": "Smoke in the Subura",
@@ -9720,7 +9828,9 @@
    "quests": [
     "quest.fire-in-the-insula"
    ],
-   "player_hint": "You live on the fourth floor of a tenement and have just smelled smoke."
+   "player_hint": "You live on the fourth floor of a tenement and have just smelled smoke.",
+   "matter": "The player lives on the fourth floor of the tenement of Felix in the Subura, a poor district of Rome. It is night, and there is a fire on the ground floor. In Rome there is no public fire brigade. The men in the street belong to Decius, who has a private one. They put out a fire only if the owner sells the burning house first, at a very low price. The price falls while it burns. Felix has refused to sell twice this month. Three houses in the neighbourhood have burned in the same way. So the fire is probably no accident. Thirty-one people live here, among them a midwife, a poet and nine children. The staircase will hold for a few minutes. Across the lane the baker Eurysa is pushing a board from her window to this one. The player can help people across the board, get down to the fire with water, shout to Felix not to sell, or make Decius's men ashamed in front of the whole street.",
+   "truth": "A boy of the fire brigade laid the fire, and the poet Lentulus was paid to leave the back door open. He didn't know what for. Decius would like to put it out and is afraid of the man behind the purchases, a freedman of the senator Trebonius."
   },
   {
    "name": "A student at Apollonia",
@@ -9735,7 +9845,9 @@
    "quests": [
     "quest.letter-to-apollonia"
    ],
-   "player_hint": "You're a fellow student, teacher, officer or messenger in a quiet town by the sea, far from Rome."
+   "player_hint": "You're a fellow student, teacher, officer or messenger in a quiet town by the sea, far from Rome.",
+   "matter": "The player is in Apollonia, a quiet town on the coast opposite Italy, about ten days away from Rome. They study here, teach, serve in the garrison, or bring messages. The player decides. Octavius, 18, is a great-nephew of Caesar, the ruler of Rome. He is studying until Caesar comes through in spring with the army and takes him along to the war. He is often ill, notices a great deal and says little. Agrippa is his best friend. Nobody here is very important, and that is the reason why Octavius likes the town. He asks the player to come along because he saw today that they were listening and not yawning. A ship in January means that somebody has paid a lot to be quicker than the official post. The letter could be from his mother. It could also be from people who want something from his family. The player can go to the harbour, or find out first who came on the ship. It lies outside the harbour and shows no flag.",
+   "truth": "The messenger brings a letter from his mother Atia: Caesar has changed his will. Octavius is the main heir and doesn't know it. A second person has got off the ship, Milo, who works for Fulvia, Mark Antony's wife, and wants to know how the young man takes it."
   },
   {
    "name": "Beyond the Euphrates",
@@ -9750,7 +9862,9 @@
    "quests": [
     "quest.road-to-carrhae"
    ],
-   "player_hint": "You're a scout, soldier, merchant or guide on the eastern border, where the next war is already waiting."
+   "player_hint": "You're a scout, soldier, merchant or guide on the eastern border, where the next war is already waiting.",
+   "matter": "The player is at the eastern border of the Roman world, in a watch camp on the Euphrates. They are a scout, a soldier, a merchant or a local guide; the player decides. On the other side Parthia begins. Nine years ago the Parthians destroyed seven Roman legions there. In spring Caesar will come with a new army to take revenge. The desert has few wells. If the army doesn't know which of them have water, it will die of thirst like the last one. The legate Publius Varius has a bought list with nineteen wells and doesn't trust it. He sends the player because they know the country or don't look like a soldier. The tribune Vorenius Naso comes along to write everything down. They travel as glass merchants. If they are caught, Rome will say that it doesn't know them. They have eighteen days. The rider on the other side has seen them. He could be a scout or a shepherd. The player can first ask for better information, choose the way, or refuse.",
+   "truth": "The list was sold by the Parthian spy Arashk; eleven of the wells are dry or poisoned. The rider belongs to him. Naso has sealed orders with him to provoke a fight so that the war begins earlier, and he hasn't told anybody."
   }
  ]
 }

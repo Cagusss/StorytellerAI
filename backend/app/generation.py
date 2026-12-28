@@ -7,14 +7,14 @@ import logging
 from contextlib import aclosing
 from typing import Awaitable, Callable
 
-from . import calls, chance, offers, party, referee, speech
+from . import calls, chance, matter, offers, party, referee, speech
 from .ahead import Ahead
 from .aside import GO_ON, NOTE, REMINDER, SPOKE, finished, in_english, repeated, stepped_out, without_echo
 from .cards import CardMaker
 from .game import Game, tell
 from .llm import ChatRequest, LLMClient, LLMError
 from .plan import THREADS, Thread
-from .prompts import build_prompt
+from .prompts import SetupTooLong, build_prompt
 from .roles import THINKING_ALLOWANCE, Roles
 from .settings import Values
 from .store import Invalid, NotFound, Store
@@ -194,6 +194,14 @@ class Generator:
             try:
                 if self.before_reply:
                     await self.before_reply()
+                if self.cards.unready(story):
+                    emit({"type": "stage", "stage": "working_out"})
+                    await self.cards.make_ready(story_id, world)
+                    story["state"] = world.model_dump()
+                    try:
+                        request.messages[:] = build_prompt(story, values, story["turns"], generation.context["size"], generation.context["reply"] + self._room(story, values), request.model).messages
+                    except SetupTooLong:
+                        pass  # better a reply that doesn't know them than none
                 fighting = world.fight_round
                 minds = await self._weigh(story, world, values, action, target, emit, uses)
                 hearts = [] if minds is None else take_to_heart(world, minds)
@@ -251,6 +259,8 @@ class Generator:
                 emit({"type": "reset"})
                 emit({"type": "token", "text": text})
             self.cards.finish(story_id, world)
+            if text and not aside:
+                matter.hear(world, "\n".join([*(t["text"] for t in story["turns"][:2] if t["kind"] == "opening"), text]))
             happened = None
             if text and chanced and not aside:
                 before = [t["text"] for t in story["turns"] if t["kind"] in ("narrator", "opening") and not (target and t.get("seq") == target["seq"])][-1:]

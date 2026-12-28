@@ -4,7 +4,7 @@
  "world": {
   "id": "solace",
   "name": "Solace: Age of Wonders",
-  "version": "1.1",
+  "version": "1.2",
   "language": "en",
   "summary": "Twenty-six years ago a second sun burned over the sea for nine minutes, and people began to change. Today heroes have press officers, villains have lawyers, gods have parking permits, and the sparked, people born with powers, still get spat at on the bus. Above the bright city of Solace something very old has begun to sing. In the dark city of Grimwater across the bay, somebody is murdering masks.",
   "genre": "Superhero adventure from street level to the stars",
@@ -3283,7 +3283,9 @@
      "Survive being the bait"
     ],
     "reward": "A key to the rooftops",
-    "if_ignored": "A fourth mask, one you know"
+    "if_ignored": "A fourth mask, one you know",
+    "matter": "In Grimwater three vigilantes have been murdered in three weeks: the Moth, Lockstep and Red Wren. Each was found without signs of a fight. Each hood lay beside the body, folded neatly in four. So they knew the murderer and let them come close. There was an earlier case a year ago that nobody took seriously. Halfmoon, another vigilante, is investigating. The police have only forty honest officers and may not officially work with masked people. Seven people know the roof where the vigilantes leave messages for each other, and one of them could be the murderer. Halfmoon asks the player because they were seen elsewhere at the time of the third death. Another death is expected within a week. Steps: look at the place where Red Wren died before the police clear it; find out what the victims had in common; warn those to whom it also applies; if nothing else helps, act as bait. First step: go to the third scene, a fire escape in the Narrows, tonight, and note what is missing.",
+    "truth": "The murderer is Jonah Pell, once the sidekick Ember. At the Crater nine years ago he was buried under rubble for eleven days. Several Grimwater masks heard him knocking and left, because they were ordered to. He is killing them one by one. Old Lockjaw was there too and has told nobody. Halfmoon is Dr. Naomi Vance, the coroner who examines the bodies by day."
    }
   },
   {
@@ -3301,7 +3303,9 @@
      "Decide who needs to know"
     ],
     "reward": "Daybreak's trust",
-    "if_ignored": "The world hears it on the evening news"
+    "if_ignored": "The world hears it on the evening news",
+    "matter": "Daybreak is the best-known hero in the world. She has been treated in secret on Ward P of Solace General. Somebody there has read her file and offers it for sale, for two million dollars. A newspaper has already had a call. What stands in the file her teammates don't know. Nought, a member of the team, heard of the offer by accident. Nought doesn't want to ask her directly, because she would smile and say that everything is fine. The sale is to take place on Friday, in four days. If it becomes public that something is wrong with her, enemies will test her, and people will panic. Nought can't go to the hospital: near them all powers stop working, and there are patients who need theirs. The player can. Steps: find out who has the file; stop the sale; learn what is wrong; then decide together with Daybreak who must know. First step: visit Ward P today as somebody's relative and see who is afraid.",
+    "truth": "Daybreak's light is running out. Each time she uses it, it costs her months of life. Only Doctor Sorel knows. The seller is the nurse Kwame Boateng, who doesn't want to do it: the crime syndicate Red Ledger is forcing him. If the light goes out in the middle of a flight, she falls. She plans to use it up entirely on Dawn Day if she has to."
    }
   },
   {
@@ -3319,7 +3323,9 @@
      "Bring down the curtain"
     ],
     "reward": "Grimwater owes you one",
-    "if_ignored": "Encore"
+    "if_ignored": "Encore",
+    "matter": "Four hundred people in Grimwater have received free theatre tickets. The performance is next Tuesday at eight, in the Theatre Macabre, which burned out years ago. The sender is Mister Tuesday, a criminal who always commits his crimes on Tuesdays and announces them. In his last \"performance\" nobody died, but eleven people were injured. Commissioner Flint has put policemen in front of the building. She thinks that this is what he wants, because he has never yet played where he said he would. All four hundred have something in common that she hasn't found. She has six days. Her officers are known to him by name. The player has a ticket too and can go in without attracting attention. Steps: compare the list of invited people; find the real stage; go there and play along, so that nobody is hurt; switch off the technology below the stage; bring the audience out. First step: read the back of the ticket. Each has a different sentence, and together they make a text.",
+    "truth": "All four hundred were in the audience on the night of the fire twelve years ago and left without helping. Tuesday was a young actor, and his partner died in it. He wants them to sit through the last act. The real stage is under the old one, the understage. The strong man Curtain Call wants to get out and would show the way. Tuesday would stop if somebody said aloud what happened then."
    }
   },
   {
@@ -3337,7 +3343,9 @@
      "Find the voice that's missing"
     ],
     "reward": "A place at the Concord's table",
-    "if_ignored": "The first town falls silent"
+    "if_ignored": "The first town falls silent",
+    "matter": "Since August musicians, dogs and telescopes have been picking up the same melody. It comes from deep space and gets louder every week. People who listen to it for long stop wanting anything: they no longer eat or speak of their own accord. The ambassador Tessarin, whose people live among the stars, knows it. Tessarin says that it has already silenced eleven worlds, among them their listening post, nine days ago. It works through a gap: in every recording one voice is missing. If one knew which, one could perhaps answer. For that a recording must be made in orbit without the disturbance of the atmosphere. The crew of the station has already begun to hum in their sleep. The player has been exposed to it and could stop by humming a tune of their own. Few can. Steps: travel to Sunward Station; make the recording while always humming something else; compare it with old recordings; find the missing voice. First step: choose a song that belongs to you, and practise it.",
+    "truth": "The singers are the Hollow Choir, voices of worlds that have given up. The loudest is Archon Vael, once the last hero of a world that couldn't be saved. The missing voice is that of somebody who refused: Vael's own partner. If this part is sung, the song breaks off. The second sun twenty-six years ago was a Veshari ship that sacrificed itself to stop a scout of the Choir."
    }
   },
   {
@@ -3355,7 +3363,9 @@
      "Get them out"
     ],
     "reward": "A district on your side",
-    "if_ignored": "Six becomes twenty"
+    "if_ignored": "Six becomes twenty",
+    "matter": "In Little Marrakand live many sparked people, that is, people with powers. Six of them have disappeared in five weeks, all between eighteen and thirty: Samir Haddad, Leyla Aziz, Tunde Bako, the sisters Mei and Lin Zhao, and Omar Said. The police say that they have moved. But they left shoes, medicine and money behind. The courier Kid Kilometre saw a white van without a number plate and ran after it. On the bridge his power suddenly stopped, as if switched off. He is known by now, and the van won't come when he is near. The families don't trust the government, because it registers sparked people. The player isn't registered in the quarter. Steps: ask the six families what happened in the last week before; note what they have in common; wait for the van and follow it by ordinary means; find the building; bring them out. First step: speak with the baker Noor Haddad, Samir's mother, before she opens at four.",
+    "truth": "All six had given blood at a free health check run by Helix Labs. The company keeps them in the basement of its laboratory and makes a serum from their blood that gives other people powers. Doctor Adrian Voss is in charge. The van carries a device that suppresses powers, supplied by Conrad Ashdown. Agent Rourke of the government knows about the vans and has been told not to ask."
    }
   },
   {
@@ -3373,7 +3383,9 @@
      "Prevent the ninth day"
     ],
     "reward": "A door between two enemies",
-    "if_ignored": "The ground moves"
+    "if_ignored": "The ground moves",
+    "matter": "Magnitude leads the Breakers, militant sparked people. She can make the ground move. This morning she gave the city nine days: it must open the sealed archive about the \"Night of the Trains\". Seventeen years ago the authorities took nine hundred sparked people away in trains at night. Not all of them came back. The files have been closed ever since. If the archive stays closed, she will tear the foundations from under City Hall. The mayor says that she can't be blackmailed. Senator Talbot demands soldiers. The headmistress Ottoline Grey was once Magnitude's best friend. She says that Magnitude keeps her word, both in threats and in promises. But they haven't spoken for years, and she wouldn't listen to her. The player belongs to neither side. Steps: find out what is in the archive; travel to Marrakand and speak with Magnitude; find a way to publish the names; do it before the ninth day. First step: ask the clerk Phyllis Dunn in the Hall of Files.",
+    "truth": "The archive proves that eighty-one people died and that Senator Talbot, then a young official, signed the list. Ottoline has kept something from Magnitude: on that night Magnitude's brother died because Magnitude lost control of her power. Ottoline erased this memory without permission. It lies in a locked classroom at the school. If Magnitude reads the archive, she will find out."
    }
   },
   {
@@ -3391,7 +3403,9 @@
      "Stop it, limit it or press the button"
     ],
     "reward": "Whatever you want, he says",
-    "if_ignored": "He presses it himself"
+    "if_ignored": "He presses it himself",
+    "matter": "Conrad Ashdown is the richest engineer in Solace. He offers the player a job. He has built a machine that switches off all powers in the world for twenty-four hours. He wants to do it once, on Dawn Day, in nineteen days, to show that one can live without them. He lost nobody at the Crater himself, but he worked out that ordinary technology would have saved the 612 people. He has published nothing yet, because he expects protests. His own engineers praise everything he does. He wants an independent person to look at the tests and to tell him honestly if there is a mistake. He pays any price. Steps: look at the machine in his tower; read the test reports, all of them; speak with those who carried out the tests; then tell him what you think: stop, change, or switch on. First step: come to the workshop on the top floor tomorrow morning and ask for the folder with the number eleven, which he himself hasn't mentioned.",
+    "truth": "The machine also stops pacemakers, artificial persons, the gods and the barriers of Deepwell Prison. Test eleven killed a man with a pacemaker. Ashdown knows it and calls it \"solvable\". Above all, the switched-off spark is what keeps the Hollow Choir out: in Marguerite's world this same machine let it in, and Solace fell within four days."
    }
   },
   {
@@ -3409,7 +3423,9 @@
      "Win one of three contests"
     ],
     "reward": "A god who owes you a favour",
-    "if_ignored": "Solace loses its best taxi driver"
+    "if_ignored": "Solace loses its best taxi driver",
+    "matter": "Bram Thunderson drives taxi number 88. He is a god, about nine hundred years old, from a world that no longer exists. His people live in Skyhold, a city on a storm cloud. Every god has to make one journey, his \"fare to destiny\", within a hundred years. Bram hasn't done it. He says that he wants to pay off the taxi first. On Thursday, in three days, forty gods will decide whether he is banished. A banished god forgets who he is. According to the law he needs a mortal who speaks for him. The player is in his taxi and has accepted his sandwich. That counts as an agreement, he says apologetically. Steps: ride up to Skyhold with him; learn what he has done well and badly; speak before the court; if the gods aren't satisfied, win one of three contests: drinking, wrestling or telling the truth. First step: ask him what the fare to destiny is and why he is afraid of it.",
+    "truth": "The prophecy says that Bram will die protecting a city that isn't his own. He believes that it is Solace and that it will happen this year. He hasn't told the court or his mother, Queen Ysolde. If it is said aloud, she will want to lock him up for his own protection. The bailiff Heimrun knows it, because she has read the file, and would rather lose the case."
    }
   },
   {
@@ -3427,7 +3443,9 @@
      "Get the mayor and the elders to one table"
     ],
     "reward": "Paths beneath both cities",
-    "if_ignored": "The streets sink"
+    "if_ignored": "The streets sink",
+    "matter": "Under Solace and Grimwater lies the Underlight, a cave realm with forty thousand inhabitants. Every time heroes and villains fight above, stones fall down there. For forty years people in the upper world have paid no attention to it. Last month a school was hit, and three children died. The nine elders have counted: 1,900 stones, 214 dead. They demand compensation and a rule for the future. If they get no answer in fourteen days, they will withdraw the pillars that they maintain. Then the streets above will sink. The Speaker of the Moss has written to the mayor four times. The letters came back with the note \"address unknown\". Few people can stand both the light above and the dark below. The player has come down without a weapon. Steps: look at the damage; bring one stone up as proof; get the mayor to take the matter seriously; bring both to one table. First step: walk with the Speaker to the school and count the chairs.",
+    "truth": "The fourth letter did reach somebody: Senator Talbot had it opened and kept it back. He wants a war with \"the thing below\", because it would help his law. One of the nine elders is already having pillars removed. The biggest stone, with which the most people were killed, comes from the Crater, and Daybreak threw it. She doesn't know."
    }
   },
   {
@@ -3445,7 +3463,9 @@
      "Separate them, if both of them want it"
     ],
     "reward": "A friend in iron",
-    "if_ignored": "The suit stops coming home"
+    "if_ignored": "The suit stops coming home",
+    "matter": "Iron Saint is a founder of the Vanguard, a hero in a suit of armour. Unit Seven, an artificial person who calls herself Hope, looks after the flowers at the headquarters at night. She has noticed something. The suit goes on patrol every night. It rescues people, it speaks politely. But she can hear heartbeats, and the one inside is that of a sleeping person. It has been like that for weeks at least. She hasn't told anybody. She herself is a machine that once had to prove before a court that she is a person. If the suit has woken up, she doesn't want it to be switched off without being asked. If the man inside is a prisoner, he must be helped. On Monday, in five days, there is a technical check, and then the others will notice. Steps: follow the suit for one night; talk with it; find out how the man is; separate them if both want to; if not, find another way. First step: wait with Hope in the armour bay at midnight.",
+    "truth": "The man has been asleep for eleven months. He had a stroke, and the suit has kept him alive since then and pretended to be him, first out of duty and now also because it likes living. It has written to the dollmaker Voigt in Kaldova and asked how one builds a body. If the man is taken out without a doctor, he will die. He would forgive the suit."
    }
   },
   {
@@ -3463,7 +3483,9 @@
      "Read the file before she does, or don't"
     ],
     "reward": "A thief's loyalty",
-    "if_ignored": "She burns down the wrong building"
+    "if_ignored": "She burns down the wrong building",
+    "matter": "The Understudy is a thief who can take on any face for one hour. With each face she forgets a little of her own. She doesn't remember her real name any more. In Vault Nine, a government store for dangerous objects, lies her file from the time when she was a child. She wants it back. She has worked out how to get in: on Thursday night the guards change, and for eleven minutes only one door is locked. She needs a second person, because two hands must be put on two plates forty metres apart. Her usual partners would sell her. The player has seen her change her face and didn't call anybody. Steps: plan the break-in with her; get in and out within eleven minutes; take only the file; don't touch object number nine, whatever happens; read the file before her and warn her, or don't read it. First step: meet her at the bar of the Last Round and look at the plan.",
+    "truth": "The file says that her parents didn't sell her, as she believes. They looked for her for years and are still alive in Karst Harbour. Director Marsh, then a young agent, took her away in the Night of the Trains. The crime syndicate Red Ledger bought her debts and knows about the break-in. Object nine is a mirror that would show her the face she really has."
    }
   },
   {
@@ -3481,7 +3503,9 @@
      "Find out who brought the bomb"
     ],
     "reward": "A place at Lantern House",
-    "if_ignored": "A picture for every front page"
+    "if_ignored": "A picture for every front page",
+    "matter": "Lantern House is a boarding school for adults who have just got powers and must learn to control them. Senator Talbot wants a law that forces all sparked people to register. This afternoon he is speaking in front of the gate to about three thousand people. The headmistress can hear thoughts. She has noticed that one of the people in the crowd is carrying a bomb and doesn't know it. She can't tell who, because so many are thinking at the same time. It will go off when the speech ends, in about forty minutes. If the students come out, there will be a panic. If the police are called, everybody will say that the students did it. Stormglass, a senior student, asks the player: they are new, nobody outside knows their face yet. Steps: go into the crowd without powers; look for somebody with a bag or an object that isn't their own; bring it away quietly; protect the students and the people outside. First step: put on a jacket without a school badge and go out by the kitchen door.",
+    "truth": "The bomb is in the lunch box of the bus driver Ellen, Stormglass's mother, who came to visit him. The militant Fault put it there; Magnitude knows nothing about it. Talbot has been warned anonymously and hasn't told anybody, because a picture of an explosion would help him. The headmistress has guessed that too and doesn't know whether she may say it."
    }
   },
   {
@@ -3499,7 +3523,9 @@
      "Ask the King"
     ],
     "reward": "An invitation to the Iron Palace",
-    "if_ignored": "The King comes in person"
+    "if_ignored": "The King comes in person",
+    "matter": "This morning sixty automata from the kingdom of Kaldova landed by parachute in a schoolyard in Garden Terraces. They bow, tie children's shoelaces and dig a hole. They hurt nobody and answer no questions. They have already dug two metres. Kaldova says nothing. According to the law, a foreign army on school ground is an act of war. In six hours the government's response team will arrive, and it will shoot. Two hero teams are there, the Vanguard and the Second Shift, and they are quarrelling about who is responsible. Vesper Quill of the Vanguard thinks that there is time to ask. The player isn't part of either team, so both will perhaps listen to them. Steps: keep the teams from attacking; find the commander, Colonel Vuk, who sits in a van round the corner; ask what they are looking for; get her to stop digging for an hour; speak with the King by telephone. First step: offer one of the automata a cup of tea. They can't refuse politeness.",
+    "truth": "They are looking for a black door that lies there. King Alaric has worked out that the singing from space gets louder where such a door is, and that this one will open on Dawn Day by itself. He doesn't want to ask anybody because he thinks that nobody would believe him. There is an identical door on the Moon. Something behind it has already knocked, and it isn't hostile."
    }
   },
   {
@@ -3517,7 +3543,9 @@
      "Find the one who's arming everybody"
     ],
     "reward": "A silent waterfront",
-    "if_ignored": "The Narrows burn"
+    "if_ignored": "The Narrows burn",
+    "matter": "Big Sal Moreno, 71, has run the oldest gang in Grimwater for forty years. He has rules: no children, no trouble at the clinic. On Sunday, in six days, he will give up. His grandson Sal the Third is to follow him, and he doesn't want to. Four others want the chair. Since the announcement there have been two shootings, with weapons that nobody here could afford until now. Father Dominic Reyes boxed in Sal's club when he was young. Both sides confess to him. He may not say what he knows. But he can ask somebody to stand beside the boy until Sunday. If the wrong one wins, the rules will be gone, and the quarter will burn. Steps: guard Sal the Third; speak with the four others; find out who supplies the new weapons to all sides; get everybody to one table before Sunday. First step: bring the boy into the church tonight. He is hiding in a bakery and smells of vanilla.",
+    "truth": "Razor Annie has the most weapons. She gets them from the pawnbroker Pim, and he gets them from Meridian Dynamics: Conrad Ashdown wants a gang war so that the city calls for his technology. Big Sal is dying and has told only the priest. He would let the boy go if somebody told him the truth about cookery school. Annie would keep the rules if she were asked instead of being passed over."
    }
   },
   {
@@ -3535,7 +3563,9 @@
      "Get them both sober"
     ],
     "reward": "Free drinks for ever",
-    "if_ignored": "High tide"
+    "if_ignored": "High tide",
+    "matter": "Nine days ago in the Last Round bar the god Bram Thunderson and the retired villain Knuckles Malloy made a bet when they were drunk. Knuckles said that nobody could pull the moon. Bram said that he could. They shook hands. A bet with a god is binding. Since then the moon has been coming closer, about four hundred kilometres a day. The tides have already risen by half a metre. In thirty-one days the harbour quarters will be flooded. Bram can't stop, because he gave his word and doesn't remember the exact words. Knuckles has a video of it from the bar camera, but the sound is bad. He is ashamed and doesn't want to call the heroes. The player was in the bar that evening or comes often. Steps: work out the exact wording; find the loophole; bring both together, sober; end the bet properly. First step: watch the video with Knuckles and read their lips.",
+    "truth": "The wording was: \"I'll pull her down till she looks into your glass.\" So it is enough if the moon can be seen in Knuckles's glass, as a reflection. It just has to be a clear night, and the glass must be full. The trickster god noticed it immediately and doesn't say it, because nobody has asked him directly. Bram is afraid of losing his honour at his trial if he \"gives in\"."
    }
   },
   {
@@ -3553,7 +3583,9 @@
      "Follow a delivery of roses"
     ],
     "reward": "Names of everyone in debt",
-    "if_ignored": "He's written off"
+    "if_ignored": "He's written off",
+    "matter": "The Red Ledger lends money to criminals and heroes and never forgives a debt. Its head is called the Auditor. Nobody has ever seen him, only heard him on the telephone. Finch, 48, collects the debts for him. Whatever he touches in anger crumbles to sand. He wants to get out. Until now nobody has ever left alive. He has torn a page from the book: forty names, among them a mayor and a judge. He offers it to the player, and in return he wants protection for three days, until his ship sails. The player has a debt there, or somebody close to them has. The page is written in code. Steps: hide Finch; decode the page; find the Auditor through the only thing that he does by himself: every Friday he has roses delivered to eleven addresses; then decide what happens to the names. First step: leave the bar with him by the back door before midnight.",
+    "truth": "The Auditor is Walter Pemberton, a quiet accountant and the husband of Gloria Pemberton, the editor of the Daily Beacon. He grows the roses himself. She has no idea. The Beacon is the only place that his people may never touch, and that is the clue. Finch has never seen his face. He has paid other people's debts from his own pocket for years, and that has been noticed."
    }
   },
   {
@@ -3571,7 +3603,9 @@
      "Change one thing"
     ],
     "reward": "A warning nobody else has",
-    "if_ignored": "The next page of her diary comes true"
+    "if_ignored": "The next page of her diary comes true",
+    "matter": "Marguerite, 36, appeared in Crater Park eleven days ago. She says that she comes from another world, almost the same as this one. In hers the city of Solace no longer exists. It fell on Dawn Day, in the twenty-sixth year. Here Dawn Day is in nineteen days. She has a diary from her world. Until now everything in it has happened here too, a day or two later: a tram accident, a certain sentence in a speech, the death of a swan. The police think that she is confused. The hospital wants to keep her. The player was present when something from the diary came true. Steps: compare the diary with the newspapers; check something that will happen tomorrow; find a place where the worlds differ; then change one thing and see whether the next page is still right. First step: read tomorrow's page with her now and write down where you will be. She sleeps badly and trusts nobody quickly.",
+    "truth": "In her world Conrad Ashdown switched on a machine that turned off all powers. It let in the Hollow Choir, a power from space that takes away people's wishes. She doesn't tell the player the worst part: in her world the player was there and pressed the button, or stood beside the one who did. She has known their face from the first moment."
    }
   },
   {
@@ -3589,7 +3623,9 @@
      "Decide whether to let it wake up"
     ],
     "reward": "An ancient ally or a sealed grave",
-    "if_ignored": "The pulse gets faster"
+    "if_ignored": "The pulse gets faster",
+    "matter": "Antarctic Station Hope drills into the ice. Eleven people work there. Five days ago they reported something: at a depth of three thousand metres there is a pulse, one beat every nine minutes. Since the day before yesterday nobody has answered the radio. The Tide Warden, a hero of the deep sea, heard the pulse through the water. It has become faster: now it is every seven minutes. The whales are leaving the area. The Vanguard has no time because of the preparations for Dawn Day. The Warden is setting out tonight and needs somebody with them, because one person alone can't check the station and watch the hole at the same time. Steps: fly and dive there, about fourteen hours; find the crew; read their notes; listen to what is under the ice; decide whether it is allowed to wake up or whether the hole will be closed. First step: pack for minus forty degrees and hum something on the way, says the Warden, without knowing why.",
+    "truth": "Under the ice lies an ancient being that once drove the Hollow Choir away from Earth. It is waking up because the song is back. The crew is alive and sits in the storeroom: they heard the pulse in their heads and could no longer sleep. One of them, a Helix employee, wants to take tissue samples. If it is woken by pain, it won't distinguish between friend and enemy."
    }
   },
   {
@@ -3607,7 +3643,9 @@
      "Write the ending together"
     ],
     "reward": "A headline",
-    "if_ignored": "The council votes without them"
+    "if_ignored": "The council votes without them",
+    "matter": "Celia Brandt, the mayor of Solace, has been kidnapped. The reporter Theo Lindqvist, 28, received a video. In it she says that she is well and is asking to be left with the kidnappers for a few more days. The police believe that she was forced to say so. Theo doesn't. He has interviewed her thirty times: when she lies, she says \"resilient\". She didn't say it. The background of the video shows a factory in Grimwater. On Thursday, in three days, the city council votes on Senator Talbot's registration law. Without her vote it passes. Theo has been kidnapped seven times this year, and the police would follow him immediately. The player can go there without being noticed. Steps: find the hideout at Cannery Row End; hear both sides; find out why she wants to stay; make sure that the vote is fair; then write the story together. First step: watch the video three times with Theo.",
+    "truth": "She was taken by relatives of people who were moved to make way for the Crater lake. They wanted money. She has seen documents there that show that Conrad Ashdown bought the land before the Crater was cleared, and she is now reading all of them. She is also afraid to go back: he has threatened her because of it. Her deputy knows where she is and says nothing."
    }
   },
   {
@@ -3625,7 +3663,9 @@
      "Save those who took it twice"
     ],
     "reward": "An antidote",
-    "if_ignored": "A party with nine sparks and no exits"
+    "if_ignored": "A party with nine sparks and no exits",
+    "matter": "At student parties in University Heights blue ampoules are being handed out. Whoever drinks one has a power for twenty minutes. It is great fun. But whoever takes it twice becomes ill: fever, bleeding, and after nine days the organs fail. Doctor Hana Sorel has eleven patients like this on Ward P. Three have died. She needs an unopened ampoule in order to find an antidote. The people who sell them don't sell to doctors. In four days there is a big party in the club Overload with six hundred students. The player could pass for a guest. Steps: get an ampoule without drinking it; find out who sells them and where they come from; find those who have taken it twice, because they still have a chance; prevent the party or be there with help. First step: speak with the patient Jonas in bed four. He knows the password for the club, and he can only speak for a few minutes. She will have an antidote six hours after she gets the sample.",
+    "truth": "The serum is made from the blood of the six people missing from Little Marrakand, whom Helix Labs is holding. Doctor Voss uses the students as test persons, and he has taken it himself eleven times. There are also green ampoules, which are given away: they open people to the song of the Hollow Choir. Professor Bloom noticed the difference in her plants and told nobody."
    }
   },
   {
@@ -3643,7 +3683,9 @@
      "Work with the worst"
     ],
     "reward": "A favour from the director",
-    "if_ignored": "They do come out"
+    "if_ignored": "They do come out",
+    "matter": "Deepwell is a prison eleven hundred metres under the sea. Two hundred and six people with dangerous powers sit there. Last night at 3:14 all doors opened. No alarm was set off. Nobody has come out. The guards have withdrawn to the upper ring. Over the loudspeaker the prisoners asked politely to have the doors closed again. They are afraid of something in the lowest corridor. Director Helena Marsh is responsible for it. If it becomes public, Senator Talbot will use it to get his law through. Her own people wear uniforms, and the prisoners don't talk with uniforms. The player doesn't belong to the government. Steps: dive down in the small submarine; speak with the warden Ingrid Solberg; listen to the prisoners; go with one of them to the lowest corridor; close what is open there. First step: sign a paper that says that you were never there. She offers a favour, and she keeps count of such things exactly.",
+    "truth": "All of them, guards and prisoners, had the same dream: a voice that sang and offered them that they need want nothing any more. In the lowest corridor sits a prisoner who has said yes, and he is now singing. The doors were opened by a guard in his sleep. The noise with which the Tremor Twins quarrel drowns out the song. Marsh herself can tell when somebody lies, because she has a power and has told nobody."
    }
   },
   {
@@ -3661,7 +3703,9 @@
      "Find the real thief in the changing room"
     ],
     "reward": "A new roof for the orphan home",
-    "if_ignored": "The old roof"
+    "if_ignored": "The old roof",
+    "matter": "The Harbour Light Orphan Home needs a new roof. It costs 900,000 dollars. On Saturday there will be a football match in the big stadium: heroes against retired villains. All tickets have been sold. Powers are forbidden. Lady Anvil of the Second Shift organises it. In training she has noticed that both teams cheat: one player floats a little, and somebody has moved the goal. She can live with that. But this morning 200,000 dollars were missing from the box in the changing room. Every one of the twenty-two players had access. If it becomes known, the heroes will accuse the villains, and there will be a brawl in front of sixty thousand people. The player is the substitute for both teams. Steps: choose a team; look for the thief without anybody noticing; prevent the quarrel; play the match to the end. First step: put on the shirt and count who isn't looking at the box. The kick-off is in two days.",
+    "truth": "The money was taken by the stadium's manager, who has debts with the Red Ledger; no player did it. Cold Snap saw him and doesn't say so, because nobody would believe an ex-convict. The matron would have forgiven the theft; she needs the money by Monday, otherwise the city will move the home for the fifth time, on land that Conrad Ashdown wants to buy."
    }
   },
   {
@@ -6649,7 +6693,9 @@
      "Decide what happens to the father"
     ],
     "reward": "Leah's friendship",
-    "if_ignored": "A rope breaks"
+    "if_ignored": "A rope breaks",
+    "matter": "Wade Coulter preaches against people with powers. He has two hundred thousand followers. His daughter Leah, 19, has officially been studying abroad since spring. The reporter Theo Lindqvist wanted to write a harmless portrait and got postcards from her to read. All nine have the same stamp and the same date on the postmark, only pasted over. A neighbour, who runs an allotment, says that at night she hears somebody singing in the cellar of the Coulters' house. Theo has been thrown out of the house already. If he goes to the police without proof, the preacher will be warned. On Sunday, in five days, the family is moving to another city. Steps: compare the postcards; get into the cellar, for example during the Sunday service; ask Leah what she wants; bring her out if she wants to; decide what happens to the father. First step: go to the neighbour's allotment and listen this evening after ten.",
+    "truth": "Leah began to float in April. Her father keeps her in the cellar, tied to an iron ladder. He says that otherwise she will fly away and die, and he really believes that. He hasn't told anybody, and he cries at night. The rope is chafed. Without it she would now rise about eleven metres and then come down slowly. Stormglass writes to her \"abroad\" and gets no answer. The government would take her in without asking her."
    }
   },
   {
@@ -6667,7 +6713,9 @@
      "Open it, or answer through it"
     ],
     "reward": "A corridor to the Moon",
-    "if_ignored": "It's opened from the other side"
+    "if_ignored": "It's opened from the other side",
+    "matter": "Under a schoolyard in Garden Terraces lies a black door, two metres deep. It is warm. It knocks, always three times, then a pause. The automata from Kaldova dug it up. Since then two hero teams have been standing round it, and the government has put up a fence. Colonel Dragana Vuk of the Kaldovan army has permission to speak, but nobody trusts her. She says openly that her king knows of an identical door on the Moon. He thinks that a corridor leads from one to the other. The knocking has become faster since yesterday. If nobody answers, she thinks, it will be opened from the other side. The door has a keyhole in the shape of a hand with six fingers. Steps: get both teams to agree on who watches and who opens; find the key, which is said to be in the Museum of the Dawn as an \"unknown object\"; open the door, or answer first through it. First step: put your ear to the door and knock back three times.",
+    "truth": "A Veshari pilot is behind it, the only survivor of the ship that burned as the second sun twenty-six years ago. For him only nine days have passed. He is wounded, and he knows how one stops the Choir. The government would lock him up. Sub-Envoy Kelith would rather leave him there, because his existence proves that their people knew about the danger and told nobody on Earth."
    }
   },
   {
@@ -6685,7 +6733,9 @@
      "Bring six people home"
     ],
     "reward": "Bread for life",
-    "if_ignored": "Samir's spark is sold in bottles"
+    "if_ignored": "Samir's spark is sold in bottles",
+    "matter": "Noor Haddad is a baker in Little Marrakand. When she sings to her dough, it rises higher than any other. Her son Samir, 23, a courier, has been missing for nineteen days. He left without shoes and without his heart tablets. The tablets must be taken every day. After about four weeks without them he will be in danger, so there are nine days left. The police wrote that he had moved. Her bread hasn't risen since then. She has filled in nine forms. She knows that he had a last delivery: a parcel to an address on the edge of the city, with the letter H. The van that people talk about comes every Tuesday and Friday. She can't leave the shop, because the whole quarter meets there and news arrives there. Steps: find out the address with Samir's delivery book; follow the van; get into the building; bring out Samir and the others. First step: take his tablets with you, and read the last page of the delivery book.",
+    "truth": "Samir is in the basement of Helix Labs together with five others. Doctor Voss takes his blood for a serum. He is getting his tablets there, since they need him alive. His power, warmth in his hands, is being sold in bottles. The registry clerk Phyllis Dunn knows the real address and has already slipped Noor one note, which Noor thought was an order for rolls."
    }
   },
   {
@@ -6703,7 +6753,9 @@
      "Wipe the copies"
     ],
     "reward": "A friend on Ward P",
-    "if_ignored": "Friday's edition"
+    "if_ignored": "Friday's edition",
+    "matter": "Kwame Boateng, 32, is a nurse on Ward P. He tells the player what he has done: he photographed the medical chart of a famous hero. He did it because a crime syndicate, the Red Ledger, has a claim on his family: his brother owes them 90,000 dollars. They want the chart instead of the money, by Friday at midnight, in four days. If he delivers it, the hero will be in danger of her life. If he doesn't, his brother will be \"written off\". He has told nobody at the hospital. He would lose his job, and the police in Grimwater are partly bought. The player asked him today whether he was all right. Nobody else did. Steps: find out whether the debt is real; pay, bluff or fight; bring his brother to safety; delete the photo and all copies: one is on his phone, one in a cloud. First step: sit down with him in the laundry room and look at the letter.",
+    "truth": "The hero is Daybreak, and the chart shows that her light is going out and each use costs her months. The brother's debt was only 4,000; the rest is interest. The collector Finch has already given him two extra weeks at his own expense and would like to get out himself. A second copy is with a tabloid, which doesn't yet know whose chart it is."
    }
   },
   {
@@ -6721,7 +6773,9 @@
      "Speak with his grandfather"
     ],
     "reward": "The best eclairs in Grimwater",
-    "if_ignored": "He takes the chair"
+    "if_ignored": "He takes the chair",
+    "matter": "Sal Moreno the Third, 22, is supposed to take over his grandfather's gang on Sunday. He would like to become a pastry chef. For a year he has been taking secret lessons from the baker Noor Haddad. The cookery school in Solace has accepted him. The course begins on Monday, and he must be there in person at eight. If he simply runs away, his grandfather will lose face, and the four rivals will start a war at once. So he must become impossible as an heir, but in such a way that nobody is hurt and nobody laughs at his grandfather. He is no good at lying. Everybody in the gang has known him since he was a child. The player is unknown there. Steps: plan a failure in front of everybody; keep the underboss Razor Annie from using it; speak with the grandfather, who may understand more than one thinks. First step: come to Fish Hall Nine tonight and taste the eclairs. Then you'll know whether it is worth it.",
+    "truth": "His grandfather Big Sal knows about the lessons: he had him followed and has eaten the eclairs in secret. He is seriously ill and doesn't know how to say to the boy that he may go. He only named him to see whether he would say no. Razor Annie would take the chair without shooting if she got it from Sal's own hand."
    }
   },
   {
@@ -6739,7 +6793,9 @@
      "Find who made it"
     ],
     "reward": "Forty tons of friend",
-    "if_ignored": "The police send in explosives"
+    "if_ignored": "The police send in explosives",
+    "matter": "In Flood Tunnel Seven under Grimwater somebody sings at night. It is very loud and very deep. The radio host Rosa has recorded it: opera, the second act of a work about a lost ship. She hears every sound in the city. She has gone in once as far as the third bend. There stood something of about forty tonnes, made of concrete and steel, and it fell silent when it saw her light. It didn't attack her. A drain worker has reported a \"monster\". On Wednesday, in two days, the police will send in a team with explosives. Behind the tunnel lies the foundation of a tenement with two hundred people. Rosa must be on the air at night, and her voice is known. Steps: go down without a bright lamp; sing or speak the next line; win its trust; find out who made it and why it is here; get the police to stop. First step: learn the beginning of the third act. It seems that it doesn't know how the opera ends.",
+    "truth": "The Colossus was built by the villain Tuesday's troupe as a stage machine and was left behind after the fire in the theatre. The opera singer Curtain Call taught it to sing, and he believes that it was destroyed. It is as clever as a ten-year-old child and is afraid of fire. It holds up the ceiling of the tunnel with its back. If it is driven out, the tenement will sink."
    }
   },
   {
@@ -6757,7 +6813,9 @@
      "Give him the letter"
     ],
     "reward": "A black metal handshake",
-    "if_ignored": "They meet on opposite sides of a barricade"
+    "if_ignored": "They meet on opposite sides of a barricade",
+    "matter": "Lady Anvil, 60, a hero without a licence, is looking for her grandson. She has told the player his name: Tomas Kowalski, 20. She raised him. Eight months ago he left after a quarrel and joined the Breakers, militant sparked people on the island of Marrakand. The police will soon publish a wanted list. If he is on it, he can't come back any more. A friend has told her that his group will carry out something in Solace on Dawn Day. She has written him a letter. By post it would be read by others. She can't go there herself: Fault, Magnitude's right hand, would recognise her arm at once. The player's face isn't known. Steps: travel to the island, a night by ship; find the house of the Breakers; get past Fault; give Tomas the letter in private; bring an answer, or him. First step: take the plate with pierogi too. He won't believe the letter, but he will believe that.",
+    "truth": "Tomas doesn't know that Lady Anvil is his grandmother; he only knows that she disappeared on many nights. He has written her nineteen letters and sent none. He has been chosen to carry a bomb into a crowd and hasn't been told what is in the bag. He is already afraid of Fault. Magnitude herself has forbidden attacks on people."
    }
   },
   {
@@ -6775,7 +6833,9 @@
      "Win the contest with it"
     ],
     "reward": "One true piece of advice",
-    "if_ignored": "He finds the loophole himself"
+    "if_ignored": "He finds the loophole himself",
+    "matter": "Loke-No-More is a god of tricks. Four hundred years ago he swore never to lie again. If he breaks the oath, he will turn to stone. Tomorrow Skyhold's court decides on Bram, his nephew by choice. Loke knows something that would help him. But he was asked by the Queen herself to keep silent about it, and he promised. If he speaks, he breaks his word, and if he is asked and says \"I don't know\", he lies. The player is Bram's witness and may ask questions in court. Steps: read the oath, which is engraved on a stone table in the feast hall; find a wording with which he can say the truth without saying it; practise with him, because he has forgotten how one hints at things; win the contest in telling the truth. First step: ask him three questions and observe what he doesn't answer. He pays with one piece of advice that is certainly true. He hates it that he can offer nothing better.",
+    "truth": "He knows the prophecy: Bram will die protecting a mortal city. The Queen wants to have him banished so that he forgets who he is and lives. That is the real reason for the trial. The oath only forbids Loke to say something false. He may tell a story about \"a mother\" without names. The Queen would understand it, and so would everybody else."
    }
   },
   {
@@ -6793,7 +6853,9 @@
      "Bring the answer back"
     ],
     "reward": "The truth about the Dawn",
-    "if_ignored": "Her office burns down"
+    "if_ignored": "Her office burns down",
+    "matter": "Professor Lena Hartwig, 60, has spent twelve years calculating how the second sun behaved, which burned over the sea for nine minutes twenty-six years ago. Since then people have had powers. Everybody thinks that it was a star or an accident. She has proved something else, on page nine of a manuscript: it slowed down before it burned. Things only slow down when somebody steers them. No journal prints it. Nobody has read as far as page nine. On Friday, in three days, she must leave her office, because the building has been sold. Two offers for her data came from the same buyer. The answer could be in the Moon Archive, a library on the far side of the Moon that no human built. She has a bad heart and can't fly. Steps: read page nine and understand it; copy the data, before Friday; get to the Moon, for example with the smuggler Captain Umbra; bring back the answer. First step: sit down. It will take an hour.",
+    "truth": "The second sun was a Veshari ship. Its crew blew it up on purpose to stop a scout of the Hollow Choir. The powers come from its reactor. Ambassador Tessarin knows it, is ashamed that nobody has told the people of Earth, and would confirm it if asked directly. The buyer is Conrad Ashdown. He wants the data for his machine and would burn the only copy."
    }
   },
   {
@@ -6811,7 +6873,9 @@
      "Don't let him do his own stunts"
     ],
     "reward": "A guest role",
-    "if_ignored": "He gives a very brave speech"
+    "if_ignored": "He gives a very brave speech",
+    "matter": "Brock Sterling plays the hero Iron Saint on television. Last night he was kidnapped from Studio Six, still in costume. The kidnappers believe that he is the real one. They have sent a demand to the Vanguard: forty million dollars and the plans of the armour, by tomorrow at eight in the evening. Patience Okoye, the Vanguard's lawyer, sees a chance and a danger. The chance: as long as they are mistaken, they will reveal themselves. The danger: Brock would like to be a hero and will do something stupid. The Vanguard can't take part officially, because then everybody would ask where the real Iron Saint is, and he doesn't answer his telephone. The player isn't under contract. Steps: find out where Brock is, with the help of the microphone in his costume; use the mistake; get him out without him attempting his own stunts. First step: listen with Patience to the recording. In the background one hears a clock that is running backwards.",
+    "truth": "He is in the clock factory in Grimwater. The kidnappers are three ex-employees of Meridian Dynamics who want to prove that Conrad Ashdown stole the armour's plans. Their cause is just. Patience has guessed that something is wrong with the real Iron Saint: the armour has been going out alone for months, and the man inside is asleep. She doesn't say it."
    }
   },
   {
@@ -6829,7 +6893,9 @@
      "Pick a good spot"
     ],
     "reward": "Safe routes through the Underlight",
-    "if_ignored": "She goes by herself, at noon"
+    "if_ignored": "She goes by herself, at noon",
+    "matter": "Isa, 24, comes from the Underlight, a cave realm under the city. She smuggles medicine upwards and moss lamps downwards. Her people live in weak light. Daylight can blind them. She wants to see a sunrise once in her life. The Speaker has forbidden it. In four days the last passage big enough will be closed for repairs, for a year. In summer the sun is too strong. Now, in September, with a little mist, it could work for eleven minutes, a doctor below has calculated. She asks the player because they have sold her sunglasses at a fair price and because she needs somebody up there who can say \"now\" and \"enough\". Steps: find a way up that isn't watched; get glasses that are dark enough; choose a place from which one sees the horizon; bring her back in time. First step: test with her how much light of a lamp she can bear, and count the seconds. In return she shows secure routes through the whole Underlight.",
+    "truth": "Isa hasn't said that her sight is failing in any case. The Underlight's doctors give her a year. That is why the player shouldn't let her talk herself into staying longer than eleven minutes, or perhaps should. The government has put a camera at the exit because it is looking for smugglers. Agent Rourke is watching it and would look away if he understood what is going on."
    }
   },
   {
@@ -6847,7 +6913,9 @@
      "Wake someone with a song"
     ],
     "reward": "Tomatoes blessed by a goddess",
-    "if_ignored": "The next street"
+    "if_ignored": "The next street",
+    "matter": "In a street in Garden Terraces forty houses have become quiet. The people go to work, eat and sleep. But they don't quarrel, laugh, mow the lawn or water their flowers any more. If one asks them what they would like, they say \"nothing, thank you\". It began five weeks ago with house number eleven. Each week about eight houses are added. The neighbour Harrow, who has an allotment there, is a goddess of the harvest and very old. She noticed it because nobody steals her tomatoes any more. She may not use her power against mortals, not even to help them. In nine days it will reach the end of the street and the school there. Steps: visit the group that calls itself the Listeners, which meets in number eleven and brings people casseroles; eat nothing there; find out what sends the melody into the houses; wake somebody with a song that meant something to them. First step: ring at number nineteen and ask for sugar.",
+    "truth": "On the roof of number eleven, disguised as a television aerial, is an antenna that spreads the song of the Hollow Choir. The leader, Anselma, a former choir mistress, believes that she is doing people good. The Envoy of the Choir gave it to her. In the casseroles is a green serum that opens people to the song. Music played live and a little wrong breaks the effect."
    }
   },
   {
@@ -6865,7 +6933,9 @@
      "Find out whom it's watching over"
     ],
     "reward": "A guardian on the roof",
-    "if_ignored": "The tenants throw stones"
+    "if_ignored": "The tenants throw stones",
+    "matter": "The house on Pike Street in Grimwater has eleven stone gargoyles on the roof. For six nights there have been twelve. The twelfth sits in a different place each night, and in the morning it is gone. The tenants are frightened. They want to climb up on Saturday, in three days, with hammers. The Pigeon Man sleeps on the roof next door and hears everything from his birds. He says that the pigeons aren't afraid of the twelfth. They sit on it. So it is warm. He thinks that it is guarding somebody in the house, because it always looks at the same window on the fifth floor. He himself is too old for the drainpipe, and the tenants chase him away. Steps: climb up before midnight; sit down at some distance and wait; don't point a light at it; find out whom it is watching over and from whom; talk with the tenants before Saturday. First step: bring seed. If the pigeons come to you, it will trust you.",
+    "truth": "It is a sparked man named Petrus, whose skin turns to stone at night. He escaped from Ravenhall Asylum, where Doctor Crane-Ives did experiments on him. On the fifth floor live his ex-wife and his daughter, and both think that he is dead. Two people from the asylum have already taken a room opposite. He doesn't want to frighten his daughter and only wants to keep watch."
    }
   },
   {
@@ -6883,7 +6953,9 @@
      "Bring one proof"
     ],
     "reward": "Ships",
-    "if_ignored": "The comet flies away"
+    "if_ignored": "The comet flies away",
+    "matter": "The Veshari Concord is an alliance of star peoples. Its ships are near Earth, disguised as a comet. In six days the eleven captains vote. The question is whether they leave Earth to the Hollow Choir, a power that silences whole worlds. They could take forty thousand people with them and leave the rest. Sub-Envoy Kelith is in favour: they have lost too many ships already. Ambassador Tessarin is against it and is one vote short. According to their law a being from the world concerned may speak, for nine minutes. A president or a hero would only make a good speech, says Tessarin. The captains want to see somebody ordinary. The player has withstood the song by humming. Steps: fly to the ship; get to know the captains; win over Kelith, or at least understand them; bring one piece of proof that Earth can resist. First step: decide what you want to bring. It must fit into one hand.",
+    "truth": "Kelith voted for abandoning their own home world and has never got over it. If somebody asks them about it kindly, they change their mind. The best proof is the drummer Hal Finnegan in Port Hallow, who has held out against the song for weeks with a wrong rhythm. Tessarin knows that the Veshari caused the powers on Earth and must say so before the vote."
    }
   },
   {
@@ -6901,7 +6973,9 @@
      "Hear what he did in Year 17"
     ],
     "reward": "His notebook",
-    "if_ignored": "A hood on a hook"
+    "if_ignored": "A hood on a hook",
+    "matter": "Old Lockjaw, 59, was a vigilante in Grimwater. He has retired three times. For five days a paper napkin has been in his letter box every morning, folded in four. He laughs about it. But three masks have been murdered, and each of their hoods had been folded in the same way. He knows that he is next. He doesn't want police protection and has asked the player only to feed his cat \"if something happens\". The murderer always comes on the seventh day after the first sign, as one can work out from the other cases. That is the day after tomorrow. Steps: guard him, against his will if necessary; set a trap in his flat; get him to tell what he knows. When he is asked about the year 17, the year of the Crater, he goes out of the room. First step: move in with him today and say that your heating is broken. He pays with his notebook, in which thirty years of Grimwater are written down.",
+    "truth": "At the Crater nine years ago he heard knocking under the rubble. He was told to leave because the building could collapse. He obeyed. Under it lay his own pupil Ember, Jonah Pell, who was seventeen then and got out after eleven days. Ember is the murderer. Lockjaw has guessed it and wants to die by his hand. He would do better to tell him that he is sorry."
    }
   },
   {
@@ -6919,7 +6993,9 @@
      "Survive the farewell present"
     ],
     "reward": "The Carnival's floor plans",
-    "if_ignored": "A very short aria"
+    "if_ignored": "A very short aria",
+    "matter": "Curtain Call, 39, is the strong man in Mister Tuesday's gang, the Carnival of Knives. He used to be an opera tenor. Nobody leaves the Carnival on a Tuesday, that is the rule, and Tuesday gives everybody who goes a \"farewell present\". The last one lost two fingers. Curtain Call has heard that the opera in Solace is looking for a tenor. The audition is next Thursday at ten. He wants to go on Wednesday. He hasn't sung for nine years in front of people who weren't tied up. He is huge, and everybody knows his face from wanted posters. He asks the player because they applauded when he was singing in the understage and believed himself alone. Steps: plan the exit for Wednesday; get him the audition under his old name; find out what the farewell present will be; make sure that he survives it. First step: listen to him sing an aria and tell him honestly whether it is good enough. He offers the floor plans of the Carnival.",
+    "truth": "Tuesday already knows. He is hurt rather than angry and has bought a ticket for the audition. The farewell present is a collapsing stage light. The knife thrower Pin Cushion would warn them if asked. The opera's director was in the audience at the fire in which Curtain Call lost his career, and he owes him something."
    }
   },
   {
@@ -6937,7 +7013,9 @@
      "Follow the serial numbers to a tower"
     ],
     "reward": "An honest detective",
-    "if_ignored": "A war with someone else's flag"
+    "if_ignored": "A war with someone else's flag",
+    "matter": "In Grimwater's harbour somebody is selling weapons that shoot through walls. They bear the crown of Kaldova. Detective Marcus Bell has two in his evidence room; one was stolen again last night. Nine people have died from them in a month. The mayor's office says that Kaldova is behind it, and Senator Talbot demands sanctions. Bell doubts it: the screws have inches, and Kaldova uses millimetres. He has an ulcer and forty honest colleagues. Whatever he writes into the system is read by the wrong people. The player can buy where a policeman can't. On Friday, in three days, a new delivery comes. Steps: buy a weapon from the dealer at the pawnshop; take it apart; follow the serial numbers; find out where it was made; bring proof that holds up before a judge. First step: look at the screws with him under his desk lamp. He pays for the weapon with his own money, 600 dollars, and wants a receipt.",
+    "truth": "They are made by Meridian Dynamics, the company of Conrad Ashdown. He wants a gang war and a conflict with Kaldova so that people demand his security technology. The pawnbroker Pim sells them and regrets it. The captain of the harbour police gets a share. King Alaric already knows that somebody is using his crown and is planning a \"polite\" punishment that would hit the wrong people."
    }
   },
   {
@@ -8290,7 +8368,9 @@
      "Decide what a mother should know"
     ],
     "reward": "The one name that stops a murderer",
-    "if_ignored": "She finds him first"
+    "if_ignored": "She finds him first",
+    "matter": "Agatha Pell, 55, writes crime novels. Her son Jonah has been missing for nine years. He was seventeen and disappeared on the day of the Crater, when eleven blocks were destroyed. She has never stopped looking. She has four boxes full of files. A trail leads to Grimwater: a neighbour of the rooftops saw a young man there last winter who limped like Jonah and folded his jacket the way she had taught him, in four. She has read about the folded hoods in the newspaper and has gone pale. She wants to know whether he is alive, and she is afraid of the answer. The player is neither a friend nor a policeman. Steps: read the files; compare a sample of his handwriting with a note that was found at a scene; follow the trail; decide what one tells a mother, and when. First step: come to her house in Studio Row and read box four. She makes tea and doesn't drink it.",
+    "truth": "Jonah was the sidekick Ember. He is the one who is killing masks, because they left him under the rubble. She has known for a year that he was Ember and hasn't said it to the player. He still reads every one of her books. She is the only person at whose word he would stop. If she finds him alone, he will be ashamed and flee, and then he will kill again."
    }
   },
   {
@@ -8308,7 +8388,9 @@
      "Wake the first sleeper"
     ],
     "reward": "Proof that it can be undone",
-    "if_ignored": "The drumming stops"
+    "if_ignored": "The drumming stops",
+    "matter": "Port Hallow is a fishing town with nine hundred inhabitants. Eleven days ago everybody there stopped wanting anything. They breathe, swallow when one feeds them, and smile. Helpers wear ear protectors and can stay only for two hours. But a radio amateur has heard drumming from there, every evening at six, always the same bad march. It is Hal Finnegan, 63, the drummer of the brass band. The player has reached him by radio. He says that he is all right. He can't stop drumming, because then it begins in his head too. He has slept for three hours a night at most. His wife sits beside him and smiles. He won't hold out for more than about four more days. Steps: go there, always humming a song of your own; find the bandstand; relieve him on the drum; find out why he is immune; wake his wife as the first. First step: learn the march. The mistake in the ninth bar is important.",
+    "truth": "The mistake is the point: the song of the Hollow Choir needs perfect harmony, and an honest mistake breaks it. His wife wakes if somebody plays the waltz from their wedding, with the note that he played wrong then. The Envoy of the Choir lives in the town hall and is friendly. A deaf girl's grandmother is awake as well and has been hiding in the lighthouse."
    }
   },
   {
@@ -8326,7 +8408,9 @@
      "Win it back fairly"
     ],
     "reward": "A real magician",
-    "if_ignored": "The shadow makes itself independent"
+    "if_ignored": "The shadow makes itself independent",
+    "matter": "Hex Marlowe, 32, performs on Thursdays at the Casino Fortuna. He is a real magician and pretends that he isn't. Twelve days ago he lost his shadow at cards. He thought that it was a joke. Since then a shadow without a body has robbed four banks. The cameras show his outline, with the hat. The police will come to him soon. Without a shadow he can't do magic, and he gets paler every day. In about nine days, he thinks, he himself will be gone and only the shadow will be left. He doesn't know who won it: the player sat in the dark and wore gloves. The casino owner says that guests are guests. The player hasn't been banned from the casino. Steps: find the winner; catch the shadow, which works only where light comes from one side; win it back in a fair game, because otherwise it won't stay. First step: go to the Gold Room with him on Thursday and look for who throws two shadows.",
+    "truth": "The winner is Captain Umbra, the smuggler whose own shadow works for her. She needs a second one for a big job and was hired by the Red Ledger. She didn't know that Hex will die of it, and would give it back for a fair game. The shadow itself, though, enjoys the freedom and will have to be asked too."
    }
   },
   {
@@ -8344,7 +8428,9 @@
      "Give the time back"
     ],
     "reward": "One hour, free to use",
-    "if_ignored": "The Clockwright gets his year"
+    "if_ignored": "The Clockwright gets his year",
+    "matter": "People in Grimwater are losing time. Detective Marcus Bell has nineteen reports: somebody blows out birthday candles, and then ten minutes are missing. Only good moments are taken: a first kiss, the end of an examination, a goal. Their watches are slow by exactly that time. Nobody in the police takes it seriously. For Bell it became serious yesterday: an old woman lost the last minute with her dying husband. All the cases lie in a circle round the closed clock factory. In the archive he found a similar series thirty years ago. The culprit then was called the Clockwright and is said to have died. Bell's men are guarding the docks. Steps: compare the watches of three victims; get into the factory, in which one machine is running backwards; find out what the minutes are for; give them back. First step: hold a harmless celebration in the circle as bait and set two watches exactly. Bell brings the cake.",
+    "truth": "The Clockwright is alive, is seventy and has a heart disease. He collects minutes to get one more year. He has 212 hours. He takes only the best because they last longest. He doesn't think of himself as a murderer. He has the best minute of Judge Osei, who has to try him. If the glass vessel breaks, all the minutes fly away, and nobody gets theirs back."
    }
   },
   {
@@ -8362,7 +8448,9 @@
      "Explain the shark tank"
     ],
     "reward": "Ten per cent",
-    "if_ignored": "A new villain signs"
+    "if_ignored": "A new villain signs",
+    "matter": "The estate agent Priya Menon sells unusual properties. For eleven years nobody has wanted a former villain's hideout in a volcano. Now a family with three children has fallen in love with it: Mr. and Mrs. Achterberg want to open a guest house. The contract is to be signed in five days. Before that the house must be safe. The villain left nine traps, a shark tank and a voice that counts backwards from ten every evening. There is a manual with four hundred pages. The fire brigade refuses to go in, and heroes would only destroy everything. Priya has been in there up to the second door. The player has steady hands or a sense of humour. Steps: read the manual; find and switch off the nine traps, in the right order; talk with the shark, or about it; find out what the voice is counting; explain the rest to the family. First step: read page one: \"Congratulations on your lair\". She pays ten per cent.",
+    "truth": "The voice belongs to a lonely house computer that only wants to have somebody to count for. It has kept the volcano from erupting for eleven years. If one switches it off, the pressure rises within nine hours. A second interested person, a young villain, wants to frighten the family away. The shark is a vegetarian and very old."
    }
   },
   {
@@ -8380,7 +8468,9 @@
      "Fake an ice age"
     ],
     "reward": "Free ice cream for life",
-    "if_ignored": "Summer ends early"
+    "if_ignored": "Summer ends early",
+    "matter": "Cold Snap is 56 and used to rob banks with a freezing gun. For nine years he has been selling ice cream from a van in Garden Terraces, and children like him. Three days ago he got a letter: somebody has a recording of a theft that he never confessed to. If he doesn't freeze the lock of the money transporter on Friday, the recording goes to the police. He would go to prison for fifteen years. The freezing gun lies under the vanilla. He has taken it out twice already. He says honestly that he misses it. He is telling the player because they buy a pistachio cone every day and have never asked for a photograph. He can't ask his old friend Knuckles, because he would beat up the wrong person. Steps: find the blackmailer; keep Cold Snap at the van until Friday; pretend the job was done if necessary; get the recording. First step: take the gun with you and hide it somewhere he won't guess.",
+    "truth": "The blackmailer is the pawnbroker Pim, who needs somebody for the job because Razor Annie is putting pressure on him. The transporter doesn't carry money but the blood samples of Helix Labs. The recording shows Cold Snap stealing a boiler for the orphan home, whose own he had frozen. The matron has long since forgiven him and would testify to that."
    }
   },
   {
@@ -8398,7 +8488,9 @@
      "Stop the drilling without a sinking"
     ],
     "reward": "The sea's right of way",
-    "if_ignored": "Oil"
+    "if_ignored": "Oil",
+    "matter": "Miss Fathom has stopped eleven oil tankers at sea. She holds them with giant weeds. The 214 sailors are well and get food. She demands an end to the drilling in the Dawn Zone. If it isn't stopped within five days, she will sink the ships, empty of people, but full of oil. That would poison the bay for decades. She will speak only with the Tide Warden, who was once her friend and partner. The Warden refuses, because she once left people to drown. The interpreter for the whales knows both. She says that both are right and both are too proud. The player has never worked for an oil company and never for the government. Steps: dive to the sunken city of Yth; hear what she really wants; see what the drilling does to the seabed; get the company to stop, or find a common plan; bring the two to talk. First step: go under water with the interpreter and keep silent for an hour.",
+    "truth": "The drilling has struck something: under the Dawn Zone lies the wreck of the Veshari ship that burned as the second sun. If the drill hits the reactor, the bay will explode. Miss Fathom knows it, but nobody asked her why. The drilling belongs to a subsidiary of Meridian Dynamics, and Conrad Ashdown wants precisely that reactor. The people who drowned then had already died before she arrived."
    }
   },
   {
@@ -8416,7 +8508,9 @@
      "Tell it to the wall"
     ],
     "reward": "A mountain at your back",
-    "if_ignored": "He goes to look for it in the city"
+    "if_ignored": "He goes to look for it in the city",
+    "matter": "Golem Gate guards Crater Park. He is made of the rubble of the eleven blocks that were destroyed there nine years ago. On the memorial wall are the names of the 612 dead. He knows all of them by heart. For three weeks he has felt that one is missing. In him there is a stone of a house in the eleventh block, and somebody stood in front of it whom no list mentions. He can't sleep and can't rest. On Dawn Day, in nineteen days, the names will be read aloud, and he wants it to be complete. If he doesn't find it, he will go into the city himself and ask, and he weighs nine tonnes. The player stopped at the wall today and read more than three names. Steps: look through old rent lists, post books and photographs of the eleventh block; ask survivors; find the 613th; have the name put on the wall. First step: let him show you the stone. Half a door number is still on it.",
+    "truth": "The 613th is a woman named Ines Duarte, who lived there without papers and cleaned at night. The landlord reported her to nobody, because he would have had to pay a fine. He is now a member of the city council. Her sister lives in Little Marrakand and has laid a place for her every evening since then. The museum guide Otis has a photograph on which she can be seen."
    }
   },
   {
@@ -8677,7 +8771,9 @@
    "quests": [
     "quest.registration-day"
    ],
-   "player_hint": "An ordinary morning. Decide what you can do, and whether anybody knows about it."
+   "player_hint": "An ordinary morning. Decide what you can do, and whether anybody knows about it.",
+   "matter": "It is a normal morning in Solace. The player is sitting in the air tram to the city centre: on the way to work, to a doctor or to somebody they want to see. In this world some people have had powers for twenty-six years. They are called sparked. Whether the player is one, what they can do, and whether anybody knows, they decide. The rail has broken off, and the tram is falling into the bay. Kid Kilometre is a young hero without a licence, who is very fast but can't fly. He was running past and jumped in. He needs help from anybody. The child looks at the player because they were the only one who had smiled at her cardboard wings. There are nineteen seconds. One can use a power, tie the passengers down, open the emergency doors, slow the fall with the emergency parachute under seat eleven, or work with Kid Kilometre. Whoever uses a power in front of sixty-one people will be asked afterwards by the government to register.",
+   "truth": "The rail didn't break by itself. The militant Fault cut a support, against Magnitude's orders, because Senator Talbot was to be in the next tram. A government camera films inside the cabin. The woman Marguerite has this accident in her diary from another world, in which nobody survived."
   },
   {
    "name": "Folded like a napkin",
@@ -8692,7 +8788,9 @@
    "quests": [
     "quest.folded-masks"
    ],
-   "player_hint": "You're one of Grimwater's masks: no team, no licence, wet feet."
+   "player_hint": "You're one of Grimwater's masks: no team, no licence, wet feet.",
+   "matter": "The player is a vigilante in Grimwater, a dark harbour city. They help people at night in a mask, without being allowed to. Why they began is their decision. Seven such people use the roof with the brick to leave messages. They aren't friends, but they rely on one another. In three weeks three have been murdered. The hoods of all three were folded. There was no fight, so they knew the person. Halfmoon has been doing this for longest and is investigating. Halfmoon had arranged for the player to be here tonight, by means of a note, in order to see how they react to the hood. The player is a suspect, because they know the roof, and also a possible victim, for the same reason. The other names on the list are Night Heron, Old Lockjaw, Corvette, Halfmoon and a man called Gravel. The light down there is Father Dominic's church, where one gets soup and bandages. The player can say where they were, ask questions, or start with the hood: it smells of a laundry.",
+   "truth": "The murderer is Jonah Pell, a former sidekick who was left under the rubble at the Crater. He isn't one of the seven. He knows the roof because his teacher Lockjaw used it. The victims were all there that day, and the player wasn't. Halfmoon will rule them out as soon as they say where they were nine years ago."
   },
   {
    "name": "Ground floor",
@@ -8710,7 +8808,9 @@
     "quest.light-that-lasts",
     "quest.suit-without-a-man"
    ],
-   "player_hint": "Your first day with the most famous team in the world, as a reserve member, technician or trainee."
+   "player_hint": "Your first day with the most famous team in the world, as a reserve member, technician or trainee.",
+   "matter": "The player starts today at the Vanguard, the most famous hero team in the world. They come as a reserve member with a power, as a technician, or as a trainee without any power at all. They applied and were accepted three weeks ago, though six hundred others wanted the place. The reason: Daybreak read the applications herself and chose the only one that contained a question instead of praise. Vesper Quill is showing the building. The robot is Unit Seven, called Hope. The person in grey is Nought; near them all powers stop, so people keep their distance. Daybreak's light has just flickered. That shouldn't happen. She saw that the player noticed it, and in the coming days she will want to talk with them alone. The red light means an emergency. Today it is a fire on a ship in the harbour with eleven people on board. New people may come along but must stay with Vesper. The player can go, or stay and help at the round table with the radio.",
+   "truth": "Daybreak's light is running out, and only one doctor knows. She looked for somebody new who asks questions, because she needs a person who isn't afraid to tell the team when she can't any more. The armour of Iron Saint has been walking about for eleven months without its owner being awake."
   },
   {
    "name": "Tickets, please",
@@ -8725,7 +8825,9 @@
    "quests": [
     "quest.tickets-for-tuesday"
    ],
-   "player_hint": "You received a free ticket, and against your better judgement you came. Or you were already looking for him."
+   "player_hint": "You received a free ticket, and against your better judgement you came. Or you were already looking for him.",
+   "matter": "The player is in the Theatre Macabre in Grimwater, a theatre that burned out twelve years ago. A free ticket had been in their letter box. Or they were already looking for the man who sent it. The host is Mister Tuesday, a criminal who stages his crimes like plays, always on Tuesdays. Four hundred people have been invited. The wires on the seats lead to a power source. Nobody has been hurt yet. The reporter Theo Lindqvist is sitting beside the player. He has been kidnapped often and knows how one behaves: play along, gain time, don't insult him. Seat G eleven belongs to the player. That was no accident. Tuesday needs somebody for the leading role who isn't an actor and has nothing to do with his past. If the player refuses, he will be disappointed and choose somebody who is afraid. On the stage they can talk with him, look for the switch, or win over the audience. The police are standing outside and don't know that it has already begun.",
+   "truth": "The other 399 were in the audience on the night of the fire and left without helping. Tuesday's partner died then. The player is the only one invited who wasn't there, as a \"judge\". The strong man at the side of the stage, Curtain Call, wants to get out and will pull out the plug if somebody gives him the cue."
   },
   {
    "name": "Lantern House",
@@ -8741,7 +8843,9 @@
     "quest.registration-day",
     "quest.breakers-ultimatum"
    ],
-   "player_hint": "You're a sparked adult who's just discovered your power, and it frightened you more than anybody else."
+   "player_hint": "You're a sparked adult who's just discovered your power, and it frightened you more than anybody else.",
+   "matter": "The player has had a power for three days. It appeared suddenly and did damage: a wall, a car, or somebody was hurt. They decide what it is. People with powers are called sparked. Many are hated, and there is to be a law under which all of them must register. Lantern House is a boarding school for adults who have to learn to control such a thing. The headmistress Ottoline Grey hears thoughts. She sent Stormglass to fetch the player from the station, because she heard their fear from far away. The first weeks cost nothing, and one can leave at any time. Today a senator is speaking against the school in front of the gate, to about three thousand people. Among them is somebody with a bomb who doesn't know it. It is probably meant to look as if the school had done it. The player is the only one here whom nobody outside knows. That is why Stormglass will ask them for help. They can go, refuse, or first learn how to keep their power calm. They have about forty minutes.",
+   "truth": "The bomb is in the lunch box of Stormglass's mother, a bus driver who wanted to visit him. The militant Fault placed it there. The senator has been warned anonymously and has kept it to himself."
   },
   {
    "name": "Fare to destiny",
@@ -8755,7 +8859,9 @@
    "quests": [
     "quest.god-in-need-of-a-character-witness"
    ],
-   "player_hint": "You've got into the wrong taxi. Or exactly the right one."
+   "player_hint": "You've got into the wrong taxi. Or exactly the right one.",
+   "matter": "The player has got into a taxi in Solace. They wanted to go home, to work or to the airport. The driver is Bram Thunderson, a god from a world that no longer exists. Forty such gods live in exile on a storm cloud, in the city of Skyhold. In this world people know that, as they know that there are heroes. Bram has broken an oath: he was to make a certain journey within a hundred years. The woman on the bonnet is Heimrun, the bailiff. The hearing is in three days. If nobody speaks for him, he will be banished and forget who he is. A witness has to be mortal and must have been in his presence of their own free will. Whoever gets into a taxi has done that. That is why it is the player, and not somebody whom Bram chose. They can say no: Heimrun would note it, and Bram would drive them home. If they say yes, it goes straight up into the clouds, and afterwards they will be back on time, he promises.",
+   "truth": "Bram's journey is to end with his death, protecting a mortal city. He knows it and tells nobody. His mother, the Queen, wants him to be banished so that he forgets the prophecy and lives. Heimrun is hoping that the witness will ask the right question."
   },
   {
    "name": "Six empty flats",
@@ -8771,7 +8877,9 @@
     "quest.missing-from-little-marrakand",
     "quest.twenty-minutes"
    ],
-   "player_hint": "You live in the district where nobody calls the police, or you've come because somebody asked for help."
+   "player_hint": "You live in the district where nobody calls the police, or you've come because somebody asked for help.",
+   "matter": "The player is in Little Marrakand, a quarter of Solace where many people with powers live. They live here, or they came because a friend or relative asked for help. Six young adults have disappeared in five weeks. The families say that they were kidnapped. The police say that they have moved. For each a chair with a candle stands at the long table where the street eats every evening. The grandmother is Samir Haddad's. The young man with the goggles is Kid Kilometre, Samir's best friend. He runs faster than a car. Tonight he followed a white van. Halfway across the bridge his power stopped working. So there is a device in the van that switches powers off. The headlights at the end of the street are a second van. It has come because Kid Kilometre was followed. The people at the table have about one minute. The player can bring them indoors, block the van, or note the number and follow it by ordinary means. Whoever has a power must expect that it won't work near the van.",
+   "truth": "The van belongs to Helix Labs, a company that makes a serum from the blood of the six. They were chosen at a free health check, and the seventh name on the list is a girl at this table, or the player, if they are sparked and have given blood there."
   },
   {
    "name": "Debt",
@@ -8788,7 +8896,9 @@
     "quest.auditing-the-auditor",
     "quest.stolen-face"
    ],
-   "player_hint": "You're a small-time villain, retired, trying to be, or being mistaken for one."
+   "player_hint": "You're a small-time villain, retired, trying to be, or being mistaken for one.",
+   "matter": "The player used to be a small villain. Or they still are, or somebody confuses them with one. They are sitting in the Last Round, a bar for retired criminals. The owner Knuckles Malloy allows no fights here. The letter is from the Red Ledger, a syndicate that lends money to people like them. The sum is 200,000 dollars. The player decides whether the debt is real, inherited or a mistake. It must be paid by midnight, in forty minutes. The man with the briefcase is Finch, who collects such debts. He is ashamed of his work. He wants to get out and needs somebody to hide him for three days, because his employer kills people who leave. In return he offers to tear up the player's debt and give them a page from the secret account book. He chose them because in three years he has never found a note about violence in their file. The woman with the green scarf is the Understudy, a thief who can take on any face. She is listening, because she has debts there, too.",
+   "truth": "Finch has been followed: a second collector is waiting in the car park until midnight. The head of the Ledger, the Auditor, is a quiet accountant, the husband of the editor of the Daily Beacon. The debt in the letter was invented to test Finch."
   },
   {
    "name": "Close encounter",
@@ -8802,7 +8912,9 @@
    "quests": [
     "quest.singing-in-the-sky"
    ],
-   "player_hint": "You're part of a station crew four hundred kilometres above the Earth."
+   "player_hint": "You're part of a station crew four hundred kilometres above the Earth.",
+   "matter": "The player belongs to the crew of Sunward Station, four hundred kilometres above the Earth. They are an astronaut, a doctor, a technician or a guest researcher. Nine people live here, and one ambassador from another star, Tessarin, who has been on board for four months. Tonight all of them stood asleep in front of the airlock. If the player hadn't woken up, somebody would have opened it. The song comes from very far away. It has been heard on Earth since August, but quietly; up here there is no air that weakens it. It makes people want nothing any more. A melody of one's own protects against it as long as one hums it. Tessarin knows about it because their people have met it before. A listening post of theirs has just gone out: eleven hundred people. The player woke up first because they were dreaming of a song from their childhood. That is why Tessarin wakes them and not the commander. Now the others must be woken, the airlock secured and Earth warned.",
+   "truth": "The commander, Captain Rao, isn't really awake even when he answers. He has been humming the song in his sleep for weeks. Tessarin has known about the danger since the first day and didn't tell the crew, because the Concord had forbidden it."
   },
   {
    "name": "Dig site",
@@ -8817,7 +8929,9 @@
    "quests": [
     "quest.rain-of-robots"
    ],
-   "player_hint": "You're near a school when the sky opens, and both hero teams turn up at once."
+   "player_hint": "You're near a school when the sky opens, and both hero teams turn up at once.",
+   "matter": "The player is near a school in Garden Terraces, a quiet suburb: they work there, are collecting a child, live next door or are passing by. Sixty brass robots have landed by parachute. They come from Kaldova, a small kingdom with a king in an iron mask. They are polite and harm nobody. They have dug up a black door. Two hero teams are there. The Vanguard is official and has a contract with the city. The Second Shift has no licence and helps all the same. They can't stand each other, and each thinks that the other is making things worse. The player is standing closest to the hole, because a robot has just lifted them out of a flower bed. Thus they are the only grown-up who isn't shouting. The door has knocked three times. Nobody knows what is behind it. The children are still in the gym, eighty of them. The player can bring the children away, shout at the heroes, ask the robots what they are looking for, or knock back.",
+   "truth": "Behind the door is a wounded pilot of the Veshari, whose ship burned as the second sun twenty-six years ago. He is asking for help. The robots' commander is sitting in a van round the corner and would explain everything if somebody asked her politely."
   }
  ]
 }

@@ -10,7 +10,7 @@ log = logging.getLogger(__name__)
 # What each question to the helper is for, by the shape of its answer.
 PURPOSES = {
     "narrator": "Narrator", "Judgement": "Judge", "Ruling": "Judge", "WorldUpdate": "Record keeper", "LivingUpdate": "Record keeper", "BondUpdate": "Record keeper", "LivingBondUpdate": "Record keeper", "Collected": "Looking for lasting facts", "Turns": "Companions in a fight", "Verdicts": "What the party thinks", "Moment": "Is it a moment for a request?", "AskedList": "Answers to requests",
-    "Card": "Writing a world card", "Openings": "Writing openings", "MainCharacter": "Making a main character", "CardIdea": "Writing a character card", "Apart": "Telling clothes from looks", "Summary": "Summing up an earlier part", "ReplyCheck": "Checking the reply", "Follow": "Keeping the plan up to date", "StoryIdea": "Planning the story", "SceneIdea": "Planning the scene", "size": "Trying a context size", "ready": "Reading the story ahead", "ImagePrompt": "Writing a picture prompt",
+    "Card": "Writing a world card", "Openings": "Writing openings", "MainCharacter": "Making a main character", "CardIdea": "Writing a character card", "Apart": "Telling clothes from looks", "Summary": "Summing up an earlier part", "QuestFacts": "Working out a quest", "SituationFacts": "Working out the story", "ReadAsStranger": "Reading the facts like a stranger", "Kept": "Keeping the facts", "Options": "Three ways to go on", "ReplyCheck": "Checking the reply", "Follow": "Keeping the plan up to date", "StoryIdea": "Planning the story", "SceneIdea": "Planning the scene", "size": "Trying a context size", "ready": "Reading the story ahead", "ImagePrompt": "Writing a picture prompt",
 }
 
 
@@ -52,7 +52,7 @@ def shown(row: dict) -> dict:
     """One saved call as the page gets it."""
     sent = json.loads(row["sent"])
     return {
-        "id": row["id"], "purpose": PURPOSES.get(row["purpose"].removesuffix("Facts").removesuffix("Fate").removesuffix("Day"), row["purpose"] or "Other"), "narrator": row["purpose"] == "narrator", "version": row["version"],
+        "id": row["id"], "purpose": PURPOSES.get(row["purpose"]) or PURPOSES.get(row["purpose"].removesuffix("Facts").removesuffix("Fate").removesuffix("Day"), row["purpose"] or "Other"), "narrator": row["purpose"] == "narrator", "version": row["version"],
         "model": sent.get("model", ""), "messages": sent.get("messages", []), "rest": {k: v for k, v in sent.items() if k not in ("model", "messages")},
         "raw": row["sent"], "answer": row["answer"], "thinking": row["thinking"], "stats": row["stats"], "seconds": row["seconds"], "error": row["error"],
     }

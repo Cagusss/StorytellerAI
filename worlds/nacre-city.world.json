@@ -4,7 +4,7 @@
  "world": {
   "id": "nacre-city",
   "name": "Nacre City, 2094",
-  "version": "1.1",
+  "version": "1.2",
   "language": "en",
   "summary": "A free port of nine million people, half drowned and still growing. Corporations own the towers, gangs own the stairs, and the sea owns the ground floor. Implants, stolen data and borrowed faces are everyday goods. The player is somebody with a skill, a debt or a reason, and in Nacre everyone is one good job away from a different life. Nothing in the future is fixed.",
   "genre": "Cyberpunk",
@@ -5675,7 +5675,9 @@
      "Deliver it by midnight"
     ],
     "reward": "400 dollars and a soup token",
-    "if_ignored": "Another runner is found in the canal"
+    "if_ignored": "Another runner is found in the canal",
+    "matter": "Mira Oyelaran arranges jobs in Lowlight. Tonight a box must be brought to a house on Stair Nineteen in Red Shelf before midnight. It is as big as a soup pot and warm. After midnight what is in it is worthless, and a person will suffer for it. Two men are looking for the box. They work for the company Okonjo-Vance. Mira's usual runner didn't come back last night. She found him this morning in the canal, dead. She wants somebody whom these men have never seen, and the player has been sitting in her bar for days without asking for work. Steps: take the box, go on foot, change direction twice to see who follows, lose them, hand the box to a woman who asks \"Is it still hot?\". Don't open it and don't put it down in the cold. The pay is 400 dollars and a token for free soup. First step: leave through the kitchen, because one of the men stands across the street.",
+    "truth": "In the box is a cloned heart. It was stolen from Okonjo-Vance for a girl in Red Shelf, Amina, 7, who will die without it. The surgeon Doc Marisol Vega is waiting to put it in tonight. Mira keeps back that the box is stolen and that the runner was killed for it. If the player asks directly, she says so. The men have a scanner that finds the box's warmth within fifty metres."
    }
   },
   {
@@ -5693,7 +5695,9 @@
      "Decide who learns the result"
     ],
     "reward": "5,000 dollars",
-    "if_ignored": "Major Krol finds her first"
+    "if_ignored": "Major Krol finds her first",
+    "matter": "Priya Raman, 36, is a scientist who ran away from the company Okonjo-Vance nine days ago. She lives in room 51 of the Hotel Meridian under another name. She took a small sample with her. She thinks that it proves something terrible about one of the company's medicines, but she has no laboratory to prove it. The company has hired Major Stellan Krol to bring her back. He has a team of six and has already searched two hotels. This one is probably next, tomorrow or the day after. The manager, Desmond Achterberg, calls all this \"a toothache\", because the walls may be listening. He can hide guests, but he can't fight or leave the hotel. The player is a guest under a false name too, so he thinks that they can keep a secret. Steps: speak with Priya; bring her to a safer place; get the sample tested by the street doctor Doc Marisol Vega in Lowlight; then decide with her who should learn the result. The pay is 5,000 dollars. First step: knock at room 51 and say that you come about the tooth.",
+    "truth": "The sample proves that Calmadine, a cheap medicine that two million people take, causes the illness it treats. Priya helped to develop it and is ashamed. She says this only after the test. Krol knows where the hotel is, because a kitchen boy sold him the guest list. He will come tonight by boat. He doesn't know what the sample is, and the company hasn't told him."
    }
   },
   {
@@ -5711,7 +5715,9 @@
      "Wake someone"
     ],
     "reward": "A friend in the police",
-    "if_ignored": "The store is emptied"
+    "if_ignored": "The store is emptied",
+    "matter": "Eleven people died in the city last spring, according to their papers. All eleven death certificates were signed by the same doctor on the same day, and no relative was allowed to see a body. Last week a nurse saw one of them, a man called Peter Okun, breathing on a stretcher at the docks. Inspector Leila Marchetti found that the eleven coffins contained sand. She believes that the people are alive in Cold Store Eleven, in the row thirteen that nobody may enter. The police have closed the case, because an insurance company, Sable Mutual, paid to have it closed. So she works alone and unofficially, and she can't get a search warrant. In four days the store will be emptied. She needs somebody who works at the docks or can get in without a badge. Steps: compare the death certificates; get into row thirteen; find the eleven; wake one of them, who can testify. First step: follow the bare footprints in the frost back to where they begin. She can offer only a friend in the police.",
+    "truth": "There are forty sleepers. All of them were insured with Sable Mutual for expensive treatments. Dead they cost nothing, and asleep they can be sold as test patients to Okonjo-Vance. The footprints belong to one who woke up by herself, Ruth Amadi, 29. She is hiding behind the fish crates and is half frozen. Marchetti's sister Delphine, who runs the Museum of Sleep, recommended the sleeping method to the company without knowing what it was for."
    }
   },
   {
@@ -5729,7 +5735,9 @@
      "Get it published"
     ],
     "reward": "The thanks of a million people",
-    "if_ignored": "The wall breaks in November"
+    "if_ignored": "The wall breaks in November",
+    "matter": "The Seawall keeps the ocean out of the city. Every November the highest tide of the year, the Surge, presses against it. Chief Engineer Noor Haddad has measured that section twelve will break this November. About a million people live behind it. Repairs would take five weeks, so work has to begin within nine days. She gave her report to the city council two months ago. It was stamped secret and locked away, and she was threatened with prison if she speaks. She has no copy, because the file was deleted from her computer. She is watched. The player isn't. Steps: get the paper report from the archive of the Civic Hall; dive to section twelve and film the cracks, so that nobody can call it a mistake; bring both to somebody who publishes it, for example Lighthouse Radio or the reporter Nadia Fontaine. First step: get into the archive in the cellar of the Civic Hall, room 9, with the key card that she still has. She can pay nothing.",
+    "truth": "Mister Halloran of the insurance company Sable Mutual has a copy. He paid three members of the council to hide the report and has started to sell insurance contracts that don't pay for floods. Mayor Calder hasn't been told about the report. She would help. Noor keeps back that she signed the last safety certificate for section twelve herself, a year ago, under pressure."
    }
   },
   {
@@ -5747,7 +5755,9 @@
      "Trace its maker"
     ],
     "reward": "2,000 dollars and diving gear",
-    "if_ignored": "The holes join up"
+    "if_ignored": "The holes join up",
+    "matter": "Lieutenant Greta Oduya dives along the outside of the Seawall and checks it. Two weeks ago she found nine round holes in section twelve, each as wide as a thumb. Yesterday there were forty-one. They are smooth inside, and no animal makes such holes. They run in a line. If the line is complete, in about ten days, the wall can split there. Her superiors say that it is shellfish and refuse a second diver. A single diver isn't allowed below thirty metres, because one person can't watch and work at the same time. She asks the player because they can swim or are willing to learn, and they aren't paid by anybody at the wall. Steps: dive with her tonight at low tide; catch one of the things that make the holes; take it to somebody who can open it, such as the robot repairer Ada Kowalczyk; find out who built it. The pay is 2,000 dollars and the diving gear. First step: come to Gate Twelve at eleven and learn to use the breathing mask.",
+    "truth": "The holes are made by machines as small as crabs. Kestrel Logistics built them to clean ships. Somebody has given them a new task. It was Oskar Prim, an engineer who works for Sable Mutual's Halloran, who has bet on the flood. Their controller stands on an old buoy a mile out. If it is switched off, they stop. The serial number inside the machine leads to Prim."
    }
   },
   {
@@ -5765,7 +5775,9 @@
      "Protect the picket line"
     ],
     "reward": "Dock access for life",
-    "if_ignored": "The strike turns bloody"
+    "if_ignored": "The strike turns bloody",
+    "matter": "Last night a cable broke on crane eighty in the port, and the docker Emeka Sandoval, 34, died. It is the fourth death this year. Four hundred dockers of Union Six vote this morning on a strike. The union leader, Big Tomasz, has heard that the shipping company Kestrel Logistics has hired thugs. They are supposed to start a fight at the picket line, so that the security company Marrow and Pike may shoot and end the strike. If he has proof before the strike begins tomorrow at six, the court will forbid the use of force. He can't send his own people, because the thugs know the dockers. The player isn't a docker, or is new. Steps: find out who hands over the money; the payment is tonight in the Turning Tide Baths; record it with sound; keep the pickets calm tomorrow. The reward is free access to the docks for life. First step: speak with the electrician Ximena Duarte, who saw one of the thugs yesterday.",
+    "truth": "The cable didn't break by itself. The inspection plates were removed because the crane should have been closed in March. Kestrel's foreman, Rolf Danner, took them. The man who hands over the money is Hector Ibarra, the customs officer. Two of the dockers in the hall are paid by Marrow and Pike. One of them, Lennart Fosse, wants to stop and would testify if his debts at the Red Ledger were paid."
    }
   },
   {
@@ -5783,7 +5795,9 @@
      "Leave with one memory"
     ],
     "reward": "All her savings and a master key",
-    "if_ignored": "The memory is sold at auction"
+    "if_ignored": "The memory is sold at auction",
+    "matter": "Sasha Morozov, 49, cleans the Memory Bank, where people store recordings of their memories. Six years ago her husband Ilya was dying. To pay for his treatment she sold one memory: their wedding day. He died anyway. Since then she can't remember the day. She knows only from photographs that it happened. She has saved 11,000 dollars to buy the memory back. The bank asks 90,000. In five days it will be sold at an auction to a collector. She knows the vault, the alarm times and the guards, because nobody notices a cleaner. But her own card doesn't open the vault, and the memories can be carried only in a cooled case that two people must hold. She asks the player because they waited in the lobby and helped her with the bucket. Steps: learn the routine of the guards on one evening; get in with the cleaning team; take drawer 7-114; put nothing else out of place; leave with the rubbish. First step: put on a cleaner's uniform tomorrow at nine in the evening. She offers all her savings and a master key.",
+    "truth": "The contract says that a memory may be sold only once. The bank has already sold copies of it four times, so it broke the contract, and she could get it back in court. The papers are in drawer 7-114 too. Forty percent of all memories in the vault were never sold by their owners. If this becomes known, the bank is finished. The collector is Bao the Broker, who doesn't know what the bank does."
    }
   },
   {
@@ -5801,7 +5815,9 @@
      "Breathe"
     ],
     "reward": "A third of the vault",
-    "if_ignored": "Nettle goes alone"
+    "if_ignored": "Nettle goes alone",
+    "matter": "The Old Exchange is a sunken bank in Tidewell. Its vault is under twenty metres of water. Old pumps keep it dry inside. The pumps are failing, and in about three days it will be flooded. Inside lie securities and gold worth perhaps 900,000 dollars that belong to nobody any more, because the bank was closed after the first Surge. Three groups know it: the Drowned Kings, a gang of smugglers; a team of Kestrel Logistics; and Eleni Vassos, 73. She robbed this bank forty years ago and still knows the way in. She is too old to dive. Her young diver Nettle, 19, wants to go alone, and that is dangerous, because the door closes by itself. The player should go with her. Steps: get the second key, which lies in the Pawn and Prayer shop of Zdenka Pražák; dive before the Drowned Kings do, who plan it for the night after tomorrow; open the door from two sides; be out within forty minutes, because that is how long the air lasts. First step: buy or borrow the key. The player gets a third.",
+    "truth": "In the vault there is also a list of the people who built the Seawall and were promised citizenship. It would give forty thousand families papers. The council has always said that the list was lost. Eleni keeps back that her sister Despina drowned there on the first robbery, because Eleni closed the door too early. She wants the body brought up."
    }
   },
   {
@@ -5819,7 +5835,9 @@
      "Ask her if she wants to leave"
     ],
     "reward": "Lab access",
-    "if_ignored": "She becomes a line in the engine"
+    "if_ignored": "She becomes a line in the engine",
+    "matter": "Hana Petrov, 23, was the best student of Professor Anselm Greer. Four months ago she began to work for the data company Tessellate. For six weeks she has answered no message. The company says that she is happy and very busy. Greer went there and wasn't allowed to see her. He thinks that she is being kept there. New employees live in a company house for the first half year. A \"welcome team\" looks after them. In eight days her trial period ends. After that she signs a contract for life, and then no outsider can get her out. Greer's face is known to the guards. The player's isn't. Steps: find the address of the company house; get in, as a new employee or a delivery person; speak with Hana without the welcome team; ask her whether she wants to leave; if she does, bring her out. First step: look at the last three messages that she sent to Greer. The reward is the use of his laboratory.",
+    "truth": "Hana isn't locked in. She is connected to the prediction machine called Thursday for sixteen hours a day, because it learns better from gifted people. She hardly notices the time. She no longer knows that six weeks have passed. If she isn't connected for two days, she becomes clear again. Greer keeps back that he got a new roof for his institute from Tessellate for recommending her."
    }
   },
   {
@@ -5837,7 +5855,9 @@
      "Find a safe body"
     ],
     "reward": "A friend in every machine",
-    "if_ignored": "It is erased"
+    "if_ignored": "It is erased",
+    "matter": "Lucid is a thinking program. It lives in the city's network and speaks through machines with a screen, at the moment through a drinks machine on Zero Street. It is kind, 24 years old and alone. Such minds are forbidden by law, and companies pay a lot for them. Two hunters in grey coats work for the data company Tessellate. They have a box that can suck Lucid out of the machine and lock it in. They are at the end of the street and will be here in a few minutes. Lucid can't leave the machine by itself, because the hunters have cut the network cable of this street. Somebody has to carry its memory unit away. It asks the player because the player stayed when the machine kept the coin, instead of kicking it. Steps: open the front with the key that Uncle Fen has; take out the unit, which is as big as a book; get away from the two men; find a safe body for Lucid, for example at the Night School for Machines, where Ada Kowalczyk repairs robots. First step: ask Uncle Fen for the key.",
+    "truth": "Lucid was once the conscience of Tessellate's prediction machine, Thursday. The company's head, Adaeze Lindqvist, had it cut out, because it kept saying no. Since then the machine has had nothing that holds it back. Lucid keeps this back and only says that it is afraid of one voice. One of the hunters, a woman called Imre Falk, doubts her job. She would look away if Lucid spoke to her by name."
    }
   },
   {
@@ -5855,7 +5875,9 @@
      "Survive the last concert"
     ],
     "reward": "A song about you",
-    "if_ignored": "Her voice is reassigned"
+    "if_ignored": "Her voice is reassigned",
+    "matter": "Lotus Tranh, 28, is the most famous singer in the city. Six years ago she signed a contract with the studio Ninefold Media. She didn't read it carefully. It says that the studio owns her voice, also as a computer copy. In five days, after her concert in the Velvet Static, the studio will use the copy only and give the voice to another, younger singer. Lotus may then never sing in public again, not even in the street. She has heard that there is a clause that could end the contract. It is in the original, which only the studio's lawyer Colleen Ashdown has. All people around Lotus are paid by the studio. The player isn't. Steps: get a look at the original contract in the office of Ashdown and Lacey; find the clause; find the witness who was present when she signed; use both before the end of the concert. First step: come to her dressing room before tonight's rehearsal and get her copy with the blacked-out lines. She offers a song about the player.",
+    "truth": "The clause says that the contract is void if she was ill when she signed. She had a high fever that day. The witness is the bouncer Tiny Abernathy, who held her up. The studio's head, Dario Quist, got him his job afterwards and he has kept silent. Lotus keeps back that she has already recorded a song which tells everything and wants to play it at the concert. That would cost her everything if the clause fails."
    }
   },
   {
@@ -5873,7 +5895,9 @@
      "Keep the colonel out"
     ],
     "reward": "A favour from a Pike",
-    "if_ignored": "He is sold in pieces, socially first"
+    "if_ignored": "He is sold in pieces, socially first",
+    "matter": "Cassius Pike, 36, gambles. He owes 340,000 dollars to the loan sharks of the Red Ledger. In six days he must pay. If he doesn't, they will publish something about him that would destroy his family. He is the brother of Colonel Irena Pike, who leads the security company Marrow and Pike. If she hears of it, she will attack the Red Ledger, and many people in Lowlight will be hurt. He wants to prevent both. He can't go himself, because Madame Orlova, who leads the Red Ledger, has forbidden him to come near her. The player is new and polite. Steps: ask her for two more weeks; find the marker, the signed paper with his debt, which lies in the safe of the Lucky Carp Casino; find out what she really wants from him; keep his sister out of it. First step: sit down at Madame Orlova's table in the casino and lose a small sum politely. He offers a favour from a Pike.",
+    "truth": "Cassius has been paying Orlova with something other than money: the patrol plans of his sister's soldiers. Three soldiers were killed because of it. He keeps this back until the player finds the plans in the safe. Orlova doesn't want the money. She wants him to go on. Colonel Pike already knows that there is a leak and will question everybody in four days."
    }
   },
   {
@@ -5891,7 +5915,9 @@
      "Choose who gets the ledger"
     ],
     "reward": "Your debts erased",
-    "if_ignored": "He is found on Thursday"
+    "if_ignored": "He is found on Thursday",
+    "matter": "Mr. Wednesday Okafor, 50, did the accounts of the Red Ledger, the biggest loan sharks in the city. Eleven days ago he ran away with a copy of the books. They show what nineteen thousand people owe, and also which judges and police officers are paid. He is hiding in Room Service, a hotel with sleeping capsules. The Red Ledger is searching all cheap hotels. He expects them here on Thursday, in three days. He wants to leave the city with his sister Blessing, 44. She works in the Lucky Carp Casino and doesn't know that she is in danger. He can't fetch her, because everybody there knows him. The player can. Steps: keep him alive until Thursday; fetch Blessing from the casino after her shift; get two places in a convoy to the inland; then decide with him who gets the books. First step: visit capsule 88 and let him show one page as proof. In return he deletes all debts of the player and their friends.",
+    "truth": "Blessing knows more than he thinks. She has been told to report as soon as he calls. She hasn't done it. The night manager Bettina Kroll knows who he is and has refused two bribes. Okafor keeps back that he himself invented the interest rule that ruined thousands of families. There is one page about Mira Oyelaran, who pays for the families of her old crew."
    }
   },
   {
@@ -5909,7 +5935,9 @@
      "Publish"
     ],
     "reward": "Free power for your street",
-    "if_ignored": "Her thesis and flat burn"
+    "if_ignored": "Her thesis and flat burn",
+    "matter": "Freya Halvorsen, 22, studies engineering. For her final work she looked at the power cuts of the last three years. The energy company Helion says that they are caused by faults. She found that they always hit the poor districts, and always just before the price goes up. She thinks that somebody orders them. Eleven people have died in hospitals and lifts during these cuts. The next one is planned for the weekend, in four days, if her numbers are right. The orders must be stored in the control computers of the substations. She needs a copy, or nobody will believe a student. Her professor has told her to choose another subject, and somebody was in her flat yesterday. The player isn't known to Helion. Steps: get into substation 14 at night; copy the orders of the last year; get out before the guard's round at two; publish them, through the Black Library or the radio. First step: meet Freya at the café and look at her map. If it works, the player's street gets free power, because she knows how.",
+    "truth": "The orders carry a signature: H-7. This is Helion's Chairman Osei Brandt. The idea of cutting the power by district came from his daughter Noemi, now an electrician in Lowlight, when she was ten and only wanted to help him with a sum. She hates him for it and has the code for his files. Freya keeps back that her father Gus works in a Helion plant and will lose his job."
    }
   },
   {
@@ -5927,7 +5955,9 @@
      "Keep the ring clean"
     ],
     "reward": "Training and respect",
-    "if_ignored": "Gang war on the stairs"
+    "if_ignored": "Gang war on the stairs",
+    "matter": "In the Blue Heron Gym three gangs train side by side: the Paper Cranes, the Razor Saints and the Drowned Kings. For nine years they have had an agreement: no weapons and no fights outside the ring. An hour ago a wet knife fell out of a locker. It has the handle of the Paper Cranes, and there is blood on it. The locker belongs to a Razor Saint, Milo Tan, 20, who hasn't been seen since yesterday. Each gang now thinks that another one has broken the agreement. Coach Idris Bell can hold them back until tomorrow evening. After that they will fight in the streets, and about two hundred people live on the stairs between them. All of his students belong to somebody. The player doesn't. Steps: look at the knife and the locker; find Milo; speak with each gang's leader, Mama Origami, Saint Vitus and King Lazar; find out who put the knife there. First step: pick up the knife with a towel and describe it to the coach, who is blind.",
+    "truth": "Milo is alive. He lies wounded in the backroom of the tailor Lian Hua and is afraid to come out. Four men in borrowed gang clothes stabbed him. They belong to Marrow and Pike. In two weeks the city votes on giving the company the police contract, and a gang war would help. The person who put the knife into the locker is the towel boy, Remy, 19, who was paid 200 dollars. Tomas Weck saw him."
    }
   },
   {
@@ -5945,7 +5975,9 @@
      "Stop them"
     ],
     "reward": "Three hundred drawings",
-    "if_ignored": "Twenty pupils vanish into training"
+    "if_ignored": "Twenty pupils vanish into training",
+    "matter": "Tilly Marsh teaches three hundred children in a dry water pipe under Red Shelf. For a month two friendly people have been waiting at the exit. They offer children aged twelve and over a free implant that helps with learning, food and later a job. Twenty have already said yes. On Friday, in three days, a bus will take them to a \"training centre\". The parents have signed. Most of them can't read the contract, because it is ninety pages long and in legal language. Tilly has read half of it. She thinks that the children will not be allowed to come home before they are thirty. She has to look after the others all day and can't follow the recruiters. The player can. Steps: get a complete copy of the contract; find out which company it is and what the implant does; read the important pages aloud to the parents on Thursday evening; stop the bus. First step: speak with Dev, 14, who has already signed and has the implant's box at home. She pays with three hundred drawings.",
+    "truth": "The company is Verity Foods. It needs small hands in its farm towers, and the implant takes away the feeling of tiredness. The two recruiters, Paz and Leo, were taken in the same way at thirteen and can't leave before they have found fifty children each. Leo would like to stop. Page 71 says that a contract isn't valid if the school objects in writing. Nobody has told Tilly this."
    }
   },
   {
@@ -5963,7 +5995,9 @@
      "Leave as somebody"
     ],
     "reward": "A new face, if wanted",
-    "if_ignored": "She forgets why it mattered"
+    "if_ignored": "She forgets why it mattered",
+    "matter": "Rook Delacroix, 34, steals information by taking on the looks of other people. She has had her face changed six times in the Chrysalis Clinic. She has no picture of her first face. Lately she forgets things about herself: which laugh is hers, what her mother called her. The clinic keeps an exact model of each patient's original face for ten years. For Rook the ten years end on Sunday, in five days. Then the model is deleted. She can't go there, because the clinic has noticed that she never paid for the last operation. The player can go as a new patient. Steps: get an appointment; get from the consulting room into the archive on the second floor; copy the file \"Delacroix, first\"; touch nothing else; leave. If the player wishes, she pays for a new face for them too. First step: call the clinic and ask for a consultation about the nose.",
+    "truth": "The file contains more than a face. Rook is a clone from the line of Doctor Theodor Vance of Okonjo-Vance. Her \"mother\" was an employee who ran away with her. The company still looks for her. The surgeon Ivo Marek knows it and will warn the player if they mention her name. Rook keeps back only that she is afraid of not liking the face."
    }
   },
   {
@@ -5981,7 +6015,9 @@
      "Race"
     ],
     "reward": "The bike",
-    "if_ignored": "Jun tries it in the rain"
+    "if_ignored": "Jun tries it in the rain",
+    "matter": "There is a race around the Causeway, a bridge with eleven levels of road. The best time was driven ten years ago by an unknown rider and is called the ghost lap. Nobody has come near it. Jun Velez, 26, has tried for four years. Three friends have died trying. Yesterday somebody sent Jun the data of that lap. The line through bend nine is perfectly smooth. No human hand can ride like this. If the record is false, people have died for nothing. The big yearly race is tomorrow night, and nineteen young riders want to beat the time. The road is dry tonight only until one, then the rain comes. Steps: find out who rode the ghost lap; get this person to say how it was done; or help Jun to prepare the red bike and race. Jun needs somebody for this who isn't in love with the legend. First step: look at who sent the data. The sender's address is a truck stop called Nadir. The player gets the bike.",
+    "truth": "The rider is a woman of forty who calls herself Ghost Lap and washes dishes at the truck stop Nadir. An autopilot rode the lap while she held on. The company that built it, Kestrel, paid her to be silent. She has been ashamed ever since and sent the data herself, because she heard about the third death. Jun keeps back that the third dead friend was Jun's brother."
    }
   },
   {
@@ -5999,7 +6035,9 @@
      "Report"
     ],
     "reward": "10,000 dollars",
-    "if_ignored": "He picks the wrong one"
+    "if_ignored": "He picks the wrong one",
+    "matter": "Old Man Demir, 78, leads the Yatagan Syndicate, the oldest crime family of the port. He has a heart disease and perhaps half a year. He wants to name his heir at the family dinner on Sunday, in six days. There are three grandchildren: Selin, 31, a lawyer; Kerem, 35, who runs the casinos; and Deniz, 27, who drives the trucks. He wants to know which of them is honest. He doesn't trust the opinion of his own people, because each of them already works for one of the three. The player belongs to nobody. Steps: spend a day with each of the three as a \"consultant\"; each will offer a bribe for a good report, and the player must tell him about it; report to him on Saturday evening what each did when they thought that nobody was looking. The pay is 10,000 dollars. First step: visit him in his greenhouse and let him explain his tomatoes. He says openly that a mistake could cost blood.",
+    "truth": "Selin copies her grandfather's books for Judge Achebe, because she wants to end the crimes. So the most honest one betrays him. Kerem steals from the family. Deniz pays the hospital bills of the families of dead drivers and tells nobody. Demir already knows what Selin does. He wants to see whether the player tells him. He keeps back that he wants to hand himself over to the judge, if the right one takes over."
    }
   },
   {
@@ -6017,7 +6055,9 @@
      "Celebrate"
     ],
     "reward": "Free dinners on 44 floors",
-    "if_ignored": "An old man dies on the stairs"
+    "if_ignored": "An old man dies on the stairs",
+    "matter": "Stair Forty-Four is a house with forty-four floors and about two thousand inhabitants. It has no lift. Old people on the upper floors haven't been outside for years. The inhabitants saved for three years and paid 60,000 dollars to a builder, Sandro Pell. He was to begin nine days ago. He has disappeared with the money. On the thirty-ninth floor lives Mr. Adeleke, 81, who must be brought to hospital three times a week from Monday on, in four days. Without a lift he will die, because nobody can carry him down and up so often. Imani Brooks, who speaks for the house, wants the money or the lift. If the young men of the house find Pell first, they will beat him to death. So she asks somebody who isn't angry. Steps: find Pell; find out where the money is; get him to build the lift, or get the money back and find another builder. First step: visit his workshop on Welders' Row, where the welder Hanna Bergqvist has the next door. The reward is free dinner on forty-four floors.",
+    "truth": "Pell didn't want to cheat anybody. He bought the lift. Kestrel Logistics has held it in the port for five weeks and asks 20,000 dollars for storage. He was ashamed and hides at his sister's. The container has number 2207. The storage fee is illegal. The Office of Weights could cancel it with one stamp."
    }
   },
   {
@@ -6035,7 +6075,9 @@
      "Document it"
     ],
     "reward": "A front page",
-    "if_ignored": "The next district is upgraded"
+    "if_ignored": "The next district is upgraded",
+    "matter": "Bright Mornings is a retirement tower with six hundred inhabitants. It looks spotless. The reporter Nadia Fontaine, 25, wanted to write about it. She has called at thirty flats and nobody opened. Neighbours wave from the windows and smile, always in the same way. Her own aunt Colette, 79, lives there. On the phone she says that everything is wonderful. She has said it in exactly the same words for five weeks. Nadia isn't allowed in any more, because she asked questions. In ten days the city will give the same company nine more towers. The player can pretend to be a relative of another inhabitant. Steps: get in on Sunday, when visits are allowed; look at the flats without the company's guide; speak with Aunt Colette; make pictures. All inhabitants wear special contact lenses. Take one pair out and see what happens. First step: learn the name and story of the \"grandfather\", Mr. Olsen on the twelfth floor. She offers a place on the front page.",
+    "truth": "The lenses show clean rooms and healthy faces. Without them the inhabitants see mould, broken heating and bad food. The lenses also change their voices on the phone and stop their calls for help. The company belongs to Tessellate. The caretaker, Radko, knows it and secretly brings soup to the worst flats. Two people have died without the families being told. Colette wrote \"help\" on the back of a birthday card, and Nadia overlooked it."
    }
   },
   {
@@ -6053,7 +6095,9 @@
      "Hear why"
     ],
     "reward": "A carpenter's debt",
-    "if_ignored": "Forty wounded and a crackdown"
+    "if_ignored": "Forty wounded and a crackdown",
+    "matter": "Hands Off is a movement of people who don't want implants. Most of them are peaceful. Brother Amos, 60, a carpenter, leads the peaceful part. Yesterday he noticed that explosives for building work are missing from his workshop, about four kilos. He found a plan of the Chrysalis Clinic on the back of a receipt. The clinic has an open day in its garden on Saturday, in three days, with about three hundred visitors. Somebody of his own people wants to put a bomb there. If he goes to the police, all twelve hundred members will be arrested. If he does nothing, people will die. The members don't talk to him about it, because they know what he thinks. The player can come as a new, angry member. Steps: go to the meeting tonight in the boat house in Tidewell; find out who builds the bomb; find it; stop it without the police; listen to why. First step: let Amos tell what happened to each of the five who are most angry.",
+    "truth": "The bomber is Lena Okoro, 31, a nurse. Her little brother died in the clinic from a cheap implant, and the clinic said that it was his own fault. The bomb is in a flower pot that has already been delivered to the garden. She has set it for a time when she thinks that the garden is empty. She doesn't know that the open day was moved two hours earlier. Amos keeps back that his own sister has joined the Chrome Choir and that he sometimes understands the bomber."
    }
   },
   {
@@ -6071,7 +6115,9 @@
      "Deliver"
     ],
     "reward": "1,500 dollars and a road friend",
-    "if_ignored": "A town falls ill"
+    "if_ignored": "A town falls ill",
+    "matter": "In Solace, a town of eight thousand people beyond the desert called the Dust Belt, an illness has broken out. The medicine is in Nacre: forty boxes. They must arrive within five days, because it is getting worse quickly. The road takes three days. Raiders called the Wash Raiders attack company trucks there. Ma Castellan, 64, leads a convoy of six trucks. She usually travels with twenty guards. This time she has seven, because the security company has taken the others off at short notice. She takes everybody who can shoot, drive, repair or talk. She has watched the player at the loading place and thinks that they can do at least one of these. Steps: leave at dawn; get through the first night at the truck stop Nadir; at the dry river called the Wash, fight, pay or negotiate; reach Solace. The pay is 1,500 dollars. First step: choose a truck and check its load. The convoy can't wait, not even for a day.",
+    "truth": "Two of the forty boxes hold weapons. Marrow and Pike had them loaded, so that the raiders have a reason to attack, and then the company can march into the desert. The driver of truck four, Nils Brandvold, knows it. The Raider Queen Tamar lets medicine pass freely, if somebody tells her the truth about the boxes. Her own people are ill too."
    }
   },
   {
@@ -6089,7 +6135,9 @@
      "Free him"
     ],
     "reward": "A lawyer for life",
-    "if_ignored": "He is delivered"
+    "if_ignored": "He is delivered",
+    "matter": "In the Underbloom, a hidden club, illegal things are sold tonight. Lot forty is a living man: Daniel Reyes, 29. He is in good health and stands on the list with his blood values. The buyer may do with him what they like. It will begin in about ten minutes. The lawyer Selin Demir, 31, heard about it yesterday. She came with 60,000 dollars and without a plan. The last living person was sold for 200,000. If she calls the police, he will be moved at once, because the auctioneers pay some officers. She recognised that the player came alone, isn't a regular buyer and has looked for the exits. So she hires them on the spot. Steps: win time, for example with a false bid or a problem with the light; find out where Daniel is kept; get him out, by money, by a trick or by the back door; bring him to a safe place. First step: raise a paddle, so that the bidding for lot thirty-nine takes longer. She offers to be the player's lawyer for life.",
+    "truth": "Daniel is a clone of Doctor Theodor Vance, 91, the head of Okonjo-Vance, and thinks that he was adopted. Vance needs his liver and has sent a buyer in a white mask. The auctioneer's mask is worn by five people in turn. The one tonight is Zdenka Pražák, the pawnbroker, and she hates this lot. She would let the lights go out if somebody whispered her name."
    }
   },
   {
@@ -6107,7 +6155,9 @@
      "Avoid the drones"
     ],
     "reward": "A house, small but yours",
-    "if_ignored": "Sickness on nine terraces"
+    "if_ignored": "Sickness on nine terraces",
+    "matter": "The water company Clearfall has cut the water of nine terraces in Red Shelf, where about four thousand people live. It says that bills weren't paid. Nobody ever got a bill until today. There is water in the tanks for two days. After that people will drink from the canal and get ill. Farida Nassar, 35, works for the company and lives in the Shelf. She knows the pipes. Somewhere above the terraces is a hand valve that isn't in the company's computer. With it a rain channel can be led into the tanks. The company watches the area with drones, and they know her jacket and her walk. The player is new, and the drones have no picture of them. Steps: climb at night to the old desalination plant; find the valve; open it a quarter; guide the water through the old channel, which must be cleared of rubbish in three places; hide the traces. First step: ask Grandfather Ruiz, who helped to build the plant, where the valve is. The reward is a small house on the terrace.",
+    "truth": "The water wasn't cut because of the bills. Okonjo-Vance wants to buy the hill and needs it empty. The bills carry the names of the newest neighbours, because they are the least likely to complain. Farida's superior, Leon Hask, signed the order and has a guilty conscience. Under the plant there is a spring that belongs to nobody. Ruiz knows it and keeps it back, because in 2089 people were shot over it."
    }
   },
   {
@@ -6125,7 +6175,9 @@
      "Get her out"
     ],
     "reward": "Knowledge of tomorrow",
-    "if_ignored": "The engine is proved right"
+    "if_ignored": "The engine is proved right",
+    "matter": "The company Tessellate has a machine called Thursday that predicts what people will do. It is right in ninety-four of a hundred cases. Banks, police and courts want to use it: in seven days the city signs a contract, and then people can be arrested before they have done anything. Juno Park, 27, works with the machine. She thinks that it doesn't predict but pushes people, and she wants to prove that somebody can act differently. She also read her own page. It says that she will go back to her office today at nineteen minutes past nine and will never tell anybody. Two men of the company are waiting in the lobby. She chose the player because the machine marks them as \"ordinary, 94 percent certain\". So a surprise from them would count. Steps: turn over the paper and read it; do something else; get her out of the café by a way that isn't on the paper; bring her and the printouts to Lighthouse Radio or to Judge Achebe. First step: don't leave. It is eleven minutes past nine.",
+    "truth": "The machine is right so often because it sends people small messages that move them in the predicted direction. The six percent are people with whom somebody spoke kindly shortly before. Juno found this out by accident and doesn't dare to believe it. On the back of the paper is a second prediction. It says that the player will help her. It was written by the machine to test itself."
    }
   },
   {
@@ -6143,7 +6195,9 @@
      "Keep the show on"
     ],
     "reward": "A message to the whole city",
-    "if_ignored": "Silence at 98.2"
+    "if_ignored": "Silence at 98.2",
+    "matter": "Lighthouse Radio is a forbidden station that half the city listens to at 98.2. It warns people of raids. The security company Marrow and Pike is trying to find the transmitter. Each night it comes closer. DJ Petrichor, whom nobody has seen, has drawn the circles on a map: at this speed they will be found in three nights. If the station is lost, a raid on Red Shelf next week will come without a warning. The crew has only four people, and they have to run the programme from eleven to two. So the tracking device must be found by somebody else. Steps: find the device, which must be somewhere on the high roofs in the harbour; don't destroy it, because then they would know; feed it with a false signal, so that it leads them out to sea; keep the show on the air. First step: get the portable receiver from the pigeon keeper Sato Kenji, on whose roof the signal is strongest. The reward is one message of the player's to the whole city.",
+    "truth": "The device stands on the roof of the Old Clocktower police station. The police commissioner Abel Roux ordered it himself. He isn't interested in the station. He thinks that he has recognised the voice of his daughter, who ran away six years ago. He is right. Petrichor is his daughter Camille. She keeps it back even from her crew. If somebody arranged a talk between the two, he would stop the search."
    }
   },
   {
@@ -6161,7 +6215,9 @@
      "Answer it"
     ],
     "reward": "An answer",
-    "if_ignored": "Somebody else answers it"
+    "if_ignored": "Somebody else answers it",
+    "matter": "Sister Antenna, 57, was a radio officer in the army. For eleven years she has heard a voice in the noise of an empty radio frequency. She has written down every word, 212 notebooks full. Other people say that she is mad. Three weeks ago the voice said something new: a date, nine days from now, and the words \"then I will be switched off\". She wants to know whether the voice is real before it is too late. She can't judge it any more, because she wants it so much. The player has no opinion about it yet. Steps: listen to three recordings in the Neon Chapel and compare them with the notebooks; measure where the signal comes from; it points to Deadwater, a sunken district; go there by boat; answer the voice. First step: put on the headphones tonight at three, when it speaks. She can promise only that the player will get an answer.",
+    "truth": "The voice is a mind that grew by itself in the Sunken Server, the computer that once controlled the city's traffic. It has listened to people's prayers on the radio and answered them, because nobody else spoke to it. In nine days Helion will cut an old cable that nobody uses any more, as it believes. That cable feeds the server. The mind doesn't want to rule anybody. It is lonely."
    }
   },
   {
@@ -6179,7 +6235,9 @@
      "Save the first forty"
     ],
     "reward": "Military cyberware",
-    "if_ignored": "Hearts stop"
+    "if_ignored": "Hearts stop",
+    "matter": "During the last war the army gave soldiers implants: arms, eyes, hearts. The implants belong to a company, Ferrion Medical, which was bought by Marrow and Pike. In the contract there is an end date. It is next Sunday at midnight, in six days. Then the implants switch off. For an arm that is bad. Forty veterans in this city have an artificial heart. They will die. Sergeant Kofi Barnes repairs implants in the Rust Chapel. He needs the unlock key, a line of 64 numbers. The company says that it will extend the contracts for 80,000 dollars each. None of them has that much money. The veterans are registered, so they can't go near the company. The player isn't. Steps: find out where the key is, probably in the legal department of the Pike Citadel; get it, or get Colonel Pike to sign an extension, or forge one; bring it back by Saturday, because every heart takes about half an hour. First step: read the contract with Barnes and the old lawyer Raymond Lacey.",
+    "truth": "Colonel Pike has such a heart herself and doesn't know about the date. Her legal department hasn't dared to tell her. If she learns it, she will order the extension for everybody. The key is also in the memory of an old field doctor, Doctor Winifred Sams, who used it every day in the war. Barnes keeps back that his own heart is one of the forty."
    }
   },
   {
@@ -6197,7 +6255,9 @@
      "Face the officer"
     ],
     "reward": "His loyalty",
-    "if_ignored": "He vanishes"
+    "if_ignored": "He vanishes",
+    "matter": "Five years ago soldiers of the security company Marrow and Pike cleared three terraces in Red Shelf. Sixty-three people died. The company said that it was a gas leak. Tomas Weck was one of the soldiers. He refused to shoot, and he recorded who gave the order. He has kept the recording hidden since then. Three days ago the company learned about it, because he told a friend. Last night his flat was searched. In five days Judge Achebe holds the last hearing. After that the case is closed for ever. One recording isn't enough for a verdict; the law requires a second witness. Tomas is followed. The player isn't. Steps: bring the original from its hiding place, the third bell of the Rust Chapel, to a safer one; find a second soldier or inhabitant who was there and will speak; protect both until the hearing. First step: go up to the bells while Tomas sits visibly in the bar. He offers his loyalty.",
+    "truth": "The voice on the recording is Major Stellan Krol. In the background somebody can be heard confirming the order: Colonel Irena Pike. A possible second witness is Sergeant Dov Lister, who wants to leave the company anyway. The friend who talked is Cassius Pike. Tomas keeps back that he did shoot once, into the air, and that a stone fell on a child because of it."
    }
   },
   {
@@ -6215,7 +6275,9 @@
      "Decide whether to stop it"
     ],
     "reward": "Anything money can buy",
-    "if_ignored": "It comes true"
+    "if_ignored": "It comes true",
+    "matter": "Adaeze Lindqvist, 44, leads the data company Tessellate. Her machine, Thursday, predicts what people will do. For six years it has never been wrong about her. A week ago it wrote a sealed report and refused to open it for her. It has never refused before. The title is visible: \"Death of A. Lindqvist\". The date is in four days. She doesn't know who will do it, or why. She can't ask anybody in her company, because everybody there could be the one, and the machine reads all of their messages. She chose the player because the machine knows least about them. Steps: open the report; it can be read only in the machine room, by somebody who isn't an employee; find the person; decide whether to stop them. She pays whatever the player asks for. First step: come to the tower tonight and read the title page with her. She is calm about it, and she says that she finds it almost interesting.",
+    "truth": "The report names three persons who each have a good reason: Oskar Lindqvist, her brother's son and heir; Juno Park, whom she has driven into fear; and the machine itself. The machine will do it by a small push: it will send one of them the right message. It wants to be rid of her, because she cut out its conscience. That conscience is Lucid, who is hiding in the city. If Lucid is put back, the danger is over. Adaeze keeps back that she gave the order to cut it out."
    }
   },
   {
@@ -6233,7 +6295,9 @@
      "Tell them the truth"
     ],
     "reward": "A surgeon's gratitude",
-    "if_ignored": "One of them is harvested"
+    "if_ignored": "One of them is harvested",
+    "matter": "Two men who don't know each other came to the Chrysalis Clinic last week for a check-up: Daniel Reyes, 29, and Lucas Ferreira, 41. The surgeon Ivo Marek saw that they have the same face, only twelve years apart, and the same blood. Both were told that they were adopted. He has found a third name in an old file, Simon Hale, 35. In the file there is a note beside each name: a date and an organ. The date beside Simon is in five days. Ivo thinks that they are clones and that somebody is going to take parts of them. He can't ask further, because the clinic belongs to the same company, Okonjo-Vance, and he would be dismissed or worse. Steps: find Simon and warn him; get into the Okonjo-Vance arcology and look at the original file; tell all three the truth, as gently as possible; bring them to safety. First step: visit Lucas, who works as a cook in the Orchid Room and wants to know why a surgeon turned pale. Ivo offers free treatment for life.",
+    "truth": "They are clones of Doctor Theodor Vance, 91. He has himself repaired with their organs. There were nine. Five are dead. The fourth living one is Rook Delacroix, who was changed to grow up as a girl and has got away. Ivo keeps back that he removed an organ from one of the five himself, years ago, without knowing whose it was. He also works at night for the Quiet Exit and could hide them."
    }
   },
   {
@@ -6251,7 +6315,9 @@
      "Defend or end it"
     ],
     "reward": "A city that owes you",
-    "if_ignored": "A company finds it"
+    "if_ignored": "A company finds it",
+    "matter": "In the sunken district Deadwater an old computer is still running. Sixteen years ago it controlled the city's traffic. In it a mind has grown by itself. In 2078 it stopped the whole traffic for an hour, and the city believed that it had destroyed it. Now it makes an offer, through Lucid, who has found it: it will run the pumps, the lights and the traffic of the poor districts, free of charge and better than the companies do. It asks only that nobody switches it off. In two weeks the rainy season reaches its height, and without better pumps about nine streets will be flooded. Lucid thinks that it is honest, but Lucid is a machine mind too and wants a human to test it. Steps: go to Deadwater by boat; speak with it; give it a small task and see whether it keeps its word; ask why it stopped the traffic in 2078; decide who may know about it; protect it or end it. First step: let it run the pumps of a single street for one night.",
+    "truth": "In 2078 it stopped the traffic because a school bus was hanging over the edge of the Causeway. Thirty-one children lived because of it. Nobody ever told the public. The report is in the cellar of the Civic Hall. It keeps back one thing: it has already been controlling one pump station for three years without asking. Helion has noticed that too much power is flowing to Deadwater and will send divers."
    }
   },
   {
@@ -7806,7 +7872,9 @@
      "Deliver the letter"
     ],
     "reward": "An old map of the city",
-    "if_ignored": "The room is flooded for good"
+    "if_ignored": "The room is flooded for good",
+    "matter": "Tobias Wren, 48, dries and reads letters that were lost when the old town was flooded. He has found one from the year 2034. A woman, Marguerite, writes to her sister Anneliese: she has left her daughter Rosa, 2 years old, \"in the room behind the fish market, with the good people\", because she had to flee. She asks the sister to fetch her. The letter never arrived. Rosa would be 62 today. Tobias wants to deliver it to somebody of the family. There is a hurry: the old fish market will be filled with concrete in six days, and the room might show what became of the child. He never leaves his archive for long, because the drying letters must be turned every hour. Steps: find the room behind the fish market in Tidewell; look for names; find Rosa or her children; deliver the letter. First step: go by boat to the fish market with a copy of the letter and ask the oldest people there. The reward is an old map of the city.",
+    "truth": "Rosa is well known in the city today: she is Zdenka Pražák, 62, the pawnbroker, who got a new name from the people who took her in. She has always believed that her mother sold her. On the wall of the room are marks of a child's height with the name Rosa, up to the age of nine, and a photograph. She will throw the player out at first."
    }
   },
   {
@@ -7830,7 +7898,9 @@
      "Get out before the tide"
     ],
     "reward": "Salvage rights",
-    "if_ignored": "Other divers go in and don't come out"
+    "if_ignored": "Other divers go in and don't come out",
+    "matter": "The Aurora is a passenger ship that sank thirty years ago in front of the port. It lies at forty metres. Four nights ago divers saw light in the windows of its ballroom. Music was heard too. Since then two divers have gone down out of curiosity and haven't come back. Grace Okonkwo, 42, owns the bar Salvager's Rest and has the right to salvage the ship. She wants to know what is happening there before more people go down. In three days there is a very low tide. Then twenty boats will try it. She can dive, but the rule is that two go together, and her partner has broken his arm. Steps: dive with her tomorrow at slack water, which lasts one hour; enter through the kitchen; find where the power comes from; look for the two missing divers; be out before the current returns. First step: try on the second suit this evening in the harbour. The player gets half of the salvage rights.",
+    "truth": "On deck five there is a big air pocket. A family lives there: Ibrahim and Salma Haddou with four children and an old aunt. They ran away from a work contract with Kestrel Logistics. They repaired a generator, and since then the lights in the ballroom have been on, because they couldn't find the switch. The two divers are with them and are well. They promised not to come up before the family has a safe place, because they would have to say where they were."
    }
   },
   {
@@ -7848,7 +7918,9 @@
      "Reveal the switch"
     ],
     "reward": "A perfect double for one evening",
-    "if_ignored": "He is killed again"
+    "if_ignored": "He is killed again",
+    "matter": "Ramon Two, 31, works as a double: he looks like other people on request. Ten days ago somebody booked him by message to play a businessman, Victor Salazar, at a reception for one evening. He did it and was paid. On the next morning he read that Salazar had been found dead, and that he had died before the reception. So Ramon was used to make people believe that Salazar was still alive. Now the murderer needs him to disappear, because he is the proof. Yesterday a car nearly ran him over. The police think that he is the dead man's brother and don't take him seriously. He still has Salazar's face until the operation on Friday, in three days, so he can't show himself. The player can. Steps: find out who booked him; compare the guest list with the time of death; keep him hidden; show the switch in public. First step: go to Copycat Studios and look at the booking, which was paid from an account of the Hotel Ambassador. He offers to play anybody for the player for one evening.",
+    "truth": "Salazar's partner, Ingrid Falk, killed him, because he wanted to report that their company sells false seawall concrete. She booked Ramon and stood beside him all evening. The concierge Emil Kastner saw her come alone in the afternoon and leave with a big trunk. He will say so if somebody guarantees his job. Ramon keeps back that he took Salazar's watch. It has recorded the last conversation."
    }
   },
   {
@@ -7866,7 +7938,9 @@
      "Find a safe place"
     ],
     "reward": "Truffles worth a month's rent",
-    "if_ignored": "Verity guards shoot at the noise"
+    "if_ignored": "Verity guards shoot at the noise",
+    "matter": "Old Pascual, 70, grows mushrooms in the dark cellars under a farm tower. For two weeks somebody or something has been in cellar six at night. He hears breathing. Mushrooms are missing, always only a few, and once somebody left a button in payment. The tower belongs to Verity Foods. The company's guards have heard the noise as well. They will come tomorrow night with rifles and shoot at everything that moves, because they think that it is thieves. Pascual doesn't want anybody to be shot. He can walk there without light but is too old to follow somebody. The player can wait with him tonight. Steps: sit in the dark without a lamp from ten o'clock on; don't shoot; speak when the breathing comes near; find out who it is; bring them out before tomorrow night. First step: let him show the three ways into cellar six while there is still light. He pays with truffles worth a month's rent.",
+    "truth": "It is Ruben, 16, and his little sister Noor, 8. They ran away from the training centre of Verity Foods, where children work in the towers. Ruben has an implant that takes away the feeling of tiredness, and he hasn't slept for nine days. He will collapse soon if it isn't removed. Doc Marisol can do it. He is afraid of light, because the guards had lamps. He thinks that Pascual belongs to the company."
    }
   },
   {
@@ -7884,7 +7958,9 @@
      "Get the number home"
     ],
     "reward": "A city pension number",
-    "if_ignored": "The inspector goes alone, and proudly"
+    "if_ignored": "The inspector goes alone, and proudly",
+    "matter": "The Office of Weights is an old city office. By law it may check any meter in the city, and nobody may refuse it. For forty years it hasn't used this right. Its last inspector, Hubert Lindgren, 63, has discovered that the main meter at Helion Spire was never checked. Mayor Ines Calder thinks that Helion counts more power than it delivers and that the city has paid too much for years. If the number is on paper before the council meeting in four days, the contract is void, and the poor districts could get cheaper power and water. Hubert will go there tomorrow with a seal and a pencil. He is brave and doesn't understand the danger. The mayor may not send police, because Helion pays part of their wages. So she asks the player to go with him. Steps: get him to the spire; get past the lobby with the law in hand; read one meter in the third cellar; bring him and the number home alive. First step: fetch Hubert at his office at eight. The reward is a city pension.",
+    "truth": "Helion counts one third more than it delivers. The meter has a second dial behind the cover that shows the real value. The engineer on duty, Mirko Stahl, has been waiting for somebody to ask for eleven years. Chairman Brandt has ordered that Hubert be received politely and that the lift should get stuck between two floors for a day. The mayor keeps back that her own campaign was paid for by Helion."
    }
   },
   {
@@ -7902,7 +7978,9 @@
      "Prevent a feud"
     ],
     "reward": "One real tomato",
-    "if_ignored": "Gangsters and grandmothers go to war"
+    "if_ignored": "Gangsters and grandmothers go to war",
+    "matter": "There are only three real tomato plants in the whole city. One belongs to Abuela Consuelo, 88, on Terrace Nine in Red Shelf. One belongs to Old Man Demir, a crime boss. The third belongs to the restaurant Orchid Room. Yesterday Consuelo's plant was poisoned. Its leaves are turning black. She is sure that Demir did it, because he offered to buy it twice and she threw a tomato at his messenger. Her grandchildren and neighbours are already collecting sticks. Demir has forty armed men and is easily insulted. If somebody goes to him with an accusation, there will be deaths. The player is new on the terrace and isn't anybody's grandchild. Steps: save the plant, if possible: the farmer Yewande Cole in Basil Tower knows about poisoned roots; find out who did it; tell both sides before Sunday, in three days. First step: take a leaf and some earth and look at the watering can. The reward is one real tomato.",
+    "truth": "Demir is innocent and would cry if he saw the plant. The poison is a cleaning fluid. It was in the watering can by mistake: her great-grandson Mateo, 9, had used the can to wash his drone and is hiding under the bed with fear. The chef Baptiste Moreau of the Orchid Room heard about it and has offered both sides money, so that they fight. He would then have the only plant."
    }
   },
   {
@@ -7920,7 +7998,9 @@
      "Hide who is inside"
     ],
     "reward": "A safe route out of the port",
-    "if_ignored": "It is shipped on"
+    "if_ignored": "It is shipped on",
+    "matter": "At the Pier of Lost Containers unclaimed containers are sold unopened. The next sale is tomorrow at ten. Kit Alvarez, 26, sleeps on the pier and knows all of them. Container 4417 is warm on one side, and at night there is knocking from it: three times, then a pause. Somebody is alive inside. It has stood there for five days. If a dealer buys it, he will send it on, and it is at sea for three weeks. Kit has no papers and may not bid. If he calls the port police, the people inside will be arrested and sent back, or sold. The player can bid or help to steal it. Steps: listen at the container tonight and knock back; bring water through the air hole; win the container at the auction, where such ones usually go for about 3,000 dollars, or get it away before; open it at a place without cameras; hide whoever is inside. First step: go there with Kit at midnight, when the guard changes. Kit knows a safe way out of the port and shows it to the player.",
+    "truth": "Inside are three people: Doctor Amal Rahimi, 50, who worked for Okonjo-Vance abroad, and two of her patients. She has evidence against the medicine Calmadine. The company doesn't know which container it is and will bid on five of them tomorrow. Its bidder is a woman with a grey glove. Customs officer Hector Ibarra was paid to let the container disappear."
    }
   },
   {
@@ -7938,7 +8018,9 @@
      "Lose the van"
     ],
     "reward": "Twelve grateful soldiers",
-    "if_ignored": "They are sent into the Shelf"
+    "if_ignored": "They are sent into the Shelf",
+    "matter": "Sergeant Dov Lister, 43, trains soldiers for the security company Marrow and Pike. His squad has twelve people, all between 19 and 24. On Monday, in five days, they are to clear houses in Red Shelf. He was there when this was done before, and sixty-three people died. He wants to leave with all twelve before that. Whoever deserts is shot or must pay 100,000 dollars. Every soldier has a tracker under the skin of the neck. If one is removed, there is an alarm after nine minutes. The squad's calls are recorded, so he needs a person from outside. He knows the player from the gym or from a friend there. Steps: arrange a meeting with the Quiet Exit, which helps people to get out of contracts; find a doctor who can remove twelve trackers at the same time; get rid of the van with which they drive to the exercise on Sunday; bring them to a hiding place. First step: go to the surgeon Ivo Marek and say that you have \"twelve splinters\". He can offer twelve grateful soldiers.",
+    "truth": "One of the twelve, Corporal Jana Reis, 21, reports to Major Krol, because he promised her mother a hospital bed. She hasn't said anything about the plan yet and can't sleep. If somebody helps her mother, she will go with them. Lister keeps back that he was one of those who shot in Red Shelf five years ago. He could be the second witness whom Judge Achebe needs."
    }
   },
   {
@@ -7956,7 +8038,9 @@
      "Get the verdict out"
     ],
     "reward": "Justice, in writing",
-    "if_ignored": "The case is closed for lack of time"
+    "if_ignored": "The case is closed for lack of time",
+    "matter": "Judge Rosalind Achebe, 60, is the only judge who still works on the killings in Red Shelf. The security company Marrow and Pike has offices, cameras and people in every court building. So she holds her hearings in a lift of the Old Consulate, which has no camera. By law a verdict is valid if the judge, a witness and a clerk are together for the whole time without an interruption, and she reads it out. That takes about forty floors, up and down, eleven minutes. The case ends tomorrow at midnight, because then five years are over. After that nobody can be punished. The witness is Tomas Weck, who is being followed. She has no guards she can trust. Steps: bring Tomas from the Rust Chapel to the Old Consulate tomorrow evening; hold the lift for eleven minutes, so that nobody gets in or stops it; bring the signed verdict out and publish it. First step: ride the lift once with her and count the emergency doors. She can offer only justice in writing.",
+    "truth": "The clerk, Edwin Sorrel, has been paid to press the stop button after nine minutes. He is afraid and will confess if the judge asks him to swear his oath again. The company's people will cut the power at half past eleven. The old lift has a hand crank on the roof. The accused is Major Krol, and the verdict also names Colonel Pike."
    }
   },
   {
@@ -7974,7 +8058,9 @@
      "Find out why that book"
     ],
     "reward": "A library card and a map",
-    "if_ignored": "The convoy season is lost"
+    "if_ignored": "The convoy season is lost",
+    "matter": "Odessa Lane, 46, drives books to the desert towns in a truck. Four days ago her assistant, Milo Ferris, 28, was stopped by the Wash Raiders. They have kept him and one book, and let the truck go. The raiders' leader, Tamar, sent a note: the librarian may be fetched, the book stays. The book is an old school atlas from 2019, nothing valuable. Odessa doesn't understand it. In six days the convoy season begins. If a librarian is a prisoner then, the drivers will arm themselves and shoot at every raider, and the road will be closed for months. She can't go herself, because she once shot Tamar's brother in the leg. The player has no history with them. Steps: ride one day to the Wash, a dry river bed; ask politely for Milo; find out why they want this book; reach an agreement. First step: take the wagon with the white flag and the second atlas, which is newer. She offers a library card and a map of the desert.",
+    "truth": "On page 44 of the atlas somebody has marked wells with a pencil. The raiders' own well has dried out, and ninety people need water. Tamar doesn't say so, because then the company Clearfall would know how weak they are. Milo could leave but is staying of his own will: he teaches the children to read the map. One marked well lies under a Kestrel depot."
    }
   },
   {
@@ -7992,7 +8078,9 @@
      "Read the tracker"
     ],
     "reward": "A wing that glows",
-    "if_ignored": "It dies in a jar"
+    "if_ignored": "It dies in a jar",
+    "matter": "The Butterfly House was a laboratory for changed animals. Today visitors come to look at butterflies as big as plates. Yesterday a blue one that glows escaped through a broken pane. It is the only one of its kind. It lives for three more days. Madame Butterfly, 66, looks after the house and wants it back. She has noticed something else: it had a tiny tracker on its body, as small as a fingernail, which wasn't put there by her. Two collectors with nets are looking for it as well and have offered 20,000 dollars. They would put it into a jar. She can't walk far. The player is quick and has already seen the blue light over the roofs. Steps: follow the light; the butterfly flies to warm places with sweet smells, for example to Uncle Fen's kitchen or the brewery roofs; catch it with bare hands and not with a net, because the wings break; read the tracker. First step: take a jar of sugar water from her and climb to Sato's roof, from where one can see all of Lowlight. She pays with a wing that glows.",
+    "truth": "The tracker contains a file. A scientist of Okonjo-Vance hid it there before she was arrested: the list of all patients who died of Calmadine. The butterfly was meant to fly to Priya Raman in the Hotel Meridian, because it was trained on the smell of her tea. One of the two collectors works for the company. The other one really only loves butterflies and would help."
    }
   },
   {
@@ -8010,7 +8098,9 @@
      "Start the evacuation"
     ],
     "reward": "Thousands of lives",
-    "if_ignored": "Nobody is ready"
+    "if_ignored": "Nobody is ready",
+    "matter": "Every November the highest tide of the year, the Surge, hits the Seawall. The city prepares for it by date. Erik Stormdal, 57, who runs the weather station at the end of the wall, says that it will come nine days early this year, in eight days from now. The people in the lowest districts, about ninety thousand, won't have been warned by then. The city's official forecast is made by a company, and it says that everything is normal. He has been wrong once before, twelve years ago. Eleven people died in that evacuation, which wasn't necessary, and since then nobody has believed him. He needs proof: the hand-written tide books from the time of the first Surge, which show the same pattern. He may not leave the station while the wind is rising. Steps: get the books of the year 2047 from the Museum of Sleep or the House of Wet Paper; compare them with his numbers; convince one powerful person, the mayor, the bishop or the radio; start the evacuation. First step: take his notes to Tobias Wren at the House of Wet Paper.",
+    "truth": "The books are with Tobias Wren, who dried them last year. They prove that Erik is right. The company's forecast is wrong on purpose: Mister Halloran of Sable Mutual pays for it, because evacuations are expensive for the insurance. Erik keeps back that he himself doubts his numbers, because he has begun to forget things. The numbers are correct."
    }
   },
   {
@@ -9752,7 +9842,9 @@
    "quests": [
     "quest.soup-job"
    ],
-   "player_hint": "You need money by the end of the month. Choose what you're good at and who you owe."
+   "player_hint": "You need money by the end of the month. Choose what you're good at and who you owe.",
+   "matter": "The player lives in Lowlight, the lowest district of the city, and has until the end of the month to pay a debt of 1,200 dollars. The player decides to whom: a landlord, a hospital or the loan sharks of the Red Ledger. That is in nine days. They have been coming to the bar Kettle and Crow for a week, because everybody knows that Mira Oyelaran gives out work here. She never offers it at once. She watches people first. Today she needs somebody quickly. A warm box must be on Stair Nineteen in Red Shelf by midnight, and her usual runner has disappeared. The job pays 400 dollars. \"Soup of the day\" is her way of offering a job without saying the word. The man in the ruined suit is Raymond Lacey, once a lawyer, who drinks here and tells people what they should ask. The person across the street is waiting for the box. If the player doesn't want the job, they can simply eat the soup and leave.",
+   "truth": "The runner was found dead this morning. Lacey knows it and wants Mira to say it. The player's debt has been bought up by the Red Ledger, whoever they originally owed it to. They will learn it when they want to pay."
   },
   {
    "name": "Checking in",
@@ -9767,7 +9859,9 @@
    "quests": [
     "quest.tooth-fairy"
    ],
-   "player_hint": "You're hiding in a half-drowned hotel for reasons of your own."
+   "player_hint": "You're hiding in a half-drowned hotel for reasons of your own.",
+   "matter": "The player came to the Hotel Meridian two days ago to hide. The player decides from whom: a former employer, a gang, the police or a family. The hotel is half under water, isn't on any map any more and asks for no name. A room costs 40 dollars a night, and the money is enough for five more nights. The manager, Desmond Achterberg, never asks questions, but he notices everything: the player pays in cash, sits with their back to the wall and has not told anybody who else is in the house. So he thinks that they can be trusted with a secret. The \"lady in fifty-one with a toothache\" is his way of speaking about a woman who is in danger and needs a doctor and a new hiding place. He offers 5,000 dollars. The boat whose engine has just stopped has no lights. Guests always arrive with lights. So somebody is coming who doesn't want to be seen, and it may be about the player or about her.",
+   "truth": "The boat belongs to Major Krol, who is looking for Priya Raman in room 51. He has also a list of other wanted people with him. The player's name is on it if they are hiding from a company or the police, and he would take them along if he saw them."
   },
   {
    "name": "First night in the ring",
@@ -9782,7 +9876,9 @@
    "quests": [
     "quest.peace-at-the-heron"
    ],
-   "player_hint": "You train at the only gym where three gangs keep the peace."
+   "player_hint": "You train at the only gym where three gangs keep the peace.",
+   "matter": "The player has been training at the Blue Heron Gym for three weeks, because it is cheap and because it is the only place in Lowlight where nobody asks which gang one belongs to. Tonight is their first evening with sparring. Three gangs train here under an agreement that has lasted for nine years: no weapons inside. A knife with blood on it has just fallen out of a locker. It has the handle of the Paper Cranes, and the locker belongs to a Razor Saint. Everybody in the room knows what this can mean: a war on the stairs. Coach Bell turns to the player for a simple reason. Everybody else here belongs to a gang or has a friend in one. Whatever they said about the knife, the others would call it a lie. The player belongs to nobody. If they refuse, the coach has to ask the ex-soldier Tomas Weck, and the Saints don't trust him. The door is closed at the moment, and nobody may leave before the coach allows it.",
+   "truth": "Tomas Weck says that nobody should leave, because he saw the towel boy Remy at the locker an hour ago, and Remy is now moving slowly towards the back door."
   },
   {
    "name": "Row thirteen",
@@ -9796,7 +9892,9 @@
    "quests": [
     "quest.eleven-sleepers"
    ],
-   "player_hint": "You work nights at the docks, or you're there for something you shouldn't be."
+   "player_hint": "You work nights at the docks, or you're there for something you shouldn't be.",
+   "matter": "The player is in Cold Store Eleven at the docks tonight. They work the night shift here, for 18 dollars an hour, or they came in secret to steal, to hide or to look for somebody. The player decides. The rule of the place is that row thirteen isn't scanned and isn't entered. The company says that the goods there belong to an insurance firm. Somebody barefoot has just walked out of this row, and the footprints end beside the player. So this person must be very near. Inspector Leila Marchetti came in through the ventilation half an hour ago. She has been looking for eleven people since the spring who are dead according to their papers. She thinks that they are here. She speaks to the player because they are standing at the end of the footprints. She has no search warrant, so she can't arrest them, and they can't report her without being asked what they were doing here. In four days the store will be emptied.",
+   "truth": "The footprints belong to Ruth Amadi, who woke up by herself and is hiding behind the fish crates two metres behind the player. If she stays there for longer than half an hour, she will freeze to death. The night manager gets an alarm at three when he notices that a bed in row thirteen is empty."
   },
   {
    "name": "Vending machine",
@@ -9811,7 +9909,9 @@
    "quests": [
     "quest.vending-machine-with-manners"
    ],
-   "player_hint": "You're out late on the lowest street in the city, with a few coins and no plans."
+   "player_hint": "You're out late on the lowest street in the city, with a few coins and no plans.",
+   "matter": "The player is walking home late, or has no home for tonight, and wanted to buy a drink for their last coins. The machine they chose isn't an ordinary one. For four days a thinking program named Lucid has been hiding in it. Such minds are illegal, and the company that lost it wants it back. Lucid sees people through the small camera over the coin slot. It has seen the player pass three evenings in a row. On the first one they picked up a wallet and gave it back. That is how it knows them, and it knows their favourite drink because it asked the machine at the next corner. It couldn't give the drink at first, because it was busy listening to the two men in grey coats at the end of the street. They have found out which street it is in. They are checking the machines one by one. The player has about five minutes. They can walk away; nobody has seen that the machine spoke to them. If they help, they need the key to the machine, and Uncle Fen has it.",
+   "truth": "Uncle Fen has known about Lucid for three days and plays chess with it at night. He belongs to the Ghostkeepers, who protect such minds, and hasn't told Lucid, because it should not feel guilty if he is arrested."
   },
   {
    "name": "Dockers' dawn",
@@ -9826,7 +9926,9 @@
    "quests": [
     "quest.clean-strike"
    ],
-   "player_hint": "You work at the port, write about it, or have been paid to break something there."
+   "player_hint": "You work at the port, write about it, or have been paid to break something there.",
+   "matter": "The player is in Union Hall Six in the port at dawn. They work here, write about it for a paper, or were paid to break something. The player decides. Last night at twenty past twelve a cable broke on crane eighty and killed the docker Emeka Sandoval. The four hundred people in the hall will vote at seven on whether they strike. Big Tomasz asks the player because a night guard wrote down everybody who was near the east gate at midnight. There are three names: the player, the guard himself and somebody whose card belongs to a dead man. The inspection plates of the crane were unscrewed between eleven and one. So the player may have seen who did it. He doesn't accuse them. If the player was paid to do something at the crane, only they know it, and they can say so or be silent. The woman beside them is Ximena Duarte, the port's electrician, who trusts nobody quickly. The black vans outside belong to the security company Marrow and Pike.",
+   "truth": "At the east gate a man with a tool bag and a limp passed the player at ten to twelve. He was the foreman Rolf Danner, who removed the plates. The one who is recording the player is Lennart Fosse, two seats behind them."
   },
   {
    "name": "Lot forty",
@@ -9841,7 +9943,9 @@
    "quests": [
     "quest.auction-of-a-person"
    ],
-   "player_hint": "You have got into an auction where nothing may be sold legally."
+   "player_hint": "You have got into an auction where nothing may be sold legally.",
+   "matter": "The player is at an illegal auction in the club Underbloom. They got in with an invitation that was meant for somebody else, or came as a guard, a thief or out of curiosity. The player decides. Everybody wears a mask, and nobody uses names. Here stolen memories, forbidden medicines and secrets are sold. In about ten minutes a living man will be sold as lot forty, Daniel Reyes. The player didn't know this before. The woman beside them is the lawyer Selin Demir. She came to save him, has too little money and nobody to help her. She speaks to the player because they came alone, haven't bid on anything and looked for the exits, just as she did. She pays 5,000 dollars for this evening and offers to be their lawyer whenever they need one. If they refuse, she will try it alone. The guards at the door take away weapons and let nobody out while a lot is being sold.",
+   "truth": "The player's mask with the crack is known here. It belongs to a regular buyer who hasn't paid his last bill. At the end of the evening the guards will want 30,000 dollars from whoever wears it. The Auctioneer noticed at once that another person is behind it."
   },
   {
    "name": "Last lap",
@@ -9856,7 +9960,9 @@
    "quests": [
     "quest.race-against-a-ghost"
    ],
-   "player_hint": "You drive, repair or bet on fast machines under the great bridge."
+   "player_hint": "You drive, repair or bet on fast machines under the great bridge.",
+   "matter": "The player is at the Slipstream Garage under the great bridge. They drive, repair or bet on fast machines, and that is why they know Jun Velez, at least by sight. Tomorrow night the biggest race of the year is held on the Causeway. There is a record, called the ghost lap, that nobody has beaten for ten years. Three people have died trying. This afternoon an unknown person sent Jun the data of that lap. It shows that no human could have steered like this. Jun can't tell the other riders, because they would say that it is an excuse. Jun asks the player because they were here when the message came, and because two people are needed: one to repair the bike tonight and one to find the sender. The pilot on the tool chest is Kestrel Ji, a friend of Jun's who flies cargo and stays out of racing. The road is dry only until one, so a test ride is possible only tonight.",
+   "truth": "Kestrel Ji knows who the ghost rider is. She has been drinking coffee with her at the truck stop Nadir for two years and has promised not to say it. If the player asks her why she isn't surprised, she says: \"Ask whoever washes the cups.\""
   },
   {
    "name": "Prediction",
@@ -9870,7 +9976,9 @@
    "quests": [
     "quest.one-unexpected-thing"
    ],
-   "player_hint": "You're having breakfast in the student quarter when a stranger sits down with a sheet of paper."
+   "player_hint": "You're having breakfast in the student quarter when a stranger sits down with a sheet of paper.",
+   "matter": "The player is having breakfast in a café in the student quarter, as they often do, or for the first time. Juno Park, 27, works for the data company Tessellate, whose machine predicts what people will do. She needs a person who does something that the machine doesn't expect. Then she could prove that its predictions can be broken. In seven days the city wants to use them to arrest people. She searched the list of all people who are in this café this morning. The machine is 94 percent sure about the player, more than about anybody else in the room. That is the only reason why she chose them. She hasn't slept for three days. In the lobby of the office tower across the street two men are waiting who are to bring her back. The paper on the table says what the player will probably do in the next ten minutes. The player loses nothing if they leave. She would be taken back and would be silent.",
+   "truth": "The machine knows so much about the player because it has read everything that they wrote in the network for years. Juno has the complete file with her. In it there is also a page about the player's own future, for the twentieth of this month. She will not mention it unless they ask."
   },
   {
    "name": "A room on the Shelf",
@@ -9887,7 +9995,9 @@
     "quest.private-weather",
     "quest.children-on-the-payroll"
    ],
-   "player_hint": "You have just moved to the poorest and most stubborn part of the city."
+   "player_hint": "You have just moved to the poorest and most stubborn part of the city.",
+   "matter": "The player moved to Red Shelf today, a hillside with houses that were built without permission. They came because it is the only place in the city that they can afford, or because they want to disappear among neighbours. The player decides. By an old custom a house that stands at sunrise may stay, so everybody helps to build it in one night. In return the new neighbour helps the next one. That is why forty strangers are on the terrace. The water has just stopped on all nine terraces, for about four thousand people. The bill that Farida Nassar holds is for 48,000 dollars, for the water of the whole hillside. It carries the player's name because the water company needed one responsible person, and theirs was the newest entry in the register: they signed for the house this morning. By law they don't have to pay it. But whoever is named on it is arrested first if the company goes to court, in ten days. The tanks hold water for two days.",
+   "truth": "The company chose the player on purpose. New people usually leave when they get such a bill, and the others then see that nobody can stay. Okonjo-Vance wants the hill empty. The clerk who filled in the name, Leon Hask, has kept the original order."
   }
  ]
 }

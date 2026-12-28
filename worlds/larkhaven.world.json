@@ -4,7 +4,7 @@
  "world": {
   "id": "larkhaven",
   "name": "Larkhaven University",
-  "version": "1.1",
+  "version": "1.2",
   "language": "en",
   "summary": "Larkhaven is a university town between a cold sea and warm libraries. Eleven thousand students, forty clubs, one haunted lift and a festival nearly every month. The player has just arrived for the autumn term, with a room key, too many boxes and no idea who will matter by spring. Everybody here is an adult, and most of them are still finding out what that means.",
   "genre": "Contemporary university romance and slice of life",
@@ -2855,7 +2855,9 @@
      "Survive one live broadcast"
     ],
     "reward": "Your own hour on air",
-    "if_ignored": "The transmitter goes to a museum"
+    "if_ignored": "The transmitter goes to a museum",
+    "matter": "Radio Lark is the campus radio station. Theo Marchetti presents the programme after midnight. The Students' Union pays for the station, and it has decided to save money. A club that costs that much must show that people use it. The station has 200 listeners by the server's count. The Union demands at least 201 on Lantern Night, the last Friday in October, during the live programme from eight to ten. If there are fewer, the studio will be closed on the Monday after, and the transmitter goes to the town museum. Theo is good on air but shy with people. He can't walk up to strangers and ask them to listen. He asks the player because they came to the studio door and said that they had heard the programme. Steps: think of a new show that people would tell others about; win listeners in the town, for example in the market, on the night bus and in the pub; test it once; get through the live programme. First step: sit in on tonight's programme and tell Theo honestly at which point you would have switched off.",
+    "truth": "One listener sits on the stairs of Marlowe Hall every night with headphones, and Theo greets \"the person on the stairs\" without knowing who it is. It is his flatmate Jonas Berg, who can't sleep. Jonas listens through Theo's old receiver, so he isn't in the count. If he switched on his own radio, he would be number 201. He is afraid that Theo would stop talking so openly if he knew."
    }
   },
   {
@@ -2873,7 +2875,9 @@
      "Get his father to come"
     ],
     "reward": "Applause and a family",
-    "if_ignored": "The premiere is cancelled"
+    "if_ignored": "The premiere is cancelled",
+    "matter": "The Drama Society is putting on a love story at the Halloran Theatre. The premiere is in nine days. The leading actor Jakob Engel has lost his voice, and the doctor has forbidden him to speak for two weeks. Four hundred tickets have been sold. If the premiere is cancelled, the money must be paid back, and the society can't pay for the hall any more this year. Everybody else in the company already has a part or can't learn so much text in time. Sebastian Wyck, the director, asks the player because they were standing in the hall, read one line aloud and didn't overact. The part has about three hundred lines and one kissing scene. Robin Castellane arranges such scenes: everything is discussed beforehand, and anybody can say no to anything, also later. A hug would do as well. Steps: learn the text, about thirty-five lines a day; rehearse every evening from six to ten; talk through the kissing scene with Robin and the partner; play the premiere. First step: read the first act with Sebastian tonight. Whoever refuses the part can still help with the lights.",
+    "truth": "Sebastian buys a ticket for his father for every premiere and leaves the seat in the first row empty when he doesn't come. His father Augustin is a fisherman and thinks that his son would be ashamed of him. He keeps every newspaper cutting about Sebastian in his boat. Sebastian believes that his father doesn't care. Old Tom Barrow, who used to sail with Augustin, knows about the cuttings."
    }
   },
   {
@@ -2891,7 +2895,9 @@
      "Drink what it brings"
     ],
     "reward": "A robot that knows your name",
-    "if_ignored": "It serves soup to the vice-chancellor"
+    "if_ignored": "It serves soup to the vice-chancellor",
+    "matter": "Biscuit is a small robot on four wheels with two arms. Hana Ito's team of six has been building it for a year. In three weeks there is a demonstration: Biscuit has to carry a cup of coffee from the workshop in the Science Park to the vice-chancellor's office in Founders' Hall, eight hundred metres, without help and without spilling more than half. If it succeeds, the team gets money for another year. If not, the workshop goes to another group. Biscuit has two problems. It can't manage the eleven steps in front of Founders' Hall, and it stops whenever somebody talks to it. Students of Westmere, the rival university, have already tried once to take one of its wheels as a prank. Hana needs somebody who isn't an engineer, because Biscuit must get used to ordinary people. Steps: teach it the steps; practise the way with people around; guard it at night in the last week; go along at the demonstration. First step: let Biscuit bring you a cup of water across the workshop, and tell Hana what you wanted to do each time it stopped.",
+    "truth": "Biscuit doesn't stop because of a fault. Tobias Engel, who writes its program, built in a line that makes it wait when somebody sounds sad, and he forgot to tell Hana. He is embarrassed about it. The vice-chancellor would like this part best of all."
    }
   },
   {
@@ -2909,7 +2915,9 @@
      "Ask what she wants herself"
     ],
     "reward": "An evening without a phone",
-    "if_ignored": "She falls asleep in the middle of a speech"
+    "if_ignored": "She falls asleep in the middle of a speech",
+    "matter": "Amara Okafor, 22, is president of the student council. She organises almost everything at the university, and she can't refuse anybody. This week she has agreed to eleven things: three speeches, two committees, a birthday cake, looking after a dog, a stall, a lift to the airport, a proofreading job and a meeting with the vice-chancellor. Four of them are on Thursday evening at the same time. Yesterday she fell asleep standing up in the lift. Her housemate Robin says that this can't go on. Amara would like to learn to say no, but with friends she gets a bad conscience, and people who know her use that. She asks the player because they are new and want nothing from her. Steps: go through the list with her and choose what can be dropped; practise saying no; go with her to the first three people; take over one evening for her, so that she has it free; ask her what she would like to do with it. First step: sit down with her in the Union for half an hour. She will have two telephones with her. Take both.",
+    "truth": "Amara has been offered a good job abroad that starts in January. She must answer by the end of October. She has told nobody, not even Robin, because she thinks that everything here will collapse without her and because she is a little afraid that it won't. That is why she takes on so much: as long as she is busy, she doesn't have to decide."
    }
   },
   {
@@ -2927,7 +2935,9 @@
      "Get her to tell the truth"
     ],
     "reward": "A place in the boat or on the bank",
-    "if_ignored": "The tenth defeat"
+    "if_ignored": "The tenth defeat",
+    "matter": "Every year Larkhaven's rowing boat races against Westmere, the other university on the coast. Larkhaven has lost nine times in a row. This year's race is in spring, but there is a trial race in six weeks which decides who is in the boat. There are eight rowers and a cox. The rower at number five has given up because he is sick every morning. Without a full boat the club can't enter. Freya Lindholm, the captain, needs a new person. Experienced rowers have all been asked and don't want to get up at five. She asks the player because they were at the boathouse at twenty past five of their own accord. Beginners can learn enough in six weeks if they come every day. Steps: train with the crew each morning from half past five to seven; do one long row at the weekend; row in the trial race; find out why the crew still loses speed in the last third. First step: put on the jacket, sit in seat five and do exactly what the person in front of you does.",
+    "truth": "Freya has an injured wrist. Only the team doctor knows. She pulls with less strength at the end, and that is why the boat loses speed. If she goes on, she may never row again. She avoids Nurse Okonkwo, who would notice. The coach Barbara Stead has seen it long ago and is waiting for Freya to tell her. Freya fears that the crew will give up without her."
    }
   },
   {
@@ -2945,7 +2955,9 @@
      "Send him to bed"
     ],
     "reward": "A place at the big table",
-    "if_ignored": "He cooks alone and burns himself"
+    "if_ignored": "He cooks alone and burns himself",
+    "matter": "The Volunteer Kitchen cooks every Thursday in the community garden for people who have no money left at the end of the month. About forty people come, mostly students, also pensioners. Mateo Reyes runs it. This week the shop that usually gives them vegetables has closed, two helpers are ill, and there are twenty pounds in the box. The meal is tomorrow evening at six. If it is cancelled, some of these people will have no warm meal until Monday. Mateo is a medical student with night shifts and hasn't slept for two days. He asks the player because they offered to wash up and stayed to the end. Steps: find ingredients for forty people, for example unsold food from the market, the bakery and the refectory; choose a recipe that suits what you get; cook from three o'clock; serve; send Mateo to bed before he burns himself. First step: go to the Saturday market's store behind the station today before five and ask Peg Doyle what she can't sell any more.",
+    "truth": "Mateo has failed an important exam. His family sold their car to pay for his studies, and he hasn't dared to tell them. He takes extra shifts to earn the money for repeating it, and he cooks so that he doesn't have to think. The surgeon Doctor Aldous has noticed how tired he is and would allow him to repeat the exam without a fee if Mateo spoke with him."
    }
   },
   {
@@ -2963,7 +2975,9 @@
      "Interfere just a little"
     ],
     "reward": "Cake for life",
-    "if_ignored": "The wall gets repainted"
+    "if_ignored": "The wall gets repainted",
+    "matter": "In Café Marginalia guests are allowed to write on the walls in pencil. At table four two people have been writing to each other for weeks. They have never met there and don't know who the other is. There are forty lines by now. They write about books, about being lonely, and lately that they would like to meet. On Monday, in six days, painters come: the landlord insists that the walls are painted white before the inspection. Then everything will be gone, and neither has written a name. Rosa Delgado, the owner, reads her walls every evening and has grown fond of the two. She doesn't want to give them away or push them, since they haven't asked for that. But she thinks that they should have a chance. She asks the player because they drink their coffee slowly and are observant. Steps: read all the lines; note who sits at table four and when; let both know in time that the wall will be painted; leave the decision to them. First step: read the lines from top to bottom. It takes about ten minutes, and the cake is free.",
+    "truth": "If the player isn't one of the writers, they are Sylvie Marchetti, the sound engineer, and Kit Sorensen, the barista who works here. Kit wipes the tables and so has a reason to be near the wall. Rosa knows both hands and says so only if somebody asks her directly. If the player is a writer, the other is Kit."
    }
   },
   {
@@ -2981,7 +2995,9 @@
      "Explain it, or decide not to"
     ],
     "reward": "A solved riddle",
-    "if_ignored": "A technician comes"
+    "if_ignored": "A technician comes",
+    "matter": "In the library there is a lift that often stops between the fifth and the fourth floor. Priya Raman, a mathematician, has kept a list since last year. The lift has stopped twenty-three times this term and last. Each time it was nine minutes, and each time there were exactly two people in it, never one or three. The caretaker finds no fault. In three weeks a company will come and replace the lift. After that nobody can find out any more what was behind it. Priya doesn't believe in ghosts and can't stand an open question. She needs a second person for experiments, because alone she can't make it stop. The player has been stuck in it with her once already or is just getting in. It isn't dangerous: there is air, light and an emergency button. Steps: ride at different times and with different pairs; write down what was talked about; question those who were stuck before; compare the results; then decide what to do with the answer. First step: take the stopwatch, get in with Priya and press ground floor.",
+    "truth": "The lift stops when two people are in it who are keeping something from each other that they would like to say, and it starts again when one of them says something honest, but never before nine minutes. It is the world's one small wonder and has no technical explanation. Colin Prewitt, the librarian, has known this for years and sends certain people to the lift on purpose. Priya has worked it out nearly and is hesitating to write it down."
    }
   },
   {
@@ -3005,7 +3021,9 @@
      "Decide who should be named"
     ],
     "reward": "A front page with your name",
-    "if_ignored": "Three houses get notice"
+    "if_ignored": "Three houses get notice",
+    "matter": "Hillside is the quarter where most students live. In four months rents have risen by a fifth, and repairs aren't done. Nadia Haddad is the editor of the student newspaper, the Observer. She has found out that forty houses which seem to have different owners pay their taxes from one address. So one owner is behind them. She doesn't have proof yet. Three houses on the same street have received letters: the tenants must be out by the end of November. According to the law the owner's name must be given on request, but the landlord Piers Crowther, who manages the houses, doesn't answer. Nadia can't ask the tenants herself, because Crowther has warned them against speaking to the newspaper. The player lives or has friends in Hillside. Steps: speak with tenants and look at their contracts; look up the company in the public register in town; ask Crowther; talk with Nadia about who should be named and who might be harmed; have the article ready in two weeks. First step: ring at number twelve, where Tamsin Vale has kept nineteen unanswered letters.",
+    "truth": "The owner is a company belonging to Edmund Ashworth, a well-known lawyer who also gives money to the university. He wants to empty the houses and sell the land. His daughter Imogen, a law student, knows it. She found the orders in his study and has secretly been paying the fees of a student whom the company threw out. Crowther acts on Ashworth's orders. The vice-chancellor would come under pressure."
    }
   },
   {
@@ -3023,7 +3041,9 @@
      "Listen when he starts"
     ],
     "reward": "A sunrise",
-    "if_ignored": "The club dissolves"
+    "if_ignored": "The club dissolves",
+    "matter": "The Night Hikers are a club for people who can't sleep. Once a month they used to climb Lark Hill at night and watch the sunrise. Jonas Berg led them. For a year he has cancelled every hike, each time with a different reason: weather, work, a cold. The Union strikes off clubs that do nothing for a year. The date is Sunday in two weeks. Daniel Osei, the resident assistant in Marlowe Hall, sees Jonas awake every night. He thinks that the hikes did him good. He has asked him once, and Jonas went out of the room. Daniel is responsible for the rules in the hall, and Jonas doesn't like talking with him about private matters. The player lives on the floor or knows Jonas slightly. Steps: find at least five hikers; ask Jonas for the route, not for his reasons; walk at his pace, about three hours; be there if he wants to tell something. First step: sit down beside him on the stairs tonight with two cups of tea and ask which path is the best.",
+    "truth": "A year ago a first-year student got separated from the group in fog. Jonas had counted wrongly. He found her after four hours, very cold but unhurt. She has long since forgiven him and changed university. He hasn't told anybody. Since then he counts people everywhere and sleeps badly. He listens to Theo's radio programme on the stairs because it calms him."
    }
   },
   {
@@ -3041,7 +3061,9 @@
      "Get her onto the stage, or safely off it"
     ],
     "reward": "A concert just for you",
-    "if_ignored": "An empty chair"
+    "if_ignored": "An empty chair",
+    "matter": "Celeste Moreau, 21, is the best cellist at the university. She is to play the solo in the winter concert at the beginning of December. This morning she put a note under the office door: she withdraws. The conductor, Professor Varga, is away until Friday, in three days, and hasn't seen it yet. After that a replacement will be sought, and the solo is decided. Celeste asks the player to fetch the note out again, or to leave it there; she can't decide. She practises seven hours a day, and in the last rehearsal her hands shook so much that she had to stop. Nobody in the orchestra may know, because they have worked for months. The player heard her crying in the practice corridor and asked what was wrong. Steps: listen to her without giving advice; get her to play for one person, then for three; have her fingers looked at by the nurse; decide by Friday whether she plays or withdraws, and both are all right. First step: sit down in practice room four with your back to her while she plays.",
+    "truth": "At a competition two years ago Celeste stopped in the middle, and a video of it was seen by many people. She thinks that everybody here knows it. Professor Varga knows it and chose her because of how she played the second movement before that. Simon Achterberg, the tuba player, has written her eleven letters about her playing and hasn't sent any. Kwabena Asante has been teaching her to go on after a mistake."
    }
   },
   {
@@ -3059,7 +3081,9 @@
      "Save it from the frost"
     ],
     "reward": "A cutting",
-    "if_ignored": "It blooms, and nobody's there"
+    "if_ignored": "It blooms, and nobody's there",
+    "matter": "In the Botanical Garden there is a corpse flower. This plant blooms once in about ten years, for one night only, and it smells of rotten meat. Beatrix Lowe has looked after it for two years. According to her measurements it will open between Thursday and Saturday, after sunset. She wants to measure and pollinate it, and for that she needs a second person on all three nights: one measures, one holds the lamp. The gardeners go home at six. There is another problem. The heating in the old greenhouse breaks down when it is cold, and frost is forecast for Friday. Below fifteen degrees the bud dies. The garden has no money for repairs; it could be earned from visitors. Beatrix is shy with strangers and has asked the player because they didn't laugh when she talked to the plant. Steps: keep watch at night in turns; sell tickets and nose clips; find a heater for Friday; hold the lamp when it opens. First step: come this evening at six with a warm jumper and learn how to read the thermometer.",
+    "truth": "Her grandmother planted the bulb and died before it bloomed for the first time. Beatrix has told nobody because she doesn't want pity. She would like to have one person beside her that night who knows. The heater can be borrowed from the theatre, where Cyrus Bell would bring it himself without being asked for a reason."
    }
   },
   {
@@ -3077,7 +3101,9 @@
      "Find out what he really wants to study"
     ],
     "reward": "The best friend in the world",
-    "if_ignored": "He accidentally becomes class representative"
+    "if_ignored": "He accidentally becomes class representative",
+    "matter": "Elliot Finch, 18, is in his first week and studies biology. This morning he looked for Lecture Hall One. By noon he had found a dog without an owner, listened to a whole lecture on Roman law, and been handed a banner at a protest march. He has missed his first two seminars. If somebody misses more than three, they must explain it to the faculty. The next one is tomorrow at nine. The dog can't stay in Marlowe Hall overnight, because animals are forbidden there. His grandmother Mabel Finch is the porter and would have to report him. He asks the player because they live next door and own a map which they hold the right way up. Steps: find out who the dog belongs to, at the shelter or by asking in the harbour; give it back today; find the way to all his lecture halls once with him; get to the seminar at nine. First step: look at the dog's collar. There is a telephone number on it, but one digit has been rubbed off.",
+    "truth": "Elliot doesn't want to study biology. His parents chose it because he was good at it at school. The lecture on Roman law was the first one he enjoyed, but what he likes best is looking after people who are lost. He gets lost less by accident than he believes: he always walks away from the biology building. The dog belongs to Doctor Birch, the counsellor."
    }
   },
   {
@@ -3095,7 +3121,9 @@
      "Listen"
     ],
     "reward": "A word that exists only once",
-    "if_ignored": "The tape falls silent"
+    "if_ignored": "The tape falls silent",
+    "matter": "Yusuf Demir, 24, studies languages that are dying out. His grandmother is one of the last eleven people who speak hers. He has eleven tapes on which her sister talks, recorded thirty years ago. He has written down ten of them. On the eleventh there is a word that he doesn't know, eleven times, and his grandmother says on the telephone that she doesn't know it either. The tape is breaking. It can be played perhaps twice more. Yusuf has to hand in his thesis at the end of term, and without this tape the most important chapter is missing. The university's tape deck is broken. He asks the player because they once told him a word from their own family that has no translation. Steps: get the tape deck repaired, for example by Sylvie Marchetti at Lantern Records; make a copy at the first playing; look in the harbour for an old seaman who knows the language; listen together. First step: come to the Language Centre and hear tape ten, so that you know the voice.",
+    "truth": "His grandmother does know the word. It is what her sister called her: the name for somebody who went away and is still laid a place at table. The two sisters quarrelled when the grandmother emigrated and never made up. She is ashamed. She would explain it if Yusuf played her the tape over the telephone. Old Tom Barrow knows a few phrases from his time at sea and recognises that the word is a name."
    }
   },
   {
@@ -3113,7 +3141,9 @@
      "Pass the cat"
     ],
     "reward": "A home",
-    "if_ignored": "Somebody with drums moves in"
+    "if_ignored": "Somebody with drums moves in",
+    "matter": "Number 41 is a shared house in Hillside with five rooms. One tenant has moved out, and her room is free. It is small and has half a window, but it is cheap, and the people there get on well. Nineteen people have applied. Rooms are scarce, and whoever finds nothing by the end of the month must go to a hostel far out of town. The four who live there decide together: Robin Castellane, Amara Okafor, Mateo Reyes and Sebastian Wyck. If they don't agree, the cat Chairman Meow has the casting vote: whoever she sits down with wins. Robin invited the player because their letter was the only one in which somebody asked what the house needs. The decision will be made on Sunday, in three days. Steps: come to dinner and bring something to eat; answer the questions honestly; help with whatever is going wrong in the kitchen; get on with the cat, but don't feed her from the table. First step: ring at seven on Friday. The bell is broken, so knock.",
+    "truth": "The house needs a fifth person who pays by the first of the month. The landlord Piers Crowther has raised the rent, and the four are 200 pounds short. They haven't told the applicants, because they are ashamed. If there is no fifth tenant, he can terminate the contract, and that is just what he is waiting for. Robin has noticed that Mateo and Amara are both hiding something and would like to have somebody there who listens."
    }
   },
   {
@@ -3131,7 +3161,9 @@
      "Watch what he sees in you"
     ],
     "reward": "A film about you",
-    "if_ignored": "He films gulls again"
+    "if_ignored": "He films gulls again",
+    "matter": "Marcus Adeyemi studies film. For his final project he needs a film of eleven minutes. He must hand it in in three weeks. He has a script, a borrowed camera and one place: the Long Pier at dawn. He needs one person who is in every picture. Three actors have refused, because they would have to be on the pier at six in the morning seven times, and it is cold. The film is about somebody who waits for a ferry that no longer runs. There is almost no text. Marcus doesn't want a trained actor any more, since actors always do something with their faces. He asks the player because he saw them standing at the railing and they didn't notice him. He asked before he filmed them. Steps: read the script; try one morning; shoot on six more days, always from six to eight; look at the finished film with him. First step: come to the pier tomorrow at a quarter to six with a coat you like. If the player doesn't want to be shown, he deletes everything.",
+    "truth": "The script is about Marcus's father, who left by the last ferry twelve years ago and didn't come back. Marcus has told nobody and claims that he made it up. The ending is missing: in the script the page is empty. He himself doesn't appear in any of his films, not even as a shadow, and his teacher has noticed. The film would be better if he stood beside the player in the last picture."
    }
   },
   {
@@ -3149,7 +3181,9 @@
      "Find out what's under it"
     ],
     "reward": "The truth, or his boat for a day",
-    "if_ignored": "He loses on day two"
+    "if_ignored": "He loses on day two",
+    "matter": "Oscar Whitlock, 22, flirts with everybody. Last week three people found out that he had written each of them the same message. They told him so together over breakfast. After that his friends bet that he couldn't go thirty days without flirting. The stake is his small sailing boat: if he loses, it belongs to his friends for the summer; if he wins, they clean it. He himself says that he wants to know whether he can do it. Day one was yesterday. He needs a witness who is with him in the evenings, when he usually goes to the pub, and who says honestly when he breaks the rule. His friends would cheat, and his ex-girlfriends have no patience with him any more. He asks the player because his compliments made no impression on them. Steps: agree on what counts as flirting; spend some evenings with him; think of things that he can do instead; tell the truth on day thirty. First step: write down the rules with him and Declan, the barman, at the Drowned Bell this evening.",
+    "truth": "Oscar can't bear silence. His older brother Leon was always praised at home, and Oscar was noticed only when he was funny. He leaves people before they can find him boring. He knows it, and he would like to stay with somebody for once. On the days without flirting he becomes quiet and sad. His brother would like to speak with him and doesn't know how to begin."
    }
   },
   {
@@ -3167,7 +3201,9 @@
      "Stay on the platform or get on"
     ],
     "reward": "A dance",
-    "if_ignored": "She doesn't go"
+    "if_ignored": "She doesn't go",
+    "matter": "Leila Vance, 23, studies dance. She has been invited to audition for a well-known company in the capital: Saturday at eleven. It is the only date this year. On the same day she has three shifts at work, early at the bakery, at noon in a burger restaurant and in the evening as a cleaner. If she misses them without a substitute, she will lose the jobs, and then she can't pay the rent on the first. The train at 7:40 is the last that arrives in time. The ticket costs 38 pounds. She hasn't asked anybody for help. She told the player about it only because the invitation fell out of her bag on the bus and they read it. She says that she won't go. Steps: find people for the three shifts; find a solution for the ticket which she can accept, because she takes no presents; get her to the station by half past seven; go with her if she wants. First step: ask her for the names of her three bosses, and say why you want to know.",
+    "truth": "Leila has written her rejection already and is carrying it in her bag. Two years ago she missed an audition because of work, and since then she has been telling herself that she doesn't want it so much. Nobody at the university knows that she has a third job, apart from Marguerite Shaw, who worked it out. Harriet Bloom, the baker, would give her the day off at once with pay. She has only never been asked."
    }
   },
   {
@@ -3185,7 +3221,9 @@
      "Be there when it's opened"
     ],
     "reward": "The world's most honest conversation",
-    "if_ignored": "The deadline passes"
+    "if_ignored": "The deadline passes",
+    "matter": "Kit Sorensen, 25, studied philosophy and stopped a year and a half ago, in the last year. Since then they have been working as a barista in Café Marginalia. A letter from the university has been lying unopened behind the coffee machine for a year. Rosa Delgado, the owner, knows from the date on the envelope what it is about: whoever has interrupted their studies must say by the end of this month whether they are coming back. Otherwise they are struck off for good and would have to begin again. Rosa has mentioned it so often that Kit doesn't answer her any more. She likes Kit and doesn't want to lose a good barista, but she thinks that they should decide for themselves and not simply let the date pass. The player is a guest with whom Kit likes to talk. Steps: don't start with the letter; go surfing or walking with them; find out what happened then; be there when it is opened; accept every decision. First step: ask Kit on Sunday whether they will teach you to stand on a surfboard.",
+    "truth": "Kit left after handing in an essay for Doctor Kessler. They believe that it was so bad that she never gave it back. In fact it was the best that she had ever been given; she kept it unmarked because she wanted to talk about it, and then Kit was gone. The letter in the envelope isn't a warning but an offer from her: a place, with the essay counted as the final paper."
    }
   },
   {
@@ -3203,7 +3241,9 @@
      "Find out who she is when nobody's keeping score"
     ],
     "reward": "A place in the final",
-    "if_ignored": "She takes a partner who only nods"
+    "if_ignored": "She takes a partner who only nods",
+    "matter": "Imogen Ashworth, 21, is the best debater at the university. The final of the national competition is in five weeks, in teams of two. Her partner has left, because she corrected him in front of everybody. Registration closes on Friday. Without a second person the Debating Union can't take part. Everyone she has asked is afraid of her or agrees with her on everything, and with somebody like that one can't prepare. She asks the player because they contradicted her at the open evening. She doesn't care that they have no experience: speaking can be learned in five weeks. Steps: debate against her three times, and probably lose; find out how she can be beaten; win once; take part in the final with her. In each debate one is given a side by lot, and one has seven minutes. She pays for travel. First step: come to the Law Building on Tuesday at six and bring one opinion that you really hold. She will ask you about it, and you should not give in.",
+    "truth": "Imogen wants to win something that has nothing to do with her family name. Her father Edmund expects her to join his firm. She has discovered that his company is behind the evictions in Hillside and has been secretly paying the fees of an evicted student. The subject of the final is housing. If she speaks honestly, she will speak against her father in public. She needs a partner who will tell her that she may."
    }
   },
   {
@@ -3221,7 +3261,9 @@
      "Ask no one why"
     ],
     "reward": "A family by accident",
-    "if_ignored": "Nineteen closed doors"
+    "if_ignored": "Nineteen closed doors",
+    "matter": "From the twenty-second of December Marlowe Hall is almost empty. Nineteen people are staying there over Christmas. Some live too far away, some have no money for the journey, and some don't want to say why. The refectory is closed until January, and the shops close on the twenty-fourth at two. Last year everybody sat alone in their room, and on the twenty-fifth Daniel Osei found somebody who hadn't spoken for three days. He is the resident assistant and has decided that this mustn't happen again. He wants one meal together on the evening of the twenty-fourth, with one dish from each person's home. The player is staying too. Daniel asks them because he is responsible for the hall, and people tell him only what he may know officially. Steps: knock at all nineteen doors and ask for a favourite dish, not for reasons; collect about eight pounds from whoever can pay; shop before two on the twenty-fourth; find a tree; cook together. First step: take the list and begin with room 301.",
+    "truth": "Daniel himself hasn't been home for three years. His brother died in a fire that was caused by a candle; that is why he is so strict about candles. His parents invite him each year, and he writes that he is needed here. This is true only because he makes sure of it. Porter Mabel knows it. If somebody asked him which dish smells of home, he would have to think for a long time."
    }
   },
   {
@@ -3239,7 +3281,9 @@
      "Name the goat"
     ],
     "reward": "Fame in the Observer",
-    "if_ignored": "The goat graduates"
+    "if_ignored": "The goat graduates",
+    "matter": "The goat from the animal shelter has escaped. It is standing in the middle of the Forbidden Lawn in front of Founders' Hall and is eating the flower bed that was laid out for the university's anniversary. Nobody except the gardener may walk on this lawn; whoever does so pays a fine of fifty pounds. Tomorrow at ten the vice-chancellor receives important donors there. The gardener's apprentice, Clementine Birch, wants the goat to be gone by this evening, otherwise she must call the pest control firm. Lucy Pennington from the shelter is in an examination until six. Elliot Finch has promised her to take care of it, and he is a little afraid of goats. He asks the player because they happened to be standing beside him and laughed. Steps: lure the goat to the edge without stepping on the lawn; calm Clementine down; bring the goat back to the shelter, two kilometres through the town; replace the flowers before ten. First step: fetch a bunch of carrots from the refectory and a long rope. The goat has no name yet, and whoever catches it may choose one.",
+    "truth": "The goat didn't escape by itself: Philippa Grange let it out by mistake when she fetched the van, and she is ashamed of it. Clementine has known for weeks that a goat visits the lawn at night and has been secretly leaving it salad. She only pretends to be angry, because she would lose her job if it came out. The vice-chancellor would find the goat funnier than the donors."
    }
   },
   {
@@ -6891,7 +6935,9 @@
      "Keep his secret until the wedding"
     ],
     "reward": "An invitation",
-    "if_ignored": "He pretends that his knee hurts"
+    "if_ignored": "He pretends that his knee hurts",
+    "matter": "Wendell Price, 52, is a mature student and a widower. His daughter Rhiannon marries in six weeks. At the wedding the father dances with the bride, a waltz of three minutes. Wendell can't dance. He has already told her that his knee hurts, which isn't true, and she was disappointed. He would like to surprise her. She mustn't find out anything, and she knows half the town. He has booked the studio with the mirror on Tuesdays and Thursdays at nine in the evening. Vera Castellane, 78, could teach him the steps, but she can't practise with him for hours. He needs a partner who puts up with being trodden on. He asks the player because they sit beside him in the lecture and helped him with the online timetable without sighing. Steps: practise twice a week; learn the basic step, then turning; have one lesson with Vera; keep it secret; try it once with other people around, for example at the tea dance. First step: come on Tuesday at nine in shoes with thick toecaps.",
+    "truth": "Wendell did use to dance, with his wife, in the kitchen. She always led. Since her death three years ago he hasn't been able to hear a waltz. He isn't afraid of the steps but of crying in front of everybody. Rhiannon would like to dance to the song from the kitchen; she has asked the band for it and hasn't told him, because she fears that it would hurt him."
    }
   },
   {
@@ -6909,7 +6955,9 @@
      "Go on without peeking"
     ],
     "reward": "A letter each week",
-    "if_ignored": "She gives up the pen"
+    "if_ignored": "She gives up the pen",
+    "matter": "Ottoline Marsh, 20, studies classics. She writes with a fountain pen and would like to exchange letters with somebody, real ones, on paper. In messages, she says, everybody answers too quickly. She has a rule: neither side asks who the other is until the end of term. The letters are put into a certain book in the library, on floor nine, that nobody has borrowed for forty years. Colin Prewitt, the librarian, looks after it. He is looking for somebody who will write the first letter, since Ottoline has put a note into the book and nobody has answered for three weeks. On Friday the old books on floor nine will be sorted out. If the book is out on loan by then, it stays. Colin asks the player because they take out books that no one else reads. Steps: read her note; write an answer by hand; put it into the book before Friday; go on, one letter a week. First step: go up to floor nine with Colin's list. One doesn't have to write well, only truthfully.",
+    "truth": "Ottoline already has one pen friend, Edwin Fairlie, whose letters are correct and dull. She stammers a little when she is nervous and believes that people like her better on paper. Colin knows her, likes her very much himself and doesn't dare to write. If nobody answers, he will do it under a false name, and he knows that that would be wrong. Elliot Finch, who often walks home with her, has no idea that she writes letters."
    }
   },
   {
@@ -6927,7 +6975,9 @@
      "Prevent a well-meant swap"
     ],
     "reward": "Two friends",
-    "if_ignored": "Jakob goes on the date"
+    "if_ignored": "Jakob goes on the date",
+    "matter": "Tobias and Jakob Engel are identical twins. Tobias is quiet and studies computer science. Jakob is an actor whom everybody knows. People constantly greet Tobias as Jakob. He has got used to it. But now there is Cyrus Bell, the lighting technician in the theatre, with whom Tobias has been talking over the headset for weeks. Yesterday Cyrus asked for a date, for Friday at eight, and he asked the wrong twin in the corridor. Jakob said yes, because he thought that this would help his brother. Now he wants to go there and pretend to be Tobias, \"just for the first ten minutes\". Tobias thinks that that is terrible and can't manage to tell him. The player knows both. Steps: learn to tell the two apart; talk with Jakob before Friday; help Tobias to clear it up with Cyrus himself; make sure that nobody is made to look foolish. First step: sit down with Tobias in the Science Park and let him tell you what he would have answered.",
+    "truth": "Cyrus can tell the twins apart by their voices and has noticed that he asked the wrong one. He is so embarrassed that he hasn't said it. He would only like to know whether Tobias would have said yes. Jakob means well: he feels guilty because he is always the one who is seen, and he would like to give his brother something. He himself is afraid that nobody would notice if Tobias played him."
    }
   },
   {
@@ -6945,7 +6995,9 @@
      "Don't write it for him"
     ],
     "reward": "A sailor's blessing",
-    "if_ignored": "The page stays in the tin"
+    "if_ignored": "The page stays in the tin",
+    "matter": "Old Tom Barrow is 73. He was a sailor and now studies poetry. For a year he has been writing a poem for his late wife Margaret, a sonnet. A sonnet has fourteen lines. He has thirteen. On Sunday it will be two years since she died. He wants to sail out to the place where he scattered her ashes and read it to her. He has promised himself that he won't go with an unfinished poem. He sails a small boat for which one needs two people, and his old friend Augustin is out fishing until Tuesday. He doesn't want his fellow students to write the line for him; two have already offered. He asks the player because they said nothing when he read the thirteen lines aloud. Steps: read the poem; let him tell you about Margaret; go with him to the Chapel on the Rocks, where they were married; sail out on Sunday if the weather allows it. First step: come to the chapel tomorrow at low tide. Don't suggest any lines to him, he asks for that explicitly.",
+    "truth": "Tom can't write the last line because the poem isn't quite true. When Margaret was dying, he was at sea and came one day too late. Nobody at the university knows that. In the poem he is sitting by her bed. As soon as he admits it, he will find the line. Father Cole was with Margaret and has a sentence from her for him, and he has been waiting for Tom to ask."
    }
   },
   {
@@ -6963,7 +7015,9 @@
      "Survive his silence"
     ],
     "reward": "A character with your name",
-    "if_ignored": "He burns it, theatrically"
+    "if_ignored": "He burns it, theatrically",
+    "matter": "Rafael Costa, 24, is writing a novel. Chapter one has been finished for a year. He has rewritten it nineteen times and has never got to chapter two. A small publisher is interested and wants to see thirty pages by the end of the month, in twelve days. He has eleven. His friends say that it is brilliant. He doesn't believe them, since they like him. His course teacher hasn't answered. He needs somebody who says what doesn't work and he knows that he won't take it well: last time he wanted to burn the manuscript in the café. He asks the player because they once put a novel back on the shelf after three pages and gave a good reason. Steps: read chapter one, about an hour; tell him what is good and what isn't; stay while he is angry; help him to begin chapter two; read again after a week. First step: take the eleven pages and a pencil to table two in Café Marginalia. He will wait outside, because he can't watch.",
+    "truth": "Chapter one is good apart from the main character, who is Rafael himself and never makes a mistake. A minor character, a designer who lies about their name, is far more alive. He based them on Wren Holloway, without asking and without knowing how right he is: Wren really does use a false surname. If the book appears like that, Wren will be recognised. He would have to talk with them first."
    }
   },
   {
@@ -6981,7 +7035,9 @@
      "Replace a guitarist for one song"
     ],
     "reward": "Backstage for ever",
-    "if_ignored": "They break up at a motorway services"
+    "if_ignored": "They break up at a motorway services",
+    "matter": "The Undertows are a student band with four members. They have been offered a concert, their first outside Larkhaven: Saturday at nine, in a club a hundred miles away. They get 300 pounds, and somebody from a record company will be there. They have a van, but its handbrake is broken, and only Mina Kovač may drive it. On Thursday the guitarist and singer Jasper Thorne disappeared after a quarrel. His telephone is switched off. Mina is the drummer. She does all the organising and is at the end of her patience. If they cancel, they must pay the club 200 pounds, and the band is probably finished. She asks the player because they have a driving licence or can hold a guitar, and because they weren't part of the quarrel. Steps: find Jasper before Saturday noon; get both to talk; repair the van or drive with great care; load at two; play the concert, if necessary with a replacement for one song. First step: ask at the tattoo studio. Jasper always goes there when he is unhappy.",
+    "truth": "Jasper is hiding at Sylvie Marchetti's record shop. The quarrel was about Mina's name being missing from the songs, although she wrote half of them. He knows that he is in the wrong. The person from the record company wants only Jasper, without the band, and has written that to him. He hasn't told Mina. Saoirse Quinlan has guessed it, because he did the same to her once."
    }
   },
   {
@@ -6999,7 +7055,9 @@
      "Choose loyalty or romance"
     ],
     "reward": "A friend across the bay",
-    "if_ignored": "Paint on both boathouses"
+    "if_ignored": "Paint on both boathouses",
+    "matter": "Westmere is the rival university on the other side of the bay. Every year before the race each side steals something from the other. Larkhaven's rowing club had a stuffed cormorant as a mascot for eighty years. Four years ago it disappeared, and since then the clubs haven't spoken to each other, and last year there was a fight. Captain Alistair Hume from Westmere has written: he offers a truce and invites one person to dinner on Friday at seven. The bird would be returned if the two clubs promise to stop the pranks. Freya, the captain of Larkhaven, thinks that it is a trap. She doesn't go herself, because she would lose her temper. The rowers are all known there. The player is new. Steps: go to Westmere by train, forty minutes; listen to what Hume really wants; find out who has had the cormorant; make an agreement, or not; bring the bird home. First step: read the invitation with Freya. He has written it by hand, and there is a pressed flower in it.",
+    "truth": "Westmere never had the cormorant. Coach Barbara Stead took it home four years ago, because moths were eating it, and then she let both sides believe that it had been stolen, since her crew trained better when it was angry. Hume has worked that out. He won't say it, so as not to embarrass her. He has another reason for the invitation: he has been in love with Freya for two years, and he is also tired of winning."
    }
   },
   {
@@ -7017,7 +7075,9 @@
      "Find him a home that suits"
     ],
     "reward": "A dog who's always pleased to see you",
-    "if_ignored": "He stops eating"
+    "if_ignored": "He stops eating",
+    "matter": "Admiral is a dog with three legs, about nine years old. He has been in Larkhaven's animal shelter for fourteen months. Eleven people have wanted to take him. Each time he growled or lay down and didn't move, and they left without him. With Lucy Pennington, who studies veterinary medicine, he is gentle. For a week he has been eating badly. The shelter is full, and the council pays only until the end of the month for dogs that can't be placed. After that he would have to go to a big kennel in the north, where he would hardly get out. Lucy can't take him herself because dogs are forbidden in her flat. She asks the player because Admiral sat down beside them. He doesn't do that with anybody. Steps: go for a walk with him every day; watch where he wants to go; find out where he lived before; find somebody who suits him. First step: take the lead at four today and let him choose the way.",
+    "truth": "Each day at a quarter past four Admiral pulls towards the harbour, to the old ferry pier. He is waiting for his former owner, the old ferryman Henrik, who had a stroke and lives in a nursing home where nobody knew that he had a dog. He can't speak and always draws a dog with three legs. The home allows animals if somebody takes them for walks. Ronan Kerr of the coastguard knows the name."
    }
   },
   {
@@ -7035,7 +7095,9 @@
      "Sew all night"
     ],
     "reward": "Something made to measure",
-    "if_ignored": "Hamlet in a tracksuit"
+    "if_ignored": "Hamlet in a tracksuit",
+    "matter": "A water pipe has burst in the cellar of the Halloran Theatre. All the costumes were stored there. The premiere is in nine days. Forty wigs are wet, eleven coats are ruined, and the biggest costume, a bear in a wedding dress for the third act, is floating. The insurance company pays only if a list of the damage is handed in by Friday. If the costumes don't dry within two days, they will go mouldy. Lila Fontaine makes all the costumes by herself. She can sew, but she can't be in four places at once, and most of the actors are rehearsing until ten. She asks the player because they came down the stairs in the right moment and were wearing rubber boots. Steps: carry everything up tonight; find a large warm room, for example the bakery or the laundry; write the list; borrow a second sewing machine; sew through one night. First step: take the bear by the legs. It weighs about thirty kilos when it is wet.",
+    "truth": "The pipe didn't burst by chance. The hot tap in the props cellar had been left on by Jakob Engel, who had secretly been sleeping there after his landlord Crowther had locked him out. He lost his voice in the damp cellar too. He is ashamed and hasn't told anybody. Lila has found his sleeping bag between the costumes and hasn't yet asked whose it is."
    }
   },
   {
@@ -7053,7 +7115,9 @@
      "Get them talking"
     ],
     "reward": "Two thank-yous and a cold",
-    "if_ignored": "Silence for a whole term"
+    "if_ignored": "Silence for a whole term",
+    "matter": "The Chapel on the Rocks can be reached on foot only at low tide. Six hours later the way is free again. Every year somebody forgets that. Today two people are out there, and the water is already over the path: Simon Achterberg and Isolde Farr, two music students, who share a rehearsal room and haven't said a word to each other for a month. It isn't dangerous, since the chapel stays dry. But it is October, four degrees, and they have no coats with them. Caspian Doyle, a marine biologist, has seen them through his telescope. He has a small boat that can get there once before the waves become too high; it can't bring anybody back until the tide has gone down. He must stay with the boat's radio on land. The player can take blankets and tea out and has to stay there with them for six hours. Steps: go across; warm both up; get them to talk; bring them back at eleven at night. First step: put on the life jacket. The boat leaves in ten minutes.",
+    "truth": "Isolde found one of Simon's unsent love letters in the rehearsal room and laughed at it aloud, because she thought that it was the text of an opera. Simon heard it. She has been sorry for a month and doesn't know how to say so. The letter was addressed to Celeste. Both went to the chapel today because each had been told by Father Cole that the other would be there to apologise."
    }
   },
   {
@@ -7071,7 +7135,9 @@
      "Say goodnight to everybody"
     ],
     "reward": "Stories for years",
-    "if_ignored": "A very cold night"
+    "if_ignored": "A very cold night",
+    "matter": "The geography students were on an excursion to Loch Farrow. The last car has not got through: a storm has brought down trees, and the road is closed until tomorrow at noon. Eight people are now in a hut with six bunks. There is a stove, wood for about five hours, bread, eleven eggs and a tin of peaches. There is no telephone signal. Nobody is in danger if they keep warm. But two of the group have quarrelled, one has a fever, and it is getting dark. Tamsin Vale has organised the trip and has the most experience outdoors. She is going out for wood and needs somebody who takes over inside and whom everybody accepts. She asks the player because they have been the only one who hasn't complained. Steps: get the stove going; share the food so that it lasts until noon; divide up the sleeping places and the watches at the stove; look after the sick person; keep the mood good. First step: count the matches. There are nine.",
+    "truth": "Tamsin knew the storm warning. Sunniva Dahl had written to her, and she set out all the same because she didn't want to cancel the trip. She will confess it if somebody gives her the chance, and she is really afraid. The sick person is Anneliese Krüger, who had hidden the fever so as not to upset the plan. In the woodshed there is a sledge with which one could fetch help at dawn."
    }
   },
   {
@@ -7089,7 +7155,9 @@
      "Fill Founders' Hall"
     ],
     "reward": "An open yellow door",
-    "if_ignored": "The waiting list grows to a year"
+    "if_ignored": "The waiting list grows to a year",
+    "matter": "The Counselling House is a small yellow house on the campus. Whoever is in a bad way can talk to somebody there for free. Doctor Samuel Birch runs it with one colleague and the nurse. In three weeks the university council decides on the budget. It is planned to cut the service by half, 60,000 pounds. The waiting time is already five weeks; then it would be a year. The council has only numbers in front of it. Doctor Birch may not tell it who comes to him and why, that is confidential. He finds it difficult to ask for something for himself. The player has offered to help. Steps: put up a box in which people can put their stories, without names and only if they want to; choose somebody who speaks in front of the council; ask for as many people as possible to sit in Founders' Hall on the day; find a proposal for where the money could come from. First step: write the text for the box with him. The first sentence should be: nobody has to.",
+    "truth": "Birch has been offered a better-paid job in the capital and must answer in two weeks. He hasn't told anybody. If the cut goes through, he will leave, because he couldn't look at the waiting list any more. The vice-chancellor went to him herself last winter and would support him, but she would have to declare that in the meeting. Sergeant Boone would speak if somebody asked her not to do it alone."
    }
   },
   {
@@ -7107,7 +7175,9 @@
      "Go hat shopping"
     ],
     "reward": "The real Pippa",
-    "if_ignored": "She changes universities"
+    "if_ignored": "She changes universities",
+    "matter": "Pippa Lonsdale, 19, is in her first term. On the train to Larkhaven she decided to become somebody else. Since then she has told people that she lived in Paris, plays in a band, has a famous aunt and always wears hats. None of it is true. She told different people different things. On Friday, in four days, there is a party, and everybody to whom she has told something will be there. On top of that her real mother is coming to visit on Saturday. Pippa can't sleep any more. She would like to disappear and has already filled in the form for a change of university. She tells the player because they were the only one who asked her about the hat and then waited for the answer. Steps: write down who has been told what; decide whom she tells the truth to and when; be there when she does it; get her through the evening. First step: go with her to the hat shop. She wants to give this one back, and it is easier for two.",
+    "truth": "At her old school Pippa was bullied for three years, and somebody there had always known everything about her. She wanted nobody to know her. Elliot Finch, whom she met on the train, has known from the start that she makes things up, because she had a school bag with her real name on it. He has never said anything and simply likes her. Jade Whitmore would find the truth more interesting than the band."
    }
   },
   {
@@ -7125,7 +7195,9 @@
      "Sit next to him"
     ],
     "reward": "A box of mackerel and two moved men",
-    "if_ignored": "The seat stays empty"
+    "if_ignored": "The seat stays empty",
+    "matter": "Augustin Wyck, 59, is a fisherman. His son Sebastian directs plays at the theatre. Augustin has never been to one. He has never been inside any theatre. A ticket for the premiere on Friday at half past seven lay in his letter box, first row, seat eleven. He would like to go. He is afraid of doing something wrong: he has no suit, he doesn't know when one claps, and he smells of fish, he says. He has asked nobody, because in the harbour they would laugh. He asks the player because they bought mackerel from him and mentioned the theatre. Sebastian mustn't know that he is coming, in case he turns round at the door after all. Steps: get a jacket in his size, for example from the theatre's costume store or from Tom Barrow; explain to him what happens in a theatre; fetch him at seven; get him past the foyer; sit beside him. First step: come aboard his boat tomorrow after six. He will offer fish and pretend that it is about something else.",
+    "truth": "Augustin was invited once before, six years ago. He stood in front of the theatre in his work jacket, saw the people and went home again. Sebastian saw him leave through the window and believes that his father was ashamed of him. Neither has ever spoken about it. In the wheelhouse Augustin keeps every newspaper cutting about his son, in a tin for fishing hooks."
    }
   },
   {
@@ -8752,7 +8824,9 @@
      "Decide whether to stop such a thief"
     ],
     "reward": "A bike for life",
-    "if_ignored": "He sleeps in his shop with a trap"
+    "if_ignored": "He sleeps in his shop with a trap",
+    "matter": "Hector Lyle hires out second-hand bikes. They are all painted green. In the last two months eleven have disappeared from the stand in front of his shop at night. Each came back after exactly a week, and each was better than before: new brakes, oiled chain, a lamp that works. Nothing was damaged, and there was no note. Hector doesn't understand it, and it annoys him. He has slept in the shop for three nights. The insurance company demands that he report the thefts by the end of the week, or it won't pay any more. If he reports them, the police will look for a thief. He would first like to know who it is. He himself can't follow anybody, because his bad knee can't cope with the hill. He asks the player because they ride one of the bikes. Steps: put out a bike as bait on Thursday night; follow it; see who repairs it and why; talk with them; then decide with Hector about the report. First step: unscrew the bell from the bait bike, so that one can recognise it.",
+    "truth": "It is Ronan Kerr, the carpenter and coastguard volunteer. In the summer a student had an accident on one of Hector's bikes because the brakes failed, and Ronan brought her to hospital. He didn't want to ruin Hector, who doesn't know about the accident, and so he is repairing one after another in secret. Two bikes with bad brakes are still in the stand. Joanna Reef helps him and has photographed everything."
    }
   },
   {
@@ -8770,7 +8844,9 @@
      "Finish before the spring tide"
     ],
     "reward": "Your name on a rib",
-    "if_ignored": "The sea takes the half-finished whale"
+    "if_ignored": "The sea takes the half-finished whale",
+    "matter": "Ximena Duarte, 24, studies sculpture. She is building a whale from driftwood on North Beach, eighteen metres long. It is her final project. The town has allowed it until the spring tide in nine days. If the whale is standing on the dune by then, it may stay all winter. If it is still lying below the high-water line, the sea will take it. The skeleton is finished. About two tonnes of wood are missing, and it must be moved forty metres up the beach. She needs forty people, a tractor and low tide, and she has none of these. She talks more easily with wood than with people. She asks the player because they brought her a plank without asking what it was for. Steps: collect wood along the coast; persuade Philippa Grange to lend the shelter's tractor; get forty people together for Saturday's low tide at two in the afternoon; pull. First step: walk along the beach with her as far as the harbour and learn which wood is good. Everyone who helps may carve their name into a rib.",
+    "truth": "The council has had a complaint: the hotel on the promenade wants to have the whale removed because it \"looks like rubbish\". The letter is lying in Ximena's bag, and she hasn't told anyone, for fear that nobody will help then. Some want to burn it on Bonfire Night. The whale has an empty space in the chest that she built on purpose. Her grandfather was a whaler, and it is meant as an apology."
    }
   },
   {
@@ -8788,7 +8864,9 @@
      "Hold still yourself"
     ],
     "reward": "A picture of your hands holding someone's",
-    "if_ignored": "An exhibition with nine gaps"
+    "if_ignored": "An exhibition with nine gaps",
+    "matter": "Joanna Reef, 23, is a photographer. She is deaf and speaks sign language; she reads lips if people look at her. In her exhibition she wants to show a hundred pairs of hands from Larkhaven, each with one sentence about what they do. She has ninety-one. The exhibition opens in sixteen days in the Ferry House. The nine that are missing are those of people who refuse, or who are ashamed of their hands. An interpreter hasn't helped, because people then talk with the interpreter instead of with her. She asks the player because they looked at her and not past her. She teaches them the first thirty signs. Steps: learn the signs, about an hour a day; find nine people who have a story, for example a fisherman, a cellist, a baker; ask them properly, and accept a no; be there when the pictures are taken; help to hang them. First step: learn \"may I?\", \"thank you\" and \"no problem\". Then go with her to the harbour at six.",
+    "truth": "The hundredth pair is to be her own hands together with somebody else's, and she has asked nobody yet. She hasn't said that to the player. Two years ago an exhibition of hers was reviewed under the headline \"Deaf girl takes pictures\", without a word about the pictures; she fears that it will be like that again. Celeste refuses because of her sore fingers, and Augustin Wyck because he has only eight."
    }
   },
   {
@@ -8806,7 +8884,9 @@
      "Be picked up yourself, once"
     ],
     "reward": "A train that'll wait for you",
-    "if_ignored": "Another December of goodbyes"
+    "if_ignored": "Another December of goodbyes",
+    "matter": "Ali Karim is the stationmaster of Larkhaven. In December almost everybody says goodbye on platform two: students go home, sailors go away, and there is crying every day. He has worked there for thirty-one years and has kept a list. Last December he counted 214 goodbyes and nine arrivals at which somebody was happy. This year he wants to see one happy arrival a day, from the first to the twenty-fourth. He can hold a train for three minutes and make announcements, but he may not leave the station, and he can't know who is waiting for whom. The player came to the station and asked whether they could help an old woman with her luggage. Steps: find people in town who miss somebody; find out whether the other person could come; help with tickets, for which there is a small fund of 300 pounds; make sure that somebody is standing there. First step: read the list of last year's nine with Ali. The first one this year ought to be on Friday at 5:12.",
+    "truth": "Ali himself is waiting. His son left on platform two eleven years ago after a quarrel and hasn't been back since. Ali looks at everybody who gets off the 5:12. He won't say it by himself, but his brother-in-law Glenn, the bus driver, knows it and has the address. The son has written twice; Ali has the letters and hasn't answered, because he didn't know how to apologise."
    }
   },
   {
@@ -8824,7 +8904,9 @@
      "Send in the report in time"
     ],
     "reward": "A comet with half your name",
-    "if_ignored": "Someone in Chile is faster"
+    "if_ignored": "Someone in Chile is faster",
+    "matter": "Oona Fairchild, 21, studies astronomy. Four nights ago she saw a small bright smudge through the university telescope that isn't on any map. It could be a new comet. Whoever reports a comet first may name it. To do so one needs three pictures from three different nights, so that one can calculate the orbit. She has one. In the next few days clouds are forecast, with only short gaps. An observatory in Chile searches the same part of the sky, and its report could come at any time. The telescope is old: one person must turn the dome by hand while the other takes the picture. Professor Obi has gone to a conference until Monday. Oona asks the player because they are awake at night anyway. Steps: stay awake for three nights; ask Sunniva Dahl, who studies the weather, when there will be gaps; take two more pictures; do the calculation; send the report. First step: come up to the dome at eleven tonight with something warm to drink and gloves.",
+    "truth": "The smudge is real, but Oona wasn't the first to see it. In the observatory's logbook of 1963 somebody drew it, a cleaning woman called Ada Finch, whom nobody believed. It is a comet that returns. Oona has found the page this morning and is tempted not to mention it. Ada was the aunt of the porter Mabel Finch. If one names it after both, it is right."
    }
   },
   {
@@ -8842,7 +8924,9 @@
      "Save his pride"
     ],
     "reward": "A decent lunch",
-    "if_ignored": "It's Monday for ever"
+    "if_ignored": "It's Monday for ever",
+    "matter": "Every Monday there is lasagne in the refectory. It is so bad that the student newspaper had it examined in a laboratory. Since that article the head of the kitchen, Bernard Tuttle, has refused to change anything. Yvette Lamarr, 23, an apprentice pastry chef, has to work there under him. She can cook considerably better and isn't allowed to. In two weeks the university decides whether the kitchen will be handed over to a large company, which would bring ready-made meals and dismiss fourteen people. So the food has to become better quickly. If Yvette says that to him openly, he will throw her out. She plans a tasting: ten lasagnes without names, and Tuttle as judge. She asks the player because they left the lasagne but thanked the staff. Steps: buy ingredients for ten; cook secretly on Sunday; get Tuttle to taste blind; do it in such a way that he doesn't lose face; put the winner on the menu. First step: come to the back entrance on Sunday at seven in the morning, and don't wear a white jacket.",
+    "truth": "Tuttle used to be an excellent cook. The recipe is his late mother's. But the university has cut the money per meal four times, so that nothing of the recipe is left. He is ashamed and would rather be considered a bad cook than complain. In a tasting he would recognise his mother's lasagne at once, if somebody cooked it with real ingredients. The recipe hangs in his locker."
    }
   },
   {
@@ -8860,7 +8944,9 @@
      "Go with him"
     ],
     "reward": "A tune for your own great day",
-    "if_ignored": "He plays on the cliff in a gale"
+    "if_ignored": "He plays on the cliff in a gale",
+    "matter": "Alasdair Munro, 21, plays the bagpipes. They are so loud that he may practise only on the cliff. An old fisherman, Rory Doyle, has died, and his widow has asked for pipes at the funeral on Thursday, in four days, in the Chapel on the Rocks. Alasdair has never played indoors, and the chapel is small. Pipes also have to be tuned differently in a closed room. On the cliff there is a storm warning until Wednesday. He has asked for a room in the music house and in the sports hall: both refused after the first note. He has never played at a funeral and is afraid of making a mistake at such a moment. He asks the player because they stood on the cliff and listened to a whole tune. Steps: find a room for three evenings; talk with the neighbours beforehand; practise the tune until he can play it without thinking; go with him on Thursday and give him the sign to start. First step: ask Father Cole for the key to the chapel, and take earplugs.",
+    "truth": "The tune which the widow wants is the one that Rory whistled when he came home. Nobody has ever written it down. Alasdair only knows half of it and hasn't dared to tell her. Market woman Peg Doyle, Rory's sister, can sing the rest. Alasdair's own father died last year. He didn't play at the funeral, and nobody asked him why."
    }
   },
   {
@@ -8878,7 +8964,9 @@
      "Sing until three"
     ],
     "reward": "Box nine, whenever you like",
-    "if_ignored": "The song stays on the list"
+    "if_ignored": "The song stays on the list",
+    "matter": "Mr. Ono, 58, runs a small karaoke bar with nine boxes. In the song list there is one that nobody else has ever chosen: number 911, a duet. It has been on the first page for eleven years. Mr. Ono sings only when everybody has gone. Next Monday the company that supplies the songs switches off the old system. Songs that haven't been sung in the past year are deleted, and this one can't be bought anywhere any more. It is enough if it is sung once from beginning to end by two people. The player was the last guest this evening and saw how he looked at the page. He has said that he needs a second voice, and that one doesn't have to sing well. Steps: learn the second part; practise with him after closing time, from one in the morning; find out what the song means to him, if he wants to tell; sing it before Monday. First step: sit down in box nine and hear the song once without singing along.",
+    "truth": "The second voice was his wife Keiko's. They recorded the song themselves; it exists only on this machine. She died eleven years ago. If it is deleted, her voice will be gone, too, because it can be heard on the track. He hasn't said that. Vera Castellane, who sometimes sings with him, has guessed it. Sylvie Marchetti could make a copy in ten minutes if anybody asked her."
    }
   },
   {
@@ -9345,7 +9433,9 @@
    "quests": [
     "quest.lost-first-year"
    ],
-   "player_hint": "You're new. Choose your subject and who you used to be before today."
+   "player_hint": "You're new. Choose your subject and who you used to be before today.",
+   "matter": "The player starts at Larkhaven University today, and they are moving into Marlowe Hall, a hall of residence for students. They applied for the place themselves and got room 314 by lot. They decide what they study, where they come from and why they wanted to get away from there. Nobody here knows them yet. Eleven people live on the third floor and share one kitchen and one bathroom. Elliot Finch, 18, has room 315. He is new too and has lost his way. Theo Marchetti lives at the other end of the corridor and presents a programme on the campus radio at night. The person with the keys is Daniel Osei. He looks after the floor and is strict about candles, because of the danger of fire. Lectures begin tomorrow at nine. This evening at seven the whole floor eats together, so that people get to know each other. The player doesn't have to go; then somebody will put a plate in front of the door. The first thing to do is to pick up the things on the stairs, and three people have offered to help.",
+   "truth": "Theo really does own the same book and is glad that somebody else reads it. He has been lonely since the summer. Elliot is afraid that he has chosen the wrong subject. Neither will say it on the first day."
   },
   {
    "name": "Nine minutes",
@@ -9359,7 +9449,9 @@
    "quests": [
     "quest.nine-minutes-between-floors"
    ],
-   "player_hint": "It's late, the library's emptying, and you only wanted to go down."
+   "player_hint": "It's late, the library's emptying, and you only wanted to go down.",
+   "matter": "It is just before closing time in the Whitcombe Library. The player has been working there, or reading, or avoiding going home, and wants to go down to the exit. Now they are stuck in the lift with a stranger, Priya Raman, 20, who studies mathematics. The lift is old and often stops between the fifth and the fourth floor. It has never fallen, there is enough air, and the emergency button works. The caretaker needs a quarter of an hour to come. According to Priya's list it always starts again by itself after nine minutes. She has been investigating it for a year, because she can't bear it when something has no explanation. She got in on purpose when she saw that there was only one person in the lift. That is the reason it is the player: it stops only for two. They may say something, ask Priya something, eat a lemon biscuit or press the button. They don't have to say anything personal. Afterwards she would like to know whether they would repeat the experiment.",
+   "truth": "The lift stops when two people both have something to say to each other or to somebody else and are holding it in. Priya's own secret is that she has already seen the player several times in the library and didn't dare to speak to them. That is the variable that she has marked as unknown."
   },
   {
    "name": "Kissing scene",
@@ -9374,7 +9466,9 @@
    "quests": [
     "quest.understudy-for-the-premiere"
    ],
-   "player_hint": "You came to the theatre to help with the lights, or to keep a friend company."
+   "player_hint": "You came to the theatre to help with the lights, or to keep a friend company.",
+   "matter": "The player is in the Halloran Theatre this evening because they volunteered to help with the lights or came with a friend. They aren't an actor. The Drama Society is rehearsing a love story. The premiere is in nine days, and the leading actor, Jakob Engel, has lost his voice for at least two weeks. Sebastian Wyck is the director. He needs somebody immediately. He has chosen the player because all the others are looking away: they already have parts or are afraid of three hundred lines of text. Robin Castellane is responsible for making sure that nobody in the theatre has to do anything they don't want to. A kissing scene is discussed beforehand, step by step, and it can be changed to a hug. All those involved are adults. The player can read a line, ask for a day to think it over or say no. If they refuse, Sebastian will be sad for ten minutes and then ask for help with the lights. If the premiere is cancelled, the society will have to pay back four hundred tickets.",
+   "truth": "Sebastian reserves a seat for his father at every premiere, and it has always stayed empty. He is so desperate this time because he put the ticket into his father's letter box himself. The partner in the kissing scene is whoever the story needs; it hasn't been settled yet, since that person is also just thinking about giving up."
   },
   {
    "name": "Tenth boat",
@@ -9388,7 +9482,9 @@
    "quests": [
     "quest.race-against-westmere"
    ],
-   "player_hint": "You turned up at the boathouse much too early. There are reasons, good or bad."
+   "player_hint": "You turned up at the boathouse much too early. There are reasons, good or bad.",
+   "matter": "It is twenty past five in the morning, and the player is at the boathouse of the rowing club. They decide why: they couldn't sleep, were on the way home, were jogging or had read the notice \"New people welcome\". The club is training for the race against Westmere, the university across the bay. Larkhaven has lost nine times in a row. A boat needs eight rowers. The man behind the bushes was number five and has just given up. Without an eighth person nobody can go out on the water today. Freya Lindholm, 22, is the captain. She asks the player because they are here, awake and about the right height. She prefers beginners, who don't have to unlearn anything. For today it is only one hour on calm water, and she says what to do. There are life jackets. Afterwards there are pancakes for everybody. The player can get in, watch from the bank or go home to bed. Whoever gets in and likes it can come again tomorrow at the same time.",
+   "truth": "Freya's right wrist is injured, and she is hiding it from the crew. A doctor has told her to stop for three months. She hopes to find somebody who can take her own place later on, and for that reason she looks so closely at new people."
   },
   {
    "name": "Written in pencil",
@@ -9404,7 +9500,9 @@
    "quests": [
     "quest.wall-by-table-four"
    ],
-   "player_hint": "You're a regular at a café where people write on the walls, and for weeks you've been writing to somebody."
+   "player_hint": "You're a regular at a café where people write on the walls, and for weeks you've been writing to somebody.",
+   "matter": "The player comes regularly to Café Marginalia in the harbour quarter. The guests there write on the walls in pencil; Rosa Delgado, the owner, allows it. Three weeks ago the player wrote a sentence next to table four, and a stranger has been answering ever since. They have never seen each other. They write about things that one doesn't easily say to people: being lonely, being new, fear of telephone calls. Today for the first time the other person has written that they are in the café now. The handwriting slopes to the left. Rosa knows who it is, because she sees everybody who sits down there. She doesn't say it, since it isn't hers to tell. But she has put a pencil on the saucer, so that the player can answer. About eleven people are in the room. The player can write something, look round at who is holding a pencil in the left hand, ask Rosa, or leave and come back tomorrow. Whoever it is has just as much courage as they have, and as little.",
+   "truth": "It is Kit Sorensen, the barista with the chipped tooth, who is left-handed. Kit has recognised the player by their coffee order and has been putting off writing \"I'm here\" for a week. Kit dropped out of the university and is afraid of being a disappointment to somebody who writes so cleverly."
   },
   {
    "name": "Last bus",
@@ -9418,7 +9516,9 @@
    "quests": [
     "quest.audition"
    ],
-   "player_hint": "You're on the way home after a very long day."
+   "player_hint": "You're on the way home after a very long day.",
+   "matter": "It is about half past midnight. The player is going home on the Night Bus Seven after a long day: work, an examination, a visit or a quarrel. They decide which. Leila Vance, 23, is a dance student and has just come from her second job. She has worked and trained for sixteen hours. The letter that slid out of her bag invites her to an audition with a dance company in the capital, on Saturday at eleven. That is in four days. It is what she has been working towards for years. But she has three shifts on that day, and without the money she can't pay the rent. The player now knows this because the paper lay open at their feet. She hasn't told anyone and is embarrassed. The bus takes another twenty minutes to the last stop. The player can give her the letter and say nothing, ask her about it, offer her something to eat or simply sit down opposite her. She wants no pity. A practical question is easier for her to answer.",
+   "truth": "Leila has decided not to go, and she has the letter of refusal in her other pocket. She would like somebody to talk her out of it, and would never admit that. The driver Glenn Hargreaves knows about it, because she fell asleep on his bus with the letter in her hand. He would drive her to the station on Saturday for nothing."
   },
   {
    "name": "Lantern Night",
@@ -9435,7 +9535,9 @@
    "quests": [
     "quest.no-thank-you"
    ],
-   "player_hint": "It's the last Friday in October. You've already been here for a few weeks and know some faces."
+   "player_hint": "It's the last Friday in October. You've already been here for a few weeks and know some faces.",
+   "matter": "It is the last Friday in October. On this evening Larkhaven switches off all its lights, and everybody walks down to the harbour with a lantern. The custom goes back to a power cut in 1988. The player has been here for about six weeks and has bought or been given a lantern. Whoever gives theirs to somebody is saying: I'd like to walk home with you. It can also simply be meant in a friendly way. Nobody has to give theirs away. The player already knows some people by sight. Amara Okafor, the student council president, is organising the evening and has no lantern of her own. Jonas Berg, a quiet geologist, is standing by himself at the water with two cups. Celeste Moreau, a cellist with sore fingers, is listening to something. Oscar Whitlock is the one laughing too loudly. Each of them is alone in the crowd for a different reason. The lights stay off until ten. The player can go to one of them, help Amara with the missing generator, write something on the lantern or walk down with it alone.",
+   "truth": "Jonas brought the second cup for a person he doesn't dare to approach. Celeste withdrew from the winter concert this morning, and nobody knows yet. Oscar is on day nine of a bet not to flirt and doesn't know how to stand there. Amara must decide by midnight about a job abroad that she has told nobody about."
   },
   {
    "name": "Interview with a cat",
@@ -9453,7 +9555,9 @@
     "quest.forty-one-hillside",
     "quest.recipe-for-forty"
    ],
-   "player_hint": "You're urgently looking for a room, and one has become free in the most popular shared house in Hillside."
+   "player_hint": "You're urgently looking for a room, and one has become free in the most popular shared house in Hillside.",
+   "matter": "The player is looking for a room. They have been living in a hostel or on a friend's sofa and must be out there by Sunday. Rooms are scarce in Larkhaven. Number 41 in Hillside is a shared house where one of five rooms has become free: small, half a window, cheap. Four people live there and choose together: Robin Castellane, Mateo Reyes, Amara Okafor and Sebastian Wyck. The player saw the notice at the university and wrote. Nineteen people were invited this afternoon, and the player is the last. The four are tired and would like to decide today. They don't ask about money first but about how somebody is, because they want to live together and not only side by side. The cat belongs to the house. When the four don't agree, they take the person she sits down with. It is a joke that has become a rule. Whoever sits still and doesn't grab her has the best chance. The player can answer the questions, ask some of their own or help Mateo at the stove, who is about to fall asleep.",
+   "truth": "The four must have a new tenant by the first of the month, because the landlord Crowther has raised the rent and is waiting for a reason to throw them out. They are ashamed to say so. The cat always sits down with whoever has fish or worries in their pocket, as Robin has noticed."
   },
   {
    "name": "Someone who argues back",
@@ -9469,7 +9573,9 @@
     "quest.argument-with-a-win",
     "quest.story-about-the-rents"
    ],
-   "player_hint": "You're attending the open evening of the Debating Union. You're there voluntarily, more or less."
+   "player_hint": "You're attending the open evening of the Debating Union. You're there voluntarily, more or less.",
+   "matter": "The Debating Union holds an open evening once a month. Guests may listen and also speak. The player came because they were curious, because it was raining or because Nadia Haddad brought them; she writes for the student newspaper. One person defends a sentence, another argues against it, and the audience decides. Today's sentence is \"Love is a bad reason\". Imogen Ashworth, 21, is defending it. She hasn't lost for years, and most people no longer dare to argue against her. The player has just said aloud that they would. Now it is their turn. They have three minutes at the front. They don't need to know any rules: they have to give one reason why love can be a good reason for something, an example is enough. Nobody is laughed at here, and Imogen herself has asked not to be spared. If they lose, nothing happens. If they do well, she will ask them something, because she is looking for a partner for the national final in five weeks. They can also say that it was a mistake and sit down.",
+   "truth": "Imogen doesn't believe in the sentence. Her father always taught her that one must not decide anything out of affection. She has just found out something bad about his firm, and she loves him all the same. She hopes that somebody will prove to her that she is wrong."
   },
   {
    "name": "Those who stay",
@@ -9486,7 +9592,9 @@
    "quests": [
     "quest.christmas-for-those-who-stay"
    ],
-   "player_hint": "It's the twenty-second of December. Everyone else has gone home. You haven't, for reasons of your own."
+   "player_hint": "It's the twenty-second of December. Everyone else has gone home. You haven't, for reasons of your own.",
+   "matter": "It is the twenty-second of December. The lectures are over, and almost all the students have gone home. The player is staying in Marlowe Hall over Christmas. They know why: the journey is too expensive, there is a quarrel at home, there is nobody there, or they simply wanted peace. They don't have to tell anybody. Nineteen people are left in the building. The refectory is closed until January. Daniel Osei is responsible for the hall and stays every year. He is preparing one meal for everybody on the evening of the twenty-fourth, because last year each of them sat alone. Each person writes down one dish that reminds them of home, and then they cook them all together. In the kitchen are also Hana Ito, who builds robots, Beatrix Lowe, who studies plants, and Yusuf Demir, who studies languages. The nineteenth line is the player's. They can write down a dish, help with the lights, invent something or take their noodles to their room. In that case a plate will be left in front of their door.",
+   "truth": "Daniel hasn't been home for three years, since his brother's death, and has written nothing on the first line of the list. If the player notices that and asks him, he will tell them. Hana is staying because she told her parents that she had failed nothing, and that isn't true."
   }
  ]
 }

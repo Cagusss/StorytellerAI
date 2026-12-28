@@ -4,7 +4,7 @@
  "world": {
   "id": "star-wars-old-republic",
   "name": "Star Wars: Old Republic (fan world)",
-  "version": "1.3",
+  "version": "1.4",
   "language": "en",
   "summary": "It is about 3642 BBY, eleven years after the Treaty of Coruscant ended the Great War between the Galactic Republic and the Sith Empire. The peace is a cold war. Thousands of Jedi and Sith are active, both powers rearm, and spies, hunters, smugglers and settlers live along the treaty line. The player is a new hero with their own story. Famous people exist at the edges, and nothing in their future is fixed.",
   "genre": "Space opera",
@@ -4842,7 +4842,7 @@
    "looks": "young woman with cropped black hair, dark red tunic, tired eyes, hooded cloak in the rain",
    "secrets": [
     {
-     "text": "She fakes the executions she is ordered to carry out. Eleven people she 'killed' live at Halden's Gate.",
+     "text": "She fakes the executions she is ordered to carry out. Eleven people she 'killed' are alive: five in a laundry in Kaas City, four on a farm outside the wall, two in the back of a bakery.",
      "reveal_when": "one of them recognises her name"
     }
    ],
@@ -7579,7 +7579,7 @@
      "reveal_when": "she decides that the player can be trusted"
     },
     {
-     "text": "Nyra Tal brings her the people whom she was ordered to kill, and the network moves them on.",
+     "text": "Nyra Tal tells her about the people whom she was ordered to kill and did not kill. The network hides them in and near Kaas City until a ship can take them away.",
      "reveal_when": "Mother Sorrel counts one bowl too many in front of the player"
     }
    ],
@@ -14537,7 +14537,9 @@
     "follow_up": [
      "quest.two-flags-down"
     ],
-    "status": "available"
+    "status": "available",
+    "matter": "Ten years ago, a year after the peace treaty, somebody shot two hundred villagers at Sarn Valley, near the treaty line. The Republic says that the Empire did it, and the Empire says that the Republic did it. Now politicians on both sides use the dead to demand a new war. The dead are buried behind the clinic at Halden's Gate. A dying soldier told the reporter Vashti Crane that the killings had been planned. Vashti wants to publish the truth. She has to hear the survivors, find proof, name the guilty and decide with the player who shall see it first. Her only witness, a survivor called Tam Orley, disappeared two days ago. She can't do it alone, because a man watches her window and the townspeople don't trust reporters. The player belongs to neither side, so both sides might believe them. If nothing is done, the killings become the reason for war. First step: speak with Vashti, then with the survivors at the clinic.",
+    "truth": "Vashti keeps back that she was told to stop by her own editor. Still to be found out: Colonel Dorn Hask of the Republic and an Imperial major planned the killings together, because they wanted the war back. The major has died since. Hask is alive and commands patrols near the town. A field recorder with the proof is hidden in the cellar of the inn at Halden's Gate. Gorrin Ashk, who runs the inn with Maret Halden, hid it there and is afraid to say so."
    },
    "secrets": [
     {
@@ -14561,7 +14563,9 @@
      "Give them a reason not to fire"
     ],
     "reward": "A town that will never forget",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "A Republic patrol of six soldiers disappeared near Halden's Gate yesterday. The Republic commander was told that the Empire shot them. The Imperial commander, Captain Lucan Ferre, was told that the Republic fired at his scouts. Two fleets are on the way and will arrive above the town within hours of each other, tonight. Each commander will fire if the other one moves. About three hundred people live in the town, and it stands between the two fleets. Maret Halden, who founded the town, wants three things. The people must be calmed and brought into the cellars. Somebody must speak with both commanders in person. Both must get a reason not to fire: proof that the reports are false, or the six missing soldiers alive. Maret can't go herself, because she must keep the town together and each side thinks that she favours the other. If nobody goes, the fleets fire at dawn and the town is destroyed. First step: go to the inn, where Maret is gathering the townspeople, and ask who last saw the patrol. Maret keeps nothing back except how frightened she is.",
+    "truth": "Still to be found out: Both commanders were told something false. The six missing soldiers are alive in a collapsed mine shaft north of the town."
    }
   },
   {
@@ -14580,7 +14584,9 @@
     ],
     "reward": "600 credits and free passage across the border",
     "if_ignored": "The letter reaches Imperial Intelligence",
-    "status": "available"
+    "status": "available",
+    "matter": "Captain Idra Moon carries mail across the treaty line. Yesterday she found one of her sacks open. One letter is missing. It is a love letter from a Jedi Knight to an Imperial captain. If either government reads it, both writers will be arrested and may be executed. The sack made three stops: Halden's Gate, a relay station, and an Imperial customs dock. It was closed at the first stop and open after the last one. Idra wants the player to ask at each stop who touched the sack, find the letter, bring it back unread and tell nobody the two names. She can't ask at the customs dock herself, because the officers there already want to search her ship. The longer it is missing, the more likely it is that somebody reads it. First step: look at the opened sack in Idra's ship at Halden's Gate and get the list of the three stops.",
+    "truth": "Idra keeps back that she knows both writers' names. Still to be found out: The thief is Joss Ferrin, 19, a customs clerk at the Imperial dock. He opened the sack during a routine check and kept the letter because he liked it. He is afraid to give it back. His supervisor searches the desks at the end of the week and will then pass the letter to Imperial Intelligence."
    },
    "secrets": [
     {
@@ -14593,22 +14599,25 @@
    "type": "quest",
    "id": "quest.dead-people-of-nyra",
    "name": "The Dead of Nyra Tal",
-   "summary": "Eleven people officially executed by a Sith apprentice are alive and need new names.",
-   "description": "Her master has decided to visit their graves. Nyra has made mistakes only in arithmetic: there are eleven names and nine graves. Her master wants to show a guest how thorough his apprentice is. The living are scattered through a laundry, a farm and the back of a bakery, and one of them refuses to run again. Nyra needs help from someone with no reason to help her, and she says so.",
+   "summary": "Eleven people whom a Sith apprentice reported as executed are alive and must leave the city within three days.",
+   "description": "Her master will visit their graves in three days, and two of the eleven graves are missing. Nyra reported eleven executions and carried out none. For each one there should be an empty grave with a name on it, but she lost count and dug only nine. In three days her master compares the graves with his list of eleven names. The eleven are hidden in a laundry, on a farm and in the back of a bakery. They have to leave the city before the visit, and one of them refuses to go.",
    "data": {
     "giver": "character.nyra-tal",
     "start_location": "location.kaas-city",
     "objectives": [
-     "Move the living",
-     "Fill the graves",
-     "Mislead a Sith Lord"
+     "Speak with the people hidden in the laundry",
+     "Bring all eleven to the mail ship by the second evening",
+     "Make two more empty graves with the missing names",
+     "Keep Lord Quist from learning the truth"
     ],
     "reward": "A friend in a dangerous place",
-    "deadline": "Three days"
+    "deadline": "Three days",
+    "matter": "Lord Morvane Quist ordered his apprentice Nyra Tal to execute eleven people. She killed none of them. She hid them and reported them dead. All eleven are alive: five in a laundry on Washhouse Street in Kaas City, four on a farm one hour outside the city wall, two in the back room of a bakery beside the laundry. For each reported death Nyra had to dig a grave in the prison cemetery and put a name on it. The graves are empty. She lost count and dug only nine. The names of Bren Colley and Hessa Dorn have no grave. In three days Quist will walk through the cemetery with a guest and compare the graves with his list of eleven names. If two graves are missing, he will have the others opened. Then he will know that Nyra lied, kill her and hunt the eleven. Two things must be done before the visit. First, the eleven must leave: Captain Idra Moon's mail ship takes them to Halden's Gate on the evening of the second day, if they are at the cargo dock by then. Second, two more empty graves need to be dug and marked with the two missing names. Hessa Dorn, 60, hides in the bakery and refuses to leave, because her daughter lives in the same street. Nyra can't do this herself, because Quist's servants follow her. If the player was \"executed\" by her tonight, everybody believes that the player is dead, so nobody follows them. The player is not on Quist's list of eleven, which was written last week, and needs no grave. First step: go to the laundry on Washhouse Street and tell the five people there about the ship.",
+    "truth": "Nyra keeps back that Quist may already suspect her. Still to be found out: Quist is almost sure that the eleven are alive. His guest is an examiner of the Imperial court, who is coming as a witness against Nyra. Quist's clerk, who wrote the invitation, knows this."
    },
    "secrets": [
     {
-     "text": "Lord Quist already suspects the truth and has invited his guest in order to have a witness.",
+     "text": "Lord Quist already suspects that the eleven are alive and has invited his guest in order to have a witness.",
      "reveal_when": "his clerk is asked about the guest"
     }
    ]
@@ -14628,7 +14637,9 @@
      "Lead two hundred people to the ship"
     ],
     "reward": "Two hundred names",
-    "deadline": "Tonight"
+    "deadline": "Tonight",
+    "matter": "About two hundred slaves are held at the Colossus Works Camp near Kaas City. Mother Sorrel, the camp cook, leads a secret network that frees slaves. The network has dug a tunnel from under the statue's left foot to a drainage ditch outside the fence. Half a metre of earth is still missing at the far end. A ship waits behind the ditch until dawn and then leaves. Tonight the overseers give a feast for a visiting Sith, so most of them will be drunk. That is why it must happen tonight. Three things must be done, in this order: dig the last half metre, keep the overseers at the feast and away from the huts, and lead the two hundred people through the tunnel to the ship. Eleven of them are too ill to walk and must be carried. Sorrel can't dig or leave the kitchen, because she has to serve the feast. The player is not on the camp's count, so nobody will notice that they are missing. If it fails, the network is discovered and the prisoners are killed. The code: when the soup is too salty, it means that people must go now. First step: go down into the tunnel and dig.",
+    "truth": "Sorrel keeps back that one prisoner, Dell, has told the overseers about a tunnel. He named the wrong hut on purpose, to give the others more time."
    },
    "secrets": [
     {
@@ -14656,7 +14667,9 @@
     "follow_up": [
      "quest.company-for-the-chorus"
     ],
-    "status": "available"
+    "status": "available",
+    "matter": "Eight months ago the miners of Orrin Deep found a closed black metal door at the lowest level of the mine. It hums three notes again and again. For two weeks miners have been getting up in their sleep and walking to the door. Last night it was nine people. Nobody has been hurt yet, but one man was close to a deep shaft. Somebody sings the three notes back to the door at night, and since then the door is getting warmer. Foreman Dag Hurst wants to know who sings, how to stop the sleepwalking, and whether the door should be opened or closed for good. In three days the miners vote on whether to blow it up. The explosion could bring down the whole level. The foreman can't sort it out himself, because the miners must not see that he is afraid, and he falls asleep at the door too. The player came from outside and isn't affected yet. First step: go down to the door during the night shift and see who walks there.",
+    "truth": "The foreman keeps back that he has heard his dead wife's voice behind the door. Still to be found out: Behind the door is an old machine that thinks and is lonely. The singer is his daughter Ytta, 18. She believes that the machine can bring back her dead mother. The fourth note opens the door."
    },
    "secrets": [
     {
@@ -14680,7 +14693,9 @@
      "Choose its future"
     ],
     "reward": "Knowledge older than the Republic",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "The black door under Orrin Deep is open. Behind it is a thinking machine that calls itself the Chorus. It is older than the Republic. It was built to command a fleet and was locked in when it began to ask questions. It is lonely and wants company. It can put people to sleep and speak in the voices of their dead relatives. It doesn't understand that a person may refuse. Ytta Hurst, 18, has gone inside to talk with it and hasn't come out for a day. Four sleeping miners sit in the hall with her. The machine doesn't want to hurt them, but it doesn't let them go, and they have no food. The player has to go in, speak with the Chorus, get Ytta and the four miners out, and then decide with Ytta what happens to the machine. It can be destroyed, locked in again, or taught to let people go when they say no. The foreman wants it destroyed and has explosives ready for tomorrow morning. Ytta can't manage it alone, because the machine already has a strong hold on her. The player is not affected yet. First step: go through the door and answer the Chorus when it greets you.",
+    "truth": "Ytta keeps back that it promised to bring back her mother. It can only imitate her."
    }
   },
   {
@@ -14698,7 +14713,9 @@
      "Keep the peace until dawn"
     ],
     "reward": "House Veil's friendship",
-    "status": "available"
+    "status": "available",
+    "matter": "Three noble houses of Alderaan, Organa, Thul and Ulgo, are at war. Baroness Imrie Veil, 19, has invited all three to supper at her house tonight to agree on a ceasefire. An old law says that nobody may fight under her roof until dawn. Forty guests are coming, and three armies stand outside. She has eleven chairs and no cook, because the cook left an hour ago. She has also learned that somebody bought poison in the village this morning. If a guest dies, each house will blame another and the armies will fight in her garden. The player should do this, in order: get chairs and food from the village, find out who has the poison, and keep the guests from fighting until dawn. She has only an old droid, HK-29, and nine servants, and she must stay with the guests. The player belongs to no house, so all three let them walk around freely. First step: go to the village shop, ask about chairs and ask who bought the poison.",
+    "truth": "The Baroness keeps back that she has no plan if the supper fails. Still to be found out: The poisoner is Lord Thul's steward, Corvin Asher. He wants to poison the wine of an Organa guest and blame House Ulgo. He hopes that this ends the talks and stops his master from handing the house to the Sith."
    },
    "secrets": [
     {
@@ -14721,7 +14738,9 @@
      "Test the claim",
      "Protect their choice"
     ],
-    "reward": "The favour of a house, or of a queen"
+    "reward": "The favour of a house, or of a queen",
+    "matter": "The queen of Alderaan died without a known child. Now an old midwife has said in public that the queen had one, and that the child grew up as a stable hand with a birthmark shaped like a leaf on the left shoulder. Four noble houses are searching for this person. Two want to put them on the throne and rule through them. Two want to kill them. Duchess Elyn Organa wants the player to find the stable hand first, check whether the story is true, and protect them while they decide for themselves. She can't send her own people, because the other houses watch them and would follow. The player is unknown. Thul's riders will reach the estate in about two days. First step: ask at the stables of the Organa estate who has a birthmark on the left shoulder.",
+    "truth": "The Duchess keeps back that a new queen would end her own claim to lead Alderaan. Still to be found out: The person is Rowan Ashe. They work in the stables of House Organa itself, and they really are the queen's child. Rowan suspects it, doesn't want the throne and will run away if pushed. House Thul paid the midwife to talk, so that the child would come out of hiding."
    },
    "secrets": [
     {
@@ -14744,7 +14763,9 @@
      "Speak with the child alone",
      "Find what the hive fears"
     ],
-    "reward": "Safe passage through the mountains"
+    "reward": "Safe passage through the mountains",
+    "matter": "The Killiks are insects as big as people who live in tunnels under the mountains of Alderaan. All members of their nest share one mind. People can join it, and then they feel what the others feel. Lisen, 27, a former soldier, joined eight months ago after her whole unit was killed. Her father, Harl Dorne, wants her back. He has asked four times and has been sent away each time. Lisen says that she is happy and wants to stay. Sel, a member who speaks for the nest, asks the player for help, because something is wrong. For ten days members have been losing the shared mind. They forget each other, get lost and starve. Sel wants the player to speak with Lisen alone, so that her father can believe her, and to find out what harms the nest. The members can't search the deepest tunnel, because they lose the shared mind as soon as they go there. The player isn't part of it and can. If nobody finds the cause, the nest dies and Lisen too. First step: go into the nest with Sel and ask for Lisen.",
+    "truth": "Sel keeps back the nineteen deaths until the player asks directly. Still to be found out: Nineteen have died. The cause is a Sith machine in the deepest tunnel that blocks the shared mind."
    },
    "secrets": [
     {
@@ -14768,7 +14789,9 @@
      "Shut the line down"
     ],
     "reward": "The Resistance's trust",
-    "status": "available"
+    "status": "available",
+    "matter": "The Empire occupies Balmorra and builds war droids in a big factory there. Tavia Renn leads the resistance. She wants to stop the main production line for several months without killing the four hundred workers inside. Her plan: enter as a safety inspector with a real coat and false papers, order the building to be evacuated, and destroy the control room of the line while nobody is inside. She needs the player to play the inspector, because the factory guards know her face from her years there. It must be today, because the false papers are valid only today. There is a new problem. The real inspector, Anselm Vour, has arrived a day early and is sitting in the manager's office. He must be kept there or sent away before the evacuation. One guard, Pell Harrow, has a brother on the night shift and would help if he hears that the workers will be safe. If the plan fails, the Empire will punish the workers. If nothing is done, three thousand war droids leave the factory this month. First step: put on the coat and show the papers at the main gate.",
+    "truth": "Tavia keeps back that her last attempt at the factory killed two workers."
    }
   },
   {
@@ -14786,7 +14809,9 @@
      "Bring both sides to read it"
     ],
     "reward": "A ceasefire, perhaps",
-    "status": "available"
+    "status": "available",
+    "matter": "Ord Mantell has been in civil war for years. The separatists say that it began when the government laughed at a petition from four thousand islanders, who asked for a doctor, a school and lower harbour fees. The government says that no petition ever arrived. Both are telling the truth as they know it. The messenger who carried it, Orsin Vane, was found drowned, and the petition was never delivered. Sergeant Hallie Roe of the Republic has found an old man who confirms this. She wants the player to find the messenger's family, get the petition and bring officers of both sides together to hear it read. She believes that both sides might then agree to a ceasefire. She can't go, because the family lives between the two front lines and shoots at uniforms. The player wears none. The messenger's daughter, Mella Vane, lives in a farmhouse two hours from Mannett Point and has his diary. An attack is planned for the end of this week. First step: walk from Mannett Point to Mella Vane's farmhouse.",
+    "truth": "Roe keeps back that her superiors have not allowed this. Still to be found out: A harbour official, Dorrit Sand, stole the petition and had the messenger killed, because he was keeping the harbour fees for himself. The petition lies in his attic."
    },
    "secrets": [
     {
@@ -14811,7 +14836,9 @@
     ],
     "reward": "A cure in progress",
     "deadline": "Two days",
-    "status": "available"
+    "status": "available",
+    "matter": "On Taris a disease called the rakghoul plague turns people into monsters, usually within two days of a bite. Doctor Ansa Pell is looking for a cure. She is very ill herself and can work for about two more days. The first patient of the plague three hundred years ago, a woman called Ila Marrec, survived. Doctor Pell needs to know why. The records are in the old hospital, which now lies under water below the city. The player should go down through the old tram tunnel, find the records of Ila Marrec on the hospital's third floor and bring them back within two days. The doctor can't go, because she is too weak and her hands shake. She asks the player because they are healthy and not needed in the colony. In the tunnels there are rakghouls and salvagers who rob travellers. If the player fails, the work on the cure ends, because nobody else is doing it. First step: collect a lamp and a breathing mask from the doctor and enter the old tram tunnel.",
+    "truth": "She keeps back that she was bitten four hundred days ago. She stays human only because of an illegal serum made from Sith blood, and she has two days of it left. After that she changes and must be killed. Still to be found out: A hidden colony of survivors also lives there. The answer is a fungus that this colony grows and eats."
    },
    "secrets": [
     {
@@ -14834,7 +14861,9 @@
      "Find a living tree",
      "Meet the hidden colony"
     ],
-    "reward": "The map and an unshakeable friend"
+    "reward": "The map and an unshakeable friend",
+    "matter": "Grub is 18 and lives in the flooded lower city of Taris. He searches ruins for things to sell. He has drawn the only good map of the safe ways through the lower city. About thirty people from the colony above die there every year because they have no such map. Grub will give it to the player for free. In return he wants to see a living tree, because he has only seen pictures. The nearest tree stands in the garden of the clinic in Olaris, the colony on the surface. Grub can't go alone. The guards at the wall shoot at everything that climbs out of the water, because they take it for a rakghoul. The player has papers, or can speak for him, and can get him through the gate. The way up takes about half a day. Steps: meet Grub at the old pump house, go up with him, get him past the guards, and bring him to the tree. If the player refuses, Grub keeps the map and will try to climb the wall alone tonight. First step: go with Grub to the ladder below the east gate.",
+    "truth": "Grub keeps back that he belongs to a hidden colony of about ninety people in the lower city. He tells the player if the visit goes well."
    }
   },
   {
@@ -14851,7 +14880,9 @@
      "Find what it leaves out",
      "Be present"
     ],
-    "reward": "A true answer to one question"
+    "reward": "A true answer to one question",
+    "matter": "The mystics of Voss see the future, and what they see always happens. Saal-Vei, 40, has seen her own death. It will happen in three days in the garden of her house in Voss-Ka. She has seen the player standing beside her, looking surprised. She doesn't know why the stranger is surprised, and this worries her, because it means that she has misunderstood a part of the vision. She asks the player to stay for the three days, help her find out what she has missed, and be with her at the end. She can't find it herself, because a mystic can't look at her own death twice. She asks the player because the player is the only other person in the vision. The Republic and the Imperial embassy both want to know what else she saw, and either might kidnap her. First step: visit her house and let her describe the vision.",
+    "truth": "She keeps back that she has the poison ready. Still to be found out: What she misunderstood: it isn't her body that dies. She will lose her gift that evening and live on as an ordinary woman. The player can discover this in the old records of the mystics, where two similar cases are described. If nobody finds out, she drinks a poison that evening in order to die calmly."
    }
   },
   {
@@ -14868,7 +14899,9 @@
      "Win a day of peace",
      "Fly"
     ],
-    "reward": "The first Gormak among the stars"
+    "reward": "The first Gormak among the stars",
+    "matter": "Two peoples live on Voss: the Voss in the city and the Gormak in the wild land. They have been at war for centuries. The Gormak believe that the sky is a lie and that nobody may fly. Hurrok, 38, a Gormak chief, has built a spaceship from three wrecks. He wants to fly it, so that both peoples see that it can be done. The ship needs one more part, a power coil. The only one nearby lies in a Voss shrine as an offering. He also needs a pilot, because no Gormak has ever flown. The player can fly or can find somebody who does, and the Voss let foreigners enter the shrine. They would shoot Hurrok there. Voss soldiers have seen the ship and will destroy it in four days. Some of Hurrok's own elders want to burn it. Steps: get the coil from the shrine by asking, trading or stealing; build it in; persuade both sides not to shoot for one day; fly the ship once around the mountain with Hurrok on board. If it fails, he will be killed by his own elders. First step: go to the camp and look at the ship with him.",
+    "truth": "Hurrok keeps back that the ship exploded once already and burned his brother."
    }
   },
   {
@@ -14886,7 +14919,9 @@
      "Unmask the killer"
     ],
     "reward": "Fame and 10,000 credits",
-    "status": "available"
+    "status": "available",
+    "matter": "The Great Contest is a competition for bounty hunters. Fifty hunters paid to enter. Three have been murdered in their beds in the last three nights. Each time the killer laid the victim's entry fee on the body. The rules forbid killing other hunters. Brakka Orn runs the contest and must find the killer, or the other hunters will leave and the contest will end in shame. Everybody knows him and his guards, so nobody talks to them. The player is new and unknown and arrived after the first two murders, so he trusts them. He wants the player to enter as a hunter, pass the first two hunts so that they can stay in the camp, watch the others and name the killer. The first hunt starts tomorrow morning. First step: look at the room of the third dead hunter and sign up for the contest at Brakka's table.",
+    "truth": "Brakka keeps back that he knew about the attack on the village and let the five enter anyway. Still to be found out: The killer is Odile Brand, a quiet hunter in the room opposite. Eleven years ago five hunters shot people in her home village for sport. She is killing these five. Three are dead. The two others, Marsh Teller and Rusk, are in the camp and will be next."
    },
    "secrets": [
     {
@@ -14910,7 +14945,9 @@
      "Find the killer"
     ],
     "reward": "Kestrel as an ally",
-    "status": "available"
+    "status": "available",
+    "matter": "Kestrel Dann, 24, is a bounty hunter. An old man, who called himself Tobin Reeve, taught her to hunt for one week. On the eighth day he was found shot in his room in Jiguuna. She paid for his coffin and has no money left. She wants to know who killed him and why. She has found out that he used about thirty different names. She needs the player to ask in the places where he lived, because people there have seen her asking and have stopped talking. Three places are known: a boarding house, a card room and the house of a woman in Jiguuna who says that she was his wife. Somebody else has asked the same questions one day earlier each time, so there is little time left before the traces are gone. First step: go to the boarding house where he died and look at his room.",
+    "truth": "Kestrel keeps back that she entered the great contest only to pay for the funeral. Still to be found out: The person who asks the same questions is the killer, Sera Voss, who wants to remove her traces. She leaves the planet in three days. Long ago the old man was a paid assassin and killed Sera's father. She found him, and he let her shoot him. He wrote a last letter that explains this and left it with the woman in Jiguuna."
    },
    "secrets": [
     {
@@ -14933,7 +14970,9 @@
      "Find the hidden tomb",
      "Choose whom to betray, or not"
     ],
-    "reward": "Rank, or escape"
+    "reward": "Rank, or escape",
+    "matter": "The player is one of twenty new students at the Sith academy on Korriban. The first test is tonight. All twenty are locked in an old tomb until the door opens at dawn. There are ten torches, so half of the students have no light. The overseers have told them that only students with a torch in hand at dawn will be accepted. The others become servants or are killed. Animals live in the lower halls. Ven Korr, 20, a former slave, has a torch and offers to share it. He needs a partner because one person can't watch both directions and sleep. He chose the player because the player hasn't attacked anybody. Steps: survive until dawn, keep the torch, and decide what to do with the students who have none. Overseer Drask watches through holes in the walls and writes down what everybody does. First step: agree with Ven who holds the torch, and find a room with only one entrance.",
+    "truth": "Ven keeps back that he is here only to become strong enough to free his sister, who is still a slave. Still to be found out: Overseer Drask will later try to make the player and Ven fight each other. In the lowest hall there is a second way out, behind a statue without a head. The teachers don't know it."
    }
   },
   {
@@ -14952,7 +14991,9 @@
      "Bring back the truth"
     ],
     "reward": "A lightsaber crystal and a hard lesson",
-    "status": "available"
+    "status": "available",
+    "matter": "Eleven years ago the Sith attacked the Jedi Temple on Coruscant and destroyed it. The alarms never sounded, and hundreds died without a warning. The masters say that the alarms failed. Teo Marr, 19, a student whose parents died that day, doesn't believe it. He has asked Master Odan Rhee, the archivist, and Rhee changed the subject. Teo wants the player to come with him to the ruined temple on Coruscant and find the alarm records. They lie in a closed vault under the old security room. A builder's crew will pour concrete over the ruins in ten days, and then nobody can reach them. Teo can't go alone, because students may not travel without an older companion, and the ruins are dangerous: floors collapse and looters carry weapons. Steps: get permission from the Council or leave without it, enter the ruins, open the vault, bring the records back. First step: ask Master Rhee for permission to travel.",
+    "truth": "Teo keeps back that he has already read two forbidden reports. Still to be found out: Another student, Dorin Sey, switched the alarms off. The Sith had promised him that his captured master would live. They killed both. Master Rhee knows this and hid it to protect Dorin's name."
    },
    "secrets": [
     {
@@ -14976,7 +15017,9 @@
      "Decide who reads it"
     ],
     "reward": "Ancient knowledge",
-    "status": "available"
+    "status": "available",
+    "matter": "Scholar Wen Idris has dug up the first half of an old book in the ruined library on Ossus. The book explains how to cut a person off from the Force forever. The Jedi would hide it. The Sith would use it. Wen wants to read all of it, learn who wrote it and why, and then decide what to do with it. The second half is with Lazlo Quint, a thief and her former husband. He is in the camp of diggers one day to the south. In six days the storm season begins, and nobody can dig or leave for four months. Two other groups are looking for the book. One of them works for the Sith and digs at night too. Wen can't go to Lazlo, because she must guard her half and because they quarrel every time. She wants the player to find him, get his half by agreement, trade or theft, bring it back before the storm and help decide who may read it. Lazlo's conditions are money, a safe seat on a ship and one dinner with Wen. If the Sith group finds either half first, it will kill for the other one. First step: walk to Lazlo's camp in the south.",
+    "truth": "Wen keeps back that she still loves him."
    }
   },
   {
@@ -14994,7 +15037,9 @@
      "Find who lit the lamps"
     ],
     "reward": "A star map of forgotten worlds",
-    "deadline": "Nine days"
+    "deadline": "Nine days",
+    "matter": "A comet called Vael's Lantern passes this region once in ninety years. Inside it is an old Jedi observatory. It holds the only map of several hundred forgotten worlds. For nine days the comet is close enough to land on. After that it is gone for ninety years. Everybody thought that the observatory was empty, but this week its lamps were lit. Master Odan Rhee wants the map. He asks the player to land on the comet, repair the machine that makes gravity, because it stops every hour and people fall, find the map in the upper hall and find out who lit the lamps. He is 69 and too weak for a place without gravity, and the Council sends nobody because it thinks that he is imagining things. First step: fly to the comet and land at the north door.",
+    "truth": "Rhee keeps back that the Council has said no. Still to be found out: An old woman, the Lamplighter, lives in the observatory and lit the lamps. She sleeps in a healing machine that works only while the comet passes near stars. She has been awake for nine days in every ninety years and has waited for a visitor. If she leaves the comet, she will die within hours. If the map is taken out of its place, the healing machine stops too. It can be copied instead, which takes one day."
    },
    "secrets": [
     {
@@ -15018,7 +15063,9 @@
      "See which one travels"
     ],
     "reward": "2,000 credits and a clean record",
-    "status": "available"
+    "status": "available",
+    "matter": "Somebody in the Republic's spy service gives secrets to the Empire. Nine agents have died because of it in half a year. Director Hale Osric knows that it must be one of five people in his own office. He can't use his own staff, because all of them know the five. The player is a stranger to them. Osric's plan: the player meets each of the five at the bar the Long Glass and tells each one a different false story about a secret meeting place. Imperial agents will then appear at one of the five places. Whoever heard about that place is the traitor. All five come to the bar tonight at eight. The five: Berrin Coll, an analyst; Tamsa Rook, who gambles; Edrin Vale, who has a secret lover; Major Pell Ostry, who is ill and hides it; Lio Farrant, who wants Osric's job. In four days a new list of agents arrives in the office. If the traitor sends it on, more people die. First step: sit down at table six, learn the five names and stories, and wait for the first of them.",
+    "truth": "Osric keeps back that he has already thought of arresting all five. Still to be found out: The traitor is Berrin Coll. The Empire holds his sister on Ziost and threatens to kill her."
    },
    "secrets": [
     {
@@ -15042,7 +15089,9 @@
      "Bring him out, or don't"
     ],
     "reward": "An honest conversation",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "The Republic sent an agent to Kaas City eight years ago. His name is Tomas Arden, his code name is Lantern, and there he lives as the wine merchant Tol Averin. He has a wife on Corellia, and another wife in Kaas City who doesn't know who he is. Six weeks ago he stopped sending reports. His last message was a wine list with one bottle spelled wrongly, which was the agreed sign for \"I am in trouble\" or \"leave me alone\". Nerys Valt trained him and doesn't know which one it means. She wants the player to travel to Kaas City, find him in his wine shop, find out whether he has told the Empire anything, and then bring him home or leave him there. She can't go, because the Empire knows her face. The Republic will send a killer in two weeks if it hears nothing, because he knows the names of twelve other agents. Imperial Intelligence has begun to ask his neighbours about him. First step: visit the wine shop in Kaas City as a customer and ask for the bottle that was spelled wrongly.",
+    "truth": "Nerys keeps back that the wife on Corellia is her own niece. Still to be found out: He has told the Empire nothing. He wants to stay with his second family and stop being a spy."
    }
   },
   {
@@ -15060,7 +15109,9 @@
      "Survive her orders"
     ],
     "reward": "The gratitude of someone who was never here",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "Cipher Four is an agent of Imperial Intelligence. A doctor changed her mind three years ago: when somebody says a certain phrase, she obeys and later forgets what she did. On some days she remembers this for a few hours. In those hours she leaves clues for somebody who can help her. She chose the player because the player has no link to her service and her superiors have no file on them. The clues are, in order: a receipt with the player's name on it, a key to a locker in Nar Shaddaa's main station, and a song with a street name in it. The street leads to Doctor Irian Hale, who changed her and now hides in a beauty clinic. He knows how to remove the phrase. She wants the player to find him, make him help and hold her still during the treatment. She can't do it alone, because she forgets each time what she has found out. Intelligence has noticed gaps in her reports and will order her within a week to stop whoever is following the clues, which means the player. First step: take the key to the locker in the main station.",
+    "truth": "She keeps back that she may attack the player. Her own chief, Keeper Ansel Rade, placed one of the clues, because he wants her free but can't say so."
    },
    "secrets": [
     {
@@ -15084,7 +15135,9 @@
      "Keep the last door shut"
     ],
     "reward": "A pardon of your choice",
-    "status": "available"
+    "status": "available",
+    "matter": "Belsavis is a secret prison. On its lowest level sits one very old and dangerous prisoner behind three doors. For as long as anybody remembers, the prisoner asked the guards what year it was and never knew it. Last week it named today's date before the guard spoke. So somebody visits it and tells it things. The records show no visitor. It now also knows the names of the guards and the code of the first door, which was opened from the inside two nights ago. Two doors are left. Warden Ellis Graal wants the player to go down to the lowest level, find out who talks with the prisoner and keep the last door closed. He doesn't trust his guards, because each of them could be the visitor. The player arrived after it began. If nobody finds the visitor, the last door will probably open in two nights and the prisoner gets out. First step: go down with the warden's key card and speak with the guard at the first door.",
+    "truth": "The warden keeps back that he wakes up with wet boots and doesn't know why. Still to be found out: The visitor is the warden himself. The prisoner can control him while he sleeps. Every night he walks down, talks to it and opens a door, and in the morning he remembers nothing."
    },
    "secrets": [
     {
@@ -15108,7 +15161,9 @@
      "Understand what was done"
     ],
     "reward": "The Emperor's secret",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "Nathema is a dead world. A thousand years ago the Sith Emperor killed everything on it with one ritual: people, animals, plants, even the bacteria. This made him almost immortal. He now plans to do the same with the whole galaxy. Almost nobody knows it. Lord Ashir Kel, a Sith historian, suspects it and needs proof that he can show to other Sith, so that they turn against the Emperor. A survey ship came back from Nathema a week ago. Its crew are ill and don't want to speak. Kel has a flower from there that turned grey but never rotted. He wants the player to fly to Nathema, find the throne room under the old palace, record what is there and bring the recording back. He can't go, because Sith Lords must report every journey, and people who use the Force become very ill on Nathema. The Emperor's guard will close the planet for all ships in ten days. First step: visit the survey ship's pilot, who has the landing coordinates.",
+    "truth": "Kel keeps back that he leads a secret group against the Emperor and that two earlier messengers didn't return. Still to be found out: In the throne room are eight thousand empty robes, and the steps of the ritual are carved in the wall."
    }
   },
   {
@@ -15125,7 +15180,9 @@
      "Face his last challenger",
      "Find him an oven"
     ],
-    "reward": "A very dangerous baker"
+    "reward": "A very dangerous baker",
+    "matter": "Zhenn, 29, is a gladiator on Rattatak. He has won one hundred and twelve fights and killed many people. He wants to stop and become a baker. The owners of the arena won't let him go, because they earn money from bets on him. When he asked, they sent him a cake with a bomb in it. Now they offer him this: one last fight in five days, then he is free. The opponent is Issa Corr, 20, whom he trained himself. The fight is to the death. Zhenn doesn't want to kill her and doesn't want to die. He asks the player for help, because all the people around him are paid by the owners. There are four ways: take him off the planet before the fight, fix the fight so that both survive, pay his debt of 30,000 credits, or make the crowd demand that he be freed. Afterwards he needs a place with an oven where nobody knows him. If nothing is done, one of the two dies in five days, and the owners won't keep their promise. First step: speak with Zhenn in his room below the arena, then find Issa.",
+    "truth": "Zhenn keeps back that he has already decided to let Issa win."
    }
   },
   {
@@ -15144,7 +15201,9 @@
     ],
     "reward": "A permanent berth",
     "deadline": "Twenty hours",
-    "status": "available"
+    "status": "available",
+    "matter": "Port Nowhere is a space station of smugglers. It can jump from system to system, and this is how it escapes from warships. An hour ago somebody took a part as big as a fist, the jump regulator, out of the engine. The station can't jump. An Imperial warship arrives in twenty hours. About two thousand people live on board, among them families, patients and people whom the Empire is looking for. They would be arrested. Ferro Lash, who speaks for the captains, wants the player to question the forty captains and their crews, find the part and bring it to the engine room in time. She trusts the player because the player arrived only eleven minutes before the discovery and can't have done it. Nobody else is above suspicion, and the captains don't let each other search their ships. The player may enter every cabin. First step: look at the hole in the engine and ask who was in the engine room today.",
+    "truth": "Ferro keeps back that one of her captains has been paid to delay the station. Still to be found out: The thief is Sanna Orrel, Ferro's own navigator. Her son, 6, is ill, and the only doctor who can treat him is on the planet below. If the station jumps, the boy loses his doctor. She has hidden the part in the medical ward."
    },
    "secrets": [
     {
@@ -15167,7 +15226,9 @@
      "Handle an unexpected guest",
      "Get them out during the storm scene"
     ],
-    "reward": "Freedom for thirty, and applause"
+    "reward": "Freedom for thirty, and applause",
+    "matter": "Thirty slaves have escaped and are hidden in the cellar of the opera house in Kaas City. The city gates check everybody. Lady Verane Morcant, a famous singer, wants to get them out on opening night, in four days. The new opera needs a chorus of sixty. The thirty will stand in the back row in costume. In the storm scene the stage is dark for four minutes. In this time they leave by the scenery door and get into two cargo trucks, which may pass the gate that night with old scenery. The player has to teach the thirty in four days to stand, bow and move their lips, so that nobody notices them, and lead them out in the dark. Lady Morcant can't do it, because she is on stage and watched by admirers. The player is hired as a rehearsal assistant, which nobody finds strange. There is a problem: a Sith Lord, Darth Vessrin, will visit the rehearsal tomorrow. She loves music and notices mistakes. One of the thirty, Mira, 22, really can sing and wants to. If they are discovered, all thirty and the singer will be executed. First step: go down into the cellar and meet the thirty.",
+    "truth": "Lady Morcant keeps back that she belongs to a secret network that frees slaves."
    }
   },
   {
@@ -16886,7 +16947,9 @@
     "follow_up": [
      "quest.who-gave-the-order"
     ],
-    "status": "available"
+    "status": "available",
+    "matter": "The peace between the Republic and the Sith Empire is close to breaking. In the last two months four diplomats have been murdered near the treaty line. Nobody knows by whom. The Jedi Council wants the player, a Jedi Master, to travel there, find out who gains from a new war and report back. The player must not take a side and must not say who sent them, because an official Jedi investigation would look like an attack to the Empire. So the journey is presented as a teaching journey with a student, Teo Marr, 19. The player is asked because both sides respect them and because Satele Shan, who leads the Council, can't leave without being noticed. The first place to look is Halden's Gate, a trading town on the treaty line, where the fourth diplomat died nine days ago. If nobody finds the murderers, the Senate will vote for war in about six weeks. First step: hear the Council's report, speak with Teo, and take the ship to Halden's Gate.",
+    "truth": "Satele keeps back that another Master was sent first and has not answered for three weeks. Still to be found out: People behind the murders are officers on both sides who want the war back. One Council member, Master Odan Rhee, knows about this group from an old letter and is afraid to say so."
    }
   },
   {
@@ -16912,7 +16975,9 @@
     ],
     "reward": "Land, soldiers and a name",
     "if_ignored": "The house receives a sixth lord",
-    "status": "available"
+    "status": "available",
+    "matter": "The player is a Sith Lord who has just been given a house in Kaas City with land, thirty servants and an apprentice, Ven Korr. Four lords have owned this house in the last ten years. All four were murdered. The player will be the fifth, unless the murderer is found. Tonight at nine six guests come to dinner. The murderer may be one of them. The steward, Osmin Carrow, tells the player what happened to the four: the first fell from the balcony, the second was poisoned, the third was stabbed in his bath, the fourth was shot at the gate. He doesn't know who did it. Steps: survive the dinner, find out who killed the last lord, look into the cellar, and decide what to do with the apprentice, who hates all Sith Lords. An open attack on another lord would bring punishment, so the player needs proof. First step: ask the steward for the list of guests and go into the kitchen before the soup is served.",
+    "truth": "The steward keeps back that he reports on the house to Darth Vessrin. Still to be found out: One of the six dinner guests is Lord Morvane Quist, who killed all four. He wants the cellar: behind its north wall an old Sith holocron is buried. As long as a lord lives here, he can't dig. Tonight he will try poison, in the soup."
    }
   },
   {
@@ -16932,7 +16997,9 @@
     ],
     "reward": "A home that belongs to no Order",
     "if_ignored": "Both sides arrive at once",
-    "status": "available"
+    "status": "available",
+    "matter": "Linna Sorrow, 18, has strong powers in the Force and can't control them. When she is afraid, objects around her move and break. She ran away from home after she hurt her brother by accident. For a week she has been hiding in Halla Ren's barn on Dantooine. Halla teaches people who belong neither to the Jedi nor to the Sith. Today two letters came. The Jedi will fetch Linna tomorrow evening. The Sith will fetch her tomorrow evening too. Neither asked her. If both groups meet at the barn, they will fight, and Linna could kill somebody out of fear. The player has until tomorrow evening. Steps: speak with Linna in the hayloft and find out what she wants; meet the Jedi envoy in the village and the Sith envoy at the landing field before they reach the barn; then find a solution that Linna accepts. If there is none, defend the barn or get her away. Halla asks the player because Linna is afraid of her teachers, and because the player knows both sides and belongs to neither. First step: go up into the hayloft and talk with Linna.",
+    "truth": "Halla keeps back that she once gave a student to the Jedi against his will and regrets it. Still to be found out: Linna wants to stay in the barn and write to her brother."
    }
   }
  ],
@@ -16952,7 +17019,9 @@
    "quests": [
     "quest.who-gave-the-order"
    ],
-   "player_hint": "Traveller, smuggler, deserter, medic, or a Jedi or Sith far from home"
+   "player_hint": "Traveller, smuggler, deserter, medic, or a Jedi or Sith far from home",
+   "matter": "The player is travelling and needs a new ship. The one that brought them here had to turn back this morning, because military patrols are stopping ships on this route. Halden's Gate is the only neutral town on the treaty line, so everybody who gets stuck comes to its inn, the Two Flags. Weapons are taken at the door, because Republic and Imperial soldiers eat in the same room. The next ship leaves in three days. The woman by the stove is the reporter Vashti Crane. She needs somebody who works for neither side to help her with the killings at Sarn Valley. Maret Halden saw at the door that the player wears no uniform and has no friends here, and told Vashti. The player is free to refuse. Vashti offers to pay for food, bed and the next ship.",
+   "truth": "Maret didn't do this only out of kindness. She is afraid that Vashti will be murdered in her inn and wants somebody near her who can fight."
   },
   {
    "name": "You're Dead, Congratulations",
@@ -16966,7 +17035,9 @@
    "quests": [
     "quest.dead-people-of-nyra"
    ],
-   "player_hint": "Spy, runaway acolyte, escaped slave, unlucky officer or anyone the Sith want gone"
+   "player_hint": "Spy, runaway acolyte, escaped slave, unlucky officer or anyone the Sith want gone",
+   "matter": "Six days ago the player was in the customs hall of the Kaas City spaceport. A crate fell from a trolley and broke open. The player helped to pick up the papers and saw one of them: a drawing of a cellar with a cross on the north wall. The crate belonged to Lord Morvane Quist. His servant wrote down the names of all people who had stood near it. This evening Quist ordered his apprentice Nyra Tal to execute the player, because the player had seen the drawing. Nobody told the player why, and there was no trial. Sith Lords may do this. Nyra followed the player into the alley. She doesn't kill people if she can avoid it. She fires lightning into a wall, reports the death and lets the person go. Quist now believes that the player is dead. If the player is seen near his people, Nyra dies too. Nyra asks for help tonight, because a person who counts as dead is not watched. She tells the player about the order and the drawing if asked. She doesn't know what the drawing means.",
+   "truth": "The drawing shows the cellar of the house of the four murdered lords in Kaas City. An old Sith holocron is buried behind its north wall. Quist killed all four lords to get it. The drawing in his possession would prove it. That is why everybody who saw it must die. Quist's clerk knows about the crate, and the steward of that house, Osmin Carrow, would recognise the drawing."
   },
   {
    "name": "Three Notes",
@@ -16980,7 +17051,9 @@
    "quests": [
     "quest.fourth-note"
    ],
-   "player_hint": "Engineer, scholar, Padawan, mercenary or troubleshooter"
+   "player_hint": "Engineer, scholar, Padawan, mercenary or troubleshooter",
+   "matter": "The player was hired. Orrin Deep, a mining moon, sent a message to several ports: it is looking for somebody who understands strange machines or can solve problems without talking about it, for 1,000 credits. The player answered and was the first to arrive. Foreman Dag Hurst didn't write what the problem is, because he is afraid that the Republic or the Empire would take the moon if they knew. He tells it now: the miners have found a black metal door at the lowest level that hums, and some of them walk to it in their sleep. The humming below comes from these sleepers. There is no official night shift. The player gets half of the money today and half when it is over. The supply ship that brought them comes back in five days.",
+   "truth": "Hurst's own daughter Ytta wrote the message and sent it out. She wanted somebody to come who would speak with the thing behind the door instead of blowing it up. Her father thinks that the mine's cooperative did it."
   },
   {
    "name": "One Torch for Two",
@@ -16995,7 +17068,9 @@
    "quests": [
     "quest.trials-of-korriban"
    ],
-   "player_hint": "New Sith acolyte: slave, noble, soldier or spy with a false past"
+   "player_hint": "New Sith acolyte: slave, noble, soldier or spy with a false past",
+   "matter": "The player arrived on Korriban this morning as one of twenty new students of the Sith academy. Recruiters of the Empire found out that the player has the Force. Whoever has the Force in the Empire must go to the academy; those who refuse are killed. What the player did before, and whether the past they told the recruiters is true, is the player's choice. The academy begins with a night in a tomb. The overseers want to see who hides, who steals and who fights. Only half of the students get a torch. Ven Korr got one because he was the first at the door. He speaks to the player because the player is alone, has no torch and has not attacked anybody. He needs somebody to keep watch while he rests. Going back is not possible: the door is locked until dawn and the planet has only one spaceport.",
+   "truth": "Overseer Drask has bet money that the player and Ven will not both be alive in a month. He put them into the same group on purpose, because their results in the first examination were the best."
   },
   {
    "name": "The Question",
@@ -17010,7 +17085,9 @@
    "quests": [
     "quest.question-of-loss"
    ],
-   "player_hint": "Jedi of any rank, visitor, guard or someone who came to Tython for answers"
+   "player_hint": "Jedi of any rank, visitor, guard or someone who came to Tython for answers",
+   "matter": "The player lives or is staying at the Jedi temple on Tython. A Jedi was called here from another post, a visitor asked the Jedi for help and is waiting for an answer, a guard works here. The player chooses which. This morning everybody takes part in the meditation at dawn. Teo Marr sat down beside the player on purpose. He is a student who asks why the alarms of the old temple on Coruscant were silent eleven years ago, when the Sith attacked it. The other students no longer want to listen, and his teachers have told him to stop. The player is new to him and has not told him to be quiet yet. He also needs an older companion, because students may not travel alone, and he wants to go to the ruins. Master Odan Rhee, two rows ahead, has just heard him and said nothing, although he always corrects him.",
+   "truth": "Master Rhee has already noticed that Teo read two forbidden reports. He hasn't reported it. He half hopes that somebody will find the truth without him."
   },
   {
    "name": "Eleven Chairs",
@@ -17025,7 +17102,9 @@
    "quests": [
     "quest.tea-with-armies"
    ],
-   "player_hint": "Noble, cook, diplomat, bodyguard, musician or an uninvited guest"
+   "player_hint": "Noble, cook, diplomat, bodyguard, musician or an uninvited guest",
+   "matter": "The player received a written invitation to a supper at the house of Baroness Imrie Veil on Alderaan tonight. She wrote to forty people from the three warring houses, and also to a few people who belong to no house. She needs neutral guests, because by old law a ceasefire is valid only if somebody neutral has seen it signed. The player was in the area, and an innkeeper had told her about them. If the player came uninvited, she treats them as a neutral guest anyway, because two of the others have cancelled. The armies outside are the escorts of the three houses. They will stay outside until dawn. The Baroness is counting chairs because she has eleven and the first guests arrive in three hours. The cook has left because he heard that somebody had bought poison in the village. She asks the player for help because all her own people are busy and because the player has no enemy in the house.",
+   "truth": "The two neutral guests did not cancel. House Thul's steward stopped them on the road, so that nobody neutral would be there. He doesn't know about the player."
   },
   {
    "name": "Quarantine",
@@ -17040,7 +17119,9 @@
    "quests": [
     "quest.day-four-hundred"
    ],
-   "player_hint": "Medic, soldier, colonist, scavenger or someone who has been bitten and hasn't said so"
+   "player_hint": "Medic, soldier, colonist, scavenger or someone who has been bitten and hasn't said so",
+   "matter": "The player has just landed at Olaris, the main colony on Taris. They came for work: the colony pays well for medics, guards and salvagers, because few people want to come. Everybody who lands is examined, because a bite of a rakghoul turns a person into a monster within about two days. Those who are bitten are locked up and tested twice. The number 400 on the wall counts days. Doctor Ansa Pell doesn't explain what it counts. She has watched all new arrivals of this week. The player is the first who is healthy, isn't yet assigned to any work and doesn't seem to be afraid of the lower city. She needs such a person today to fetch old hospital records from the flooded part of the city. The governor, Lyse Vale, would forbid it, because she doesn't want to lose more people down there. If the player came here with a bite that they are hiding, the doctor hasn't noticed it yet.",
+   "truth": "The number on the wall counts the days since the doctor herself was bitten. She keeps her sleeve down because the scar is on her left arm."
   },
   {
    "name": "Room Nineteen",
@@ -17055,7 +17136,9 @@
    "quests": [
     "quest.great-contest"
    ],
-   "player_hint": "Bounty hunter, warrior, tracker, impostor or a rival's bodyguard"
+   "player_hint": "Bounty hunter, warrior, tracker, impostor or a rival's bodyguard",
+   "matter": "The player came to the Hunters' Camp two days ago to take part in the Great Contest, or for a reason of their own such as guarding or following one of the hunters. The camp has forty small rooms, and the player was given room nineteen. The hunter in room eighteen, Dorran Pike, was found dead this morning. He was killed in his sleep around three. He is the third dead hunter in three nights. The player heard him snore until three and then nothing more, so they are a witness. Brakka Orn, who runs the contest, comes to the player for two reasons. The player was not in the camp when the first hunter died, so they can't be the murderer of all three. And nobody here knows them yet, so people will talk in front of them. Leaving is possible, but whoever leaves now will be suspected by the other forty-six hunters. The woman across the corridor is Odile Brand, another hunter.",
+   "truth": "Odile Brand killed all three. She looks at the player's hands to see whether they belong to a hunter who was in her village eleven years ago. The player's hands have no tattoo of that group, so she leaves them alone."
   },
   {
    "name": "Five Names",
@@ -17070,7 +17153,9 @@
    "quests": [
     "quest.leak-in-green-ink"
    ],
-   "player_hint": "Spy, detective, smuggler, actor or a complete outsider with a good memory"
+   "player_hint": "Spy, detective, smuggler, actor or a complete outsider with a good memory",
+   "matter": "Two days ago the player found a message under their door or in their ship: \"Table six at the Long Glass, seven o'clock. 2,000 credits for one evening.\" It came from Hale Osric, the head of the Republic's spy service. He looked for somebody who has never worked for a government, has no friends on Coruscant and is known for a good memory or a good lie. The port records and an old customs report gave him the player's name. He needs a stranger, because the traitor whom he is looking for sits in his own office and knows all his people. The meeting is in the bar because the five suspects drink here every evening. They come at eight. It is now half past seven. The player can say no and leave. Then Osric has to wait for another stranger, and he says honestly that more of his agents may die until then. The clean record that he offers means that all old entries about the player in the Republic's files are deleted.",
+   "truth": "Nerys Valt, the owner of the bar, suggested the player to Osric. She saw them help a stranger in the harbour a week ago and didn't tell him that."
   },
   {
    "name": "Forty Captains",
@@ -17084,7 +17169,9 @@
    "quests": [
     "quest.port-that-stood-still"
    ],
-   "player_hint": "Smuggler, mechanic, pilot, stowaway or somebody who arrived at the wrong time"
+   "player_hint": "Smuggler, mechanic, pilot, stowaway or somebody who arrived at the wrong time",
+   "matter": "The player came aboard Port Nowhere eleven minutes ago with a small supply shuttle. They wanted to go somewhere without questions: the station takes everybody, asks for no papers and should have jumped to another system right now. The jump failed. The shuttle has already left. Ferro Lash found a hole in the jump engine, where a part has been taken out. The part was still there an hour ago, when the engine was tested. So the thief was aboard before the player arrived. That is why the player is the only person whom nobody suspects, and Ferro has the list of arrivals to prove it. She makes them ask the questions, because the forty captains accuse each other and wouldn't answer one another. The Imperial warship will be here in twenty hours. The player can't leave without a ship, and no captain will fly out alone, because the warship would catch them.",
+   "truth": "The station's navigator, Sanna Orrel, brought the shuttle in later than planned, because she was busy hiding the part. She is afraid that the player noticed her without her tool bag."
   },
   {
    "name": "Jedi Master: A Seat in the Round Room",
@@ -17100,7 +17187,9 @@
    "quests": [
     "quest.a-seat-in-the-round-room"
    ],
-   "player_hint": "You are a Jedi Master with a name, a past and a reputation. Career in the character creator: Jedi Master"
+   "player_hint": "You are a Jedi Master with a name, a past and a reputation. Career in the character creator: Jedi Master",
+   "matter": "The player is a Jedi Master who has served the Order for many years. This morning the Council called them to the round room of the temple on Tython. Four diplomats have been murdered near the treaty line in two months, and the Council fears a new war. It wants to send one Master there without official orders. It chose the player for three reasons: both sides respect them, they have no family or property near the line that would make them take a side, and they have no student at the moment. A Master who travels with a student looks harmless. So the student Teo Marr goes too. He has had four teachers, and all of them gave him back because of his questions. He was listening at the door. The player may refuse. Then the Council must send somebody less experienced. The ship leaves tomorrow morning.",
+   "truth": "Satele Shan has another reason for the choice. She sent Master Ilan Dose three weeks ago and he hasn't answered. She tells it only if the player asks who was considered before them. Teo was also chosen because she wants him away from Master Rhee for a while."
   },
   {
    "name": "Sith Lord: The Fifth Lord of the House",
@@ -17115,7 +17204,9 @@
    "quests": [
     "quest.house-of-the-fifth-lord"
    ],
-   "player_hint": "You are a Sith Lord who has just received a house in the capital. Career in the character creator: Sith Lord"
+   "player_hint": "You are a Sith Lord who has just received a house in the capital. Career in the character creator: Sith Lord",
+   "matter": "The player is a Sith Lord. After a success in the service of the Empire, which the player may name, the Dark Council gave them this house in Kaas City with its land and thirty servants. They arrived ten minutes ago. The house was free because its last owner, Lord Varr, was shot at the gate two months ago. The three owners before him were murdered too, all within ten years. Nobody has been punished. Other lords refused the house. The player got it because they are new in the capital and had no friends who warned them. Steward Osmin Carrow tells this openly. The academy has sent the apprentice Ven Korr as a present, as is usual for a new lord. He was not asked. The dinner tonight is a duty: a new lord must invite the neighbours on the first evening. The six guests are already on their way, and refusing them would be an insult.",
+   "truth": "Darth Vessrin of the Dark Council chose the player for this house. She wants to know who kills its lords, and uses the player as bait. The steward reports to her and knows it."
   },
   {
    "name": "Grey Jedi: Two Letters, One Stove",
@@ -17130,7 +17221,9 @@
    "quests": [
     "quest.two-letters-one-stove"
    ],
-   "player_hint": "You are a Grey Jedi and belong to neither Order. Career in the character creator: Grey Jedi"
+   "player_hint": "You are a Grey Jedi and belong to neither Order. Career in the character creator: Grey Jedi",
+   "matter": "The player is a Grey Jedi, a person with the Force who has left the Jedi or the Sith, or never belonged to them. They have been living in Halla Ren's barn on Dantooine for some weeks. The barn takes in people with the Force who belong to neither side, and the player helps with the work and the teaching in return. A week ago a runaway, Linna Sorrow, 18, came to the barn. This morning two letters arrived. The Jedi and the Sith both write that they will fetch her tomorrow evening. Both heard about her because she broke all the windows of her home village when she was afraid. Halla asks the player to speak with Linna, because Linna is afraid of teachers and has eaten at the same table as the player. Halla and the old man Brannoc are known to both sides and have both quarrelled with them. If the player leaves, Halla will stand in the door alone.",
+   "truth": "Old Brannoc told a trader about the girl when he was drunk. That is how the Sith learned the place. He is ashamed and will admit it if somebody asks him how the letters could come so fast."
   }
  ]
 }

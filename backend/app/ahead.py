@@ -13,6 +13,9 @@ from . import chance, offers, restrictions
 from .cards import brief, setting
 from .game import tell
 from .facts import TO_SETTLE
+from . import matter
+from .llm import LLMError
+from .matter import for_planner, still_to_do
 from .memory import words
 from .plan import RIDDLES, THREADS, Force, ScenePlan, StoryPlan, Thread, went_after
 from .rules import ask_for_everything
@@ -21,6 +24,7 @@ from .world import World, plain, world_of
 log = logging.getLogger(__name__)
 
 SCENE_LASTS = 8  # replies until a scene is planned anew
+STILL = 4  # after so many replies: is the story still about the facts that were worked out?
 CHECKED = 7000  # characters of the story before a reply that it is checked against
 STUCK = 6  # replies without any news until something has to happen
 FORGOTTEN = 6  # replies without a word about it until a question nobody planned is dropped
@@ -208,6 +212,7 @@ STORY_PLANNER = """You plan an interactive story behind the scenes. The player d
 - Read the setup, the cards and what has happened. Everything already told is fixed. Explain it, don't change it.
 - question: what the story is about, as one question. truth: what is really going on, at most 80 words.
 - What the world says is true, also its secrets. If it already explains what is going on, that is the truth: build on it and invent no other cause, plot or number.
+- What is said to be settled stays exactly so. The plan begins where it ends: what others do about it. No other reason, number or name for anything it explains.
 - A master, parent, employer or rival the world names is that very person. Never invent a second one.
 - Choose one simple truth that ties together as many of the existing people and open questions as possible. Prefer an ordinary human reason over a secret conspiracy.
 - forces: one or two people, groups or natural dangers that act by themselves. Use people who already exist before you invent new ones. next_steps: two to four, in order. Each follows from what that force wants, and the player could notice it, hinder it or help it.
@@ -258,6 +263,7 @@ SCENE_PLANNER = """You plan the scene an interactive story is in now, from what 
 - beats: one to three things that could happen next. The first one brings `toward` closer, also from far away: someone who knows about it, a trace, a message, or a place on the way. Each has a cause in the record or in what the player just did, and names it. At least one lets the player get closer to an answer or a goal.
 - They are possibilities, not orders. Beats are about other people and the world. Never plan what the player's character does, says, takes or feels, and leave them out of people_want.
 - clue: one fact the player can find out here, taken from the plan if there is one. about: the thing the player would look at or ask for, in their words. tell: exactly what they learn, in plain words. If it is a name, a number, a place or a message, write it out; never write that there is one. Never rest it on something about the player's character that isn't on record. Both empty if there is none.
+- What is said to be settled stays exactly so. A beat or a clue brings one of its steps closer or shows a part of it as it stands there, and never explains it in another way.
 - If a clue is given as fixed, copy it unchanged.
 - ends_when: one to three things of which each alone finishes this scene.
 - Don't bring in a new mystery or a stranger. Every name, thing and oddity in the beats and the clue is already on record or in the story. Work with who and what is there.
@@ -312,7 +318,7 @@ def stuck(story: dict) -> bool:
 def goals_of(world: World) -> list[str]:
     """What the player wants, agreed to or was promised, in the order in which it counts."""
     agreed = [f.text for f in world.facts.values() if f.state == "open" and f.kind in TO_SETTLE]
-    return [*(f"{q.name}. {q.objective}".strip() for q in list(world.quests.values()) if q.status == "active"), *agreed[-3:]][:6]
+    return [*(f"{q.name}. {still_to_do(q)}".strip() for q in list(world.quests.values()) if q.status == "active"), *agreed[-3:]][:6]
 
 
 def scene_due(story: dict, world: World) -> bool:
@@ -322,7 +328,7 @@ def scene_due(story: dict, world: World) -> bool:
     return not scene or scene.over or scene.place != world.location or count - scene.at >= SCENE_LASTS or count < scene.at
 
 
-Job = Literal["check", "follow", "story", "event", "scene", "moment"]
+Job = Literal["check", "facts", "follow", "story", "event", "scene", "moment"]
 
 
 class Ahead:
@@ -343,7 +349,7 @@ class Ahead:
         """A reply is finished. `recorded`: it was told to its end, and what changed is on record."""
         self._after.pop(story_id, None)
         if recorded and (reply := self._reply(self.store.get_story(story_id))):
-            self._after[story_id] = (reply, {"check", "follow", "story", "event", "scene", "moment"})
+            self._after[story_id] = (reply, {"check", "facts", "follow", "story", "event", "scene", "moment"})
 
     def wanted(self, story: dict) -> bool:
         reply, jobs = self._after.get(story["id"], (None, None))
@@ -355,7 +361,7 @@ class Ahead:
         return bool(last) and self._quiet.get(story_id) == (last["id"], last["active_version"])
 
     async def catch_up(self, story_id: str) -> None:
-        for job in ("check", "follow", "story", "event", "scene", "moment"):
+        for job in ("check", "facts", "follow", "story", "event", "scene", "moment"):
             story = self.store.get_story(story_id)
             if not self.wanted(story):
                 return
@@ -389,17 +395,41 @@ class Ahead:
         roll = (last["versions"][last["active_version"]]["meta"] or {}).get("roll")
         told = _recent({**story, "turns": story["turns"][:-2 if action else -1]}, CHECKED)
         truths = before._atlas.truths(before) if before._atlas else ""
-        found = await self.roles.ask(
-            story["id"], CHECKER,
-            f"The player's character is {name}. {about}\n\nThe record before the passage:\n{record}\n\n" + (f"What the world says, which is true, though the player may not know it:\n{truths}\n\n" if truths else "") + (f"Told before the passage:\n{told}\n\n" if told else "")
-            + (f"What the player wrote, which is true: {action['text']}\n\n" if action else "") + (f"{tell(roll, name)}\n\n" if roll else "")
-            + f"The newest passage:\n{last['text']}", ReplyCheck, 900)
+        # Numbers are what the helper overlooks, so they are compared here.
+        counts = matter.miscounted(before, last["text"], f"{told}\n{action['text'] if action else ''}")
+        try:
+            found = await self.roles.ask(
+                story["id"], CHECKER,
+                f"The player's character is {name}. {about}\n\nThe record before the passage:\n{record}\n\n" + (f"What the world says, which is true, though the player may not know it:\n{truths}\n\n" if truths else "") + (f"Told before the passage:\n{told}\n\n" if told else "")
+                + (f"What the player wrote, which is true: {action['text']}\n\n" if action else "") + (f"{tell(roll, name)}\n\n" if roll else "")
+                + f"The newest passage:\n{last['text']}", ReplyCheck, 900)
+        except LLMError:
+            if not counts:
+                raise
+            found = ReplyCheck()
         wrong = proven(found, f"{record}\n{told}\n{truths}", last["text"])
 
         def change(w: World) -> None:
-            w.fix = corrections(wrong, f"{record}\n{told}")
+            w.fix = [*counts, *corrections(wrong, f"{record}\n{told}")][:4]
             take_back(w, before, wrong, last["id"])
-        return change if wrong else None
+        return change if wrong or counts else None
+
+    async def _facts(self, story: dict, world: World, values):
+        """After a question: is the reason among the facts? And now and then: is the story still about them?"""
+        rows = matter.settled(world)[:4]
+        *_, action, last = [None, *story["turns"]]
+        said = action["text"] if action and action["kind"] in ("do", "say", "story") else ""
+        if not rows or world.dead or world.fight_round or not said or not ("?" in said or len(replies(story)) % STILL == 0):
+            return None
+        listed = "\n".join(f"{i + 1}. {m.name or 'The situation'}: {matter.as_read(m.matter, m.truth)}" for i, m in enumerate(rows))
+        found = await self.roles.ask(story["id"], matter.KEEPER, f"The facts:\n{listed}\n\nThe player's newest words: {said}\n\nThe reply:\n{last['text']}", matter.Kept, 200)
+
+        def change(w: World) -> None:
+            if "?" in said and not w.fix:  # a reply that got something wrong gives no reasons to keep
+                matter.add_reason(w, found, matter.settled(w)[:4])
+            if found.left_behind and len(words(last["text"]) & words(listed) - words(story["player"]["name"])) < 8:
+                w.left_behind = True
+        return change
 
     async def _follow(self, story: dict, world: World, values):
         plan = world.plan if values["world.plan"] == "full" else None
@@ -435,6 +465,7 @@ class Ahead:
         idea = await self.roles.ask(
             story["id"], STORY_PLANNER,
             _setup(story, values) + (f"\n\nWhat the world says, which is true:\n{truths}" if truths else "") + f"\n\nHow it began:\n{story['opening'][:2500]}\n\nPeople on record:\n{people or 'none'}\n\nPlaces: {', '.join(p.name for p in world.locations.values()) or 'none'}\nQuests: {quests or 'none'}\n\n"
+            + (f"{settled}\n\n" if (settled := for_planner(world)) else "")
             + (f"Earlier parts in short:\n{earlier}\n\n" if earlier else "") + f"The newest part:\n{_recent(story, 9000)}", StoryIdea, 1400)
         if not (plan := story_plan(idea)):
             return None
@@ -478,6 +509,8 @@ class Ahead:
         groups = [("What the player asked for or agreed to", own), ("Questions of the plan", planned), ("Mentioned only by the way", passing)]
         if any(rows for _, rows in groups):
             parts.append("What matters, the most important first:\n" + "\n".join(f"{title}:\n" + "\n".join(f"- {m}" for m in rows) for title, rows in groups if rows))
+        if settled := for_planner(world):
+            parts.append(settled)
         if world.scene and world.scene.toward:
             parts.append(f"The scene before was about: {world.scene.toward}")
         if own and not (world.scene and any(words(world.scene.toward) & words(g) for g in own)):

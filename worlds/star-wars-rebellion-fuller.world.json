@@ -4,7 +4,7 @@
  "world": {
   "id": "star-wars-rebellion",
   "name": "Star Wars: Age of Rebellion (fan world)",
-  "version": "1.4",
+  "version": "1.5",
   "language": "en",
   "summary": "The year is 1 BBY. The Galactic Empire has ruled for eighteen years. The Jedi are gone, the Senate is nearly powerless, and scattered resistance cells have just joined into one Rebellion. Smugglers, settlers, hunters and fugitives live in the gaps, above all in the Outer Rim. The player is a new hero with their own story. Famous people exist at the edges, and nothing in their future is fixed.",
   "genre": "Space opera",
@@ -16833,7 +16833,9 @@
     "follow_up": [
      "quest.lis-rescue"
     ],
-    "status": "available"
+    "status": "available",
+    "matter": "Two loaded freighters left Karth Station in the last three weeks and never arrived at their next stop, the port of Ord Mantell. Nine crew members were on board. No wreck was found. Karth Station lives on the fuel and food that such ships bring, and pilots have begun to avoid it. The next freighter leaves in six days, with passengers and children. Station Master Oona Derrick wants to know what happened before it departs. Oona has nobody who can fly that route and fight if necessary. The player has a ship or can use hers, and has just arrived, so nobody on the station has a reason to lie to them. Steps: read the departure logs, compare them with the comms log, fly the last known route, find out how the attackers knew when to strike. First step: go to the comms desk with Oona's key and read the logs of both departures.",
+    "truth": "Oona keeps back that she suspects somebody on the station. Still to be found out: Kaz Ferro's pirates took both ships in the Oskara Drift. They knew the departure times because Nix Varrow, the station's comms operator, sent them. The pirates hold Nix's sibling Lis and threaten to kill them. Seven of the nine crew are alive and work on the pirate ship Second Helping."
    },
    "secrets": [
     {
@@ -16866,7 +16868,9 @@
     "follow_up": [
      "quest.karth-siege"
     ],
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "Nix Varrow, the comms operator of Karth Station, gave pirates the departure times of freighters. The pirates forced Nix to do it. They hold Nix's sibling Lis, 17, on their ship, the Second Helping. Now this is known, and Nix has stopped sending. When the pirates notice, they will kill Lis or sell them. The next message is expected in four days. The ship hides behind a big wreck in the Oskara Drift. About thirty pirates live on it. Lis works in the kitchen and may walk only between the kitchen and the store. Nix wants the player to get aboard, reach the kitchen and leave with Lis. Nix can't go, because the pirate captain Kaz Ferro knows Nix's face. Nobody there knows the player. The pirates often take on cooks and buy food from traders, so the player can come as either. Lis has probably learned the ship's corridors by now. First step: fly to the Oskara Drift and call the Second Helping as a food trader.",
+    "truth": "Nix keeps back that they have taken money from the pirates as well, to save it for a ransom. Still to be found out: Lis has drawn a map of them and has hidden the key to a spare airlock in a sack of flour. Seven captured crew members are on board too."
    },
    "secrets": [
     {
@@ -16892,7 +16896,9 @@
     "reward": "A permanent home and a share in the station",
     "deadline": "Ten days after the third ship is lost",
     "if_ignored": "The station falls dark",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "Kaz Ferro's pirates will attack Karth Station in ten days. They want its reactor, which gives the station light, heat and air. Without the reactor four hundred people must leave or die, and most of them have nowhere to go. The residents have voted to stay. They have three working guns, tools and no soldiers. The Empire won't help. Oona Derrick wants the player to lead the preparation, because nobody on the station has fought before. Steps: decide which of the three docks to block and which one to defend; ask the salvagers of the Oskara Drift for ships and people; stop the attackers at the dock when they come aboard; capture Kaz Ferro alive if possible, to learn who sent him. The old salvager Dov Hallek can persuade the others, but he must be asked in person. If the station loses, the pirates take the reactor and everybody has one day of air to get away. First step: walk through the three docks with Oona and count what can be used.",
+    "truth": "Oona keeps back that she has already packed a ship for the children. Still to be found out: A company called Corvane Holdings has promised to pay the pirates for the reactor. It once owned the station and sold it. Kaz Ferro carries the company's written order."
    },
    "secrets": [
     {
@@ -16921,7 +16927,9 @@
     "follow_up": [
      "quest.pells-choice"
     ],
-    "status": "available"
+    "status": "available",
+    "matter": "Vessa Minor is a farming moon. The Empire has doubled the amount of grain that it must deliver. If the farmers obey, the village of Harrow Landing will have no food from midwinter on and no seed for spring. So Mayor Senna Oru has had a third of the harvest hidden in the old dry wells behind the chapel. In five days inspectors arrive with their own scales and lists. They will see that a third is missing and search the village. If they find the grain, they will take the farms. The mayor wants the player to move the grain out of the wells at night to a cave two hours away, to help her explain the small harvest to the inspectors, and to keep her nephew Kip out of trouble. Kip, 19, steals from the Imperial garrison. She can't do it herself, because the garrison watches her and the villagers. The player is a stranger with a reason to travel around. First step: look into the wells with Kip tonight.",
+    "truth": "The mayor keeps back that Lieutenant Pell already knows that grain is missing and has reported nothing. Still to be found out: A villager named Orrel Tace is afraid of losing his farm and has written to the inspectors. His letter leaves with the post in two days."
    },
    "secrets": [
     {
@@ -16950,7 +16958,9 @@
     ],
     "reward": "A garrison without a commander, or an ally in uniform",
     "if_ignored": "Homes burn",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "Lieutenant Adran Pell, 26, commands twenty Imperial soldiers on Vessa Minor. This evening he received a sealed order from Moff Renn. It is to be carried out at dawn in the village of Harrow Landing, as a punishment for hidden grain. The soldiers were told to sleep in their boots. Pell sits alone in his office and hasn't decided whether to obey. He knows the villagers by name. If he refuses, he will be arrested and another officer will come. He asks the player to come, because he can't talk with his soldiers about disobeying and the villagers no longer speak with him. The player has until dawn. Steps: get into the garrison, learn what the order says, and persuade him. He can refuse, send a false report, desert with the player's help, or resist together with the village. About half of the soldiers would follow him. Sergeant Brode would not. If nobody speaks with him, he will obey. First step: go to the garrison tonight and ask to see the lieutenant.",
+    "truth": "Pell keeps back at first what the order says, and admits it when he is asked directly. He must burn six homes at dawn. Twenty-seven people live in them, eleven of them children. One way out is that the people leave and the empty houses are burned. He has also known for weeks that grain was hidden and did not report it."
    },
    "secrets": [
     {
@@ -16979,7 +16989,9 @@
     "follow_up": [
      "quest.beggars-library"
     ],
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "Tamsin Dray, 18, works in Yard Six on Bracca, where old spaceships are cut up. Today a cable broke, and nine tonnes of steel fell towards a worker. Tamsin raised her hands and the steel stopped in the air. She has the Force and didn't know it. Ten workers saw it. The Empire hunts people like her and kills them or makes them hunters. One of the ten has already told the foreman. A woman with a soft voice arrived two days ago. She has asked the foreman for a list of names. In two days she will have it. Tamsin wants to leave Bracca. The guild keeps her papers in the yard office, and the only train to the spaceport is watched. She asks the player because the player was under the falling steel or near it, and owes her something. Steps: hide her tonight, get her papers from the office, get her past the guards at the train or by another way to the port, then find a teacher for her. A blind man named Orlin Saav in Jedha City may know one. First step: get her out of the yard before the shift ends.",
+    "truth": "Tamsin keeps back that it has happened four times before. Still to be found out: The woman is the Inquisitor called the Pale Hunter, who finds people with the Force for the Empire."
    },
    "secrets": [
     {
@@ -17006,7 +17018,9 @@
     "follow_up": [
      "quest.storm-road"
     ],
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "The Jedi were destroyed about eighteen years ago, and the Empire burned their books. People say that the blind beggar Orlin Saav, 74, who sits at the gate of the old temple in Jedha City, still knows many forbidden texts by heart. The player needs him because he may know where somebody with the Force can learn safely. He doesn't answer direct questions, because informers have asked before. He first wants to know what kind of person the player is. Imperial soldiers are taking crystals from the temple, and rebels will attack their tank tomorrow at noon in the street beside the gate. The rumour is all over the market. Orlin is blind and will be in danger there. Steps: share a meal with him and win his trust, get him out of the street before or during the fight, learn the route to the place that he knows. If the player waits longer, he may die tomorrow and his knowledge with him. First step: bring him soup at the temple gate.",
+    "truth": "Orlin keeps back that he is a Jedi librarian and that he can sense where people are. He knows the way to a hidden Jedi archive on Tython. He also keeps back that he tests people. He has arranged nothing. He only listens how they behave when they think that nobody notices. A hungry child will ask the player for food in the market. If the player helps, Orlin talks."
    },
    "secrets": [
     {
@@ -17031,7 +17045,9 @@
      "Choose what to save"
     ],
     "reward": "Ancient teachings and a holocron",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "The Jedi hid an archive on the planet Tython long before the Empire. It holds books, recordings and one holocron, a device that can teach a student. Nobody has been there for about fifty years. Orlin Saav knows the route, but he is 74 and blind and can't fly or climb. He wants the player to bring the most important things to a safe place before the Empire finds them. An Imperial survey ship will reach that region in about three weeks. The route goes through the crowded centre of the galaxy, where charts are wrong, so his directions must be followed step by step. Around the archive there is a constant storm. Flying fast through it makes it worse; flying slowly makes it calmer. The door has no handle. Orlin says only that breaking it doesn't help. The ship can carry only about a tenth of what is inside, so the player must choose. First step: fly to the first point that Orlin describes, a dead star with three moons.",
+    "truth": "Orlin keeps back that there is a danger at the archive, and mentions it only if he is asked. Beside it stands the Seeing Stone. Whoever calls through it is heard by other people with the Force, and also by the Empire's hunters. The door opens for anybody who sits down in front of it and waits for about an hour."
    },
    "secrets": [
     {
@@ -17065,7 +17081,9 @@
     "follow_up": [
      "quest.tea-with-the-colonel"
     ],
-    "status": "available"
+    "status": "available",
+    "matter": "The Empire takes away children who have the Force. A secret group, the Hidden Path, saves them. On Coruscant twelve such children, aged five to thirteen, are hidden in the cold store of the Dented Visor, a bar on Level 1313. The house will be searched tomorrow. So they must leave tonight. A ship waits at a cargo platform eleven levels higher and departs at three in the morning. The gates between the levels close at two. The courier Wren leads the way, but she needs a second adult who walks at the back and makes sure that no child is lost. Her partner was arrested yesterday. The bar's owner says that the player can be trusted. The way goes through the kitchen's second door, a service shaft, a pump room with bad air, where everybody needs a mask, and one guarded gate. There is a longer way through a laundry. One child, Bo, 6, glows faintly when he laughs. First step: go into the cold store and count the twelve children.",
+    "truth": "Wren keeps back that her real name is Ilse Dorr and that her father is a colonel of the Imperial security service. Still to be found out: A guard at this gate has sold the route to the Empire, so soldiers wait there."
    },
    "secrets": [
     {
@@ -17093,7 +17111,9 @@
      "Decide whom to tell"
     ],
     "reward": "Leverage over a dangerous man",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "Colonel Halvek Dorr of the Imperial security service has invited the player to tea in his office on Coruscant. He knows that the player helped twelve children to leave the planet. He hasn't reported it. He promises that the player may leave freely after the talk, that nothing is recorded, and he is known to keep such promises. He wants a favour, but he won't write down what it is. In exchange he offers the names of two informers in the Hidden Path, the group that saves the children. He asks the player because the player has met people whom he can't meet himself. His own people watch him. He will be questioned by his superiors in one week, and after that he may not be able to help anybody. Steps: go there, find out what he really wants, and decide what to tell him and whom to tell about him. If the player refuses to come, he does nothing, but the two informers stay where they are. First step: go to his office at one of the three times that he offered.",
+    "truth": "He keeps back at first that this is about his daughter Ilse, who disappeared three years ago. She is the courier who calls herself Wren. He knows what she does and has protected her in secret. He wants a letter from her in which she says that she is well. He would betray almost anything for it."
    },
    "secrets": [
     {
@@ -17117,7 +17137,9 @@
      "Win, or make sure the right person does"
     ],
     "reward": "5,000 credits",
-    "status": "available"
+    "status": "available",
+    "matter": "The Slag Run is an illegal race on flying bikes through the steel works of Coronet City. It takes place once a year, tonight in two hours. Forty riders take part. The winner gets 50,000 credits. Dace Orrin, 27, wants to win it, because his sister's small shipyard must pay its debts by the end of the week or close. He needs a second person. Each team has a rider and a partner who watches the track and warns about falling metal by radio. His partner, Milo, was beaten up yesterday and is in hospital. He asks the player because all the people he knows have already bet or are afraid. Steps: check the bike, find out who works for the gang, then ride with him or watch the track. If Dace loses, the yard is sold. First step: go down to the yard and look at the bike.",
+    "truth": "Dace keeps back why Milo is in hospital until he is asked. Still to be found out: The Quay Gang did this, because it has bet a lot of money against Dace. It has also paid two other riders, numbers 9 and 31, to push him off the track, and somebody has loosened a bolt on his bike. Dace doesn't know about the riders or the bolt. If nobody checks the bike, he crashes in the third round."
    },
    "secrets": [
     {
@@ -17143,7 +17165,9 @@
     "reward": "Lifetime repairs",
     "follow_up": [
      "quest.voice-in-the-pipes"
-    ]
+    ],
+    "matter": "Jorrin Vask, 45, owns a small repair dock in Coronet City called Slip Nine. He owes 40,000 credits. The Quay Gang has bought the debt and will take the dock at the end of the month, in twelve days, if he doesn't pay. The dock isn't worth so much, and nobody knows why the gang wants it. He asks the player to speak with the gang, because he can't lie well and his hands shake in front of them. Steps: visit the gang's collector, Sella Brandt, and learn why they want the dock; look through the dock for something that could be worth so much; then settle the debt in one way or another. First step: go to the collector's office at the fish market.",
+    "truth": "Jorrin keeps back that he knows what the gang is looking for, and he gets nervous when somebody goes near the ship at the back. Still to be found out: The gang wants something else: a stolen engine that can jump much faster than all others. It is hidden in the dock, in an unclaimed ship at the back, under a cover. The gang has heard that it is somewhere in the harbour and is searching every dock. Jorrin knows about the engine. A friend stole it from an Imperial shipbuilder, brought it to him and died. Jorrin is afraid of selling it and afraid of keeping it. If the engine is switched on once, its owner can locate it."
    },
    "secrets": [
     {
@@ -17171,7 +17195,9 @@
      "Choose who should rule the quay"
     ],
     "reward": "The docks' goodwill",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "The Quay Gang controls the harbour of Coronet City. Its leader, Mother Hesk, gives her orders through old speaking pipes that run through the cellars. Nobody has seen her for two years. In the last month her orders have contradicted each other. Yesterday one pipe told the dockers to work and another told them to strike. Two men were hurt in the fight that followed. Nella Tarsk, who leads the dock workers' union, needs to know who really gives the orders. In four days three hundred dockers will strike, and if the gang is divided, its men will shoot at them. Nella can't go into the cellars, because the gang knows her. Everybody who followed the pipes so far was caught and sent back with a loaf of bread as a warning. The way goes from the cellar of the fish market through the sewer to a flooded theatre. The player must then decide who should lead the harbour, or tell everybody the truth. First step: go into the cellar of the fish market and follow the pipe.",
+    "truth": "Nella keeps back that she plans to use the truth to destroy the gang. Still to be found out: Mother Hesk has been dead for two years. Three of her lieutenants, Orsk, Pell Damer and Little Venn, imitate her voice in turn and have begun to fight each other for the gang."
    },
    "secrets": [
     {
@@ -17197,7 +17223,9 @@
     ],
     "reward": "Salvage rights and a story nobody will believe",
     "if_ignored": "The Empire tracks the signal",
-    "status": "available"
+    "status": "available",
+    "matter": "The Valiant Dawn was a hospital ship. It was shot at in a battle almost twenty years ago and has been drifting in the Oskara Drift without power since then. Yesterday it began to send a signal: three short tones, a pause, three short tones. In the old medical code this means \"patient stable, supplies low\". Somebody or something on board is alive. Dov Hallek, 68, a salvager, was on this ship as a boy. He knows a way in through a broken loading door. He is afraid to go alone and asks the player to come with him. The Empire hears the signal too, and a patrol will arrive in about three days. Steps: enter through the loading door, bring a power cell to the lower deck, find the ward, then decide what to do with whoever is there. First step: put on a suit and cross to the loading door with Dov.",
+    "truth": "Dov keeps back that he left in the last lifeboat while others were still calling for help. Still to be found out: It is a medical droid called Emdee-Four. It has kept one patient asleep in the lower ward for all these years, a clone soldier named Cask. The medicine that keeps him alive will last three more days. Cask knows which officer gave the order to fire on both fleets, and the Empire would kill him for it."
    },
    "secrets": [
     {
@@ -17225,7 +17253,9 @@
      "Leave with it or replace it"
     ],
     "reward": "The relic, or 20,000 credits",
-    "status": "available"
+    "status": "available",
+    "matter": "The Sable Court is a secret auction on a luxury ship. The guests wear masks. Tonight lot thirty-one will be sold: a small bronze lamp that belonged to the Jedi. It was stolen four months ago from a family of refugees who had kept it safe. The thief Jessa Morrow, 33, wants to take it back and return it to them. The sale of the lot begins in one hour. After it the buyer leaves the ship, and the lamp is gone. Jessa needs a second person, because one must keep the guard at the display room talking while the other takes the lamp. Her usual partner has not arrived. She chose the player because the player isn't looking at the prices and seems not to belong here. Steps: get into the display room, look closely at the lamp, take it, leave by the kitchen boat. First step: go with Jessa to the display room and keep the guard busy.",
+    "truth": "Jessa keeps back that she herself was sold here as a child. Still to be found out: The lamp on display is a copy. Lady Vool, who runs the auction, knows it. The real one is in her cabin on the upper deck. One guest, in mask number four, is the collector who trained Jessa as a child to steal. He will recognise the way she ties her ropes."
    },
    "secrets": [
     {
@@ -17254,7 +17284,9 @@
     ],
     "reward": "10,000 credits or the ledger",
     "if_ignored": "He is found out",
-    "status": "available"
+    "status": "available",
+    "matter": "Hask Ollo, 59, has done the accounts of a powerful Hutt family for thirty years. He wants to leave Hutt Space forever, and he must be gone within five days. The family would never allow it, because he knows too much about its money. He can't leave alone. Two guards, Brakk and Tovi, go everywhere with him. They are called his bodyguards, but their task is to stop him from leaving. Every ship that he books is reported. The player is not known to the family. Tomorrow evening the family gives a party, and most of its people will be there. Steps: get him away from the two guards at the party; take him to a ship on Nar Shaddaa; change to a second ship and then a third, so that nobody can follow; bring him to Ord Mantell. Hask wants to bring eleven suitcases. First step: meet Hask in his office and see how the guards stand.",
+    "truth": "Hask keeps back his real reasons and says that he is only going on holiday. Still to be found out: In this time he stole about two million credits from them. In five days another accountant will check his books and find it. Then the family will kill him. He has a ledger that lists every bribe the family has paid to officials. It protects him, because the family would do anything to get it back. Tovi, one of the guards, wants to get away as well and would help. The ledger is in the green one."
    },
    "secrets": [
     {
@@ -17282,7 +17314,9 @@
      "Keep the peace until the final song"
     ],
     "reward": "A Hutt patron who owes you",
-    "status": "available"
+    "status": "available",
+    "matter": "Grulla the Lesser, a young Hutt, leads a small branch of her family. Two of her cousins, Borga and Zuu, want her place. By custom she would have to fight them. She doesn't want deaths, so she has invited the whole family to a concert in three days. The famous singer Xantha Ree will perform. If the evening is a success, the family will accept her as its leader. If somebody dies or the singer doesn't come, she is finished and probably killed. She trusts nobody in her own house, because her servants report to the cousins. So she hires the player. Steps: meet Xantha Ree on Nar Shaddaa and bring her safely to Grulla's barge on Nal Hutta; find out what the cousins plan; keep everybody alive until the last song. First step: fly to Nar Shaddaa and fetch the singer from her hotel.",
+    "truth": "Grulla keeps back that a previous helper was found dead last week. Still to be found out: Cousin Borga plans to poison Grulla. The poison is not in the food. It is in the ink of the printed programme. Hutts lick their fingers when they turn a page. Borga will wear gloves that evening. Zuu doesn't know about it."
    },
    "secrets": [
     {
@@ -17306,7 +17340,9 @@
      "Hold the concert"
     ],
     "reward": "The thanks of Free Ryloth",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "The Empire occupies the planet Ryloth, and a resistance fights against it. The singer Xantha Ree gives a concert for Imperial officers in the old capital in three days. The concert will be broadcast, and the resistance listens. Her songs carry instructions: a sad last song means \"attack tonight\", a cheerful one means \"stay hidden\". This time the last verse must also name the place of the attack. Only the man who writes the verses, Numa Dorel, knows it. He hasn't been home for three days. Without the right verse three groups will attack in the wrong place and die. Xantha can't look for him, because officers follow her everywhere as admirers. The player can move freely as a member of her concert staff. Steps: ask Numa's neighbours, find him, convince him that he is safe, get the verse, and bring it to her before the concert. First step: go to Numa's flat above the lamp shop.",
+    "truth": "Xantha keeps back that she has already prepared her own escape and will not come back to Ryloth if this fails. Still to be found out: Numa is alive. He hides in the cellar of a closed dye works, because he discovered that somebody in his own group works for the Empire. It is Tarro Senn, the radio operator."
    },
    "secrets": [
     {
@@ -17331,7 +17367,9 @@
     ],
     "reward": "500 credits and a favour from every medic",
     "deadline": "Forty hours",
-    "status": "available"
+    "status": "available",
+    "matter": "A clinic on the moon Kessa Two has two doctors and a hundred and sixty people with burns, after a fuel depot exploded. It has no medicine left. Iri Solace, 30, has forty crates of bacta, the medicine they need, in a warehouse in Ord Mantell City. In forty hours the worst patients will die without it. The Empire has closed the route, because it controls all trade in bacta. Three patrol lines lie in between. The first is a customs ship that takes bribes. The second is a scanner line that finds metal crates. The third is a warship that stops everybody and asks for papers. Iri's own pilot was arrested yesterday, so she needs a new one with a ship. She can pay only 500 credits. The player has a ship or can get one, and isn't on any list. Steps: load the crates tonight, pass the three lines, land at the clinic. First step: go to the warehouse on Pier Street and load the ship.",
+    "truth": "Iri keeps back that she is wanted too. Still to be found out: Six of the forty crates contain mostly water. The supplier, Garro Finn, cheated her. If somebody checks the seals before departure, there is still time to make him replace them."
    },
    "secrets": [
     {
@@ -17355,7 +17393,9 @@
      "Bring him out through the storm"
     ],
     "reward": "The Alliance's trust",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "Doctor Emil Varro is a scientist in an Imperial laboratory on Eadu. The laboratory works on a huge weapon. He wants to get out. He isn't allowed to write letters, but he may play chess by message. For three years he played with an old friend, who died two months ago. Major Zev Arrand of the rebels has found the last game. The moves don't make sense as chess. Read as letters, they say: \"Help me out before the ninth.\" That is in six days. On that day all scientists will be moved to a place from which nobody returns. Zev wants the player to decode the rest of the game, fly to Eadu, get Varro out of the laboratory and bring him back with his notes. The rebels' own pilots are known to the Empire. The player isn't. The mountains around the laboratory are guarded, and storms ground most ships. Varro takes a walk on the lower terrace every evening at eight. First step: sit down with Zev and decode the game.",
+    "truth": "Zev keeps back that an earlier pilot didn't return. Still to be found out: A colleague, Doctor Sill, has noticed the odd moves and has soldiers waiting on the ridge above the terrace. The player should land in the valley instead."
    },
    "secrets": [
     {
@@ -17385,7 +17425,9 @@
     "reward": "Knowledge and survival",
     "follow_up": [
      "quest.ashen-vessel"
-    ]
+    ],
+    "matter": "Professor Lune Abaris, 48, is digging in the old Sith tombs on Moraband. For twenty years she got no permission. Four weeks ago a rich sponsor gave her money, a permit, tents and guards. The sponsor's only condition is that the innermost door of the tomb is opened first, and in five days. The workers have bad dreams. Two of them were found asleep on their feet in front of that door. The professor suspects that something is wrong. She asks the player to join as a security adviser, find out who pays, and tell her whether she should stop. She can't ask questions herself, because the guards read her messages. Steps: talk to the two sleepwalkers, look at the payment papers in the office tent, watch the guards, stop the opening. First step: go to the workers' tent and speak with the two men.",
+    "truth": "The professor keeps back that she already guesses who the sponsor is. Still to be found out: The sponsor is a cult called the Ashen Hand, led by Veyra Noct. The cult believes that a dead Sith Lord lives behind the door. It wants to put him into the body of a person who has the Force. The guards belong to the cult. Each of them has a burn mark on one palm and wears gloves."
    },
    "secrets": [
     {
@@ -17409,7 +17451,9 @@
      "Face what answers"
     ],
     "reward": "An end to the cult",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "The cult called the Ashen Hand has opened the inner tomb in the Valley of the Dark Lords on Moraband. Last night it took a person from the camp of the archaeologists: Dessa Morn, 22, a digger who has the Force and heard voices in the tomb. At midnight tomorrow the leader, Veyra Noct, will hold a ritual. She believes that it will bring the spirit of a dead Sith Lord into a living body. Dessa would die in it. Professor Lune Abaris feels responsible and asks the player to stop it. She knows the plan of the tomb, but she can't fight. There are two ways in. The main door is guarded by eleven cult members. A low tunnel, which the builders used, begins behind a fallen statue on the north side and leads to the side of the inner chamber. Steps: enter by the tunnel, free Dessa, break up the ritual, leave. First step: get the plan from the professor and find the fallen statue.",
+    "truth": "The professor keeps back that she signed the permit for the inner door. Still to be found out: The \"spirit\" is an old recording machine that repeats sentences. Something real sleeps one level deeper. If the machine is destroyed with violence or anger, it wakes up. If it is switched off calmly, nothing happens."
    },
    "secrets": [
     {
@@ -17436,7 +17480,9 @@
      "See what Silt gives up",
      "Speak truly at the ceremony"
     ],
-    "reward": "A lifelong ally"
+    "reward": "A lifelong ally",
+    "matter": "Silt, 29, is a hunter from the Gand people. Among the Gand nobody has a personal name until they have earned one with a worthy deed. A witness from outside must see the deed and describe it truthfully at a ceremony. Silt wants the player to be this witness. It may not say what counts as worthy, because then the deed would not be valid. So it only asks the player to come along on a normal hunt. The hunt: Silt has a contract to bring back Joren Pask, a man who is said to owe 8,000 credits to a mining company. He is hiding in a canyon farm two days from Nevarro City. The ceremony is in ten days, and the next one is three years later. Steps: hunt together, listen to Pask, see what Silt decides, tell the truth at the ceremony, also about Silt's mistakes. First step: meet Silt at the north gate and follow the first tracks.",
+    "truth": "Silt keeps back that three witnesses failed because they lied to help it. Still to be found out: Joren Pask is innocent. The company invented the debt, because he saw an accident in which nine miners died. When Silt hears this, it has to choose between the contract, which gives it its good record, and letting him go. Letting him go is the worthy deed."
    },
    "secrets": [
     {
@@ -17461,7 +17507,9 @@
     ],
     "reward": "Friends in every wall",
     "deadline": "Before the end of the week",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "In a depot under the capital Coruscant, forty household droids are locked in. At the end of the week, in four days, their memories will be erased, because a new law says that it must happen every five years. They would forget everything that they have learned and everybody they know. For them this is like dying. A secret group of droids, the Unbound Circuit, wants to free them. Its leader is Q7-Sable, the butler droid of an Imperial officer. Sable has a floor plan and a code for the side door that works once. It can't go itself, because its owner would notice that it is missing. The guards don't stop humans who look like technicians. So it asks the player. Steps: enter as a technician, wake each droid and ask it whether it wants to leave, because the group takes nobody against their will, and bring those who say yes through the waste tunnel to a truck. Three of them are afraid and will say no at first. First step: get the code and the technician's coat from Sable's laundry basket.",
+    "truth": "Sable keeps back that it leads the group. Still to be found out: One of the forty, a cook droid with the number K-31, sends everything it hears to the Empire. It doesn't know this. Its maintenance log shows it."
    },
    "secrets": [
     {
@@ -17485,7 +17533,9 @@
      "Listen"
     ],
     "reward": "A path that should not exist",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "In the hills of Lothal live very large pale wolves. Three families, eleven people, have disappeared from a workers' camp in the last two weeks. The Empire wanted to send them to a labour camp. Children in the camp say that the wolves led them away along a road that nobody sees by day. The neighbours don't seem worried. A mining survey team with explosives is moving into the same hills and will reach the place in three days. Tarn Okelo, 28, a pilot, has seen the wolves' tracks from the air. They end in the middle of a meadow. He is afraid that the families are dead, and he can't land there, because his plane needs a runway. He asks the player to follow the tracks on foot. Steps: walk from the camp along the tracks at dusk, stay ahead of the survey team, wait at the meadow at night, find out where the road leads, and keep the survey team away from there. First step: talk to the children in the camp.",
+    "truth": "Tarn keeps back that he was an Imperial pilot and deserted. Still to be found out: The wolves have the Force. They lead people to a hidden valley, where the families are safe. They let nobody follow who carries a weapon in the hand."
    },
    "secrets": [
     {
@@ -17509,7 +17559,9 @@
      "Turn the hunt"
     ],
     "reward": "Lives, and Korrag's respect",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "On the jungle moon Wasskah rich guests hunt people for sport. Yesterday a transport put fourteen prisoners on the beach at the north shore. The hunt begins tomorrow at sunrise and lasts three days. Nobody has ever survived it. Six hunters take part. Korrag Dren, 39, has paid to be one of them. He doesn't want to kill anybody. He wants to save the prisoners. As a hunter he must stay with the other five, so he can't lead the prisoners himself. He needs the player to land in secret tonight, find the fourteen, keep them together and quiet, and bring them to a river mouth in the south, where his ship will pick them up on the second night. During the hunt he will lead the others the wrong way and make their weapons useless. The hunt is organised by two brothers. Two of the prisoners are hurt and can't walk far. First step: land in the mangrove swamp west of the beach after dark.",
+    "truth": "Korrag keeps back that he hunted people here himself years ago. Still to be found out: One of them, Gorrash Dren, is Korrag's own brother and will recognise him. Then the plan must be faster."
    },
    "secrets": [
     {
@@ -17533,7 +17585,9 @@
      "Win or stop the game"
     ],
     "reward": "A share of a moon",
-    "status": "available"
+    "status": "available",
+    "matter": "Rook Lantry, 44, plays cards for money. He owns a small moon called Pell's Rest. Tonight he has bet it in a game at the Lucky Meridian, a casino above Nar Shaddaa. The last round is tomorrow night at nine. If he loses, the moon belongs to the winner. He has lost six hands in a row with good cards and thinks that the deck is marked. Rook can't leave the table without losing the bet. So he asks the player, whom nobody knows, to stand behind him and find out how he is being cheated. Steps: watch the dealers, find one who is honest, ask him about the deck, and find out why the others want this moon so much. Then win, or prove the cheating so that the game doesn't count. First step: watch the next three hands and see who deals them.",
+    "truth": "Rook keeps back that he doesn't really want the moon and only misses the feeling of a good game. The honest dealer is a man called Ansel. Vessa Tarn carries the survey papers with her. Still to be found out: He is right. Madame Ozette, one of the casino's three owners, has marked it. She wants the scandal, so that one of her two partners, Dorn Sabel, who is responsible for the tables, is thrown out. Another player, Vessa Tarn, knows something that Rook doesn't: an Imperial survey has found rare metal on the moon, and it is worth a thousand times more than he thinks. Forty miners' families live there and would lose their homes."
    },
    "secrets": [
     {
@@ -17561,7 +17615,9 @@
      "Learn whose names they are"
     ],
     "reward": "Information worth more than credits",
-    "status": "available"
+    "status": "available",
+    "matter": "On the icy moon Tellur Reach stands an old listening post. It was closed eleven years ago. For two weeks somebody has been sending from there. A tired woman's voice reads out one name every minute, day and night. So far she has read about nineteen thousand names. Fesk Orlaya, a rug merchant, wants to know who she is and where the names come from. The Empire has noticed the voice as well and will bomb the post in four days. Fesk can't go, because he is watched, and because Bothans are easy to recognise. He pays the player well. Steps: land on the ice field, enter through the cellar or climb the mast, speak with her, take a copy of the list, bring her out. First step: buy warm suits and fly to the moon.",
+    "truth": "Fesk keeps back that he is a spymaster. Still to be found out: The woman is Ressa Quill, 61. She worked in this post and reported people to the Empire. All the names belong to people who disappeared after her reports. She reads them because she wants somebody to know. She has food for one more week. About six hundred of the people are still alive in a labour camp on Orvax, and her list proves it. In the cellar of the post live large ice spiders."
    },
    "secrets": [
     {
@@ -17589,7 +17645,9 @@
      "Get through the week"
     ],
     "reward": "A badge, which opens more doors than expected",
-    "status": "available"
+    "status": "available",
+    "matter": "Three criminal gangs are meeting in Ord Mantell City this week to divide the harbour between them: the Grey Hands, the Dockmen and the Sarlo family. Together they have about sixty armed people in town. The meeting ends on the seventh day. Marshal Dara Renko can't forbid it. She wants to prevent a shooting in the streets. She has six cells and no deputies. The last two left when they heard who was coming. Yesterday she let the player sign up as her deputy. The player is new in town, so none of the gangs has bribed or threatened them yet. The gangs are staying in three hotels: the Anchor, the Royal and the Blue Door. The marshal has heard that an assassin is among the guests and will strike at the common dinner on the fifth evening. She doesn't know who it is or who paid. Steps: take the weapons at the hotel doors, keep the gangs apart, compare the three guest lists, find the assassin before the fifth evening. First step: go to the Anchor hotel and ask for the guest list.",
+    "truth": "The marshal keeps back that she has received a death threat too. Still to be found out: Brannic Sool, the head of the Broken Horn Syndicate, has hired an assassin to kill all three leaders at the dinner on the fifth evening and take the harbour himself. The assassin is Lenna Voss, who works as the bookkeeper of the Dockmen. If the three die, sixty armed people will blame each other."
    },
    "secrets": [
     {
@@ -17617,7 +17675,9 @@
      "Choose between mercy and safety"
     ],
     "reward": "The end of a hunt",
-    "status": "hidden"
+    "status": "hidden",
+    "matter": "The Pale Hunter is an Inquisitor. She finds people with the Force for the Empire. She has written to the player. She wants to meet them alone tomorrow at sunset at the old Jedi temple on Lothal, and she promises to come without a weapon. The letter is written on a bag of flower seeds. She doesn't say what she wants. She has never offered this to anybody before. The player has escaped from her once or helped somebody to escape. If the player doesn't come, nothing is known about what she will do next. Steps: go to the meeting, watch whether she keeps her promise, find out what she wants, and decide whether to help her, use her or fight her. First step: go to the temple an hour early and look around.",
+    "truth": "She keeps back the order about the nine children until the player asks why now. Still to be found out: She means it. Before the Empire caught her she was Sister Aveth, a gardener in the Jedi Temple. She still has seeds from that garden. She has been ordered to kill a group of nine children in three days. She doesn't want to do it, and she doesn't believe that she can get away. She wants to give the seeds to somebody who will plant them, and she hopes that somebody will tell her that she may stop. She chose the player because the player has escaped from her once or helped somebody to escape. She can't talk to anybody in her own service, because they report on each other. Another Inquisitor, the Ninth Brother, doesn't trust her and has followed her. He will attack when he hears enough."
    },
    "secrets": [
     {
@@ -18260,7 +18320,9 @@
     ],
     "reward": "A lost piece of the Jedi teaching",
     "if_ignored": "Sola is taken",
-    "status": "available"
+    "status": "available",
+    "matter": "The player is one of the last Jedi Masters. They have been hiding on Dantooine for eighteen years, beside the ruins of an old Jedi school. Sola Tarr, 19, a mechanic from the next farm, has the Force. When she is afraid, things around her move. Last night this happened in front of her family. She has guessed what the player is and asks to be taught. At the same time an Imperial probe droid has found the farm. It flies above the wheat field and has already sent one picture. It showed only the house. It must charge for an hour before it can send the second one. If that picture shows the player or Sola, an Inquisitor will come within two days. Because of the first picture somebody will probably come in five days anyway. Steps: destroy the droid within the hour; decide whether to teach Sola; go with her into the ruins, where a closed room holds a holocron with lessons that exist nowhere else; leave Dantooine before the Inquisitor lands. The room opens only when two people with the Force work together, so the player needs her. If she isn't taught, she will hurt somebody or be found. First step: destroy the droid in the wheat field, two hundred paces from the gate.",
+    "truth": "Sola keeps back that she broke her brother's arm last night by accident."
    }
   },
   {
@@ -18286,7 +18348,9 @@
     ],
     "reward": "An old power and a hidden seat",
     "if_ignored": "The Empire seals the valley",
-    "status": "available"
+    "status": "available",
+    "matter": "The player is a Sith Lord whose existence the Empire doesn't know. In the Valley of the Dark Lords on Moraband there are nine tombs. Eight have been robbed. The ninth opened by itself when the player came near. A tomb droid, the Keeper of the Ninth Door, has waited there for nine hundred years for a Sith Lord. Inside lies the legacy of the forty lords who are buried there: a holocron with their knowledge, and the map to a hidden fortress. To get it, the player must pass three tests. In the first they must say which mistake killed one of the forty lords. In the second they must give up a weapon or an object that they rely on. In the third they must stay alone in the dark until dawn without calling for help. The Empire watches this valley, so there is little time. Afterwards the player must remove all traces or fight. If the player leaves now, the Empire takes everything and learns that another Sith exists. First step: enter with the droid and read the list of the forty names.",
+    "truth": "The droid keeps back, unless it is asked, that the tomb sent a signal in all directions when the door opened. The signal also reached Coruscant. A ship with one of the Emperor's hunters is already approaching and lands in about ten hours."
    }
   },
   {
@@ -18306,7 +18370,9 @@
     ],
     "reward": "A curious object from Maz's cellar",
     "if_ignored": "The defector is found dead by the lake",
-    "status": "available"
+    "status": "available",
+    "matter": "The player is a Grey Jedi, a person with the Force who belongs to no side. In Maz Kanata's castle two people are looking for somebody like that. The first sits by the window: Captain Rell Ostin of the rebels. He offers 5,000 credits. He wants a prisoner found who is hidden behind doors that only the Force can open. The second sits by the stairs: Marenka Voll, an Imperial officer who wants to desert. She wants to be brought to a safe world and offers an Imperial code book in exchange. In the castle fighting is forbidden, but the agents won't respect this. Ahsoka Tano sits at the bar and watches. She will help if the player protects somebody. Maz says that it is better to ask them than to believe them. Steps: speak with both, find out what each of them leaves out, choose one offer, both or none. First step: sit down at the window table or at the table by the stairs.",
+    "truth": "Maz keeps back that she knows both stories, and she tells them if she is asked a direct question. Still to be found out: Each tells half of the truth. Ostin doesn't say that the prisoner is an Inquisitor whom the rebels want to question by force. Voll doesn't say that the code book has a transmitter and that she only found it an hour ago. Imperial agents follow it and will be here by morning. Voll will then be found dead by the lake, unless somebody helps her."
    }
   }
  ],
@@ -18324,7 +18390,9 @@
    "quests": [
     "quest.missing-freighters"
    ],
-   "player_hint": "Pilot, mechanic, smuggler or anyone with a reason to keep moving"
+   "player_hint": "Pilot, mechanic, smuggler or anyone with a reason to keep moving",
+   "matter": "The player's ship needs fuel, and Karth Station is the last place on this route that sells any. The player may also have another reason to be so far out, such as a cargo or somebody who is looking for them. They are the first ship in nine days. Two freighters that should have arrived at other ports after leaving here have disappeared, and other pilots now avoid the route. The player flew part of the same route without meeting anybody. That is why Station Master Oona Derrick runs to the dock: she hopes that they saw something. She has only enough fuel for the station's own reactor and one ship, so she offers a bargain. The player gets fuel, a free dock and money if they find out what happened. Without fuel the player can't leave. The orange droid Wick lives at the dock and has no owner at the moment.",
+   "truth": "The player was not attacked because nobody had sent their arrival time to the pirates. The comms operator Nix Varrow saw the ship coming and kept silent about it."
   },
   {
    "name": "Grain and Boots",
@@ -18340,7 +18408,9 @@
    "quests": [
     "quest.hidden-harvest"
    ],
-   "player_hint": "Traveller, medic, deserter, farmhand or rebel contact"
+   "player_hint": "Traveller, medic, deserter, farmhand or rebel contact",
+   "matter": "The player is on the way through Vessa Minor. The next ship leaves from the garrison's landing field in six days, and the only place to sleep until then is the village of Harrow Landing. A farmer took them along on his cart from the field. The village is quiet, because the Empire has doubled the amount of grain that it must deliver, and inspectors come in five days. Mayor Senna Oru has hidden a part of the harvest. At this moment Lieutenant Pell, the officer of the local garrison, is asking her why the numbers are so low. That is why her hands are shaking. The mayor will offer the player soup, a bed and work. She needs a person who isn't on the garrison's list of villagers, because such a person can move around at night without being missed. If the player is a deserter or a rebel, she has already guessed it from their boots and says nothing.",
+   "truth": "Pell noticed the player too and wrote no report about them. He hopes that a stranger can warn the village in a way that he can't."
   },
   {
    "name": "Level 1313",
@@ -18355,7 +18425,9 @@
    "quests": [
     "quest.twelve-children"
    ],
-   "player_hint": "Scoundrel, hunter, spy, former officer or someone hiding a gift"
+   "player_hint": "Scoundrel, hunter, spy, former officer or someone hiding a gift",
+   "matter": "The player is hiding or looking for work in the underlevels of Coruscant. The bar called the Dented Visor on Level 1313 gives work and asks no names. Guests must hang their weapons on numbered hooks. The player has been here three times this week. The owner, Mera Solenne, watched them: they paid, started no fight, and on the second evening they gave their food to a street child. So she recommended them to the courier Wren, the girl in the scarf. Wren must bring twelve children off the planet tonight. Her partner was arrested yesterday, and she needs a second adult by midnight. It is ten o'clock. The player may refuse. Then Wren goes alone, and nobody walks behind the children. What the player gets is a small sum and a favour from people who can hide anybody.",
+   "truth": "Mera also knows that Imperial security has asked about the player this week. She didn't say so. The Hidden Path's favour is the way to help the player before they are found."
   },
   {
    "name": "Paid Until Noon",
@@ -18367,7 +18439,9 @@
     "character.tessa-wyll",
     "character.pim-tikket"
    ],
-   "player_hint": "Pilot, drifter, passenger with secrets, or anyone who needs a first job"
+   "player_hint": "Pilot, drifter, passenger with secrets, or anyone who needs a first job",
+   "matter": "The player came to Tatooine as a passenger. They had paid the pilot, Garrick Doyle, to take them on to the next planet. This morning, while they slept in the guest room of Docking Bay 81, he left without them. He had run out of money for the dock and was afraid of the people to whom he owes it. He left the player's bag and an unpaid bill of 220 credits. By the custom of the port, a passenger who is left behind must pay the bill of the ship. Tessa Wyll, who manages the dock, doesn't like it, but the owner makes her pay whatever she can't collect. The rent for the room ends at noon. It is twenty past eleven. The player has almost no money, no ship and nowhere to sleep. There are three ways: work for Tessa, who needs somebody today to fetch a stolen water pump part from a dealer across the town; sell something to the Jawa trader Pim Tikket, who is already looking at the bag; or leave without paying and have the port guards after them. First step: talk with Tessa about the pump. The dealer, Orvo Senn, closes his shop at two, because of the heat.",
+   "truth": "Doyle left in a hurry for another reason. He hid something in a smuggler's space under the fuel pump of the dock and wrote its place on the back of the bill: \"third plate\". It is a box with 4,000 credits that belong to a local gang. The gang's collector will come this evening and ask for Doyle's passenger. Pim saw Doyle at the fuel pump at night and tells it for a good price."
   },
   {
    "name": "The Slag Run",
@@ -18382,7 +18456,9 @@
    "quests": [
     "quest.slag-run"
    ],
-   "player_hint": "Racer, mechanic, gambler, dockhand or someone who can't refuse a dare"
+   "player_hint": "Racer, mechanic, gambler, dockhand or someone who can't refuse a dare",
+   "matter": "The player is in Coronet City for work, or to hide, or for the race itself. They have been eating at the soup kitchen beside the foundry for two days, because it is cheap. The illegal race called the Slag Run starts in two hours. The rider Dace Orrin needs a new partner at once. His partner Milo was beaten up yesterday, and everybody whom Dace knows has already bet money on somebody or is afraid. He saw the player carry two full bowls through a pushing crowd without spilling. A partner must stay calm and keep steady hands, because they warn the rider by radio about falling metal. So he asks them. They would get 5,000 credits if he wins. The woman beside him is Nella Tarsk, a union leader and a friend of Milo's. She wants the player to know the danger before they agree. The player can say no.",
+   "truth": "Nella knows more than she says. She heard that the Quay Gang has paid other riders, but she has no proof, and Dace didn't want to listen."
   },
   {
    "name": "Lot Thirty-One",
@@ -18397,7 +18473,9 @@
    "quests": [
     "quest.silent-auction"
    ],
-   "player_hint": "Thief, collector, con artist, bodyguard or guest with a false name"
+   "player_hint": "Thief, collector, con artist, bodyguard or guest with a false name",
+   "matter": "The player is a guest at the Sable Court, a secret auction on a luxury ship. Everybody wears a mask with a number. The player has number twelve. They got in because they have an invitation: bought, stolen, inherited, or because they came as somebody's bodyguard. The player decides which. The ship is in space and lands again at midnight, so nobody can leave before that except with the kitchen boat. The thief Jessa Morrow has number thirteen. The seats follow the numbers, so she sits beside the player. She wants to steal lot thirty-one, and her partner has not come. She asks the player because she noticed that they don't look at the prices, don't know the other guests and sit nearest to the door. If they call the guards, she is arrested and they get a reward of 1,000 credits. If they help, she pays 5,000.",
+   "truth": "Number twelve was meant for Jessa's partner. He was stopped at the port, and the player got his invitation from a dealer who had bought it from him. Jessa finds this out as soon as the player says where the invitation came from."
   },
   {
    "name": "Deputy by Accident",
@@ -18411,7 +18489,9 @@
    "quests": [
     "quest.marshal-week"
    ],
-   "player_hint": "Hunter, ex-soldier, prisoner, traveller or anyone with a sense of justice"
+   "player_hint": "Hunter, ex-soldier, prisoner, traveller or anyone with a sense of justice",
+   "matter": "The player arrived in Ord Mantell City yesterday evening and went to a bar called the Rusty Anchor. Two men were beating a waiter there. The player stopped them. Then the player drank a lot, met Marshal Dara Renko at the bar and told her that somebody ought to clean up this town. She agreed and gave them a paper. The player signed it. It is a contract as a deputy for seven days, for 400 credits, a bed and food. She carried them to the bench in her office. The headache comes from the drink. She needed somebody at once, because three gangs come to town today and her last two deputies have left. She chose the player because they helped the waiter although they had nothing to gain. The contract is valid, but she will tear it up if they ask twice. If they were a prisoner or are wanted, the badge protects them for this week.",
+   "truth": "One of the two men in the bar was a man of the Dockmen gang. He has recognised the player's face, and his gang now believes that the marshal hired a famous fighter. Renko knows it and finds it useful."
   },
   {
    "name": "Lights on a Dead Ship",
@@ -18425,7 +18505,9 @@
    "quests": [
     "quest.valiant-dawn-signal"
    ],
-   "player_hint": "Salvager, medic, engineer, veteran or runaway looking for a quiet place"
+   "player_hint": "Salvager, medic, engineer, veteran or runaway looking for a quiet place",
+   "matter": "The player has been working on Dov Hallek's salvage ship for a week. They needed a place where nobody asks questions, or they needed money. Dov needed a second person, because the law of the salvagers forbids working alone in the Oskara Drift, a cloud of dust and wrecked ships. He pays a third of what they find. Today they wanted to take copper cables from a small wreck. Then the radio received a signal: three short tones, a pause, three more. It comes from the Valiant Dawn, a hospital ship that has been dead for almost twenty years. Its windows have just lit up. Somebody or something must have switched on the power. Dov says that it is only an echo and switches the radio off, because he is afraid of this ship. The player has seen the lights and knows that it isn't an echo. They are twenty minutes away from it. The Empire can hear the signal too.",
+   "truth": "Dov knows the signal. He was a boy on that ship and heard the same code on the day he left it. He chose to work in this part of the Drift this week because it is the anniversary of that day."
   },
   {
    "name": "The Man Who Bet a Moon",
@@ -18440,7 +18522,9 @@
    "quests": [
     "quest.moon-on-the-table"
    ],
-   "player_hint": "Gambler, bodyguard, waiter, spy or someone with too little money and good eyes"
+   "player_hint": "Gambler, bodyguard, waiter, spy or someone with too little money and good eyes",
+   "matter": "The player is in the Lucky Meridian, a casino above Nar Shaddaa. They work there as a waiter for the evening, or came as a guest, or are hiding from somebody. They only passed the high table by chance. The card player Rook Lantry has bet his moon and has lost six hands with good cards. He thinks that he is being cheated. He can't leave the table without losing the bet. So he needs somebody to watch for him whom nobody in the casino knows. He noticed that the player looked at the dealer's hands and not at the money. He offers a share of the moon. Madame Ozette, one of the casino's owners, sits above him and allows it, because the rules let every player have one companion. The last round is tomorrow night at nine.",
+   "truth": "Madame Ozette allows it because she thinks that the player is harmless. If they find out that she marked the cards, she will first offer them money and then have them thrown out."
   },
   {
    "name": "Yard Six, Second Shift",
@@ -18454,7 +18538,9 @@
    "quests": [
     "quest.tamsins-hands"
    ],
-   "player_hint": "Scrapper, medic, fugitive, former Jedi or anybody who can keep a secret"
+   "player_hint": "Scrapper, medic, fugitive, former Jedi or anybody who can keep a secret",
+   "matter": "The player works in Yard Six on Bracca, or came to the yard today for work, to deliver something or to hide among eight hundred workers who aren't asked for papers. They were standing under a crane when its cable broke. The cable was old. The foreman had been warned twice. The steel plate that fell weighs nine tonnes and would have killed them. It stopped in the air because Tamsin Dray, 18, raised her hands. She has the Force and is as surprised as everybody else. She turns to the player because the player was closest and is alive because of her. Ten workers saw it. The Empire pays 1,000 credits for reports about such people, and that is more than a worker earns in half a year. So she has very little time. The shift ends in two hours. Until then the gate is closed for everybody.",
+   "truth": "The cable was cut. The Pale Hunter ordered it, because she suspected that somebody in Yard Six has the Force and wanted to see who would react. The crane driver, Hob Sarn, was paid for it and is ashamed."
   },
   {
    "name": "Jedi Master: The Last Lesson",
@@ -18468,7 +18554,9 @@
    "quests": [
     "quest.the-last-lesson"
    ],
-   "player_hint": "You are one of the last Jedi Masters, in hiding for eighteen years. Career in the character creator: Jedi Master"
+   "player_hint": "You are one of the last Jedi Masters, in hiding for eighteen years. Career in the character creator: Jedi Master",
+   "matter": "The player is a Jedi Master. Eighteen years ago the Empire murdered nearly all Jedi. The player escaped to Dantooine and has lived there since then under another name, beside the ruins of an old Jedi school. They chose this place to guard what is left under the ruins. The neighbours think that they repair pumps and keep goats. Sola Tarr, 19, from the next farm, found out who they are. Two years ago she saw them stop a falling wall without touching it, and she kept it to herself. Last night she got frightened during a quarrel at home, and all the tools in the kitchen flew through the room. Now she is afraid of herself and comes to the only person who can explain it. The round black thing in the wheat is an Imperial probe droid. It has just taken a picture of the house.",
+   "truth": "The droid didn't come because of Sola. Somebody at the market sold an old Jedi coin that the player had lost, and the Empire sent droids to all farms in the area."
   },
   {
    "name": "Sith Lord: The Ninth Door",
@@ -18482,7 +18570,9 @@
    "quests": [
     "quest.the-ninth-door"
    ],
-   "player_hint": "You are a hidden Sith Lord, the last of a line that the Empire knows nothing about. Career in the character creator: Sith Lord"
+   "player_hint": "You are a hidden Sith Lord, the last of a line that the Empire knows nothing about. Career in the character creator: Sith Lord",
+   "matter": "The player is a Sith Lord. Their teacher taught them in secret and died a short time ago. The Empire knows only two Sith, the Emperor and Darth Vader, and they would kill a third one. The teacher's last words were a place: the ninth tomb in the Valley of the Dark Lords on Moraband. The player came to find out what is there. The door opened when they touched it, because it reacts to people who were taught in this line. The droid Keeper of the Ninth Door has served the line for nine hundred years. It engraved the player's name on the wall as the forty-first lord, because the teacher had sent it a message with the name. The empty line beneath is for the mistake that will one day kill the player. The droid means this as a help. The moving light in the sky is a ship that is braking above the valley.",
+   "truth": "The teacher's name is among the forty, and the line beneath it says \"Told one person too many\". The teacher didn't die of age. He had told his servant about the player, and the servant sold it to the Empire."
   },
   {
    "name": "Grey Jedi: Neither Lamp nor Knife",
@@ -18497,7 +18587,9 @@
    "quests": [
     "quest.neither-lamp-nor-knife"
    ],
-   "player_hint": "You are a Grey Jedi who answers to no order and no side. Career in the character creator: Grey Jedi"
+   "player_hint": "You are a Grey Jedi who answers to no order and no side. Career in the character creator: Grey Jedi",
+   "matter": "The player is a Grey Jedi, a person with the Force who obeys neither the Jedi rules nor the Sith. They came to Maz Kanata's castle on Takodana because it is one of the few places where nobody asks for papers and fighting is forbidden. They have been here since noon and wanted to rest and find a ship. They used the Force once this afternoon: they caught a child who fell from the stairs, from the other end of the room. Several guests saw it. That is why two of them asked Maz about \"somebody who can do certain things\". The rebel by the window and the Imperial woman by the stairs both want to hire the player for something that nobody else can do. Maz sits down with the player to warn them and to see what sort of person they are. The tall traveller at the bar is Ahsoka Tano. She has the Force too and noticed the player for that reason.",
+   "truth": "A third guest saw it as well, a gambler called Finn Dorrick. He has already sent a message to an Imperial office. This is one more reason why agents will be here by morning."
   }
  ]
 }

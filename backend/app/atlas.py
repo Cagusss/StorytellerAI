@@ -12,7 +12,7 @@ from types import SimpleNamespace
 from . import worldfile
 from .party import Terms
 from .rules import NpcStats
-from .world import Faction, Item, Person, Place, Quest, World, _find, new_id, plain, tied_to
+from .world import Faction, Item, Person, Place, Quest, Situation, World, _find, new_id, plain, tied_to
 from .restrictions import age_guessed
 from .worldfile import bare, slug
 
@@ -134,6 +134,7 @@ class Atlas:
         """What a story's record takes from its card and goes on following."""
         data = card.get("data") or {}
         names = lambda ids: [self.name(i) for i in ids if i in self.cards]  # noqa: E731
+        from .matter import divided  # it needs the world itself
         told = about(card)
         if card["type"] == "character":
             manner = [data.get("personality", ""), f"Fears: {data['fears']}" if data.get("fears") else ""]
@@ -149,7 +150,7 @@ class Atlas:
             return {"name": card["name"], "description": told}
         if card["type"] == "quest":
             return {"name": card["name"], "objective": "; ".join(data.get("objectives", [])) or card["summary"], "people": names([data["giver"]]) if data.get("giver") else [],
-                    "giver": self.name(data.get("giver") or ""), "reward": data.get("reward") or ""}
+                    "giver": self.name(data.get("giver") or ""), "reward": data.get("reward") or "", **dict(zip(("matter", "truth"), divided(data.get("matter") or "", data.get("truth") or "")))}
         return {}
 
     @staticmethod
@@ -289,6 +290,8 @@ class Atlas:
         for id_ in start.get("quests", []):
             if id_ in self.cards:
                 world.quests[self.bring(world, id_)].status = "active"
+        if start.get("matter"):
+            world.situations = [Situation(id=new_id(), matter=start["matter"].strip(), truth=(start.get("truth") or "").strip())]
         world.give_colours()
 
     # --- from a story into the world ---
@@ -399,7 +402,7 @@ class Atlas:
     def _facts(self, card: dict):
         data = card.get("data") or {}
         first = ("rule", "when", "then", "penalty", "can", "cannot", "objectives", "giver", "reward", "deadline")
-        for key in [*(k for k in first if k in data), *(k for k in data if k not in first and k not in ("rules", "map", "kind", "party", "attitude_to_player", "alive", "standing", "order", "status", "once", "known_to_player"))]:
+        for key in [*(k for k in first if k in data), *(k for k in data if k not in first and k not in ("rules", "map", "kind", "party", "attitude_to_player", "alive", "standing", "order", "status", "once", "known_to_player", "matter", "truth"))]:
             yield key.replace("_", " ").capitalize(), self._say(data[key])
         for link in card.get("links", []):
             yield link["relation"].capitalize(), self.name(link["to"])
@@ -447,13 +450,25 @@ class Atlas:
 
     def truths(self, world: World) -> str:
         """What the world itself says about the open quests and the people in them, secrets too. For the plan only, never for the player."""
-        lines = [self.text(k, PLAN_CAP) for k in self._open(world)[:3]]
+        explained = self._explained(world)
+        lines = [self._beside_matter(k) if k in explained else self.text(k, PLAN_CAP) for k in self._open(world)[:3]]
         for id_ in dict.fromkeys([*(p.world_card for p in world.characters.values() if p.here and p.world_card in self.cards), *(g for q in self._open(world) if (g := self.data(q).get("giver")) in self.cards), *self.tied(world)]):
             card = self.cards[id_]
             secret = self._secrets(card)
             ties = "; ".join(self.ties(card)[:6])
             lines.append(self.short(id_) + (f" Connections: {ties}." if ties else "") + (f" Wants: {goal.rstrip('.')}." if (goal := self.data(id_).get("goals")) else "") + (f" Secret: {secret}" if secret else ""))
         return "\n".join(lines[:12])
+
+    @staticmethod
+    def _explained(world: World) -> set[str]:
+        from .matter import settled
+        return {m.world_card for m in settled(world) if isinstance(m, Quest) and m.world_card}
+
+    def _beside_matter(self, id_: str) -> str:
+        """A quest whose matter is told apart from it: without the teaser, which only invites new explanations."""
+        card, data = self.cards[id_], self.data(id_)
+        more = [("Reward", data.get("reward")), ("Deadline", data.get("deadline")), ("SECRET, unknown to the player; never state it outright", card.get("secrets") and self._secrets(card))]
+        return f"- {card['name']} (quest)." + "".join(f" {label}: {str(value).rstrip('.')}." for label, value in more if value)
 
     def knowledge(self, world: World, said: str, told: str, budget: int, written: tuple[str | None, str | None] = (None, None), fits: list[str] = (), earlier: list[str] = ()) -> tuple[str, list[dict]]:
         """What of the world matters right now, cut from the end when room runs out. `said` and `told` are plain text.
@@ -463,12 +478,16 @@ class Atlas:
         used, done = 0, {k for k, c in self.cards.items() if c.get("use") in ("always", "editor_only")}
         done |= {p.world_card for g in ("characters", "locations") for p in getattr(world, g).values() if p.world_card and (g == "locations" and p is world.place or getattr(p, "here", False))}
 
+        explained = self._explained(world)
+
         def tell(id_: str, why: str, full: bool = False, more: str = "") -> None:
             nonlocal used
             if id_ in done or id_ not in self.cards:
                 return
-            line = (self.text(id_) if full else self.short(id_)) + more
+            line = self._beside_matter(id_) if id_ in explained else (self.text(id_) if full else self.short(id_)) + more
             if used + tokens(line) > budget:
+                if id_ in explained:
+                    return
                 line = self.short(id_) + more
                 if used + tokens(line) > budget:
                     return

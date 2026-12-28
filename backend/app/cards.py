@@ -13,14 +13,14 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from . import bonds, clothes, party, restrictions
+from . import bonds, clothes, matter, party, restrictions
 from .llm import LLMError
 from .memory import Memory, words
 from .roles import Roles, StructuredError
 from .rules import NpcStats, Threat, ask_for_everything
 from .speech import lines_of
 from .store import Invalid, NotFound, Store
-from .world import DEVELOP_AFTER, Earlier, Person, PlayerDetails, Place, World, health_word, held, plain, tied_to, world_of
+from .world import DEVELOP_AFTER, Earlier, Person, PlayerDetails, Place, Situation, World, health_word, held, plain, tied_to, world_of
 
 log = logging.getLogger("storyteller.cards")
 
@@ -103,7 +103,7 @@ def in_quest(person: Person, world: World) -> bool:
     about = words(person.secrets) - words(" ".join([person.name, *person.aliases]))
     for q in world.quests.values():
         if q.status in ("available", "active") and q.giver == person.name:
-            told = f"{q.name} {q.objective}" + (f" {world._atlas.open_text(q.world_card)}" if world._atlas and q.world_card in world._atlas.cards else "")
+            told = f"{q.name} {q.objective} {q.matter}" + (f" {world._atlas.open_text(q.world_card)}" if world._atlas and q.world_card in world._atlas.cards else "")
             if len(about & words(told)) > 1:
                 return True
     return False
@@ -226,13 +226,15 @@ def brief(world: World, player_name: str, said: str, told: str, budget: int, lim
     if index:
         lines.append("Others the player has met: " + "; ".join(index) + ".")
 
-    quests = [f"{q.name} ({q.objective})" if q.objective else q.name for q in world.quests.values() if q.status == "active"]
+    quests = [f"{q.name} ({matter.still_to_do(q)})" if q.objective else q.name for q in world.quests.values() if q.status == "active"]
     if quests:
         lines.append("Open quests: " + "; ".join(quests))
     offers = [f"{q.name}{f' from {q.giver}' if q.giver else ''}" + (f" ({about})" if (about := "; ".join(x for x in (q.objective, q.reward and f"reward: {q.reward}") if x)) else "")
               for q in world.quests.values() if q.status == "available"]
     if offers:
         lines.append("Asked of the player, who hasn't answered yet: " + "; ".join(offers))
+    if about := matter.for_narrator(matter.explained(world, said, told)):
+        lines.append(about)
     if world.factions:
         lines.append("Factions: " + "; ".join(f"{f.name} ({f.standing:+d})" for f in world.factions.values()))
     if world._atlas and lore > 0:
@@ -521,6 +523,53 @@ def put_back(world: World, key: str, part: str) -> bool:
     return True
 
 
+def settle(world: World, key: str, id_: str, text: tuple[str, str], anew: bool = False, old: str = "") -> bool:
+    """Never replaces what is there, unless the player asked for it."""
+    if key == "situation":
+        if any(s.id == id_ for s in world.situations) or world.situations and not (world.left_behind or anew):
+            return False
+        if anew and world.situations:  # in the place of the one that was asked for, and only where that is
+            if all(s.id != old for s in world.situations):
+                return False
+            world.situations = [Situation(id=id_, matter=text[0], truth=text[1]) if s.id == old else s for s in world.situations]
+            return True
+        world.situations = [*world.situations, Situation(id=id_, matter=text[0], truth=text[1])][-4:]
+        world.left_behind = False
+        return True
+    quest = world.quests.get(key)
+    if not quest or quest.matter.strip() and not anew or (quest.matter, quest.truth) == text:
+        return False
+    quest.matter, quest.truth, quest.told = *text, []
+    return True
+
+
+def fact_sources(story: dict, world: World, quest, key: str) -> str:
+    """All there is to go by when the facts of a story are worked out."""
+    atlas, player = world._atlas, story["player"]
+    looks = " ".join(x for x in (player["description"], world.player.personality) if x)[:900]
+    lines = [f"World: {setting(story)[:3000]}", f"Tone: {story['tone'] or 'not given'}{restrictions.in_plans(story['values']) if story.get('values') else ''}", f"The player's character: {player['name']}. {looks}"]
+    if atlas:
+        card = f"{atlas.text(quest.world_card, 900)}\n" if quest and quest.world_card in atlas.cards else ""
+        if about := (card + atlas.truths(world)).strip():
+            lines.append(f"What the world says, which is true:\n{about}")
+    if quest:
+        lines.append(f"The quest: {quest.name}. What is to be done: {quest.objective or 'not said yet'}. Asked by: {quest.giver or 'nobody'}. Reward: {quest.reward or 'none'}.")
+    others = [m for m in matter.settled(world) if m is not quest and not (key == "situation" and not world.left_behind and m in world.situations)][:3]
+    if others:
+        lines.append("Settled already. It stays true, and yours has to fit it:\n" + "\n".join(f"- {m.name or 'The situation'}: {matter.as_read(m.matter, m.truth)}" for m in others))
+    if world.left_behind and not quest:
+        lines.append("The player has turned away from what is settled already. That goes on without them. Yours is about what they have turned to.")
+    people = [p for p in world.characters.values() if quest and p.name in (quest.giver, *quest.people) or p.here][:6]
+    if people:
+        lines.append("People:\n" + "\n".join("- " + ". ".join(x.rstrip(".") for x in (p.name, p.role, p.about[:400], p.goals and f"Wants: {p.goals[:200]}", p.secrets and f"Secret: {p.secrets[:300]}") if x) for p in people))
+    lines.append(f"Place: {world.location or 'not said'}. Other places: {', '.join(p.name for p in list(world.locations.values())[-10:]) or 'none'}")
+    lines.append("The story so far:\n" + "\n\n".join(t["text"] for t in story["turns"][-8:])[-5000:])
+    return "\n\n".join(lines)
+
+
+LONGEST_WAIT = 300  # seconds the first reply waits for the facts
+
+
 class CardMaker:
     def __init__(self, store: Store, roles: Roles):
         self.store, self.roles = store, roles
@@ -531,6 +580,8 @@ class CardMaker:
         self._rewritten: dict[tuple[str, str, str], tuple[str, str]] = {}  # the text and its id
         self._split: dict[tuple[str, str], dict] = {}
         self._voices: dict[tuple[str, str], str] = {}  # empty: asked for once without an answer
+        self._matters: dict[tuple[str, str], dict] = {}  # the facts of a quest or a situation: how far the text has come. Over without a text: asked for without an answer
+        self._first: dict[str, asyncio.Task] = {}  # the facts of a story that has no reply yet
         self.memory = Memory(store, roles)
         self.resting = False  # the player unloaded the models: nothing starts by itself until they go on
         self.ahead = None  # set by the narrator's side: planning and checking, after new cards and before everything else
@@ -546,7 +597,7 @@ class CardMaker:
         growing = [k for k, p in (story["state"].get("characters") or {}).items() if due(p)] if self.roles.values(story_id)["world.cards_grow"] else []
         old = [k for k, p in sorted((story["state"].get("characters") or {}).items(), key=lambda c: not c[1].get("here")) if splits_itself(p)][:SPLIT_AT_ONCE]
         quiet = self._voiceless(story)
-        if (waiting or growing or old or quiet or self.memory.wanted(story) or self.memory.unread(story) or self._collects(story_id) or (self.ahead and self.ahead.wanted(story))) and story_id not in self._tasks:
+        if (waiting or growing or old or quiet or self._unexplained(story) or self.memory.wanted(story) or self.memory.unread(story) or self._collects(story_id) or (self.ahead and self.ahead.wanted(story))) and story_id not in self._tasks:
             task = asyncio.create_task(self._run(story_id, waiting, growing, old))
             self._tasks[story_id] = task
             task.add_done_callback(lambda t: self._tasks.pop(story_id, None) if self._tasks.get(story_id) is t else None)
@@ -556,18 +607,28 @@ class CardMaker:
             return []
         return [k for k, p in (story["state"].get("characters") or {}).items() if voiceless(p) and (story["id"], k) not in self._voices][:VOICES_AT_ONCE]
 
+    def _unexplained(self, story: dict) -> list[str]:
+        """What to work out by itself. A story that began without any facts gets them only when the player asks for it."""
+        world = world_of(story)
+        begun = any(t["kind"] == "narrator" for t in story["turns"])
+        return [k for k in matter.unexplained(world) if not self._matters.get((story["id"], k), {}).get("over") and (k != "situation" or world.left_behind or not begun)]
+
     def _collects(self, story_id: str) -> bool:
         job = self.memory.collecting.get(story_id)
         return bool(job) and not job.get("over") and not job["error"]
 
     @property
     def busy(self) -> bool:
-        return any(not t.done() for t in self._tasks.values())
+        return any(not t.done() for t in [*self._tasks.values(), *self._first.values()])
 
     async def pause(self, story_id: str | None = None) -> None:
         """The story comes first. Unfinished cards stay marked and are picked up after the reply."""
         for key in [story_id] if story_id else list(self._tasks):
             if task := self._tasks.pop(key, None):
+                task.cancel()
+                await asyncio.wait({task})
+        if not story_id:  # the memory of the graphics card is needed for something else
+            for task in list(self._first.values()):
                 task.cancel()
                 await asyncio.wait({task})
 
@@ -584,6 +645,9 @@ class CardMaker:
         for (story, key), text in self._voices.items():
             if story == story_id:
                 give_voice(world, key, text)
+        for (story, key), found in self._matters.items():
+            if story == story_id and found["over"] and found["text"][0]:
+                settle(world, key, found["id"], found["text"])
         for (story, key), idea in self._developed.items():
             if story == story_id:
                 develop(world, key, idea)
@@ -697,6 +761,18 @@ class CardMaker:
             self.share(story_id)
             if idea and self.on_finished:
                 self.on_finished(story_id, key)
+        try:
+            story = self.store.get_story(story_id)
+            if any(t["kind"] == "narrator" for t in story["turns"]):
+                await self._work_out(story_id, self._unexplained(story))
+            elif self._unexplained(story):
+                await asyncio.shield(self._first_facts(story_id))
+        except NotFound:
+            return
+        except LLMError as exc:
+            log.warning("Working out the facts failed: %s", exc)
+        except Exception:
+            log.exception("Working out the facts failed")
         if self.ahead:
             try:
                 await self.ahead.catch_up(story_id)
@@ -742,6 +818,113 @@ class CardMaker:
                 job["error"] = "Something went wrong while going through the story."
         if self.on_done:
             await self.on_done(story_id)
+
+    async def _work_out(self, story_id: str, keys: list[str], anew: bool = False) -> bool:
+        """Writes the facts, has them read by somebody who knows nothing, and puts them right. What was reached before the player went on is kept."""
+        done = False
+        for key in keys:
+            story = self.store.get_story(story_id)
+            world = world_of(story)
+            if key != "situation" and key not in world.quests:
+                continue
+            old = world.situations[-1].id if world.situations else ""
+            quest, begun = world.quests.get(key), any(t["kind"] == "narrator" for t in story["turns"])
+            if anew:
+                self._matters.pop((story_id, key), None)
+            at = self._matters.setdefault((story_id, key), {"id": uuid.uuid4().hex[:8], "text": ("", ""), "faults": None, "round": 0, "tries": 0, "over": False})
+            at["tries"] += 1
+            if at["tries"] > 8:  # interrupted again and again
+                at["over"] = True
+            about, prompt, shape = fact_sources(story, world, quest, key), matter.QUEST_WRITER if quest else matter.SITUATION_WRITER, matter.QuestFacts if quest else matter.SituationFacts
+            task = f'Settle the facts of the quest "{quest.name}".' if quest else "Settle the facts of the situation the story is in now."
+            try:
+                if not at["over"] and not at["text"][0]:
+                    at["text"] = matter.written(await self.roles.ask(story_id, prompt, f"{about}\n\n{task}", shape, 1100))
+                    at["over"] = not at["text"][0]
+                while not at["over"] and at["round"] < matter.ROUNDS:
+                    text = matter.as_read(*at["text"])
+                    if at["faults"] is None:
+                        found = await self.roles.ask(story_id, matter.READER, f"The text:\n{text}", matter.ReadAsStranger, 600)
+                        at["faults"] = [*matter.undecided(at["text"][0]), *([matter.Stumble(words=found.simpler, wrong="This would be simpler. Say what stands against it, or change what they want.")] if found.simpler.strip() else []),
+                                        *(f for f in found.faults if f.wrong.strip())][:8]
+                    if not at["faults"]:
+                        break
+                    listed = "\n".join(f"- “{f.words}”: {f.wrong}" for f in at["faults"])
+                    better = matter.written(await self.roles.ask(
+                        story_id, prompt, f"{about}\n\nYour text:\n{text}\n\nSomebody who had never heard of it read this and stumbled here:\n{listed}\n\n{task} Write the text again: settle each of these, and keep everything else as it is.", shape, 1100))
+                    at["text"] = better if better[0] else at["text"]
+                    at["faults"], at["round"] = None, at["round"] + 1
+                at["over"] = True
+            except StructuredError:
+                at["over"] = True  # a text nobody has checked is better than a new reason in every reply
+            if not at["text"][0]:
+                continue
+            done = True
+
+            def change(state: dict) -> dict | None:
+                world = World(**state)
+                return world.model_dump() if settle(world, key, at["id"], at["text"], anew, old) else None
+
+            if begun and key == "situation" and not anew:  # what the player turned to later was not there before
+                now = world_of(self.store.get_story(story_id))
+                if settle(now, key, at["id"], at["text"]):
+                    self.store.save_state(story_id, now.model_dump())
+                self._matters.pop((story_id, key), None)
+            else:
+                self.store.map_states(story_id, change)
+        return done
+
+    def unready(self, story: dict) -> bool:
+        """Does the first reply have to wait for the facts? One without them spoils everything after it."""
+        return not self.resting and not any(t["kind"] == "narrator" for t in story["turns"]) and bool(self._unexplained(story))
+
+    async def make_ready(self, story_id: str, world: World) -> None:
+        """Before the first reply. What was begun while the player read goes on; stopping the reply doesn't stop it."""
+        try:
+            await asyncio.wait_for(asyncio.shield(self._first_facts(story_id)), LONGEST_WAIT)
+        except (LLMError, NotFound, TimeoutError) as exc:
+            log.warning("Working out the story failed: %s", exc)
+        self.finish(story_id, world)
+
+    def _first_facts(self, story_id: str) -> asyncio.Task:
+        if not (task := self._first.get(story_id)):
+            task = self._first[story_id] = asyncio.create_task(self._work_out(story_id, self._unexplained(self.store.get_story(story_id))))
+
+            def over(t: asyncio.Task) -> None:
+                self._first.pop(story_id, None)
+                if not t.cancelled():
+                    t.exception()  # whoever waits for it has been told
+            task.add_done_callback(over)
+        return task
+
+    async def work_out(self, story_id: str, key: str) -> None:
+        """Asked for with a button, also in a story that has long begun."""
+        if not await self._work_out(story_id, [key], True):
+            raise LLMError("The helper model gave no usable text. What was there is unchanged; try once more.")
+        self._matters.pop((story_id, key), None)
+
+    def write_facts(self, story_id: str, key: str, text: str, truth: str) -> None:
+        """The player's own words. They count in every saved state, so that going back doesn't lose them."""
+        self._matters.pop((story_id, key), None)
+        now = world_of(self.store.get_story(story_id))
+        if key != "situation" and key not in now.quests:
+            raise NotFound("That quest no longer exists.")
+        last = now.situations[-1].id if now.situations else ""
+        new = uuid.uuid4().hex[:8]
+
+        def change(world: World) -> bool:
+            if key != "situation":
+                found = world.quests.get(key)
+            elif not last and not world.situations:
+                world.situations = [found := Situation(id=new)]
+            else:
+                found = next((s for s in world.situations if s.id == last), None)
+            if not found:
+                return False
+            found.matter, found.truth = text.strip(), truth.strip()
+            return True
+
+        self._change(story_id, change)
 
     async def _give_voices(self, story_id: str) -> None:
         story = self.store.get_story(story_id)

@@ -4,7 +4,7 @@
   "world": {
     "id": "drowned-coast",
     "name": "The Drowned Coast",
-    "version": "1.2",
+    "version": "1.3",
     "language": "en",
     "summary": "A rain-soaked coast of salvagers and tide laws. Two centuries ago the sea swallowed the capital in one night. At each spring tide its streets come up for a few hours, and people go down for treasure, answers or their dead.",
     "genre": "Low fantasy mystery",
@@ -747,7 +747,9 @@
         "reward": "A free room for life and the name of the person who hired him",
         "deadline": "The spring tide ends on day 4",
         "if_ignored": "Pim goes alone and does not return by the evening of day 4.",
-        "status": "available"
+        "status": "available",
+        "matter": "Marta Kell runs the Gull and Anchor. Nine years ago her husband Tam climbed down the Bell Stair, the stair in the old tower that leads to the drowned city. He never came back. His body was never found. The city below lies under water. Only at spring tide is the stair dry, for about two hours, and a bell warns when the water returns. The current spring tide ends on day 4, and the next is weeks away. Last week the young salvager Pim Tarrow told her that they had seen a boat hook with the mark T.K. on the wall of the stair. Since then Marta hasn't slept. She wants proof of what happened to him, so that she can mourn him or stop waiting. She can't go herself: she has a bad hip. The salvagers in town knew Tam and avoid the subject. She asks the player because they are new here and need work. Steps: hear what Marta knows; go down with Pim at low tide, tomorrow at nine in the morning; look for Tam's things; be back above before the bell. She pays with a room for life. First step: ask her which way he went.",
+        "truth": "Tam went down without a permit, and Marta hides from the Tide Court that she pays salvagers to look for him. He had been hired by Judge Oren Vay, who secretly searches for the crown of the last king. Captain Corvin Lathe rowed him there that night and has never told Marta. He is ashamed. Tam's name and the name of the person who hired him are in a notebook in the Low Market, next to his brass tide watch."
       }
     },
     {
@@ -1249,7 +1251,9 @@
         ],
         "reward": "A guide who knows the drowned city",
         "if_ignored": "The watch finds him by morning",
-        "status": "available"
+        "status": "available",
+        "matter": "This morning a man came up the Bell Stair from the drowned city. The city has been under water for two hundred years. His shoes were dry. He calls himself Edrin. He is polite, frightened and very hungry. He asked which king is on the throne, although there hasn't been one since the flood. He is looking for his sister, whom he saw \"last night\". The town's court, the Tide Court, questions everybody who goes into the city without permission. It would lock him up. The salvagers would sell him, because he says that he can find every door down there. Only the player and Pim Tarrow have seen him. In about an hour the first salvagers will come along the path. He asks the player for help because they were the first person he met and gave him an answer. Steps: get him off the marsh unseen, with another coat; bring him somewhere safe, for example to Marta at the Gull; find out who he is and how he survived; go down with him at the next low tide; decide who may know. First step: take away his green coat and give him something to eat.",
+        "truth": "Edrin was a page of the last king. He fell asleep at his post on the night of the flood and doesn't understand that two hundred years have passed. He will realise it when he sees the town. Others of the old court are still asleep below, and somebody has begun to wake them. The lamp-keeper Jessamy Reed isn't surprised by him, because names from below have answered her before. His sister may be among the sleepers."
       }
     },
     {
@@ -1275,7 +1279,9 @@
         ],
         "reward": "A lantern that never fails and the friendship of the kiln",
         "deadline": "The next spring tide",
-        "status": "available"
+        "status": "available",
+        "matter": "Lanternhithe is protected by blue lanterns. Things come up out of the sea after dark, and they don't cross blue light. The glass is made by one workshop, the Blue Kiln, which belongs to Ilsa Venn. For a week the light has been going out in three streets: Net Street, Eel Lane and the Harbour Steps. The flames are burning, but the light looks a little green. Since then people there have found puddles on their doorsteps in the morning and heard footsteps. Only new panes are affected, those made since Ilsa's father died in the spring. She says that somebody has spoiled her sand or her colour. The Tide Court gives her until the next spring tide, in two weeks. Then it will take the kiln away from her. She asks the player because they own an old lantern whose light is still right, and because she no longer trusts anybody in the workshop. Steps: compare the old glass with the new; go through everything that goes into the furnace; ask the old lamp-keeper Jessamy Reed, who knew her father; guard the three streets until then with old lanterns. First step: hold both panes against the same candle.",
+        "truth": "Nobody spoiled the glass. Ilsa's father died without telling her the last step of the recipe, and she knows that something is missing. She is ashamed and says nothing. It is a pinch of salt from the drowned throne hall. Jessamy saw him fetch it once a year. The salt can be reached only at spring tide by way of the Bell Stair. Judge Oren Vay is glad of the case, because without the kiln people would be more afraid and would obey him."
       }
     },
     {
@@ -1300,7 +1306,9 @@
           "Bring proof to someone who will act"
         ],
         "reward": "A lifetime salvage permit",
-        "status": "available"
+        "status": "available",
+        "matter": "A tide table says when the sea comes in. The Tide Court calculates it, puts its seal on it, and everybody who goes down to the drowned city relies on it. Sergeant Dorrit Hask of the watch has found two tables for the same day. One was in the archive. The other was on the belt of a salvager who drowned eight days ago. In his, the water comes eleven minutes later than it really did. Both seals are genuine. In the last three years fourteen people have drowned below who were considered careful. Hask fears that there are more such tables. She can't report it upwards, because the person who signed both could be among her superiors. In a blue cloak she attracts attention everywhere. She asks the player, a new recruit or an outsider, since they can't have had anything to do with it. Steps: compare the two sheets line by line; find out who copied the second; look for further false ones among the salvagers; bring proof to somebody who will act on it. The next low tide is in two days. First step: compare the ink and the handwriting on both sheets.",
+        "truth": "Judge Oren Vay signed both. He gives the false table to crews who have learned too much about his secret search for the last king's crown. The copyist is a young clerk who thought that it was a correction. Hask has begun to suspect the judge and keeps a second book with the names of the dead. She doesn't say so until she trusts the player. Captain Corvin Lathe has carried some of these crews and would talk if his debts were paid."
       }
     },
     {
@@ -1326,7 +1334,9 @@
         ],
         "reward": "Friends in every house of the village",
         "deadline": "The evening tide",
-        "status": "available"
+        "status": "available",
+        "matter": "Salter's Rest is a village on posts in the marsh. Today at four a wedding is to take place there. The bride and groom come from two families who haven't spoken for thirty years, since a quarrel about a cut net. About three hundred guests have come. The walkways are under water from seven in the evening, so everybody must be home before that. There are three problems. The cake is in one boat and the musicians are in another, and the second boat is lying at the wrong jetty. The bride's uncle mustn't sit near the lamps, because he throws things when he has been drinking. And the singer, Wen Marrow, isn't singing: she shows a slate on which it says that she has lost her voice. The couple only want one day without shouting. Wen asks the player for help because they came with the cake and belong to neither family. Steps: bring the cake and musicians ashore; seat the two families so that they don't fight; speak with both heads of the families; get everybody home before seven. First step: put the cake down on dry ground, and then ask Wen for the seating plan.",
+        "truth": "Wen can speak and sing. She pretends not to, because people expect miracles from her voice, and because something under the water answered when she last sang near the Bell Stair. Both families have kept the same letter of apology for thirty years. Each sent one and thought that the other had never replied. Each is too proud to say that it did receive one. If both letters are read aloud, the quarrel is over."
       }
     },
     {
@@ -1352,7 +1362,9 @@
           "Find out who knocks"
         ],
         "reward": "A home",
-        "status": "available"
+        "status": "available",
+        "matter": "The player has inherited a house in Lanternhithe, on Net Street, from a great-aunt whom they didn't know. She was called Odile and died in the spring. The house is four floors high and one room wide. The roof leaks, the stove works. There are eleven chairs and a cat that belongs to nobody. The town demands forty silver in unpaid lantern tax, because every house pays for the blue light that protects the street at night. If the tax isn't paid or put in order within a month, the house goes to the court. Marta Kell from the inn had the key and has promised Odile to look after whoever comes. There is one more thing that the neighbours tell with some hesitation: at each spring tide something knocks at the cellar door, three times, politely, and then goes away. Nobody has ever opened it. The next spring tide is in nine days. Steps: seal the roof before the autumn rain; go to the court about the tax; get to know the neighbours; find out who knocks. First step: light the stove and count the chairs. Marta has brought a pie.",
+        "truth": "Odile hid people in the cellar who had come up from the drowned city, asleep for two hundred years and suddenly awake. The eleven chairs were for them. The cellar door locks from the inside so that they felt safe. One of them, a woman named Sere, lives in the marsh now and comes at spring tide to say thank you and leave a coin. Marta suspects it. Sergeant Hask doesn't know and would have to report it."
       }
     }
   ],
@@ -1370,7 +1382,9 @@
       "quests": [
         "quest.the-ninth-year"
       ],
-      "player_hint": "Any newcomer who needs work"
+      "player_hint": "Any newcomer who needs work",
+      "matter": "The player has arrived in Lanternhithe today. They need work, and they have no friends here. Why they left the place where they lived before is for them to decide. Lanternhithe is a harbour town beside a drowned city. Two hundred years ago the sea covered the capital in one night. At spring tide a stair in an old tower is dry for about two hours. Then salvagers climb down and fetch things out of the houses. That is what the town lives on. The Gull and Anchor is the inn where they are hired. They have fallen silent because strangers are sometimes spies of the court, which punishes salvage without a permit. The woman behind the bar is Marta Kell. She gives every newcomer a bowl of stew, and this one she would like to ask something: she is looking for somebody who doesn't know anybody here yet. It is about her husband, who has been missing for nine years. The young person at the end of the table is Pim Tarrow, a salvager and guide. The player can eat, listen to Marta, ask Pim about work or go again. A bed costs three copper.",
+      "truth": "Marta is waiting for somebody who isn't afraid of the court, since her husband went down without a permit, and she hides that. Captain Corvin Lathe, who drinks here in the evenings, rowed him there and hasn't told her. One of the silent salvagers does report to Judge Oren Vay."
     },
     {
       "name": "Dry Shoes",
@@ -1385,7 +1399,9 @@
       "quests": [
         "quest.man-who-came-up-dry"
       ],
-      "player_hint": "Salvager, scholar, smuggler, priest or anyone who was out on the marsh too early"
+      "player_hint": "Salvager, scholar, smuggler, priest or anyone who was out on the marsh too early",
+      "matter": "The player is standing at the top of the Bell Stair early in the morning. This is an old tower in the marsh from which a stair leads down into a drowned city. They are here because they wanted to go down as soon as the water runs out: as a salvager, to look for something, or out of curiosity. The young guide Pim Tarrow has brought them here. The sea covered the city two hundred years ago. The stair is dry only at spring tide, for about two hours. Until a quarter of an hour ago it was full of water. So nobody can have been down there and still be alive. All the same a man has just come up, dry and well dressed. He is called Edrin, doesn't know what has happened and will faint from hunger soon. He speaks to the player because they are standing nearest. He isn't armed. In about an hour other salvagers and probably the watch will come by. If they find him, he will be arrested. The player can give him bread, ask questions, hide him or call the watch.",
+      "truth": "Edrin was a page at the court of the last king and slept through the two hundred years. He doesn't know that himself. He believes that it is the morning after a feast. There are more sleepers below, and somebody is waking them."
     },
     {
       "name": "First Day in a Blue Cloak",
@@ -1399,7 +1415,9 @@
       "quests": [
         "quest.two-tide-tables"
       ],
-      "player_hint": "New watch recruit, former soldier, honest clerk or a rogue who needed a job"
+      "player_hint": "New watch recruit, former soldier, honest clerk or a rogue who needed a job",
+      "matter": "The player is starting today as a recruit in the watch of Lanternhithe. They applied because they needed a job or wanted to do something useful. The watch has two tasks: it makes sure that everybody is above the tide line before the water comes, and it checks the permits of the salvagers who climb down into the drowned city. For this it uses the tide tables of the Tide Court. If a table is wrong, people drown. Sergeant Dorrit Hask, 44, is the player's superior. She has found two tables for the same day which differ by eleven minutes, and she took one of them from a dead man. She shows them to the recruit of all people, because everyone else in the building has worked with these tables for years. She can't tell whom to trust. She doesn't demand that the player take part: if they say that they'd rather not, they will spend the day checking permits at the steps and should forget the sheets. If they want to help, the first thing is to find the differing line and to tell nobody in the hall.",
+      "truth": "Judge Oren Vay signed both. Hask suspects him already and says only that it is \"somebody above me\". She was also testing the player: whoever runs to the judge with it isn't suitable. A clerk has seen through the open door that she put the sheets side by side."
     },
     {
       "name": "The Wrong Blue",
@@ -1413,7 +1431,9 @@
       "quests": [
         "quest.wrong-blue"
       ],
-      "player_hint": "Craftsperson, alchemist, detective, wizard or a customer with bad timing"
+      "player_hint": "Craftsperson, alchemist, detective, wizard or a customer with bad timing",
+      "matter": "The player only wanted to have an old lantern mended. In Lanternhithe one hangs in front of every house, because things come out of the sea at night that shy away from blue light. The player's lantern is older than most: inherited, found or bought cheaply. Ilsa Venn, 36, owns the only workshop that makes the blue glass. She has just seen that the light of the old lantern and that of her new ones are not the same. That is very bad, for in three streets the light has been failing for a week, and people there hear footsteps at night. The court already blames her. Until now she could claim that it was the oil. The old lantern proves that it is the glass. That is why she has shut the door: if people hear it, there will be a panic, and she will lose the workshop. She needs the lantern in order to compare, and she needs somebody who keeps quiet. The player can leave it with her, stay and help, ask for money or go to the court. The people shouting outside are neighbours from Net Street, where it is dark now.",
+      "truth": "Ilsa has never known the last step of her father's recipe and hasn't admitted it to anybody. The old lantern was made by her father. In the glass there are tiny grains of salt that one can see under a strong lens. They come from the throne hall of the drowned city."
     },
     {
       "name": "Cake in the Wrong Boat",
@@ -1428,7 +1448,9 @@
       "quests": [
         "quest.wedding-before-the-tide"
       ],
-      "player_hint": "Cook, musician, healer, distant cousin or a passenger who only wanted a lift"
+      "player_hint": "Cook, musician, healer, distant cousin or a passenger who only wanted a lift",
+      "matter": "The player is on a barge to Salter's Rest, a village on posts in the marsh. They wanted a lift, were hired to help or know one of the families distantly. Captain Corvin Lathe asked them to hold the cake, because he needs both hands for steering. Today two young people are getting married whose families have been enemies for thirty years. That is why the guests on the left aren't looking at those on the right. Nobody from either family may carry the cake: the other side would then claim that it had been spoiled. So the player, who belongs to nobody, is the right person. The young woman with the slate is Wen Marrow. She is organising the feast and isn't speaking today. The wedding begins at four, and at seven the water will cover the walkways. The boat with the musicians has gone to the wrong jetty. First the cake has to get across the gap: somebody can hold the boat, or a plank could be laid down. If it falls into the water, the two families will blame each other.",
+      "truth": "Wen hasn't lost her voice; she is hiding it, because something below the water answered her the last time. The two heads of the families each have a letter of apology in their pocket and have brought it to the wedding without telling anybody."
     },
     {
       "name": "Eleven Minutes",
@@ -1439,7 +1461,9 @@
       "present": [
         "character.pim-tarrow"
       ],
-      "player_hint": "Diver, thief, treasure hunter or a sensible person who was talked into it"
+      "player_hint": "Diver, thief, treasure hunter or a sensible person who was talked into it",
+      "matter": "The player is at the bottom of the drowned city, in the Low Market. They climbed down the Bell Stair an hour ago with Pim Tarrow, a young guide. They wanted to fetch something of value: for money, for a client or out of curiosity. They found a bronze box in a locked stall and haven't opened it. The stair is dry only at spring tide. When the bell rings, the water comes back, and one has about a quarter of an hour to get to the top. According to the table which Pim carries there should be an hour left. So either the table is wrong or somebody rang the bell. The way to the stair is about three hundred steps long. The arrows on the walls are meant to show it, but they contradict each other. Pim came from the left, past the fish stall, and is fairly sure of that. The pale thing is a marsh eel as long as a boat, which hunts by sound. It is slow out of deep water. The player must decide now: run left, leave the box, distract the animal with a noise or climb on to the roofs of the stalls.",
+      "truth": "The bell rang because somebody deeper in the city spoke the name of the last king: one of the sleepers has woken up. Pim's table is one of the false ones, eleven minutes wrong; Judge Oren Vay had it given to Pim because Pim's map is too good. Some arrows were painted by the court to lead people away from the throne hall. In the box is a bronze key to that hall."
     },
     {
       "name": "A Cell with a Sea View",
@@ -1450,7 +1474,9 @@
       "present": [
         "character.oren-vay"
       ],
-      "player_hint": "Smuggler, unlicensed salvager, innocent traveller or a very guilty one"
+      "player_hint": "Smuggler, unlicensed salvager, innocent traveller or a very guilty one",
+      "matter": "The player was arrested this morning in Lanternhithe. The charge is going down to the drowned city without a permit. They themselves decide whether that is true or a mistake. The penalty for it is a month of work on the dikes, without pay. Judge Oren Vay, 58, of the Tide Court passed the sentence at noon. Judges don't normally visit prisoners. He has come because he wants to make an offer: he needs somebody who goes down at the next low tide, tonight at eleven, and fetches something for him that he may not officially have looked for. He says that it is a small casket in a house behind the Low Market. In return he forgets to write down the sentence, and the player is free tomorrow. He chose them because nobody here knows them well or will miss them for a night, and he says that openly. He asks whether they can swim because the lowest rooms are never quite dry. The player can accept, refuse and work on the dikes, ask for a guide or bargain. The guard comes back in a quarter of an hour.",
+      "truth": "Vay is looking for the crown of the last king and sends people below whom he can deny afterwards. The casket contains a plan of the throne hall. The tide table that he gives people who learn too much is wrong by eleven minutes. Sergeant Hask has noticed that his prisoners often disappear, and she is on duty tonight. Marta Kell's husband was one of the first."
     },
     {
       "name": "The Names at Dusk",
@@ -1461,7 +1487,9 @@
       "present": [
         "character.jessamy-reed"
       ],
-      "player_hint": "Mourner, priest, orphan, historian or someone who has come to find a lost relative"
+      "player_hint": "Mourner, priest, orphan, historian or someone who has come to find a lost relative",
+      "matter": "The player has come to Lanternhithe because they have lost somebody: a relative, a friend or somebody whose story they want to know. The sea has taken many people here, first two hundred years ago, when the capital sank, and since then again and again salvagers. The Quiet Below is a small order that looks after the lamps and remembers the dead. Every evening Jessamy Reed, 74, lights the lamps and reads names from a list. Whoever wants a name read tells her. She doesn't know the player. She noticed that they were following her and thought that they wanted to ask for a name. Then she saw a slip of paper in her list which hadn't been there yesterday, with a name on it that the player had said at the inn when they arrived. She doesn't write living people down. She is telling them because she would want to be told herself. It isn't a curse, she says; somebody put it there. The player can look at the handwriting, ask who had access to the list, or eat a plum first. The list hangs in the lamp house all day, and the door is open.",
+      "truth": "The name on the list was put there two hundred years ago, in the old writing: an ancestor with the same name slept below and has woken up. Jessamy saw at once that the ink was old and says so only if somebody asks her. Last year another name answered her when she read it aloud, and she has skipped that one since then."
     },
     {
       "name": "The House on Net Street",
@@ -1476,7 +1504,9 @@
       "quests": [
         "quest.house-on-net-street"
       ],
-      "player_hint": "Anyone ready for a quieter life: heir, retired adventurer, cook, artist or runaway"
+      "player_hint": "Anyone ready for a quieter life: heir, retired adventurer, cook, artist or runaway",
+      "matter": "The player has inherited a house. A letter from the Tide Court reached them two weeks ago: their great-aunt Odile died in the spring and named them as her only heir. They hadn't known about her, because the family had stopped speaking of her long ago. They have come to Lanternhithe today to look at it. They can live in it or sell it. The innkeeper is Marta Kell. She was a friend of Odile's and kept the key. The woman in the blue cloak is Sergeant Dorrit Hask of the watch. She isn't here to be unfriendly: every house pays a tax for the blue lanterns that protect the town at night, and Odile hadn't paid for two years. It is forty silver, and there is a month's time. The house is dry apart from the top floor and has a good stove. The cellar door can only be locked from the inside, which nobody can explain. Before the evening the player should light the stove, put the lantern in front of the door and decide where to sleep. The cat has already decided.",
+      "truth": "Odile sheltered people in the cellar who had woken up in the drowned city after two hundred years. The family broke with her because of it. She wrote the player's name in her will because, as a child, they had once sent her a letter that nobody else answered. At the next spring tide somebody will knock at the cellar door to say thank you."
     },
     {
       "name": "Last Barge In",
@@ -1488,7 +1518,9 @@
         "character.corvin-lathe",
         "character.marta-kell"
       ],
-      "player_hint": "Passenger, sailor, fugitive, merchant or bearer of bad news"
+      "player_hint": "Passenger, sailor, fugitive, merchant or bearer of bad news",
+      "matter": "The player has just arrived in Lanternhithe on the evening barge. They are a passenger, a sailor, on the run or carrying a message; they decide which. The barge came along the coast from the nearest town, about five hours. In the marsh at dusk there are drowned ones: people whom the sea has kept. They follow boats in the fog and come aboard when somebody looks at them or answers them. Singing keeps them away. For that reason Captain Corvin Lathe, 39, sang the whole time. Six passengers got on. Now seven people are on deck. The seventh is sitting at the back in a wet cloak and hasn't moved. The player was sitting closest to it. As long as one is on board, nothing usually happens. It is only when a drowned one steps ashore that there is danger for the town. The people with lanterns on the steps know that. The woman in the apron is Marta Kell, the innkeeper. The blue light holds it back. The player can get off calmly, help the other five, warn the captain or turn round and ask it what it wants.",
+      "truth": "The seventh doesn't want to harm anybody. It is a salvager whom Corvin rowed to the Bell Stair by night, and who drowned because he had been given a false tide table. He has the table in his hand and wants somebody to take it from him. Corvin has recognised him. That is the real reason why he doesn't turn round. If the player accepts the sheet, he will go."
     }
   ]
 }

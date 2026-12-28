@@ -1,0 +1,330 @@
+"""What is going on, in plain words: the facts everybody who writes or plans a story goes by.
+
+A quest card is a teaser ("eleven names and nine graves"), and a story that begins with one sentence has not even that. A narrator who knows
+no more makes up a new explanation whenever the player asks. So the helper works the facts out before the first reply, reads them like a stranger
+and puts right what doesn't add up. An open quest has them on itself; without a quest they belong to the situation the story is in.
+
+`matter` is what the people concerned know and say openly, `truth` what the player still has to find out, and who keeps it back."""
+import re
+
+from pydantic import BaseModel, ConfigDict, Field
+
+from .memory import GROUPS, words
+from .rules import ask_for_everything
+from .speech import QUOTE
+from .world import Quest, World, plain
+
+OPEN = ("available", "active")
+AT_ONCE = 3  # explained to the narrator in one go
+LONGEST = 2600  # characters of either text
+ROUNDS = 2  # how often a text is read and put right
+
+RULES = """
+- Keep everything the story, the cards and the texts already settled say. Where they leave a reason, a number, a place or a name open, decide it now in the simplest ordinary way, so that everything fits together.
+- If the story has told something in several ways, take the one that fits the cards and the rest best.
+- Short, literal sentences. Somebody who has never heard of this must understand each of them at first reading: who, what, where, why. No wit, no hints, no figures of speech, no word such as "the list" before it is said what it is.
+- Every number says what it counts, and the numbers add up. If one number is smaller than another, say why.
+- If something is only pretended, such as a death, a grave or a name, say so in the same sentence.
+- Decide. Never write "or", "perhaps" or "some say", and never that something is unknown, unless the people concerned don't know it; then say that.
+- Everybody has an ordinary reason for what they do. If they could get what they want more simply without the player's character, say what stands against it.
+- Never decide what the player's character does, says, thinks or feels, and give them no past the story doesn't give them.
+- Write in English."""
+
+QUEST_WRITER = """You settle the facts of one quest in an interactive story, in plain words. Everybody who tells the story goes by them.
+""" + RULES
+
+SITUATION_WRITER = """You settle the facts behind the situation an interactive story is in, in plain words. Everybody who tells the story goes by them. They say why this is happening, and why to the player's character.
+
+- Take the story as it is. A dangerous start has people with a reason to be dangerous. A quiet, everyday one needs no secret, no enemy and no quest: then say who is here, what each of them is busy with and why, and what small thing somebody hopes for.""" + RULES
+
+READER = """You are handed the text below. You have never heard of any of it, and you know nothing else. Go through it statement by statement and ask of each: why? Does it fit the others? Could the people get what they want more simply by themselves?
+
+- first_step: what somebody could do first, where and with whom, in one sentence, only from the text.
+- simpler: a simpler way the people have to get what they want, which the text doesn't rule out. Empty if there is none.
+- faults: at most six places that don't hold: a step without a reason, a reason that doesn't explain its step, two statements that can't both be true, numbers that don't add up, a person, place or thing that is mentioned but not explained, two possibilities instead of one, a figure of speech. Copy the words and say what is wrong with them.
+- Don't ask for more detail, colour or feelings. If the text holds, leave faults empty."""
+
+
+class Facts(BaseModel):
+    model_config = ConfigDict(json_schema_extra=ask_for_everything)
+
+    happened: str = Field("", description="What has happened before and who did it, in at most four sentences")
+    now: str = Field("", description="How things stand now: who and what is where, with every number, in at most four sentences")
+    wants: str = Field("", description="Who wants what, and why, one sentence for each person or group")
+
+
+class QuestFacts(Facts):
+    wanted: list[str] = Field([], description="What the player's character is asked to do, one sentence for each step, the first step first. Each says what, where and with whom. Two to five")
+    why: str = Field("", description="Why each of these steps is needed, in at most three sentences")
+    not_alone: str = Field("", description="Why the one who asks can't do it without help, in one sentence. Empty when nobody asks")
+    otherwise: str = Field("", description="What happens, and when, if nobody does it, in one or two sentences")
+    to_find_out: str = Field("", description="What the player still has to find out, and who knows it or keeps it back and why, in one to three sentences. Empty if there is nothing")
+
+
+class SituationFacts(Facts):
+    why_you: str = Field("", description="How the player's character got into this, and why it concerns them of all people, in one or two sentences")
+    can_do: str = Field("", description="Two things that could be done first, where and with whom, as possibilities, in one or two sentences")
+    otherwise: str = Field("", description="What happens, and when, if nobody does anything, in one or two sentences")
+    to_find_out: str = Field("", description="What the player's character doesn't know yet, and who knows it or keeps it back and why, in one to three sentences. Empty if there is nothing")
+
+
+class Stumble(BaseModel):
+    model_config = ConfigDict(json_schema_extra=ask_for_everything)
+
+    words: str = Field("", description="The words of the text, copied")
+    wrong: str = Field("", description="What doesn't follow, contradicts or is missing, at most 25 words")
+
+
+class ReadAsStranger(BaseModel):
+    model_config = ConfigDict(json_schema_extra=ask_for_everything)
+
+    first_step: str = ""
+    simpler: str = Field("", description="At most 25 words, or empty")
+    faults: list[Stumble] = []
+
+
+# --- while the story goes on ---
+
+KEEPER = """You keep the facts behind an interactive story. Read the facts, the player's newest words and the reply, and say two things.
+
+- asked_why: when the player asks for a reason or an explanation that the facts don't give, although it belongs to them: the answer, as one or two short, literal sentences. If the reply gives one that fits all the facts, take that one. If the people concerned don't know it, say so. Decide, without "or" and "perhaps". Empty when the facts answer it already, when nothing was asked, or when it has nothing to do with them.
+- belongs_to: the number of the facts the answer belongs to.
+- secret: true when the reply kept the answer back.
+- left_behind: true only when the player has clearly turned to something else and the reply is about people and matters that none of the facts are about. A walk, a rest, small talk or a step towards one of them is not enough."""
+
+
+class Kept(BaseModel):
+    model_config = ConfigDict(json_schema_extra=ask_for_everything)
+
+    asked_why: str = Field("", description="At most 50 words, or empty")
+    belongs_to: int = 1
+    secret: bool = False
+    left_behind: bool = False
+
+
+# --- the texts ---
+
+SENTENCE = re.compile(r"(?<=[.!?])[\"”»'’]?\s+(?=[\"“„«]?[A-Z0-9])|\n+")
+UNDECIDED = re.compile(r"\b(?:or|either|perhaps|maybe|possibly)\b", re.I)
+KEEPS_BACK = re.compile(r"\bkeeps back\b", re.I)
+
+
+def sentences(text: str) -> list[str]:
+    return [s.strip() for s in SENTENCE.split(text) if s and s.strip()]
+
+
+def divided(matter: str, truth: str = "") -> tuple[str, str]:
+    """World files of the first days have one text, which ends with what somebody "keeps back"."""
+    rows = sentences(matter)
+    cut = next((i for i, s in enumerate(rows) if i >= len(rows) - 3 and KEEPS_BACK.search(s)), None)
+    return (matter.strip(), truth.strip()) if truth.strip() or cut is None else (" ".join(rows[:cut]), " ".join(rows[cut:]))
+
+
+def written(found: Facts) -> tuple[str, str]:
+    """(matter, truth) from the answer; empty when it says too little to go by."""
+    flat = lambda t: " ".join(t.split())  # noqa: E731
+    whole = lambda t: t if not t or t[-1] in ".!?\"”" else f"{t}."  # noqa: E731
+    cut = lambda t: t if len(t) <= LONGEST else t[:LONGEST].rsplit(". ", 1)[0] + "."  # noqa: E731
+    rows = [found.happened, found.now, found.wants]
+    if isinstance(found, QuestFacts):
+        if not any(map(str.strip, found.wanted)):
+            return "", ""
+        rows += [*found.wanted[:6], found.why, found.not_alone, found.otherwise]
+    else:
+        rows += [found.why_you, found.can_do, found.otherwise]
+    if not (found.happened.strip() or found.now.strip()):
+        return "", ""
+    truth = whole(flat(found.to_find_out))
+    return cut(" ".join(whole(t) for t in map(flat, rows) if t)), "" if plain(truth) in ("none", "nothing", "empty", "") else cut(truth)
+
+
+def as_read(matter: str, truth: str) -> str:
+    return matter + (f"\nNot known to everybody: {truth}" if truth else "")
+
+
+def undecided(text: str) -> list[Stumble]:
+    return [Stumble(words=s, wrong="It leaves open which of them is true. Decide for one.") for s in sentences(text) if UNDECIDED.search(QUOTE.sub("", s))]
+
+
+def steps(objective: str) -> list[str]:
+    return [s.strip() for s in objective.split(";") if s.strip()]
+
+
+def still_to_do(quest) -> str:
+    """The objective as the models read it, with what is done marked."""
+    done = {plain(d) for d in quest.done}
+    return "; ".join(f"{s} [done]" if plain(s) in done else s for s in steps(quest.objective))
+
+
+def tick_off(quest, reported: list[str], passage: str) -> list[str]:
+    """Steps the record keeper says are done. They have to be steps of this quest, and the passage has to speak of them."""
+    fresh = []
+    known, told = {plain(d) for d in quest.done}, alike(words(passage))
+    for step in steps(quest.objective):
+        about = words(step)
+        if plain(step) in known or not any(plain(r) == plain(step) or about and len(about & words(r)) > len(about) / 2 for r in reported):
+            continue
+        if len(about & told) >= min(2, len(about)):
+            fresh.append(step)
+    quest.done += fresh
+    return fresh
+
+
+# --- who is told what ---
+
+def in_use(world: World) -> bool:
+    return world.house("world.matter", "on") != "off"
+
+
+def settled(world: World) -> list:
+    """Everything whose facts are worked out: the newest situation first, then the open quests, then what the story has left behind."""
+    if not in_use(world):
+        return []
+    now, *before = [s for s in reversed(world.situations) if s.matter.strip()] or [None]
+    return [*([now] if now else []), *(q for q in world.quests.values() if q.status in OPEN and q.matter.strip()), *before]
+
+
+def unexplained(world: World) -> list[str]:
+    """What needs its facts worked out: open quests without any, or else the situation, if there is none or the player has left it behind."""
+    if not in_use(world):
+        return []
+    quests = [k for k, q in world.quests.items() if q.status in OPEN and not q.matter.strip()]
+    nothing = not world.situations and not any(q.status in OPEN for q in world.quests.values())
+    return [*quests[:2], *(["situation"] if nothing or world.left_behind else [])]
+
+
+def explained(world: World, said: str = "", told: str = "") -> list:
+    """What counts right now: the situation, the quests whose giver is here, and what is being talked about."""
+    here = {p.name for p in world.characters.values() if p.here}
+    talk = words(f"{said} {told}") - words(world.house("name", ""))
+    rows = settled(world)
+    now = [s for s in world.situations if s.matter.strip()][-1:]
+    near = [m for m in rows if m in now or m.giver and m.giver in here or isinstance(m, Quest) and len(words(m.name) & talk) >= min(2, len(words(m.name)) or 1) or len(words(m.matter) & talk) >= 4]
+    return near[:AT_ONCE] or [m for m in rows if isinstance(m, Quest) and m.status == "active"][-1:]
+
+
+def for_narrator(rows: list) -> str:
+    """In place of the teaser."""
+    lines = [f"- {m.name or 'The situation'}: {m.matter}" + (f"\n  SECRET, and just as true. The player hasn't found it out yet; never state it outright, and let nothing contradict it: {m.truth}" if m.truth else "") for m in rows]
+    return ("What is really going on. This is how it was when it was settled, and only what the story has told since has changed it. Whoever explains it says this, in their own voice, and adds no other cause, number, name or step. "
+            "What it doesn't say, they don't know, and they say so plainly:\n" + "\n".join(lines)) if lines else ""
+
+
+def for_planner(world: World) -> str:
+    """Fixed for whoever plans."""
+    lines = [f"- {m.name or 'The situation'}: {as_read(m.matter, m.truth)}" for m in settled(world)[:4]]
+    return ("What is really going on. This is settled: build on it, and add no other cause, plot, number or reason:\n" + "\n".join(lines)) if lines else ""
+
+
+def alike(stems) -> set[str]:
+    """With the words that mean the same."""
+    return {w for s in stems for w in (s, *GROUPS.get(s, ()))}
+
+
+def hear(world: World, passage: str) -> None:
+    """Notes which sentences the player has been told by now. Only those are shown to them."""
+    heard, counts = alike(words(passage)), {n for n, _, _ in counted(passage)}
+    for m in settled(world):
+        names = words(" ".join([m.giver, *m.people]))
+        for text, share in ((m.matter, 0.5), (m.truth, 0.65)):
+            for s in sentences(text):
+                about = words(s) - names
+                if re.search(r"\bcould\b|\bcan\b(?! not)", s) and not isinstance(m, Quest):
+                    continue  # a possibility is for the narrator, and no news
+                if s not in m.told and len(about) > 1 and len(about & heard) >= max(2, len(about) * share) and {n for n, _, _ in counted(s)} <= counts:
+                    m.told.append(s)
+
+
+def known(m) -> list[str]:
+    """What the player has been told of it, in the order of the text."""
+    return [s for s in sentences(f"{m.matter}\n{m.truth}") if s in m.told]
+
+
+def add_reason(world: World, found: Kept, rows: list) -> bool:
+    """What the player asked and the facts didn't say stays the same from now on."""
+    text = " ".join(found.asked_why.split())
+    if not text or not 0 < found.belongs_to <= len(rows) or UNDECIDED.search(QUOTE.sub("", text)) or len(text) > 400:
+        return False
+    m = rows[found.belongs_to - 1]
+    has = words(f"{m.matter} {m.truth}")
+    if not words(text) - has or not words(text) & has or miscounted(world, text) or len(m.matter) + len(m.truth) > 2 * LONGEST:
+        return False
+    text = text if text[-1] in ".!?" else f"{text}."
+    if found.secret:
+        m.truth = f"{m.truth} {text}".strip()
+    else:
+        m.matter = f"{m.matter} {text}"
+    return True
+
+
+# --- numbers ---
+
+UNITS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {w: (i + 2) * 10 for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split())}
+_NUMBER = rf"(?:\d{{1,3}}(?![\d.,:]*\d)|(?:{'|'.join(TENS)})(?:[- ](?:{'|'.join(list(UNITS)[1:10])}))?|{'|'.join(list(UNITS)[1:])})"
+COUNT = re.compile(rf"\b(?P<all>all|the|these|those|my|your|his|her|our|their)?(?:^|\s+|(?<=\W)|\b)(?P<n>{_NUMBER})\b(?P<rest>(?:[ -][a-z]+){{0,3}})", re.I)
+# "eleven people", "eleven men", "eleven of them": the same thing by another name.
+SAME = {w: "people" for w in ("people", "person", "man", "woman", "soul", "prisoner", "victim", "name", "execution", "refugee")}
+NO_THING = {"of", "and", "or", "in", "on", "at", "to", "is", "are", "was", "were", "have", "had", "has", "will", "would", "that", "who", "which", "by", "from", "for", "as", "times", "o"}
+
+
+def number(text: str) -> int:
+    text = text.casefold()
+    if text.isdigit():
+        return int(text)
+    first, _, last = text.replace("-", " ").partition(" ")
+    return TENS.get(first, 0) + UNITS.get(last or "zero", 0) if first in TENS else UNITS[first]
+
+
+def _thing(word: str) -> str:
+    one = {"people": "person", "men": "man", "women": "woman"}.get(word, word)
+    one = one[:-3] + "y" if one.endswith("ies") else one[:-1] if one.endswith("s") and not one.endswith("ss") else one
+    return SAME.get(one, one)
+
+
+def counted(text: str) -> list[tuple[int, list[str], str]]:
+    """(number, the words after it as things, the word before it) for every count of two and more."""
+    out = []
+    for m in COUNT.finditer(text):
+        if (n := number(m["n"])) < 2:
+            continue
+        things = []
+        for w in m["rest"].casefold().replace("-", " ").split():
+            if w in NO_THING:
+                break
+            if w != "more":
+                things.append(_thing(w))
+        out.append((n, things, (m["all"] or "").casefold()))
+    return out
+
+
+def miscounted(world: World, passage: str, before: str = "") -> list[str]:
+    """Counts of the newest reply that the settled facts rule out. Small and exact: only what can't be a part of the whole, and only
+    in a sentence that is about the matter. `before`: what was told and typed earlier, because a number from there may be about something else."""
+    out: list[str] = []
+    everywhere = [n for n, _, _ in counted(before)]
+    for q in settled(world):
+        right: dict[str, set[int]] = {}
+        for n, things, _ in counted(f"{q.matter} {q.truth}"):
+            for t in things:
+                right.setdefault(t, set()).add(n)
+        about, rows = words(q.matter), sentences(passage)
+        for i, s in enumerate(rows):
+            for n, things, lead in counted(s):
+                near = words(" ".join(rows[max(0, i - 1): i + 2])) & about
+                known = next((t for t in things if t in right), "")
+                if known:
+                    whole = right[known]
+                    # Fewer may be a part of them, and fewer days are left tomorrow.
+                    wrong = n not in whole and (n > max(whole) or lead == "all") and len(near - words(known)) >= 2
+                    if wrong:
+                        out.append(_put_right(q, s, [known], right))
+                elif lead == "all" and not things and right.get("people") and n > max(right["people"]) and everywhere.count(n) == 0 and [x for x, _, _ in counted(passage)].count(n) == 1 and len(near) >= 3:
+                    out.append(_put_right(q, s, ["people"], right))
+    return list(dict.fromkeys(out))[:2]
+
+
+def _put_right(quest, wrong: str, things: list[str], right: dict[str, set[int]]) -> str:
+    """With the sentences of the matter that count this very thing."""
+    says = [s for s in sentences(quest.matter) if any(set(things) & {*t} for _, t, _ in counted(s))][:2]
+    return f"The number in “{wrong[:160]}” is wrong. {' '.join(says) or 'It is ' + ', '.join(str(n) for t in things for n in sorted(right[t])) + '.'}"[:420]

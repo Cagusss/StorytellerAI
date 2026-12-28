@@ -743,7 +743,8 @@ class Store:
         story["settings"] = self._settings(db, story_id)
         everywhere = self._settings(db, None)
         story["house"] = ({"world.random_events": "off"} if story["settings"].get("world.random_events", everywhere.get("world.random_events")) == 0 else {}) | (
-            {} if story["settings"].get("bonds.everyday", everywhere.get("bonds.everyday", True)) else {"bonds.everyday": "off"}) | {k: v for k in HOUSE if (v := story["settings"].get(k, everywhere.get(k)))}
+            {} if story["settings"].get("bonds.everyday", everywhere.get("bonds.everyday", True)) else {"bonds.everyday": "off"}) | (
+            {} if story["settings"].get("world.matter", everywhere.get("world.matter", True)) else {"world.matter": "off"}) | {k: v for k in HOUSE if (v := story["settings"].get(k, everywhere.get(k)))}
         if story["world_id"]:
             story["atlas"] = self._atlas(db, story["world_id"])
             story["atlas"].follow(story["state"])

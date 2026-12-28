@@ -258,6 +258,14 @@
      "player_hint": {
       "type": "string",
       "description": "What sort of character fits"
+     },
+     "matter": {
+      "type": "string",
+      "description": "The facts behind this start in plain words: why the player's character is here, why this happens to them, who wants what and why"
+     },
+     "truth": {
+      "type": "string",
+      "description": "What the player still has to find out about it, and who knows it or keeps it back"
      }
     },
     "required": [
@@ -3290,6 +3298,14 @@
       "deadline": {
        "type": "string",
        "description": "When it becomes too late"
+      },
+      "matter": {
+       "type": "string",
+       "description": "The facts in plain words, as the giver knows them and says them openly: what happened, how things stand with every number, what is to be done step by step and why, and what happens otherwise"
+      },
+      "truth": {
+       "type": "string",
+       "description": "What the player still has to find out, and who knows it or keeps it back"
       },
       "if_ignored": {
        "type": "string",

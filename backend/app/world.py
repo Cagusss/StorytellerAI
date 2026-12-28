@@ -155,10 +155,25 @@ class QuestChange(BaseModel):
     giver: str = Field("", description="Who asks for it or gives it, if anyone")
     reward: str = Field("", description="What was promised for it, if anything")
     people: list[str] = Field([], description="Names of the people it involves")
+    done: list[str] = Field([], description="Only for a quest on record: the steps of its objective that this passage finished, copied from the record. Usually empty")
 
 
 class Quest(QuestChange, Linked):
-    pass
+    matter: str = ""  # what it is about in plain words, as those concerned know it; see matter.py
+    truth: str = ""  # what the player still has to find out, and who keeps it back
+    told: list[str] = []  # the sentences of both the player has heard
+
+
+class Situation(BaseModel):
+    """The same for a story, or a part of it, that no quest explains."""
+
+    id: str = ""
+    name: str = ""
+    giver: str = ""
+    people: list[str] = []
+    matter: str = ""
+    truth: str = ""
+    told: list[str] = []
 
 
 class Faction(Linked):
@@ -216,6 +231,8 @@ class World(BaseModel):
     locations: dict[str, Place] = {}
     inventory: dict[str, Item] = {}
     quests: dict[str, Quest] = {}
+    situations: list[Situation] = []  # the newest last
+    left_behind: bool = False  # the player has turned to something else, so the next situation is to be worked out
     factions: dict[str, Faction] = {}
     found: dict[str, Found] = {}
     happened: list[str] = []  # ids of the world's events that took place
@@ -468,6 +485,8 @@ def keep_edited(before: dict, after: dict) -> dict:
             if p.get("edited") and k not in (after.get("characters") or {})}
     if facts := _facts_kept(before.get("facts") or {}, after.get("facts") or {}):
         after = {**after, "facts": facts}
+    if not after.get("situations") and before.get("situations"):  # the player had them worked out later
+        after = {**after, "situations": before["situations"][-1:]}
     if not kept:
         return after
     fighting = {after.get("foe"), *(f.get("person") for f in (after.get("fight") or {}).get("foes", []))}
@@ -680,6 +699,7 @@ UPDATER = """You keep the records of a role-playing game. Read the newest passag
 - unpacked: when the passage shows the separate things inside a bundle, parcel, pouch or chest the player carries, list every one of them with a description. Don't repeat them under items_gained or the bundle under items_lost.
 - Coins are money, not items; report an amount only when the passage states it.
 - Quests: a goal the player took on or finished. Not every small action. When someone asks the player for help with something that takes effort, or offers a task, and the player hasn't agreed yet, report it with the status available, what has to be done, who gives it and the promised reward. Keep the recorded name when it is about something already asked. It becomes active only when the player agrees, and declined when the player refuses.
+- done: of a quest on record, only those steps of its objective that this passage shows finished, copied from the record. Talking about a step, planning it or setting out for it finishes nothing. The objective of a quest on record never changes.
 - Location: a short name for the place where the player is at the end. Keep the recorded name if the player is still there.
 - For the place, fill in weather, temperature, light, hazards and terrain only when the passage states or clearly shows them; otherwise leave them empty.
 - Wounds and hit points are counted elsewhere; don't report them.
@@ -939,6 +959,7 @@ def apply_update(
             world.money += update.money_change
             note(f"{update.money_change:+d} coins", character="player")
 
+    from .matter import tick_off  # it needs the world itself
     for quest in update.quests:
         giver = world.characters[k].name if (k := find_person(world, quest.giver)) else ""
         people = [world.characters[k].name for n in quest.people if (k := _find(world.characters, n))]
@@ -951,12 +972,14 @@ def apply_update(
                 record = world.quests[world._atlas.bring(world, id_)]
                 record.status, record.giver, record.reward = quest.status, record.giver or giver, record.reward or quest.reward
             else:
-                world.quests[new_id()] = Quest(**{**quest.model_dump(), "giver": giver, "people": people})
+                world.quests[new_id()] = Quest(**{**quest.model_dump(), "giver": giver, "people": people, "done": []})
             offered = f"{giver} asks for your help" if giver else "You could take on a quest"
             note(f"{offered}: {quest.name}" if quest.status == "available" else f"New quest: {quest.name}", character="player")
         else:
             quest_now = world.quests[key]
-            quest_now.objective = quest.objective or quest_now.objective
+            quest_now.objective = quest_now.objective or quest.objective  # what somebody says about it later doesn't change what was asked
+            for step in tick_off(quest_now, quest.done, text):
+                note(f"Done: {step}", character="player")
             quest_now.people += [n for n in people if n not in quest_now.people]
             quest_now.giver, quest_now.reward = quest_now.giver or giver, quest.reward or quest_now.reward
             # Talking again about what was settled doesn't open it anew.

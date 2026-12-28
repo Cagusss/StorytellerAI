@@ -4,7 +4,7 @@
  "world": {
   "id": "alderwick",
   "name": "Alderwick: A Year in a Market Town",
-  "version": "1.1",
+  "version": "1.2",
   "language": "en",
   "summary": "Alderwick is a walled market town of three thousand people, a river, two bridges and far too many opinions. Nobody here will save the world. People open shops, quarrel over fences, fall in love at the wrong moment and bring soup. The player has come to stay, at least for a year. The big questions are what to bake, whom to trust and who will dance with whom at midsummer.",
   "genre": "Medieval slice of life and romance",
@@ -4806,7 +4806,9 @@
      "Learn seven names"
     ],
     "reward": "Seven neighbours",
-    "if_ignored": "People talk, kindly at first"
+    "if_ignored": "People talk, kindly at first",
+    "matter": "When somebody new comes to Alderwick, the neighbours bring soup. In the first week seven bowls of soup were put on the player's doorstep. Nobody left a name. It is the custom that a newcomer washes the bowls and brings each one back personally, within two weeks. Eight days have already passed. Whoever forgets it isn't invited anywhere, because people think that they don't want to belong to the town. Agnes Barley tells the player this, because newcomers can't know it and nobody else would say it aloud. She isn't allowed to tell which bowl belongs to whom. That would spoil the custom. The bowls are different: one has a blue rim, one smells of glue, one has flour in a crack, one has a fish painted on it, one is of pewter, one has a chip shaped like a tooth, one has initials. Steps: find each owner; say thank you; accept a second soup if it is offered; remember the names. First step: take the bowl with the flour to Bakers' Lane.",
+    "truth": "The seventh bowl, with the initials P.C., belonged to the dead candlemaker Perrin. Granny Wickett used it on purpose, because she wants to see whether the player asks who he was. The bowl with the fish belongs to Ambrose Pike, who hasn't cooked for a guest in ten years."
    }
   },
   {
@@ -4824,7 +4826,9 @@
      "Survive the opening day"
     ],
     "reward": "Three years without rent",
-    "if_ignored": "Emmeline's cousin gets it"
+    "if_ignored": "Emmeline's cousin gets it",
+    "matter": "The corner shop on the market square has been empty for two years, since its owner, the candlemaker Perrin, died. The roof has a hole, the window is dirty, and the door sticks. The council gives it to anybody who repairs it and opens a business in it, free of rent for three years. The condition is that it is open by the May market, five weeks from now. If not, it goes to a cousin of Emmeline Fairchild who wants to use it as a store room. The town clerk Hester Quill chose the player because they were the only one who asked for a shop and has a trade or wants to learn one. She can lend tools and no money. Steps: mend the roof before the next rain, with the help of the carpenter Ysabel Thorne; clean the room; decide what to sell and ask the guild of that trade for permission; open on the day of the May market. First step: climb up and see how big the hole is.",
+    "truth": "Under the third step of the stair lies a box with forty love letters that Perrin never sent. Emmeline's cousin doesn't need a store room. Emmeline wants to sell her own embroidery there in secret, because her family has lost its money. Hester knows about neither."
    }
   },
   {
@@ -4842,7 +4846,9 @@
      "Deliver what is left"
     ],
     "reward": "The end of a story",
-    "if_ignored": "The mice finish them"
+    "if_ignored": "The mice finish them",
+    "matter": "While repairing the empty shop, the player found a box under the third step. In it are forty letters. The candlemaker Perrin, who died two years ago at the age of seventy, wrote one each year to somebody he calls \"M\". He never sent any of them. They say that he loved her and that he wasn't brave enough to ask her to stay. The bookseller Julian Lark has read the first page with the player and thinks that M or her family should get them. Mice have started on the box, and a hole in the roof lets the rain in, so it can't stay there. Perrin had no relatives. The player owns the shop now, so it is their decision. Steps: decide whether to read them all; find out who M was: she left the town about forty years ago, she danced, and she lived in the Castle Quarter; give the letters to her or her family. First step: ask the oldest people in the alms house who danced in the Castle Quarter forty years ago.",
+    "truth": "M was Marguerite, the mother of the dancing teacher Marguerite Doucet. She died last year. The daughter came to Alderwick to find the man of whom her mother had spoken, and learned that he was dead. She hasn't told anybody why she came. Her locked third trunk holds her mother's letters to Perrin, which were never sent either."
    }
   },
   {
@@ -4860,7 +4866,9 @@
      "Decide whether to tell"
     ],
     "reward": "A free stall for a year",
-    "if_ignored": "The next verse is about you"
+    "if_ignored": "The next verse is about you",
+    "matter": "Every few weeks somebody writes a funny verse with chalk on the fountain in the market square. The verses make fun of people in the town. The last one was about Mayor Godric Pell and his new hat. He is angry and afraid that the duchess could read one when she comes. He offers a market stall, free for a year, to whoever tells him the name. The guards don't try very hard, because they like the verses. The player is new and isn't suspected, and nobody has to be careful in front of them. The next verse will probably appear on Saturday night, because it always happens before the Sunday market. Steps: copy the last three verses and look at the spelling; compare it with the handwriting of people who write well; watch the fountain on Saturday night; then decide whether to tell the mayor. First step: ask the town clerk Hester Quill, who has copied all of the verses into a book.",
+    "truth": "The schoolmaster Simon Greave writes them. He needs the chalk for school, and the chalk disappears from there. If the mayor finds out, Simon loses his post, and the tanners' children lose their teacher. Hester has known it for a year. Emmeline Fairchild suspects him and would tell. The mayor's wife, Dame Philippa, laughs about the verses in secret and would protect the author."
    }
   },
   {
@@ -4878,7 +4886,9 @@
      "Keep the dough out of it"
     ],
     "reward": "Bread for life",
-    "if_ignored": "Another twenty years of silence"
+    "if_ignored": "Another twenty years of silence",
+    "matter": "Alderwick has two proud bakers in the same lane: Aldous Finch, 55, and the widow Maude Cobb, 52. They haven't spoken to each other for twenty years. This year both compete in the harvest contest. They have made a bet: whoever loses must close the bakery for a year. The contest is in three weeks. The town needs both, because one oven can't bake enough for the winter. Granny Wickett says that the quarrel began at the harvest feast of 1367 and that each tells a different story about it. Nobody from the town can speak to them about it, because everybody took a side long ago. The player hasn't. Steps: hear Aldous's story and Maude's; find out where they differ; bring the two into one room before the contest; get them to withdraw the bet. First step: buy a loaf from each of them and ask about 1367.",
+    "truth": "Aldous wanted to ask Maude to marry him at that feast. He had hidden the ring in a loaf. The loaf was given to another table by mistake, and Maude only saw him run away from her. She thought that he was ashamed of being seen with her. He thought that she had found the ring and said nothing. The ring is in the poor box of the chapel, where the finder, Father Edmund, put it. Each would withdraw at once if they knew this."
    }
   },
   {
@@ -4896,7 +4906,9 @@
      "Practise the steps in secret"
     ],
     "reward": "A captain's friendship",
-    "if_ignored": "She does the night shift again"
+    "if_ignored": "She does the night shift again",
+    "matter": "The midsummer dance is in nine days. Every year Captain Isolde Venn, who leads the town guard, takes the night duty on that evening, so that her people can dance. In seven years nobody has asked her to come. People respect her and are a little afraid. The young guard Hugh Fletcher saw her practise a dance step alone on the wall. He thinks that she would like to go. Her guards can't ask her, because she is their superior. The player isn't under her command. Steps: find out what she likes; take over or arrange the night duty, so that she has no excuse; ask her, or help somebody else to ask her; she can't dance well and would want to practise in secret with Marguerite Doucet. If nobody asks her, she writes her name on the duty list on Friday, as she always does. First step: ask Sergeant Bram Holt whether he would take the night duty.",
+    "truth": "Isolde fought in the border war and lost a friend on a midsummer night. She doesn't sleep well at that time and works, so that she isn't alone. She tells it only to somebody who doesn't press her. Bram Holt will take the duty for a good pie."
    }
   },
   {
@@ -4914,7 +4926,9 @@
      "Stand beside him"
     ],
     "reward": "An iron leaf",
-    "if_ignored": "The gate stays under a cloth"
+    "if_ignored": "The gate stays under a cloth",
+    "matter": "Tobias Thorne, the smith, has spent three years making an iron gate with leaves and coloured glass. It was meant for the chapel. He has never shown it to anybody except his sister. The chapel needs a new gate, because the old one fell off in the spring storm. In twelve days the parish council will order a plain one from Brackley for 30 silver. Tobias would have to speak to Father Edmund before that, but he can't speak well in front of people and is afraid that it isn't good enough. The glass is missing, too: it costs 12 silver, which he doesn't have. He asks the player because they saw the gate by accident when the cloth slipped. Steps: look at the drawings; find the 12 silver or persuade the glass seller Magda Orlo to give credit; go with him to the priest; stand beside him when he speaks. First step: let him explain to you what each leaf means.",
+    "truth": "One of the leaves is a small rose like the one that he made for Rosamund Hale and hid behind the bellows. He doesn't say so. The parish council has the money. The mayor wants to give the order to Brackley to please its envoy, Brackett, and doesn't know that there is another gate."
    }
   },
   {
@@ -4932,7 +4946,9 @@
      "Speak before the masters"
     ],
     "reward": "A finely made chest",
-    "if_ignored": "She packs her tools for Port Merrin"
+    "if_ignored": "She packs her tools for Port Merrin",
+    "matter": "Ysabel Thorne, 28, is a carpenter and one of the best in the town. Only members of the guild may run a workshop. The masters have refused her three times. They say that the guild book doesn't allow women. Nobody has shown her the book, and the masters admit that they haven't read it for years. In three weeks the masters meet and accept new members, and after that not again for two years. A workshop in Port Merrin has offered her a place, and she will take it if she is refused again. The masters don't let her into the archive. The player may ask for the book as a new citizen. Steps: find the guild book in the guildhall; read the rules on membership; help her with a masterpiece, which must be finished by the meeting: she wants to build a chest with no nails; speak for her in front of the masters. First step: ask the town clerk Hester Quill for the key to the guild's archive.",
+    "truth": "The book has contained a clause since 1341 that admits women. The first woman was Ysabel's own great-grandmother. The guild's oldest master, Matthias Toller, knows it and is ashamed that he never said anything. He would speak if the book lay on the table."
    }
   },
   {
@@ -4950,7 +4966,9 @@
      "Leave a wooden duck"
     ],
     "reward": "A chair with your name on it",
-    "if_ignored": "Brackley shows it at the fair"
+    "if_ignored": "Brackley shows it at the fair",
+    "matter": "The inn is called the Three Geese. Three gilded wooden geese used to hang over the bar. Five years ago people from the rival town Brackley stole one of them during the harvest feast. It has been hanging in Brackley's town hall since then. In nine days the inn is a hundred years old. The landlady Rosamund Hale wants all three geese for the feast. The town has asked for it politely four times, and Brackley's envoy Brackett only smiled. In twelve days Brackley will show the goose at its fair as its own. Everybody from Alderwick is known there and watched. The player is a stranger. Steps: ride to Brackley, half a day away; find the goose in the town hall; take it down without hurting anybody; leave a wooden duck in its place, so that it is a joke and not a crime; be back before the anniversary. First step: get the duck from the toymaker Matthias Toller. The reward is a chair in the inn with the player's name on it.",
+    "truth": "It wasn't theft in the first place. Rosamund's husband lost the goose in a bet to Brackett on the night before he left her. Rosamund knows it and has let the town believe the story of the theft, because she would have to explain the rest. Brackett would give it back if she asked him herself."
    }
   },
   {
@@ -4968,7 +4986,9 @@
      "Save the owl's nest"
     ],
     "reward": "Flour for a year",
-    "if_ignored": "The wheel breaks in the first frost"
+    "if_ignored": "The wheel breaks in the first frost",
+    "matter": "The water wheel of the Old Mill has a cracked main beam. Alys Miller, 30, has propped it up. If it breaks, the town has no water mill until spring, and the windmill alone can't grind the whole harvest. The harvest begins in three weeks. The new beam is ready, cut from one oak. To put it in, the water must be stopped for a day, and six strong people must lift at the same time. It has to be dry, because wet ropes slip. According to the bell ringer Old Perkin, whose knee is never wrong, there will be four dry days from Thursday on. Alys has nobody. Her neighbours are busy with the hay, and she finds it hard to ask. The player has time. Steps: find five more people for Friday; an owl breeds in the wheel house, and its nest must be moved first; stop the water; change the beam. First step: ask the smith Tobias and the Barleys. The player gets flour for a year.",
+    "truth": "Alys once helped the windmill of her rival Jenny in secret, and Jenny knows it. Jenny would come at once with two strong cousins, but she waits to be asked. Alys keeps back that she has debts from the new beam and will lose the mill if the harvest isn't ground there."
    }
   },
   {
@@ -4986,7 +5006,9 @@
      "Hold your tongue when she swears at it"
     ],
     "reward": "The best boots in town",
-    "if_ignored": "She pretends that she never wanted to"
+    "if_ignored": "She pretends that she never wanted to",
+    "matter": "Nell Tanner, 22, works in her father's tannery. She has taught herself the letters from shop signs. She wants to read one whole book before the harvest, in six weeks. At the harvest feast somebody always reads the thanksgiving aloud, and she would like to do it once. She doesn't want the schoolmaster to know, because she is afraid that he will laugh at a grown woman in a children's class. The player can read and doesn't come from the town, so she can bear to make mistakes in front of them. Steps: find a quiet place for lessons, three evenings a week; choose a book that she really wants to read; be patient, because she swears at long words; don't tell anybody. First step: go with her into the Lark Bookshop, where Julian leaves simple books lying around. She makes the best boots in the town as payment, together with Petra Shoemaker.",
+    "truth": "Schoolmaster Simon Greave knows about it. He answers the questions that she asks \"for a cousin\" and is the one who gave Julian the simple books. He wouldn't laugh. He has been trying for years to teach the tanners' children, and with Nell as a helper he could."
    }
   },
   {
@@ -5004,7 +5026,9 @@
      "Save the wall"
     ],
     "reward": "Immortality, in a corner",
-    "if_ignored": "It is whitewashed"
+    "if_ignored": "It is whitewashed",
+    "matter": "The painter Peregrine Lund has been hired to paint eleven saints on the wall of the chapel. Yesterday the choir leader Emmeline Fairchild recognised them: Saint Barbara is the carpenter Ysabel, Saint Agnes is the potter Thea, and the devil looks like Father Edmund. One saint in the corner has the player's face. The choir is angry. On Sunday, in four days, the parish will vote on whether to paint the wall white. Father Edmund likes the picture, but he can't defend it, because he is in it as the devil. He asks the player, who is in it too and whom nobody can accuse of having paid for it. Steps: ask the painter why he did it; calm the most important members of the choir; find a solution that saves the wall, for example that people say yes to being painted. First step: go to the chapel and look at yourself on the wall.",
+    "truth": "Peregrine painted people whom he had seen doing something good when they thought that nobody was looking. He painted Father Edmund as the devil because the priest laughed about the idea and agreed to it. The priest has forgotten this, since it was after the third cup. Emmeline is angry because she isn't on the wall. There is an empty place in the middle, and Peregrine has been waiting to see something in her that he can paint."
    }
   },
   {
@@ -5022,7 +5046,9 @@
      "Accept his answer"
     ],
     "reward": "A friend for life",
-    "if_ignored": "He decides out of fear"
+    "if_ignored": "He decides out of fear",
+    "matter": "Anselm Reed, 24, has lived in the abbey for two years as a novice. In nine weeks he must take his vows for life, or leave. He doesn't know what he wants. He asks everybody for advice: the abbess, the infirmary nun, the bees. Everybody tells him that he must decide himself. He wants to spend one ordinary day outside the abbey, a market day, to see whether he misses something. The abbess allows it only if somebody goes with him who doesn't want anything from him. The player is neither a monk nor a relative. Steps: listen to him without giving an opinion; go to the market with him on Wednesday and sell the abbey's honey; let him see the town, with its good and bad sides; accept whatever he decides. If nothing happens, he will take the vows because he is afraid of disappointing the abbess. First step: visit him at the beehives on the terrace and help with the smoke.",
+    "truth": "The abbess would not be disappointed. She herself almost left once and would tell him if he asked. He keeps back that he promised the vows to his dying mother. In a letter that his brother has, the mother wrote that she wanted to free him from this promise."
    }
   },
   {
@@ -5040,7 +5066,9 @@
      "Be there when it's opened"
     ],
     "reward": "A dance and a truth",
-    "if_ignored": "She leaves in autumn"
+    "if_ignored": "She leaves in autumn",
+    "matter": "Marguerite Doucet came to Alderwick last autumn as a dancing teacher. She has three trunks. The third is locked, and she says that it doesn't belong to her. It should be brought to \"Swallow Steps number four, in the Castle Quarter\". No such street exists today. She has asked at the town hall and found nothing. She wants to hand over the trunk and then leave the town in autumn. She asks the player because they can carry one end and don't gossip. Steps: find out where Swallow Steps was, for example from old maps or from the oldest people; carry the trunk there; find out who lived in number four and where that person is now; be there when it is opened. She doesn't want to be alone then. First step: visit the alms house and ask Nurse Ottilie and Granny Wickett, who are both over seventy-five.",
+    "truth": "Swallow Steps was the old name of the lane beside the corner shop, and number four is the shop itself. The candlemaker Perrin lived there. He died two years ago. In the trunk are the letters of Marguerite's mother, who loved him and never sent them. She died last year and asked her daughter to bring them to him. Marguerite has already heard that he is dead and hasn't told anybody. In the shop, under the third step, lie his letters to her mother."
    }
   },
   {
@@ -5058,7 +5086,9 @@
      "Help him answer"
     ],
     "reward": "Supper, forever",
-    "if_ignored": "His brother arrives in person"
+    "if_ignored": "His brother arrives in person",
+    "matter": "Bastien Roche, 34, cooks at the inn. Today a letter with a red seal came for him from the south. He went pale and threw it into the kitchen fire. The player pulled it out. Only the edge is burned. Bastien ran out. The landlady Rosamund Hale is worried: since the letter came he has salted everything twice, and he has started to pack his knives. He told her that he only wanted to stay for a week, and that was eleven months ago. She thinks that he is running away from something and will leave tonight. She can't press him, because she is his employer. The player holds the letter and has to speak with him anyway. Steps: find him, he is probably at the lower bridge; give him the letter, unread or read; listen to his story; help him to write an answer. First step: go to the bridge before it gets dark. Rosamund promises supper for as long as the player lives here.",
+    "truth": "His family arranged a marriage for him. He ran away on the evening before the wedding. They have looked for him since then. The letter isn't from his father. It is from the bride, Mireille. She writes that she didn't want him either, that she has married somebody else, and that nobody is angry any more. His brother Luc will come to visit him in ten days to bring his grandmother's kitchen book."
    }
   },
   {
@@ -5076,7 +5106,9 @@
      "Get her home before the search party"
     ],
     "reward": "A noble friend",
-    "if_ignored": "The duchess's men search every house"
+    "if_ignored": "The duchess's men search every house",
+    "matter": "A new kitchen maid named Cis has worked at the Three Geese for three days. She has never peeled an onion, but she rides like a noblewoman and corrected a knight's grammar. She has told the player the truth, because they caught her crying over the onions: she is Lady Cecily Harrowmere, 23, the duchess's niece. Her aunt sent her to the country because of a scandal at court. Now she is to marry a lord whom she has seen twice. She ran away to live one week like other people. The duchess's guards are searching for her. They will reach the inn the day after tomorrow and look into every room. If they find her here, the landlady will be punished for hiding her. Steps: teach her enough to pass as a maid; keep the secret; get her back to the castle before the search, so that it looks as if she had returned by herself; or help her to talk with her aunt. First step: show her how one peels an onion.",
+    "truth": "The lord whom she is to marry is Rupert Vale, who doesn't want it either. The duchess sent the guards only because she is worried. She herself ran away when she was twenty and worked in an inn for a month. Nurse Ottilie in the alms house was there and can tell it. The page Robin Ashe carries Cecily's messages and is easily frightened."
    }
   },
   {
@@ -5094,7 +5126,9 @@
      "Say nothing in town"
     ],
     "reward": "Good advice in bad temper",
-    "if_ignored": "He falls ill alone"
+    "if_ignored": "He falls ill alone",
+    "matter": "Corin Blackwood, 40, lives alone in the woods as a charcoal burner. He sees almost nobody. Once a week somebody brings him soup and takes a basket of charcoal back. The abbey's healer, Sister Agathe, normally does it, but she has eleven people with fever in the infirmary. Nobody has seen the smoke of his fire since Sunday. Today is Thursday. He may be ill or hurt. The guard doesn't go there, because he once chased two of them away. The player is somebody whom he hasn't yet chased away. Steps: walk to his clearing, about two hours from the town; bring the soup and a bag of medicines; help if he is ill; come back a second time, even if he tells you to stay away; say nothing in the town about what you see there. First step: fetch the soup and the bag from the apothecary Elspeth Marlowe.",
+    "truth": "He has a fever and an infected burn on his hand. Without treatment he will lose the hand. He is the younger brother of the duchess. He gave up his title after he killed a friend in a duel. A ring with the crest lies on his table. Nurse Ottilie writes to the duchess that he is alive, and the town clerk Hester Quill also knows who he is. If it became public, people would come to stare or to ask for favours, and he would leave."
    }
   },
   {
@@ -5112,7 +5146,9 @@
      "Settle it cleverly"
     ],
     "reward": "Your purse, returned",
-    "if_ignored": "Kit runs"
+    "if_ignored": "Kit runs",
+    "matter": "Kit Sparrow, 21, runs errands in the town and used to be a pickpocket. She left the thieves' guild of Port Merrin two years ago. The guild says that she owes it money. Yesterday a well-dressed stranger, Mister Lisle, arrived. He gives a coin to anybody who can tell him something about her. He has already been told that she lives near the lower bridge. The guild's rule is that whoever doesn't pay works for it for ten more years. She thinks that she owes 40 silver and has 6. The town guard would help her, but then she would have to say what she did in Port Merrin. She asks the player, whose purse she took on the first day, because they didn't call the guard. Steps: hide her for a few nights; find out how much she really owes; settle it by money, by a trick or by law. Lisle stays until Sunday, in four days. First step: bring her to the boathouse of Gil Ferrant tonight. She gives back the purse.",
+    "truth": "The real sum is 9 silver. Lisle has invented the rest and wants to keep it. The lawyer Osric Vane at the inn is working on a case against this guild and has been looking for months for a witness: it is Kit. If she speaks in court, the guild can't demand anything from her any more. He doesn't know that she is here, and she is afraid of lawyers."
    }
   },
   {
@@ -5130,7 +5166,9 @@
      "Paint a sign"
     ],
     "reward": "A share in the first ship",
-    "if_ignored": "She is promised to a baron's cousin"
+    "if_ignored": "She is promised to a baron's cousin",
+    "matter": "Adela Vantner, 27, runs the wool business of her family. Her father Gerard, 60, thinks that he does it, and gets the praise. Last year she earned three times as much as he did in his best year. In four weeks her father will hand the business to a son-in-law whom he has chosen, a cousin of a baron. Before that she wants to show him who does the work. For this she needs one big contract in her own name. The buyer Mistress Haldane from Port Merrin comes to the inn on Monday, in five days. She signs only with people who own their business. The player has no connection with the family and can be a witness. Steps: check the ledger with her; prepare the talk with the buyer; be present at the signing; then stand beside her when she shows her father the numbers. If he agrees, a sign must be painted: \"A. Vantner\". First step: meet her in the wool store after supper and look at the ledger of the last three years. She offers a share in the first ship.",
+    "truth": "Her father has known it for a year. He found her handwriting in all the books. He is ashamed that he doesn't understand the business any more and thinks that a husband would protect her. Her brother Piers has signed for debts of 80 silver in the firm's name, which will come out when the books are opened. He has told only the player's neighbour at the bar."
    }
   },
   {
@@ -5148,7 +5186,9 @@
      "Stand in the first row"
     ],
     "reward": "An ode",
-    "if_ignored": "He reads all forty"
+    "if_ignored": "He reads all forty",
+    "matter": "Oswin Pell, 24, is the mayor's nephew and collects taxes. He writes poems. On Saturday, in four days, at the opening of the spring fair, he will recite one in front of about three hundred people. He signed up himself. The poem has forty verses and lasts more than half an hour. It is dedicated to the weaver Linnet Ashdown. If he reads all of it, people will laugh, and she will never be able to walk across the market again without hearing about it. His friends don't dare to tell him the truth. He asks the player for an honest opinion, because they aren't from here and don't owe him taxes. Steps: listen to all forty verses; find the ten good ones; get him to cut the others without breaking his heart; talk with him about whether Linnet would want this; sit in the first row on Saturday. First step: go to his room in Pell House this evening with something to eat.",
+    "truth": "The ten good verses are the ones that aren't about Linnet. They are about collecting taxes from people who have nothing. Linnet likes him but dislikes being stared at, and she would leave the town for a week. If he reads only the tax verses, the mayor will be angry and the people will cheer."
    }
   },
   {
@@ -5166,7 +5206,9 @@
      "Be merciful if possible"
     ],
     "reward": "A boat for the summer",
-    "if_ignored": "A long, cold anniversary"
+    "if_ignored": "A long, cold anniversary",
+    "matter": "Gil Ferrant, the ferryman, was repairing a jetty for the old couple Hob and Annie Reed. Hob had given him Annie's wedding ring to have it made wider. It fell into the water, and Gil saw how a huge pike swallowed it. Everybody knows this pike. It is called Old Whiskers and is about thirty years old. On Sunday, in five days, the couple have been married for fifty years. Hob hasn't told Annie yet. Gil can't leave the ferry by day. The player has time and has never lost against this fish yet. Steps: learn to fish; Ambrose Pike has tried to catch this pike for thirty years and knows its habits; find it; get the ring, if possible without killing the fish, because many people love it; bring the ring to Hob before Sunday. First step: visit Ambrose Pike at the riverside before sunrise and bring him something for breakfast. The reward is a boat for the summer.",
+    "truth": "Ambrose has caught the pike twice and let it go. He doesn't tell anybody. If it were dead, he would have nothing to do. It can be lured with cheese from Greta Sommer. A pike spits out metal if it is held upside down and its belly is stroked. Annie already knows about the ring, because the whole town does, and she finds it funny."
    }
   },
   {
@@ -5184,7 +5226,9 @@
      "Hold the ladder"
     ],
     "reward": "A real sailor's knot and a story",
-    "if_ignored": "He serenades the wrong window"
+    "if_ignored": "He serenades the wrong window",
+    "matter": "Osbert Crane, 59, was a ship's captain and has retired. He wants to win the heart of Beatrix Ashby, 61, a widow with the finest garden in the town. He has no idea how to do it. He knows ships and sea songs. His own garden looks terrible. In six days is the rose show, and she will be there. After it she travels to her sister for three months. He asks the player, because the men at the inn would make a song about it. Steps: teach him to dig and water, so that he can speak with her about something; choose a song that isn't rude; find out which window is hers; hold the ladder when he sings on the evening before the show. First step: look at his garden and pull out everything that he has planted upside down. He pays with a real sailor's knot and a story.",
+    "truth": "Beatrix likes him already. She finds his crooked garden touching and has thrown good seeds over the fence at night. She doesn't like serenades, because her late husband sang. She would like to be asked for help with the roses. The window that he thinks is hers belongs to the lodger Percival Ogle's landlady."
    }
   },
   {
@@ -5202,7 +5246,9 @@
      "Keep it dignified"
     ],
     "reward": "The council's respect",
-    "if_ignored": "A hard February"
+    "if_ignored": "A hard February",
+    "matter": "The harvest was bad. The granary has grain until the end of January. The next harvest is in July. Dame Philippa Pell, the mayor's wife, has counted it with the granary keeper Tom. About four hundred of the three thousand people won't have enough from February on. They won't say so, because they are ashamed. In ten days the council meets for the last time before the snow. After that nobody can be asked for money, and grain from Port Merrin can come only while the river is free of ice, about five more weeks. As the mayor's wife she can't ask the rich openly, because it would look as if the mayor had failed. The player can. Steps: count the stores with Tom; visit five rich houses, first the Vantners; find a way of giving out bread that doesn't make anybody feel like a beggar; present the plan to the council. First step: go through the old granary with Tom and write down the numbers.",
+    "truth": "Three merchants, among them Gerard Vantner, have bought grain secretly and want to sell it in February at three times the price. There are two hundred sacks in the cellar of the Vantner house. Adela Vantner knows it and is waiting for somebody to ask. The bakers Finch and Cobb would bake for free if each were asked without mentioning the other."
    }
   },
   {
@@ -5220,7 +5266,9 @@
      "Beat Brackley"
     ],
     "reward": "Glory and free barrels",
-    "if_ignored": "Brackley smiles"
+    "if_ignored": "Brackley smiles",
+    "matter": "The town band plays against the band of Brackley every year. Alderwick has lost four times in a row. The contest is in nine days. Their fiddler has broken his wrist. Without a fiddle they can't play the dance that is required. The leader, Martin Cooper, needs a new one. There are two people who can play: the bargeman Rafe Calloway, who is in town only for a few days, and Mirko, the son of the tinkers' leader, whom some members of the band don't want, because the tinkers aren't townspeople. Martin has a bad ear and says the wrong thing easily, so he asks the player to speak with them. Steps: persuade one or both; survive the first rehearsal, because the big drum is always too late; practise every evening; play against Brackley. First step: go to the riverside, where Rafe plays for himself at sunset. The player gets free barrels, and all of them get glory.",
+    "truth": "Rafe doesn't want to play in public, because he once was the fiddler of the Brackley band and left after a quarrel with its leader. Mirko would love to but has been waiting for a year to be asked. The drummer Jory isn't bad. He is a little deaf and can't hear Martin, who counts wrongly. If Joan Cooper, Martin's wife, counts, everything is right."
    }
   },
   {
@@ -5244,7 +5292,9 @@
      "Keep the finder's secret"
     ],
     "reward": "Assistant detective's badge",
-    "if_ignored": "Tilda investigates alone at midnight"
+    "if_ignored": "Tilda investigates alone at midnight",
+    "matter": "For two weeks somebody has been putting things on the step of the chapel of Saint Wenna at night: a silver thimble, a child's shoe, a pipe, a wedding ring, eleven things in all. People recognise them. They lost them years ago, some of them forty years ago. Some think that it is a miracle, others that a thief has a bad conscience. Tilda Wright, 9, wants to solve the case. Her father allows her to investigate only by day. The things appear at night. So she needs a grown-up. On Sunday the priest will tell the bishop about a miracle, and if it isn't one, he will look foolish. Steps: make a list with Tilda of who lost what, and where; look for what they have in common; watch the step at night; keep the secret of whoever does it, if there is a good reason. First step: look at the eleven things with Tilda, who has numbered them.",
+    "truth": "Old Perkin, the bell ringer, found them in the bell tower. Forty years of magpies' nests were in the roof, and he is clearing them out. He puts the things on the step at night because he once accused a boy of stealing the thimble. The boy was sent away because of it. He was Gil Ferrant's older brother. Perkin wants to tell him and doesn't know how."
    }
   },
   {
@@ -5262,7 +5312,9 @@
      "Dig"
     ],
     "reward": "Hot baths for ever",
-    "if_ignored": "The third kettle bursts"
+    "if_ignored": "The third kettle bursts",
+    "matter": "Dorothea Bath owns the bathhouse. She has two big kettles. One of them has a crack and will burst this winter. A new one costs 60 silver, which she doesn't have. In Fern Hollow, a mile from the town, there is a hot spring. She wants to lead its water through clay pipes to the bathhouse. Then she would need no kettles. The pipes can be laid only until the ground freezes, in about six weeks. The way crosses the land of three owners, who must agree. Dorothea has quarrelled with two of them, because she knows what they look like without clothes and has said it. So she asks the player. Steps: walk along the route with her and mark it; speak with the three owners: Verity Applewick, the abbey and Wymond Fenn; find people who dig; ask the potter Thea for pipes. First step: walk to Fern Hollow and test the water with your hand. The reward is free hot baths for ever.",
+    "truth": "Wymond Fenn will refuse, because he has been selling the spring water in bottles as a medicine for years. He would agree if he got a small share. The abbess will agree if the nuns may bathe on Mondays. The pipe must not go through the bluebell meadow, because a sinkhole lies beneath it. Only the shepherd Dunstan Moor knows that."
    }
   },
   {
@@ -5280,7 +5332,9 @@
      "Find a wall for it"
     ],
     "reward": "Your place in the cloth",
-    "if_ignored": "She unpicks it in November"
+    "if_ignored": "She unpicks it in November",
+    "matter": "The weaver Linnet Ashdown, 25, has been weaving a cloth since January. It shows the whole year in the town: the flood, the weddings, the fair, small things that people told her. It is already forty feet long. She doesn't know how to finish it. She thinks that somebody is missing who sees the town for the first time. She has never shown the cloth to anybody. She asks the player, because they arrived this year. If she finds no ending by November, she will take it apart and use the wool for blankets, as she does every year with her big ideas. Steps: tell her what has happened to you since your arrival; let her weave it in; help her to end it; find a wall that is big enough and get her to show it. First step: come to Weavers' Row tomorrow evening, look at the cloth and tell her about your first day.",
+    "truth": "The last part of the cloth is empty because of herself. She has woven everybody except her. She leaves every party early, because she thinks that nobody notices whether she is there. The player can count for her in how many people's stories she appears. The town hall has a bare wall of exactly this length, and the clerk Hester Quill would like to have the cloth."
    }
   },
   {
@@ -7127,7 +7181,9 @@
      "Win over her uncle"
     ],
     "reward": "The first éclair of the Vale, by another name",
-    "if_ignored": "She packs for the city"
+    "if_ignored": "She packs for the city",
+    "matter": "Rosalie Finch, 26, learned pastry baking in the capital. She came back to her uncle Aldous's bakery and wants to sell pastries filled with cream. The people of Alderwick don't trust cream: eleven years ago the whole wedding party of the Pells fell ill from it. Her uncle has forbidden it in his shop. He gives her one chance: she may set up a table at the Wednesday market in eight days. If she sells forty pieces, he will allow it. If not, she goes back to the capital. She can't taste her pastries herself any more, because she has eaten too many. The player comes from elsewhere and isn't afraid of cream. Steps: taste eleven versions and choose the best; win over the old women of the alms house, because everybody listens to them; persuade the uncle to try one bite. First step: come to the back door of Hearth and Crust at five in the morning. The player gets the first one of every batch.",
+    "truth": "It wasn't the cream that made the wedding guests ill. It was the eels. Hanne Eelpot delivered them and has been silent about it for eleven years. Aldous also knows it, because he baked for that wedding. He didn't say it, because he would have had to accuse a friend. If Hanne admits it, cream is saved."
    }
   },
   {
@@ -7145,7 +7201,9 @@
      "Keep a shy man's secret"
     ],
     "reward": "A carved fox",
-    "if_ignored": "Someone rude finds out first"
+    "if_ignored": "Someone rude finds out first",
+    "matter": "For three winters small carved wooden animals have been appearing on doorsteps in Alderwick: an owl, a hare, a hedgehog. They are only given to people who are sad: a widow, a boy whose dog died, a woman who lost a child. Nobody knows who makes them. Tilda Wright, 9, got a fox when her mother died. She wants to say thank you. Yesterday it snowed, and this morning there are footprints in front of the house of the wheelwright's neighbour, where a small bear is standing. The snow will melt by tomorrow. Tilda may not go into the woods alone, and the footprints lead there. She asks the player. Steps: collect the animals and look at the wood and the knife marks; follow the footprints; find the person; decide with Tilda whether the town should know. First step: put your foot beside the print and see how big it is.",
+    "truth": "It is Leofric Stark, 33, a woodcutter who speaks almost with nobody. He stutters and is ashamed of it. He watches people from the edge of the market and sees who is sad. If the whole town came to thank him, he would stop. Tilda has already half guessed it. A few people, among them Ropemaker Jory, would like to follow the prints too and make a joke of it."
    }
   },
   {
@@ -7163,7 +7221,9 @@
      "Hold the curtain"
     ],
     "reward": "The best seat and the worst part",
-    "if_ignored": "The manuscript ends up in the stove"
+    "if_ignored": "The manuscript ends up in the stove",
+    "matter": "Ivy Hollis, 22, is a maid in the house of the Vantners. At night she writes plays. She has finished a comedy about a small town. Everybody in Alderwick will recognise themselves in it: a mayor with a hat, a merchant who doesn't notice that his daughter does his work. She wants to perform it in the barn in Little Fenn in ten days, during the wool fair, when all people are there. The pageant master Theobald refuses it. He says that a maid can't write a play. She has no actors. She can't ask openly, because the Vantners would dismiss her. The player can. Steps: find eight people who will act; persuade Ivy to change two characters, because they would hurt people instead of making them laugh; rehearse at night; hold the curtain on the evening. First step: read the play tonight in the kitchen of the Vantner house. The player gets the best seat and the worst part.",
+    "truth": "Theobald has used Ivy's lines in his own plays for two years and pretended that they were his. He is afraid that people will notice the same style. Adela Vantner has read the play in secret and wants to pay for the costumes. The two characters who would be hurt are Emmeline, whose poverty is mentioned, and the lodger Constance Weir."
    }
   },
   {
@@ -7181,7 +7241,9 @@
      "Give the town a lawyer"
     ],
     "reward": "Free advice",
-    "if_ignored": "He leaves and writes sad letters"
+    "if_ignored": "He leaves and writes sad letters",
+    "matter": "Osric Vane, 29, is a lawyer from Port Merrin. He came to Alderwick three months ago for one case and lives at the inn. The case ended five weeks ago. He hasn't told anybody. His office has written that he must come back by the end of the month, in eight days, or he loses his post. He says that he still has \"papers to read\". He doesn't sleep well. He doesn't admit that he would like to stay, because he has worked nine years for this post and his father is proud of it. The town has no lawyer. The player lives in the same inn and has noticed that he reads the same page every evening. Steps: ask him the question that nobody asks: why are you still here?; show him what he likes about the town, for example the river at sunrise; find out whether the town would want a lawyer; let him decide. First step: sit down with him at breakfast. He gives legal advice for nothing.",
+    "truth": "He has another case that is still open and that he keeps back: he is looking for a witness against the thieves' guild of Port Merrin, called Sparrow. It is Kit Sparrow, who sells him matches every day. He also stays because of the harpist Elowen's music. The council would pay a town lawyer 20 silver a year. Hester Quill has already written the contract, and it lies in her drawer."
    }
   },
   {
@@ -7199,7 +7261,9 @@
      "Hold his hat"
     ],
     "reward": "Free passage",
-    "if_ignored": "He hums"
+    "if_ignored": "He hums",
+    "matter": "Digory Marsh, 53, looks after the lock on the river. His sister Bettine, who owns the Broken Oar, is getting married again on Saturday, in five days. He promised her a song. He has written one line in four weeks: \"Good morning, says the river\". He can't read music. He doesn't want to buy a song from the storyteller Lorcan, because Bettine would notice it. He asks the player because they were waiting at the lock and hummed. Steps: let him tell you what he remembers about himself and his sister, because the song should be about that; write three verses with him in his own words; find a melody, for example with the fiddler Rafe; stand beside him on Saturday and hold his hat. First step: sit down with him at the lock gate and ask about the winter when the two of them were alone there as children. The reward is free passage through the lock.",
+    "truth": "In the winter of 1342 their parents didn't come back over the ice, and Bettine, who was two, was kept warm by Digory with a lamp and a song for three nights. He has forgotten the song. Bettine hasn't. She hums it when she washes the glasses. If the player listens to her in the tavern, the melody is found."
    }
   },
   {
@@ -7217,7 +7281,9 @@
      "Discover that it is a tea cosy"
     ],
     "reward": "A hat, a different one",
-    "if_ignored": "He makes a second one"
+    "if_ignored": "He makes a second one",
+    "matter": "Roland Hatter has made the best piece of his life: a tall hat of green felt with a small hole at the top. It has stood in his window for two years. Nobody has bought it, because it suits nobody. He has decided that it must belong to somebody and wants to find this person before the hat market in Brackley in seven days. Otherwise he will take it there and sell it to people who will laugh at it. He can't try it on people himself any more, since they now cross the street when they see him. The player isn't known as his helper yet. Steps: try the hat on at least thirty people; if this doesn't help, hold a contest in the market square; find out what is wrong with it. First step: put it on yourself and look in the mirror. The reward is a hat, a different one.",
+    "truth": "It isn't a hat. When he made it, he followed a drawing that he had bought from a sailor. The drawing showed a cover that keeps a teapot warm. It fits the big teapot in the alms house exactly. Granny Wickett recognised it on the first day and has been waiting for two years for somebody to ask her. The old women would pay well for it."
    }
   },
   {
@@ -7235,7 +7301,9 @@
      "Have a picnic"
     ],
     "reward": "Your name on a map",
-    "if_ignored": "A road is drawn through Bluebell Hollow"
+    "if_ignored": "A road is drawn through Bluebell Hollow",
+    "matter": "Jocelyn Reeve, 30, draws a map of all footpaths in the Vale for the duchess. Paths on the map are free for everybody for ever. Paths that aren't on it may be closed by the owner of the land. The map must be finished in two weeks. Nine paths are missing. She can measure very well, but she gets lost, and the farmers don't tell her anything because she comes from the castle. The player has walked around here or is at least willing to ask. Steps: walk the nine paths with her, one or two each day; ask at the farms who uses them; settle two quarrels about boundaries, one at Applewick and one at Little Fenn; mark everything. First step: go to the hedge behind the west gate, where a path is said to begin that nobody can find. If a path is forgotten, a road for carts can be built there. The reward is the player's name on the map.",
+    "truth": "The council of Brackley wants a road through Bluebell Hollow and has paid a farmer to say that there is no path. There is one. Corin Blackwood, the charcoal burner, walks it every week and could swear to it, but he avoids everything that has to do with the castle. The town clerk's boundary stone is in the wrong place by forty steps. Hester knows it and will be offended."
    }
   },
   {
@@ -7253,7 +7321,9 @@
      "Deliver at the right moment"
     ],
     "reward": "New soles",
-    "if_ignored": "Boots on the dance floor"
+    "if_ignored": "Boots on the dance floor",
+    "matter": "Captain Isolde Venn may come to the midsummer dance this year for the first time. She owns only army boots. In these she would break somebody's toes, and she would use it as a reason not to dance. The shoemaker Petra wants to make shoes for her as a surprise, paid for by the whole guard. She needs the size and shape of her feet. The captain must not notice it, because she would refuse a present. The dance is in five days. Petra needs three days for the shoes. So she needs the measure by tomorrow evening. The captain knows her guards too well and sees at once when they plan something. The player doesn't belong to them. Steps: get a clear footprint, for example in wet clay, flour or snow-white sand; look serious; bring it to Petra; hand over the shoes at a moment when she can't say no. First step: ask the potter Thea for a tray of wet clay.",
+    "truth": "Isolde's left foot is a size smaller. Two toes are missing from the war, and she doesn't want people to know it. If the print shows this, the player should tell only Petra. The stray dog that sleeps on her boots is the best helper: she takes them off when he lies on them, every evening at nine."
    }
   },
   {
@@ -7271,7 +7341,9 @@
      "Burn it or don't"
     ],
     "reward": "Trust",
-    "if_ignored": "Someone else unwraps their fish"
+    "if_ignored": "Someone else unwraps their fish",
+    "matter": "The fishmonger Rowena Pike wraps fish in old news sheets from the capital. This morning the player saw a name on one of them: Constance Weir. She rents the attic of the chandler's house, is quiet and pays in advance. The sheet is two years old. Under her name is a report about a trial. Only the first lines are readable without unfolding it. Rowena can hardly read and has asked the player whether it is something important. There are nineteen more copies in the pile, and she will use them on the Friday market, tomorrow. Then half of the town will read it. Constance came here because nobody knows her. Steps: decide whether to read it; speak with Constance before the market; do with the sheets what she wants. First step: buy the whole pile from Rowena. It costs less than a fish. Granny Wickett has already noticed that something is interesting about that paper.",
+    "truth": "The report says that Constance's husband, a respected doctor, sold poisoned medicine, that eleven people died, and that she testified against him. He is in prison. She says that she is a widow. Some people in the capital call her a hero and others a traitor. She is afraid of both. Marguerite Doucet, who lived in the capital, recognised her long ago and has kept silent."
    }
   },
   {
@@ -7289,7 +7361,9 @@
      "Lock them in the pantry, perhaps"
     ],
     "reward": "Double helpings",
-    "if_ignored": "He cooks porridge out of spite"
+    "if_ignored": "He cooks porridge out of spite",
+    "matter": "Bastien Roche cooks at the Three Geese. Rosamund Hale owns it. They had a quarrel two days ago and haven't spoken since then. He cooks only porridge. She serves it with a face like thunder. There are nineteen guests, and on Friday, in two days, the wool merchants from Port Merrin come to dinner. If they leave dissatisfied, the inn loses its biggest order of the year. Lorcan Reilly, the storyteller, has tried to mediate and made it worse, because he told each of them a better version of what the other had said. So he asks the player, who has taken no side. Steps: hear what happened from each of them; it had to do with an onion; carry messages, word for word; get them to talk before Friday. If nothing helps, lock both of them in the pantry for an hour. First step: ask Bastien why there is an onion nailed to the kitchen door.",
+    "truth": "It wasn't about the onion. Rosamund said that he needn't buy a new kitchen knife because he would be leaving soon anyway. He had wanted to tell her on that day that he would like to stay for good. She said it because she is afraid that he will go, as her husband did. Neither has told anybody except the stove."
    }
   },
   {
@@ -7307,7 +7381,9 @@
      "Stay for the story"
     ],
     "reward": "A story about 1342",
-    "if_ignored": "A frightened night"
+    "if_ignored": "A frightened night",
+    "matter": "It has been snowing for two days. At the Wickering Lock, three miles down the river, the old couple Edgar and Joan Tull, both over eighty, live in a small house. They usually fetch bread on Saturday. They didn't come. The lock keeper is in town and can't get back. The snow is as high as a man's waist, and from tomorrow night on a hard frost is expected. Father Edmund thinks that they have food for one more day at most and little wood. The road can't be used by carts. He is fifty and has a bad heart. The player is young enough or stubborn enough. Steps: borrow a sledge from the wheelwright Lucas; load bread, wood and blankets; walk across the fields along the poles; look after the two; stay overnight, because one can't go back in the dark. First step: go to Lucas Wright's yard before noon.",
+    "truth": "Edgar has fallen and hurt his hip. He can't walk. Joan has burned the chairs already. They will have to be brought to the town on the sledge on the next day. The story that they tell is about the winter of 1342, when a stranger did the same for them. The stranger was the grandfather of somebody whom the player knows: the bell ringer Old Perkin."
    }
   },
   {
@@ -7325,7 +7401,9 @@
      "Weave a new one"
     ],
     "reward": "The first dance",
-    "if_ignored": "The committee stops speaking again"
+    "if_ignored": "The committee stops speaking again",
+    "matter": "Every year the committee carries a crown of wheat and flowers through the town at the harvest feast. The feast begins tomorrow at noon. This evening the crown has disappeared from the guildhall. Seven people belong to the committee, and each suspects another one. Dame Philippa Pell is afraid that they will quarrel again. Three years ago they didn't speak with each other for months, and there was no feast. She is a member herself, so she can't ask the questions. The player isn't. Steps: speak with the seven members tonight; look at the room, where there are straw, a broken window and small round droppings; find the crown or make a new one before noon, for which six people have to weave the whole night. First step: look closely at the floor of the guildhall. The reward is the first dance.",
+    "truth": "The goat of the committee member Gwendolyn Marsh got in through the window and ate the crown. She knows it, because she found a ribbon in its beard, and is too ashamed to say so, as she is the judge of the contest. Only the wire frame is left. It lies behind her shed. With the frame, a new crown takes only three hours."
    }
   },
   {
@@ -7343,7 +7421,9 @@
      "Arrange an accident"
     ],
     "reward": "A very long rope",
-    "if_ignored": "They miss each other for another year"
+    "if_ignored": "They miss each other for another year",
+    "matter": "Jory, the ropemaker, has been writing letters to a person whom he doesn't know for a year. The bookseller Julian Lark arranged this: people put letters into a box in his shop with a number instead of a name. Jory is number 9. His pen friend is number 14. He speaks very loudly and is shy, and he can say in letters what he can't say aloud. He would like to meet number 14, but both have promised not to ask for names. Julian knows who it is and has promised to be silent. He says only that they live in the same street. In two weeks the box ends, because the shop needs the space for buckets. Steps: help Jory with his next letter; read the old ones and look for hints about where number 14 lives and works; arrange that the two meet by accident. First step: read the twelve letters with him in the ropewalk. He pays with a very long rope.",
+    "truth": "Number 14 is Dorothea Bath, who owns the bathhouse. Jory likes her in real life too and tells the whole bathhouse about it, which annoys her. She has asked him twice to whisper. She has already guessed that he is number 9, because he makes the same spelling mistake on his bill, and she is waiting to see whether he finds it out himself."
    }
   },
   {
@@ -7361,7 +7441,9 @@
      "Name the foal"
     ],
     "reward": "A riding horse whenever you like",
-    "if_ignored": "A hard night alone"
+    "if_ignored": "A hard night alone",
+    "matter": "The grey mare in the stables at the East Gate is having her foal three weeks too early. It began an hour ago. It is night, and rain is coming down. Farrier Kate, who owns the stables, is alone with her. The foal seems to be lying the wrong way round. If nobody turns it within about two hours, both will die. Kate can do it, but she needs somebody who holds the light and the mare's head, and somebody who has done it before with small hands. The nearest person who can is the midwife Joan Cooper, who lives on the other side of the river. Kate never asks for help, and she asked the player because they came to the stable out of the rain. Steps: run to the Coopers' house and fetch Joan; come back; hold the lantern steady and speak calmly with the mare for as long as it takes; give the foal a name. First step: run. The house is the one with the big barrel in front of it.",
+    "truth": "Joan is with another birth in Riverside. Her apprentice Clemence Rowe, 20, who faints when she sees blood, is at home. She has small hands and knows how it is done. She has never done it alone. If the player trusts her, she manages it and stays standing. Kate had promised the foal to Lucas's daughter Tilda and hasn't told anybody that she can't sleep because of it."
    }
   },
   {
@@ -7379,7 +7461,9 @@
      "Hang it before the duchess comes"
     ],
     "reward": "A place of honour",
-    "if_ignored": "The mayor hangs his portrait"
+    "if_ignored": "The mayor hangs his portrait",
+    "matter": "The big hall of the town hall has a bare wall of forty feet. The duchess comes to visit in three weeks. The mayor wants to hang his own portrait there. It is nine feet high. The town clerk Hester Quill would like to prevent that. She has heard from the dyer that the weaver Linnet Ashdown has made a cloth that shows the whole year in the town. It must be about as long as the wall. Linnet has never shown it to anybody and says no at once when she feels pressed. Hester has a voice that sounds like an order, so she asks the player, whom Linnet knows a little. Steps: measure the wall in secret; find out how long the cloth is; ask Linnet in the right way, which means that she must be allowed to say no; hang it in the night before the visit. First step: measure the wall with a rope while the mayor is at lunch.",
+    "truth": "Linnet would agree if she could hang it without being present and if it had no name on it. The mayor would agree if he were in it. He is, in the upper left corner, and he is helping a child to climb over a puddle. He doesn't know that anybody saw it. The portrait isn't paid for. The painter Peregrine Lund would be glad to have it back."
    }
   },
   {
@@ -7397,7 +7481,9 @@
      "Let her tell it herself"
     ],
     "reward": "A real friend",
-    "if_ignored": "The alms house invents a story"
+    "if_ignored": "The alms house invents a story",
+    "matter": "A new lodger has lived in the attic of the chandler's house for five weeks. Her name is Constance Weir, and she is a doctor's widow from the capital. She pays in advance and never opens the shutters. She goes out only after dark. The old women of the alms house are already inventing stories about her. By Sunday, Granny Wickett says, there will be one that everybody believes, and it won't be a kind one. She is honest enough to say that she herself can't stop it, because she lives from stories. She thinks that the woman needs one person who doesn't ask. The player is new as well. Steps: bring her something useful, such as bread, wood or a book, and ask nothing; come again; let her tell by herself what she wants to tell; then find something harmless that the town may know. First step: put a warm loaf in front of her door, knock and go down three steps.",
+    "truth": "Her husband isn't dead. He sold poisoned medicine and is in prison because she testified against him. She keeps the shutters closed because people in the capital threw stones through her windows. She has medical knowledge, which she learned while helping him, and the apothecary Elspeth Marlowe urgently needs help. That could be the harmless thing that the town may know."
    }
   },
   {
@@ -7415,7 +7501,9 @@
      "Return everything tactfully"
     ],
     "reward": "The town's laughter and thanks",
-    "if_ignored": "An innocent errand runner is blamed"
+    "if_ignored": "An innocent errand runner is blamed",
+    "matter": "In the last month nineteen shiny things have disappeared from houses in Alderwick: spoons, rings, a glass eye. All of them lay near open windows. No door was forced. People suspect Kit Sparrow, who runs errands and was once a pickpocket. On Friday, in three days, the council will talk about whether to send her away from the town. The young guard Hugh Fletcher doesn't believe that it was her, because she was at the guardhouse when the glass eye was taken. But nobody listens to him: he has reported dragons before. He needs a witness who is taken seriously. Steps: make a list of the things, houses and hours; find out what they have in common: all were taken in the early morning, and all from upper floors; climb the ninety-nine steps of the bell tower, from where one can see all roofs; give everything back politely. First step: visit the nineteen houses with Hugh and his notebook.",
+    "truth": "Magpies took the things. Their nest is in the roof of the bell tower. The bell ringer Old Perkin has noticed them. He says nothing, because he likes the birds and fears that people would shoot them. The glass eye belongs to Sir Percival Ogle, who has told nobody that he has one. It should be returned to him in private."
    }
   },
   {
@@ -7433,7 +7521,9 @@
      "Feed him"
     ],
     "reward": "A rose, meaning unclear",
-    "if_ignored": "A duel with garden tools"
+    "if_ignored": "A duel with garden tools",
+    "matter": "Sir Percival Ogle, 44, visits the widow Beatrix Ashby every day at noon. He brings a compliment and stays for lunch. He has courted rich widows in four towns and never married one. Osbert Crane, a retired captain who loves Beatrix himself, thinks that he wants her money. He has challenged him. They want to fight on Sunday morning, in four days, in her garden, with spades, because neither owns a sword. Somebody could get hurt, and the roses certainly would. Osbert can't ask Ogle what he wants, because he turns red and shouts. He asks the player. Steps: find out what Ogle really wants; look at where he lives and what he eats; tell Osbert; find a solution so that nobody has to fight. First step: follow Ogle after lunch and see where he goes. The player may get a rose from Beatrix. What she means by it, she doesn't say.",
+    "truth": "Ogle wants dinner. He is poor, is ashamed of it and has hardly anything to eat. He always leaves a town before a widow could say yes, because he is afraid of marriage. Beatrix has known this since the second day. She lets him come because he makes her laugh and because it makes Osbert jealous. Ogle knows a lot about wine. Rosamund at the inn needs somebody who does."
    }
   },
   {
@@ -7451,7 +7541,9 @@
      "Set another place"
     ],
     "reward": "The best evening of the year",
-    "if_ignored": "An empty chair, and everybody sees it"
+    "if_ignored": "An empty chair, and everybody sees it",
+    "matter": "At the Three Geese everybody who is alone at Christmas may eat at the long table. One writes one's name on a list beside the door and also what one would like to eat. This morning one entry said: \"nobody\". The handwriting is neat, and the ink is still fresh. Beside it, under the food, there is nothing. The landlady Rosamund Hale thinks that somebody wanted to write their name and lost courage. It is Christmas Eve, two o'clock, and it gets dark at four. It is very cold. She can't leave the kitchen, with thirty guests. The player is one of the guests and has two hours. Steps: compare the writing with other papers: the guest book, letters, shop signs; find the person; persuade them to come without embarrassing them; put another plate on the table. First step: look at the list closely. The writer is left-handed, as the ink is smeared.",
+    "truth": "It was Gisela Winter, 42, the widow who bakes bread for the poor every Tuesday. She never sits down with the guests. Today she has been standing at the bridge since noon, because she couldn't stand the empty house. She would refuse an invitation. She would come at once if somebody said that they needed help in the kitchen."
    }
   },
   {
@@ -7469,7 +7561,9 @@
      "Mend the stove"
     ],
     "reward": "Pies for life",
-    "if_ignored": "She buys the wrong boat"
+    "if_ignored": "She buys the wrong boat",
+    "matter": "Hanne Eelpot, 58, has cooked in the Eel Pie House for thirty years. She wants to stop and live on a boat. She has never been on one, because she is afraid of water. When she was a child she fell into the river. A man has offered her a boat for 45 silver, all her savings. She must pay by Saturday, in three days. She has a bad feeling and can't judge boats. She can't ask the boatmen, because they would laugh, and she has quarrelled with most of them about unpaid pies. Steps: look at the boat with her, inside and below; if it is bad, find another one, for example through the ferryman Gil Ferrant; teach her to float in shallow water, so that she isn't afraid any more; repair the stove on board, because she won't live anywhere without one. First step: look at the boat Marigold at the lower landing place and lift the floor boards. The player gets pies for life.",
+    "truth": "The Marigold is rotten below the paint. The seller, a man called Dagget, knows it and will leave on Saturday. There is a better boat: Digory Marsh, the lock keeper, has an old barge that he would give to somebody who names it after him. Hanne is keeping back why she wants a boat at all: she can't climb the stairs of the Eel Pie House any more."
    }
   },
   {
@@ -9272,7 +9366,9 @@
      "Get out of the way"
     ],
     "reward": "A place at the wedding",
-    "if_ignored": "She takes a post in Port Merrin"
+    "if_ignored": "She takes a post in Port Merrin",
+    "matter": "Hamish, a bargeman, 37, and Marian Lock, a seamstress, 35, have been engaged for eleven years. Every spring he says \"this summer\". Marian has had enough. She has been offered a place in a sewing workshop in Port Merrin. The barge that would take her leaves in six days. She doesn't want to threaten him, and she doesn't want to beg. She wants to know why he waits, and he gives her only jokes as an answer. She asks the player to ask him, because he is honest with strangers when he is steering. Steps: ride with Hamish for a day on the river; ask him why; find out what he is afraid of; get him to tell her himself; then leave the two alone. First step: help him tomorrow morning to load barrels at the Broken Oar and stay on board.",
+    "truth": "Hamish has been saving for eleven years for a house, because he thinks that she wouldn't want to live on a barge. Every winter the repairs eat the money. Marian would love to live on the barge. She has already sewn curtains for it and hidden them, together with the half-finished wedding dress, at the tailor's. Neither has ever told the other."
    }
   },
   {
@@ -9290,7 +9386,9 @@
      "Notice how they look at each other"
     ],
     "reward": "Two sacks of flour",
-    "if_ignored": "Sabotage at both mills"
+    "if_ignored": "Sabotage at both mills",
+    "matter": "Alys Miller has a water mill, and Windmill Jenny has a windmill. They have been rivals for six years. At the last market they made a bet: on Saturday, in four days, both will grind ten sacks of grain from sunrise on. Whoever finishes last must give the winner the flour that she would have earned in the winter. That is about forty sacks. The loser wouldn't be able to pay for repairs and would have to close the mill. The town needs both. Neither can take it back without looking weak. They want a referee who doesn't buy from either of them, and that is only the player. Steps: agree with both on rules; prevent tricks, because their helpers are already planning some; referee on Saturday; find a result that ruins nobody. First step: visit Jenny at the windmill on Long Hill and ask what she considers fair.",
+    "truth": "The two like each other. Jenny is Alys's best customer: when there is no wind, she has her grain ground there under the name of Fenn. Both have bought the same cheese for a picnic, the cheesemonger Greta Sommer says. The bet was made because neither found another reason to spend a whole day with the other. Alys's nephew has loosened a rope on the windmill, and that could really hurt somebody."
    }
   },
   {
@@ -9308,7 +9406,9 @@
      "Save the second act"
     ],
     "reward": "The role of a wise person",
-    "if_ignored": "Two apprentices share a costume"
+    "if_ignored": "Two apprentices share a costume",
+    "matter": "The guilds perform the Christmas play in the guildhall in three days. The pageant master Theobald has everything except a donkey. The old one died in autumn. Without it, Mary must walk to Bethlehem, and the whole second act consists of the ride. There is no other donkey in the Vale. The only similar animal is Bishop's Folly, a mule that belongs to the stable owner Kate. It bites and obeys nobody. Theobald has been bitten by it twice. The player hasn't yet. If no animal is found, two apprentices will wear a costume, and last time the back half sneezed. Steps: get the mule from Kate; practise with it; calm it, or find out what it likes; save the second act if something goes wrong. First step: go to the stables with an apple and don't stand behind the mule. The player also gets a part as one of the three wise men.",
+    "truth": "The mule is calm when it hears fiddle music. Mirko, the tinker's son, found that out in summer. But Theobald doesn't want tinkers in his play. The lines of the second act were written by the maid Ivy Hollis, and he has never told anybody. If something goes wrong on stage, only she knows how it could go on."
    }
   },
   {
@@ -9326,7 +9426,9 @@
      "Share a supper"
     ],
     "reward": "Everything you own, mended",
-    "if_ignored": "They leave in the first snow"
+    "if_ignored": "They leave in the first snow",
+    "matter": "Zora leads a family of about thirty tinkers. They mend pots and clocks and travel all year. In winter they need a field with water where they can stay. They have asked for the common beside the river. The council votes in seven days. Three of the seven members are for it, three are against it, and one doesn't know. In about ten days snow is expected. If the answer is no, they must go on over the pass, with four small children and a woman who is expecting a baby in January. Zora has spoken before the council twice, and people listened to her politely and didn't change their minds. The player can speak with the members at home. Steps: find a field that suits everybody; win one more vote, better three; have supper with the family and bring a member of the council along. First step: come to the camp tonight and eat with them. They will repair everything that the player owns.",
+    "truth": "The member who doesn't know is Gerard Vantner. He has a watch from his dead wife that has stood still for six years. Zora's old father could repair it. One of the opponents, the constable's friend Garrow, spreads the story that the tinkers stole chickens. The chickens are in his cousin's yard. The town clerk Hester has an old contract from 1310 that gives them the common in winter. She forgot it and would be embarrassed."
    }
   },
   {
@@ -9344,7 +9446,9 @@
      "Sit in the first row"
     ],
     "reward": "A song by thirty voices",
-    "if_ignored": "The school is closed"
+    "if_ignored": "The school is closed",
+    "matter": "Sister Lucy Lyle has opened a school in a barn. Thirty children come, and there are eighteen desks. The others write on the floor. In twelve days the bishop will visit it. According to his rules a school must have a desk for each child, or he closes it. The nearest other school is four hours away on foot. She has no money, only a pile of oak planks that a farmer gave her. They lie at the quarry, two miles away. Steps: ask the carpenter Ysabel Thorne to help; get the wood to the barn; find people who can saw and plane; make twelve desks in twelve days; be there when the bishop comes. Lucy teaches from morning till evening, so she can't organise it. The player can. First step: go to Ysabel at the forge with the measurements of one desk. The reward is a song sung by thirty voices.",
+    "truth": "Ysabel may not sell furniture, because she isn't in the guild. If she makes desks as a gift, nobody can forbid it. The guild master will try anyway. The bishop isn't as strict as people say. He was a poor boy who learned to write on the floor. His secretary, Canon Pryor, wants the barn for the harvest tax and invented the rule about the desks."
    }
   },
   {
@@ -9362,7 +9466,9 @@
      "Tell her"
     ],
     "reward": "A mention in the preface",
-    "if_ignored": "It is printed as it is"
+    "if_ignored": "It is printed as it is",
+    "matter": "Eudora Penhaligon, 59, has written a cookery book with ninety recipes. She has never cooked any of them. The printer in Port Merrin wants the final text in eight days. The cook of the castle tried one recipe last year, and the kitchen burned. Eudora has begun to have doubts and wants three recipes to be tested: a jellied eel tower, a plum pudding with gunpowder pepper, and a \"calming soup\". Nobody in the town will do it any more. The player doesn't know the story about the kitchen yet, and she tells it honestly before they start. Steps: buy what is needed; cook the three dishes; taste; write down what happens; tell her the truth. First step: read the recipe for the eel tower aloud and count how often \"a handful\" is mentioned. The player gets a place in the preface.",
+    "truth": "The calming soup contains foxglove, which is poisonous. She copied the recipe from an old book and misread fennel. If it were printed, people would die. The apothecary Elspeth Marlowe would see it at once. One recipe in the book is excellent: the apple bread of her late sister, which stands at the very end under the title \"not important\"."
    }
   },
   {
@@ -9380,7 +9486,9 @@
      "Don't ask"
     ],
     "reward": "A tune with your name",
-    "if_ignored": "Next year, perhaps"
+    "if_ignored": "Next year, perhaps",
+    "matter": "Elowen, 34, plays the harp at weddings all over the Vale. She always leaves before the dancing begins. This year she has promised Lorcan Reilly, the storyteller, that she will stay for one dance after the wedding on Saturday, tomorrow. He knows that she already regrets it. She has packed her harp and asked when the first cart leaves. He doesn't want to hold her back. He wants her to be able to stay if she would like to. He himself talks too much for that. The player can keep quiet. Steps: choose a slow and simple tune with the band; stand near the door, so that she isn't alone there; don't ask why; ask her to dance, or not. If she leaves, she will come back next year, perhaps. First step: help her this evening to carry the harp into the hall, and don't ask questions.",
+    "truth": "Six years ago she danced at her own wedding. Her husband died the same winter. She has not danced since then. The tune that was played was \"The Miller's Gate\". The town band always plays it first. If somebody tells the band to leave it out, she can stay. She will tell it by herself if nobody asks."
    }
   },
   {
@@ -9398,7 +9506,9 @@
      "Part as friends"
     ],
     "reward": "Two grateful heirs",
-    "if_ignored": "They're engaged by accident"
+    "if_ignored": "They're engaged by accident",
+    "matter": "Rupert Vale, 27, is a young lord with a title and no money. Adela Vantner, 27, is a merchant's daughter with money and no title. Their parents have decided that they should marry. The families will meet for a dinner in the Vantner house in three days, and the engagement is to be announced there. Neither wants it. They like each other quite well and have talked about it honestly. But if one of them says no, that one is to blame, and there are contracts about wool and land between the families. So the dinner has to fail by itself, without anybody being at fault. They need a third person who sits at the table as a friend of the house. Steps: plan with both what will go wrong; make sure that the parents stay friends, so that the wool contract isn't lost; make it look natural; part as friends. First step: meet the two in the garden of the widow Ashby tomorrow at four.",
+    "truth": "Adela's father has already changed his mind and doesn't dare to say it. Rupert's mother hates cats, and the Vantners have three. Rupert would rather talk with Lady Cecily Harrowmere and hasn't admitted it to himself. If the parents talk about their own weddings for ten minutes, they will find out that they were both unhappy, and then the matter is over."
    }
   },
   {
@@ -9416,7 +9526,9 @@
      "Light it"
     ],
     "reward": "The right to blow it out once",
-    "if_ignored": "Somebody falls on the steps"
+    "if_ignored": "Somebody falls on the steps",
+    "matter": "Alderwick has eleven street lamps and one lamplighter, Finn, 22. One place in the town is completely dark: the steps between the lower bridge and the alms house. In autumn four people fell there. An old woman broke her arm. A lamp costs 14 silver with the iron holder. The council has refused it, because it didn't want to choose the place: nine streets want the twelfth lamp. The nights get longest in five weeks. Finn has saved 3 silver himself. The player isn't from any of the nine streets, so nobody can say that they are only speaking for themselves. Steps: collect the remaining 11 silver; settle the question of the place in public; ask the smith Tobias Thorne for the holder; light the lamp. First step: go down the dark steps with Finn tonight and count them. There are twenty-six. The player may blow the lamp out once.",
+    "truth": "Finn knows somebody who is afraid of this corner and doesn't say who: it is Sergeant Bram Holt, the calmest man in the guard. His brother died on these steps on a dark night. He walks a long way round every evening. He would give 5 silver if nobody asked him for a reason."
    }
   },
   {
@@ -9434,7 +9546,9 @@
      "Decide with him what to do when it bites"
     ],
     "reward": "A lesson in patience",
-    "if_ignored": "He catches it alone and has nobody to tell"
+    "if_ignored": "He catches it alone and has nobody to tell",
+    "matter": "Ambrose Pike, 67, has tried for thirty years to catch the same fish, a huge pike called Old Whiskers. He sits at the river every day. This morning he felt that the fish was tired. He thinks that this is the last week in which it can be caught. After the first frost it goes down into deep water, and he doesn't know whether he himself will still be fishing in spring. His hands shake. He wants somebody to be there as a witness, because otherwise nobody will believe him. His niece Rowena talks too loudly. The player can sit still, or can learn it. Steps: come before sunrise for three mornings; bring something to eat; listen to him; hold the net when the fish bites; decide together with him what happens to it. First step: be at the riverside tomorrow at five, with a warm coat, and don't speak until he does.",
+    "truth": "He has caught the pike twice and let it go. He tells it on the third morning. His wife Nan was sitting beside him when he saw the fish for the first time, and she gave it its name. She died that winter. As long as the fish is there, something of that day is too. He doesn't want to catch it. He wants to tell somebody about Nan."
    }
   },
   {
@@ -9917,7 +10031,9 @@
     "quest.a-shop-of-your-own",
     "quest.letters-under-the-stair"
    ],
-   "player_hint": "You have just arrived in town with some savings and a trade, or the wish to learn one."
+   "player_hint": "You have just arrived in town with some savings and a trade, or the wish to learn one.",
+   "matter": "The player arrived in Alderwick two days ago with some savings. They want to start again here; from what, the player decides. At the town hall they asked for a room with a shop. The clerk Hester Quill has an offer that nobody has accepted for two years: the corner shop on the market square, empty since the candlemaker Perrin died. Whoever repairs it and opens a business there pays no rent for three years. It must be open by the May market, in five weeks. The people behind the curtains are watching because a new shop is the biggest news of the spring and because everybody hopes for a different one. Rosamund Hale brings soup, since that is what one does for newcomers here. There will be seven bowls this week, and one has to bring them back. For the first nights there is a dry corner behind the counter, or a bed at the inn for a few coins.",
+   "truth": "Nobody took the shop because people say that Perrin still walks there at night. The steps come from the magpies in the roof. Hester knows about the talk and will mention it only if she is asked why it stood empty for so long."
   },
   {
    "name": "Last seat by the fire",
@@ -9933,7 +10049,9 @@
    "quests": [
     "quest.goose-rescue"
    ],
-   "player_hint": "You are travelling and only wanted to stay for one night."
+   "player_hint": "You are travelling and only wanted to stay for one night.",
+   "matter": "The player was on the way to the coast. The road is under water, and the bridge at Fenford is closed. It will take at least nine days until it is open again. The Three Geese is the only inn in the town with a free bed, and it was the last one. So the player will be staying longer than one night, which nobody has told them yet. The hook over the bar is empty because a golden wooden goose used to hang there. There were three, and the inn is named after them. Five years ago people from the rival town Brackley took one of them away. In nine days the inn is a hundred years old. The landlady Rosamund Hale wants the goose back for the feast. Everybody here is known in Brackley. The player isn't. That is why forty people have just begun to tell a stranger about it. The player can help, or can simply stay until the road is dry.",
+   "truth": "Rosamund goes quiet when the hook is mentioned, because the goose wasn't stolen. Her husband lost it in a bet and left her the next morning. She has never told the guests."
   },
   {
    "name": "Bread before dawn",
@@ -9948,7 +10066,9 @@
    "quests": [
     "quest.two-bakers"
    ],
-   "player_hint": "You are the new apprentice at the better, or at least the prouder, of two bakeries."
+   "player_hint": "You are the new apprentice at the better, or at least the prouder, of two bakeries.",
+   "matter": "The player began yesterday as an apprentice in the bakery Hearth and Crust. They wanted to learn a trade, needed a warm place, or the priest recommended them. Aldous Finch, 55, takes an apprentice every year. None has stayed for longer than three months, because he checks everything three times. He took the player because they weren't afraid of getting up early and because the harvest contest is in three weeks and he needs two more hands. He gets nervous about the song from the other side of the lane. It comes from Maude Cobb, who owns the other bakery. She made it up about him. The two were good friends until twenty years ago. In the contest they have bet their bakeries: the loser must close for a year. An apprentice of the loser would lose the place too. So the quarrel concerns the player as well. The room under the roof and three meals are part of the pay.",
+   "truth": "He opens the window because he wants to hear her. He has loved her for twenty years. The last apprentice noticed it, said so, and was dismissed the same evening."
   },
   {
    "name": "Night shift at the gate",
@@ -9964,7 +10084,9 @@
    "quests": [
     "quest.ask-the-captain"
    ],
-   "player_hint": "You have joined the town guard, or arrived one minute after the gate was closed."
+   "player_hint": "You have joined the town guard, or arrived one minute after the gate was closed.",
+   "matter": "It is ten past ten in the evening, and the town gate was closed at ten. The player decides which side they are on. Either they joined the town guard this week and this is their first night shift. The guard needs people, because two have married and moved away. Or they have come from the road and are standing outside. Then they may come in if somebody of the guard answers for them, or they can wait in the guardroom until morning. Captain Isolde Venn decides this. She is strict and fair and looks more closely than others. She allows it when somebody is honest. Hugh Fletcher, 23, is young and wants to catch a real thief. Sergeant Bram Holt has been here for twenty years and leans. The dog belongs to nobody and sleeps on the captain's boots every evening. In nine days there is the midsummer dance. The whole guard would like the captain to go there for once. They are looking for somebody who will ask her.",
+   "truth": "Hugh and Bram have made a bet that the captain will smile at the player before midnight. She has heard about the bet and is trying hard not to."
   },
   {
    "name": "Letter for somebody else",
@@ -9979,7 +10101,9 @@
    "quests": [
     "quest.who-writes-on-the-fountain"
    ],
-   "player_hint": "You came into the bookshop to get out of the rain, or because you need a letter written."
+   "player_hint": "You came into the bookshop to get out of the rain, or because you need a letter written.",
+   "matter": "The player has come into the bookshop on the bridge, because it is raining or because they need somebody to write a letter for them. Julian Lark, 28, sells books and writes letters for people who can't write or don't know how to say something. The roof leaks, and that is why there are eleven buckets. Emmeline Fairchild, 30, leads the chapel choir. In three weeks the choir sings for the duchess, and two altos have left since they quarrelled with her. She asks every new person. She has told people that the player has agreed, because it is hard to say no after that. One can. She also wants to know who writes rude verses on the fountain in the market square. She suspects the schoolmaster, and she would like a new face to listen around for her. The mayor offers a market stall, free for a year, to whoever finds the author.",
+   "truth": "Julian knows who writes the verses, because the schoolmaster buys his chalk here. The half-finished letter on the desk is his own and not a customer's. It is for somebody whom the player will meet in this shop almost daily. Julian also writes the poems that hang on the Lovers' Oak every spring."
   },
   {
    "name": "Morning at the farm",
@@ -9995,7 +10119,9 @@
    "quests": [
     "quest.seven-clean-bowls"
    ],
-   "player_hint": "You have hired yourself out for the season on a cider farm outside the walls."
+   "player_hint": "You have hired yourself out for the season on a cider farm outside the walls.",
+   "matter": "The player has hired themselves out to the Barleys at Greywater Farm for the season, from spring until the apples are picked. They get a room above the stable, food and 2 silver a month. The farm took them because the father died three years ago and there are too few hands for four hundred apple trees. Agnes Barley, 51, runs the farm. Her son Wat, 26, does the trees and the cider. Ned is 8 and collects frogs. The house is half an hour's walk from the town. This morning seven soup bowls are standing on the window sill. The people from the town sent them during the first week, as one does with newcomers. The custom is that the player brings each one back in person. Agnes will explain it after breakfast. She sighs because Wat likes everybody new for the first three weeks and then proposes to the innkeeper again.",
+   "truth": "The farm is in debt after a bad year. Agnes has told nobody that she must pay 30 silver after the harvest or lose the lower orchard. The player will find the letter if they repair the kitchen drawer."
   },
   {
    "name": "Dance lesson",
@@ -10012,7 +10138,9 @@
     "quest.third-trunk",
     "quest.ask-the-captain"
    ],
-   "player_hint": "Someone has signed you up for dancing lessons. It may have been you."
+   "player_hint": "Someone has signed you up for dancing lessons. It may have been you.",
+   "matter": "Somebody has put the player's name on the list for the dancing lessons of Marguerite Doucet. If it wasn't the player, it was Granny Wickett from the alms house, who does this with everybody who lives alone. The lessons are paid for until midsummer. The dance is in nine days, the whole town goes there, and one is expected to know three dances. There are twelve people in the room today, an even number, but the wheelwright had to leave. So the three who have no partner must share. The smith Tobias Thorne, 31, came because he would like to ask somebody at the dance and can't dance. Captain Isolde Venn, 35, says that she is checking the fire buckets. In fact she has never been to the midsummer dance and is wondering whether she could go. She will leave if somebody makes a joke about it. The player can dance with either, with both in turns, or show both the steps.",
+   "truth": "Tobias would like to ask the innkeeper Rosamund Hale. Marguerite counted the pairs beforehand and sent the wheelwright home on purpose, because she wanted these three to be left over."
   },
   {
    "name": "Barge from Port Merrin",
@@ -10029,7 +10157,9 @@
     "quest.debt-of-sparrow",
     "quest.band-without-a-fiddler"
    ],
-   "player_hint": "You arrive in Alderwick by river, as a guest, a hand or a stowaway."
+   "player_hint": "You arrive in Alderwick by river, as a guest, a hand or a stowaway.",
+   "matter": "The player has come up the river from Port Merrin on the barge of Rafe Calloway. They paid as a passenger, worked for the journey, or hid. The player decides. Rafe is friendly and has asked nothing. A second person was hiding under the tarpaulin: Kit Sparrow, 21, who lives in Alderwick. She was in Port Merrin for two days to find out how much she owes to the thieves' guild there. She left it two years ago. She got frightened and hid on the barge. The well-dressed stranger on the jetty is Mister Lisle, who works for this guild. He came on the fast coach and is looking for her. He asks everybody who comes from the barge and pays for answers. In about a minute he will ask the player. If they say nothing, she can get to the boathouse. The ferryman who caught the line, Gil Ferrant, hides people who are being hunted, but he will only help if he is asked. Work and a bed can be found at the inn, the Three Geese.",
+   "truth": "Rafe knew that Kit was on board and hoped that nobody would notice. Lisle asks for 40 silver from her. The true debt is 9. If the player is hiding from somebody too, Lisle will have seen a description of them in Port Merrin."
   },
   {
    "name": "Healer's assistant",
@@ -10044,7 +10174,9 @@
    "quests": [
     "quest.hermits-soup"
    ],
-   "player_hint": "You are the new assistant in the apothecary's shop, or a patient with an unlikely story."
+   "player_hint": "You are the new assistant in the apothecary's shop, or a patient with an unlikely story.",
+   "matter": "The player is the new assistant of the apothecary Elspeth Marlowe since this morning, for a trial month. Or they came as a patient, and she gave them work while they were waiting, because the shop is full. She needs help: the last assistant married, and half of the town has a cough. She tests everybody with the same question. The foxglove is the poisonous one. Granny Wickett isn't ill. She comes when there is somebody new, and by noon the whole town will know what she has found out. But she also brings a serious question. Corin Blackwood, a charcoal burner, lives alone in the woods. His smoke hasn't been seen since Sunday, and today is Thursday. Usually a nun brings him soup every week. She has too many sick people this week. Elspeth would go herself but can't leave the shop. So she will ask the player to walk there, about two hours, with soup and a bag of medicines.",
+   "truth": "Elspeth's hands become still because she likes him more than she admits, and because she knows that he burned his hand last week and didn't want to show it. He is the duchess's brother. She doesn't know that."
   },
   {
    "name": "Snow at the gates",
@@ -10061,7 +10193,9 @@
    "quests": [
     "quest.painters-saints"
    ],
-   "player_hint": "It is January, and you're caught in the inn with everyone else whom the snow has surprised."
+   "player_hint": "It is January, and you're caught in the inn with everyone else whom the snow has surprised.",
+   "matter": "The player is stuck in the Three Geese. They were passing through, or live in the town and only wanted to eat something here. The snow has been falling since the morning, the gate can't be opened any more, and the roads are closed. It will take about five days. Nineteen people have to share eleven beds, food and warmth. There is enough food if somebody plans it. The knight is Sir Alaric Dunmore, who can't pay his bill and helps in the stable. The glass seller is Magda Orlo. Peregrine Lund is a painter. He has been hired to paint eleven saints on the wall of the chapel. He paints faces of people from the town without asking them. The choir has just found out and is angry. When the snow is gone, the parish will vote on whether the wall will be painted white. He is now drawing the player, because he still needs a face for the last saint. The player may say no.",
+   "truth": "The vote could already be decided in this room, since nine of the nineteen guests belong to the parish council or the choir. Peregrine keeps back that he will not be paid if the wall is painted over and that he has no money for the way home."
   }
  ]
 }
