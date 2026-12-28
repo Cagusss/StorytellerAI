@@ -333,7 +333,7 @@ def explained(world: World, said: str = "", told: str = "") -> list:
 
 def gives_away(world: World, text: str, passage: str) -> bool:
     """The record keeper reads the secrets too. Does this say one that the passage doesn't tell?"""
-    said, shown = words(text), alike(words(passage))
+    said, shown = words(text) - words(world.house("name", "")), alike(words(passage))  # a passage says "you", so the player's name gives nothing away
     for m in [*settled(world), *([world.coming] if world.coming else [])]:
         for s in sentences(m.truth):
             shared = said & words(s)
