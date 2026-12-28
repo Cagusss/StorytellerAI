@@ -164,6 +164,11 @@ class Quest(QuestChange, Linked):
     told: list[str] = []  # the sentences of both the player has heard
 
 
+class Already(BaseModel):
+    text: str
+    at: int = 0  # how many replies the story had
+
+
 class Situation(BaseModel):
     """The same for a story, or a part of it, that no quest explains."""
 
@@ -236,6 +241,8 @@ class World(BaseModel):
     situations: list[Situation] = []  # the newest last
     coming: Situation | None = None  # what somebody will ask for as soon as the moment is right
     brought_up: list[str] = []  # what the narrator came up with, and nobody has explained yet
+    reminders: dict[str, list[str]] = {}  # what is easily mixed up in a text of facts, by the mark of that text
+    already: list[Already] = []  # small things that are done and can't be done a second time
     left_behind: bool = False  # the player has turned to something else, so the next situation is to be worked out
     factions: dict[str, Faction] = {}
     found: dict[str, Found] = {}

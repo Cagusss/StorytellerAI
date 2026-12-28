@@ -113,6 +113,11 @@ def notes(world, values, player: str = "", turns: list[dict] = ()) -> str:
         text = ("\nPlanned behind the scenes. These are possibilities, not orders: what the player does comes first. "
                 f"Use what fits, show it through events, and never say that it was planned. {player or 'The player character'} takes no part in it until the player says so:\n{text}")
     text += due  # this one is no mere possibility
+    if values["world.matter_beside"]:
+        from .matter import reminder  # it needs the world, and the world needs this file
+        text += reminder(world, turns[-1]["text"] if turns and turns[-1]["kind"] in ("do", "say", "story") else "")
+    if world.already and values["world.check"]:
+        text += "\nAlready happened, and doesn't happen again; go on from there: " + " ".join(a.text for a in world.already)
     if world.fix and values["world.check"]:
         text += "\nThe last reply got this wrong. Tell it right from now on, without a word about the mistake: " + " / ".join(world.fix)
     return text

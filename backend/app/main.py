@@ -41,10 +41,10 @@ from .settings import check_changes, describe
 from .store import EXPORT_FORMAT, EXPORT_VERSION, Invalid, NotFound, Store
 from .systems import DRAFTS, ENGINES, built, engine
 from .videos import VideoBody, Videos
-from .world import Item, Person, World, awake_here, keep_edited, new_id, sheet_under, time_told, world_of
+from .world import Item, Person, Situation, World, awake_here, keep_edited, new_id, sheet_under, time_told, world_of
 from .makers import add_makers
 from .worlds import add_worlds
-from . import atlas, memory
+from . import atlas, matter, memory
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
@@ -65,6 +65,9 @@ class StoryFields(BaseModel):
     rules_mode: Mode = "simple_d20"
 
 
+FACTS = matter.LONGEST
+
+
 class NewStory(StoryFields):
     player: Player
     character: library.Saved | None = None  # who the player plays; the name and description above still count
@@ -72,6 +75,8 @@ class NewStory(StoryFields):
     settings: Overrides = {}
     world_id: str | None = None
     start: int | None = None  # which of the world's openings; its text goes into `opening`
+    matter: str = Field("", max_length=FACTS)  # the facts behind an opening that is in no world
+    truth: str = Field("", max_length=FACTS)
 
 
 class PlayerPatch(BaseModel):
@@ -674,6 +679,7 @@ def create_app(
         fields = body.model_dump()
         player = fields.pop("player")
         fields.pop("character"), fields.pop("library_id")
+        about, truth = fields.pop("matter").strip(), fields.pop("truth").strip()
         world_id, start, state = fields.pop("world_id"), fields.pop("start"), None
         if world_id:
             home = store.atlas(world_id)
@@ -683,8 +689,12 @@ def create_app(
                 if not 0 <= start < len(home.starts):
                     raise Invalid("That opening no longer exists.")
                 home.begin(world, home.starts[start])
+                if " ".join(body.opening.split()) != " ".join(home.starts[start]["opening"].split()):
+                    world.situations = []  # another opening has other facts; they are worked out before the first reply
             state = world.model_dump()
         begun = home.starts[start] if world_id and start is not None else {}
+        if about and start is None:
+            state = {**(state or {}), "situations": [Situation(id=new_id(), matter=about, truth=truth).model_dump()]}
         if not begun.get("time") and (minutes := time_told(body.opening)) is not None:
             state = {**(state or {}), "minutes": minutes}
         overrides = checked(fields.pop("settings"), for_story=True)
@@ -1352,7 +1362,15 @@ def create_app(
     @app.put("/api/stories/{story_id}/turns/{turn_id}")
     async def edit_turn(story_id: str, turn_id: int, body: TextBody):
         generator.require_idle(story_id)
-        return view(store.edit_turn(story_id, turn_id, body.text))
+        old = next((t["text"] for t in store.get_story(story_id)["turns"] if t["id"] == turn_id and t["kind"] == "opening"), "")
+        after = store.edit_turn(story_id, turn_id, body.text)
+        if len(memory.words(old) - memory.words(body.text)) + len(memory.words(body.text) - memory.words(old)) > 3 and old and all(t["kind"] != "narrator" for t in after["turns"]):
+            await cards.pause(story_id)
+            store.save_state(story_id, {**after["state"], "situations": []})  # another opening has other facts
+            cards.forget_facts(story_id)
+            generator.resume_cards(story_id)
+            after = store.get_story(story_id)
+        return view(after)
 
     @app.get("/api/stories/{story_id}/turns/{turn_id}/calls")
     async def turn_calls(story_id: str, turn_id: int):

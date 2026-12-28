@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, create_model
 
-from . import restrictions
+from . import matter, restrictions
 from .prompts import voice
 from .roles import Roles
 from .rules import SKILL_NAMES, Mode, ask_for_everything
@@ -23,6 +23,7 @@ OPENER = """You write openings for an interactive story: the first text the play
 - Put the player's character in a concrete place, with something already going on that concerns them: a person who wants something, a danger, a discovery, a deadline. Say clearly what is happening.
 - Stop where the player has to decide. Never say what the player's character thinks, says, feels or has decided.
 - Make the openings clearly different from each other in place, mood and kind of trouble, and different from the ones that exist already.
+- matter and truth: settle what is behind the opening, in short, literal sentences that a stranger understands at first reading. matter: what happened before, who is here, who wants what and why, why it concerns the player's character and why they are here, what can be done first, and what happens if nobody does anything. truth: what the player still has to find out, and who knows it. A quiet opening needs no secret; then leave truth empty. Decide everything and never write "or" or "perhaps". The opening itself fits both and gives nothing of truth away.
 - Fit the world, and the character if one is given. Use only people and places from the lists, or nameless ones.
 - Write in English."""
 
@@ -116,6 +117,8 @@ def add_makers(app: FastAPI, store: Store, roles: Roles, dice: random.Random) ->
             **({"present": (list[str], Field([], description="Ids of the people from the list who are in the scene, at most three", json_schema_extra={"items": {"type": "string", "enum": [c["id"] for c in people]}}))} if people else {}),
             "time": (str, Field("", description="Clock time, such as 21:30")),
             "opening": (str, Field("", description="The text itself")),
+            "matter": (str, Field("", description="Four to eight sentences")),
+            "truth": (str, Field("", description="At most three sentences, or empty")),
             "player_hint": (str, Field("", description="What sort of character it fits, a few words")),
         }
         one = create_model("Opening", __config__=ConfigDict(json_schema_extra=ask_for_everything), **fields)
@@ -131,7 +134,7 @@ def add_makers(app: FastAPI, store: Store, roles: Roles, dice: random.Random) ->
             f"Write {body.count} {'opening' if body.count == 1 else 'openings'}.",
         ]
         who = body.character.split(".")[0].split(",")[0].strip()[:80] or "the main character"
-        answer = await roles.ask(None, OPENER.format(voice=voice(roles.values(), who)), "\n\n".join(p for p in parts if p), shape, 200 + 330 * body.count)
+        answer = await roles.ask(None, matter.writer(OPENER.format(voice=voice(roles.values(), who)), roles.values()), "\n\n".join(p for p in parts if p), shape, 200 + 650 * body.count)
         known, made = {name.casefold() for name in seen}, []
         for o in answer.openings:
             text, title = tidy(o.opening), " ".join(o.name.split())[:80] or f"Opening {len(made) + 1}"
@@ -147,6 +150,9 @@ def add_makers(app: FastAPI, store: Store, roles: Roles, dice: random.Random) ->
                 start["present"] = here
             if hint := " ".join(o.player_hint.split())[:200]:
                 start["player_hint"] = hint
+            about, truth = matter.divided(tidy(o.matter, matter.LONGEST), tidy(o.truth, matter.LONGEST))
+            if about and not matter.undecided(about):  # otherwise they are worked out when the story begins
+                start |= {"matter": about, **({"truth": truth} if truth else {})}
             made.append(start)
         return made[:body.count]
 

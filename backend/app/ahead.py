@@ -19,7 +19,7 @@ from .matter import for_planner, still_to_do
 from .memory import words
 from .plan import RIDDLES, THREADS, Force, ScenePlan, StoryPlan, Thread, went_after
 from .rules import ask_for_everything
-from .world import Situation, World, new_id, plain, world_of
+from .world import Already, Situation, World, new_id, plain, world_of
 
 log = logging.getLogger(__name__)
 
@@ -43,7 +43,8 @@ CHECKER = """You check the newest passage of an interactive story: you compare i
 - now: copy the words of the statement. before: search the earlier text for the same person or thing and copy the words that speak about it.
 - verdict: agrees; changed since, when time or an event told in between explains the difference; new, when nothing before speaks about it; contradicts, only when both can't be true.
 - Guesses, lies, jokes, comparisons and moods of people are never contradictions, nor is what the player wrote. Weather, light, looks, money and belongings don't count. What isn't noted is not false.
-- right: only for contradicts, one short sentence saying what is true."""
+- right: only for contradicts, one short sentence saying what is true.
+- done: at most three things that happened in the newest passage and can't happen a second time in the same way: something opened, broken, sealed, given, taken, read or shown, a place passed or left, a question answered, who did what to whom. One short sentence each, with names on both sides, and the words that show it. Not looks, moods or gestures."""
 
 
 class Claim(Shape):
@@ -54,14 +55,38 @@ class Claim(Shape):
     right: str = Field("", description="Only for contradicts: what is true, at most 25 words")
 
 
+class Done(Shape):
+    what: str = Field("", description="One sentence with names, at most 15 words")
+    quote: str = Field("", description="Words of the newest passage that show it, copied exactly, at most 15")
+
+
 class ReplyCheck(Shape):
     """Going through statement by statement, small models find far more than when asked for mistakes, and invent less."""
 
     claims: list[Claim] = []
+    done: list[Done] = []
 
 
 POSSESSIONS = re.compile(r"\b(money|carries)\b\s*:|^\W*\d+ coins\W*$", re.I)  # often not noted at all, so they prove nothing
 UNKNOWN = re.compile(r"\b(nothing noted|not recorded|unknown)\b", re.I)
+
+
+DONE_LASTS = 10  # replies
+DONE_KEPT = 8
+
+
+def remember_done(world: World, found: list[Done], passage: str, count: int, player: str, wrong: list[Claim] = ()) -> None:
+    """The small things of a scene that no card holds, so that the same seal isn't broken twice."""
+    kept = [a for a in world.already if 0 <= count - a.at < DONE_LASTS]
+    for d in found[:3]:
+        what = " ".join(d.what.split())[:160]
+        about = words(what) - words(player)
+        if len(about) < 2 or not stands(d.quote, passage) or not about & words(d.quote) or any(plain(d.quote) in plain(c.now) or plain(c.now) in plain(d.quote) for c in wrong if c.now.strip()):
+            continue
+        if any(len(about & words(a.text)) > 0.7 * len(about) for a in kept) or matter.gives_away(world, what, passage):
+            continue
+        kept.append(Already(text=what.rstrip(".") + ".", at=count))
+    world.already = kept[-DONE_KEPT:]
 
 
 def proven(found: ReplyCheck, record: str, passage: str) -> list[Claim]:
@@ -427,7 +452,8 @@ class Ahead:
         def change(w: World) -> None:
             w.fix = [*counts, *corrections(wrong, f"{record}\n{told}")][:4]
             take_back(w, before, wrong, last["id"])
-        return change if wrong or counts else None
+            remember_done(w, found.done, last["text"], len(replies(story)), name, wrong)
+        return change if wrong or counts or found.done else None
 
     async def _facts(self, story: dict, world: World, values):
         """Did the player ask for a reason the facts don't give, or the narrator bring up something new? Is the story still about them?"""
@@ -532,7 +558,7 @@ class Ahead:
 
     async def _behind_event(self, story: dict, world: World, event):
         at = self._facts_for(story["id"], f"event {event.id} {event.what}")
-        await matter.work_out(self.roles, story["id"], matter.SITUATION_WRITER, matter.SituationFacts, fact_sources(story, world, None, "event"),
+        await matter.work_out(self.roles, story["id"], matter.writer(matter.SITUATION_WRITER, self.roles.values(story["id"])), matter.SituationFacts, fact_sources(story, world, None, "event"),
                               f"Settle the facts behind this event, which is about to happen and hasn't been told yet: {event.what} Its cause: {event.why or 'not said'} Keep both as they are. Under now, say how things stand just before it.", at)
         return lambda w: setattr(w, "random_event", w.random_event.model_copy(update={"matter": at["text"][0], "truth": at["text"][1], "ready": True})) if w.random_event and w.random_event.what == event.what else None
 
@@ -606,7 +632,7 @@ class Ahead:
             at = self._facts_for(story["id"], f"request {who}")
             person = next(p for p in people if p.name == who)
             about = fact_sources(story, world, None, "request") + (f"\n\nThe quest of theirs that the world knows: {world._atlas.text(card['id'], 900)}" if card else "")
-            await matter.work_out(self.roles, story["id"], matter.QUEST_WRITER, matter.QuestFacts, about,
+            await matter.work_out(self.roles, story["id"], matter.writer(matter.QUEST_WRITER, values), matter.QuestFacts, about,
                                   f"{who} is about to ask the player's character for help or to offer them a task. It hasn't been told yet. {f'They want: {person.goals}. ' if person.goals else ''}Settle the facts of it. "
                                   "It grows out of what they want or are troubled by and out of what is happening now, and is something one person can do.", at)
             new.matter, new.truth = at["text"]

@@ -588,6 +588,7 @@ class CardMaker:
         self._split: dict[tuple[str, str], dict] = {}
         self._voices: dict[tuple[str, str], str] = {}  # empty: asked for once without an answer
         self._matters: dict[tuple[str, str], dict] = {}  # the facts of a quest or a situation: how far the text has come. Over without a text: asked for without an answer
+        self._reminders: dict[tuple[str, str], list[str]] = {}  # by the mark of the text
         self._first: dict[str, asyncio.Task] = {}  # the facts of a story that has no reply yet
         self.memory = Memory(store, roles)
         self.resting = False  # the player unloaded the models: nothing starts by itself until they go on
@@ -604,7 +605,7 @@ class CardMaker:
         growing = [k for k, p in (story["state"].get("characters") or {}).items() if due(p)] if self.roles.values(story_id)["world.cards_grow"] else []
         old = [k for k, p in sorted((story["state"].get("characters") or {}).items(), key=lambda c: not c[1].get("here")) if splits_itself(p)][:SPLIT_AT_ONCE]
         quiet = self._voiceless(story)
-        if (waiting or growing or old or quiet or self._unexplained(story) or self.memory.wanted(story) or self.memory.unread(story) or self._collects(story_id) or (self.ahead and self.ahead.wanted(story))) and story_id not in self._tasks:
+        if (waiting or growing or old or quiet or self._unexplained(story) or self._unreminded(story) or self.memory.wanted(story) or self.memory.unread(story) or self._collects(story_id) or (self.ahead and self.ahead.wanted(story))) and story_id not in self._tasks:
             task = asyncio.create_task(self._run(story_id, waiting, growing, old))
             self._tasks[story_id] = task
             task.add_done_callback(lambda t: self._tasks.pop(story_id, None) if self._tasks.get(story_id) is t else None)
@@ -619,6 +620,22 @@ class CardMaker:
         world = world_of(story)
         begun = any(t["kind"] == "narrator" for t in story["turns"])
         return [k for k in matter.unexplained(world) if not self._matters.get((story["id"], k), {}).get("over") and (k != "situation" or world.left_behind or not begun)]
+
+    def _unreminded(self, story: dict) -> list:
+        if not self.roles.values(story["id"])["world.matter_beside"]:
+            return []
+        return [m for m in matter.unreminded(world_of(story)) if (story["id"], matter.mark(m)) not in self._reminders]
+
+    async def _remind(self, story_id: str) -> None:
+        """Which facts are most easily told wrong? Asked once for each text."""
+        for m in self._unreminded(self.store.get_story(story_id)):
+            key = matter.mark(m)
+            try:
+                found = matter.easily_mixed(await self.roles.ask(story_id, matter.MIXER, f"The facts:\n{m.matter}", matter.Mixed, 250), m.matter)
+            except StructuredError:
+                found = []
+            self._reminders[story_id, key] = found
+            self.store.map_states(story_id, lambda state, key=key, found=found: {**state, "reminders": {**state.get("reminders", {}), key: found}})
 
     def _collects(self, story_id: str) -> bool:
         job = self.memory.collecting.get(story_id)
@@ -655,6 +672,7 @@ class CardMaker:
         for (story, key), found in self._matters.items():
             if story == story_id and found["over"] and found["text"][0]:
                 settle(world, key, found["id"], found["text"])
+        world.reminders |= {key: found for (story, key), found in self._reminders.items() if story == story_id}
         for (story, key), idea in self._developed.items():
             if story == story_id:
                 develop(world, key, idea)
@@ -772,7 +790,8 @@ class CardMaker:
             story = self.store.get_story(story_id)
             if any(t["kind"] == "narrator" for t in story["turns"]):
                 await self._work_out(story_id, self._unexplained(story))
-            elif self._unexplained(story):
+                await self._remind(story_id)
+            elif self._unexplained(story) or self._unreminded(story):
                 await asyncio.shield(self._first_facts(story_id))
         except NotFound:
             return
@@ -786,6 +805,7 @@ class CardMaker:
                 story = self.store.get_story(story_id)
                 if any(t["kind"] == "narrator" for t in story["turns"]):  # what that found to be new
                     await self._work_out(story_id, self._unexplained(story))
+                    await self._remind(story_id)
             except NotFound:
                 return
             except LLMError as exc:
@@ -846,7 +866,7 @@ class CardMaker:
             at = self._matters.setdefault((story_id, key), matter.fresh())
             about, prompt, shape = fact_sources(story, world, quest, key), matter.QUEST_WRITER if quest else matter.SITUATION_WRITER, matter.QuestFacts if quest else matter.SituationFacts
             task = f'Settle the facts of the quest "{quest.name}".' if quest else f"Settle the facts behind this, which the story has just brought up: {world.brought_up[0]}" if key == "brought_up" else "Settle the facts of the situation the story is in now."
-            await matter.work_out(self.roles, story_id, prompt, shape, about, task, at)
+            await matter.work_out(self.roles, story_id, matter.writer(prompt, self.roles.values(story_id)), shape, about, task, at)
             if not at["text"][0]:
                 if key == "brought_up":  # not asked for again after every reply
                     now = world_of(self.store.get_story(story_id))
@@ -869,9 +889,12 @@ class CardMaker:
                 self.store.map_states(story_id, change)
         return done
 
+    def forget_facts(self, story_id: str) -> None:
+        self._matters.pop((story_id, "situation"), None)
+
     def unready(self, story: dict) -> bool:
         """Does the first reply have to wait for the facts? One without them spoils everything after it."""
-        return not self.resting and not any(t["kind"] == "narrator" for t in story["turns"]) and bool(self._unexplained(story))
+        return not self.resting and not any(t["kind"] == "narrator" for t in story["turns"]) and bool(self._unexplained(story) or self._unreminded(story))
 
     async def make_ready(self, story_id: str, world: World) -> None:
         """Before the first reply. What was begun while the player read goes on; stopping the reply doesn't stop it."""
@@ -881,9 +904,13 @@ class CardMaker:
             log.warning("Working out the story failed: %s", exc)
         self.finish(story_id, world)
 
+    async def _begin(self, story_id: str) -> None:
+        await self._work_out(story_id, self._unexplained(self.store.get_story(story_id)))
+        await self._remind(story_id)
+
     def _first_facts(self, story_id: str) -> asyncio.Task:
         if not (task := self._first.get(story_id)):
-            task = self._first[story_id] = asyncio.create_task(self._work_out(story_id, self._unexplained(self.store.get_story(story_id))))
+            task = self._first[story_id] = asyncio.create_task(self._begin(story_id))
 
             def over(t: asyncio.Task) -> None:
                 self._first.pop(story_id, None)

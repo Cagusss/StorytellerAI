@@ -6,6 +6,7 @@ and puts right what doesn't add up. An open quest has them on itself; without a 
 
 `matter` is what the people concerned know and say openly, `truth` what the player still has to find out, and who keeps it back."""
 import re
+import zlib
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -38,7 +39,17 @@ QUEST_WRITER = """You settle the facts of one quest in an interactive story, in 
 
 SITUATION_WRITER = """You settle the facts behind the situation an interactive story is in, in plain words. Everybody who tells the story goes by them. They say why this is happening, and why to the player's character.
 
+- If it isn't plain why the player's character is here, or they come from somewhere else entirely, give a simple reason that has to do with this place and this moment.
 - Take the story as it is. A dangerous start has people with a reason to be dangerous. A quiet, everyday one needs no secret, no enemy and no quest: then say who is here, what each of them is busy with and why, and what small thing somebody hopes for.""" + RULES
+
+POSITIVE = """
+- Say how things are, never only how they aren't. Instead of "nobody was executed": "All eleven are alive. The reports of their execution are false." Instead of "two graves are missing": "Nine graves are dug. Two more empty graves have to be dug, so that there are eleven." Every number stands beside the thing it counts, in the same sentence."""
+
+MIXER = """You read the settled facts of a story that somebody else will tell. Pick the two or three they would most easily get wrong while telling: a pretence taken for the truth, two numbers or two groups taken for each other, who did something and who only ordered or reported it, who knows something and who doesn't.
+
+- facts: for each, one short sentence of at most 25 words that says how it is, with names and with every number beside what it counts. Only what the text says, nothing new.
+- Say how it is, never how it isn't: "All eleven people are alive; the reports of their execution are false."
+- If nothing in the text is easily mixed up, leave the list empty. Write in English."""
 
 READER = """You are handed the text below. You have never heard of any of it, and you know nothing else. Go through it statement by statement and ask of each: why? Does it fit the others? Could the people get what they want more simply by themselves?
 
@@ -76,6 +87,12 @@ class Stumble(BaseModel):
 
     words: str = Field("", description="The words of the text, copied")
     wrong: str = Field("", description="What doesn't follow, contradicts or is missing, at most 25 words")
+
+
+class Mixed(BaseModel):
+    model_config = ConfigDict(json_schema_extra=ask_for_everything)
+
+    facts: list[str] = Field([], description="Two or three sentences, or none")
 
 
 class ReadAsStranger(BaseModel):
@@ -228,6 +245,39 @@ def add_thread(world: World, new: Situation) -> None:
     """Beside the situation, never in its place."""
     beside = [s for s in world.situations if s.kind][-3:]
     world.situations = [*(s for s in world.situations if not s.kind), *beside, new]
+
+
+def writer(prompt: str, values) -> str:
+    return prompt + (POSITIVE if values["world.matter_positive"] else "")
+
+
+def mark(m) -> str:
+    """Of the text of one matter. A changed text gets new reminders."""
+    return f"{zlib.crc32(m.matter.strip().encode()):08x}"
+
+
+def unreminded(world: World) -> list:
+    return [m for m in settled(world)[:4] if mark(m) not in world.reminders]
+
+
+NEGATIVE = re.compile(r"\b(?:no|not|never|none|nobody|nothing|neither|nor|without|cannot)\b|n['’]t\b", re.I)  # the word that gets lost
+
+
+def easily_mixed(found: Mixed, text: str) -> list[str]:
+    """Only what the text itself says, with no number of its own."""
+    said, numbers, out = alike(words(text)), {n for n, *_ in counted(text)}, []
+    for fact in found.facts:
+        fact = " ".join(fact.split())
+        about = words(fact)
+        if 2 <= len(about) and len(fact) <= 220 and len(about & said) >= len(about) * 0.6 and {n for n, *_ in counted(fact)} <= numbers and not UNDECIDED.search(fact) and not NEGATIVE.search(fact):
+            out.append(fact.rstrip(".") + ".")
+    return list(dict.fromkeys(out))[:3]
+
+
+def reminder(world: World, said: str = "") -> str:
+    """Right beside the player's words, because the facts themselves stand far away by then."""
+    rows = [f for m in explained(world, said) for f in world.reminders.get(mark(m), [])][:4]
+    return "\nEasily mixed up, and this is how it is: " + " ".join(rows) if rows else ""
 
 
 def room(state: dict) -> int:

@@ -10,10 +10,10 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.background import BackgroundTask
 
-from . import restrictions, worldfile
+from . import matter, restrictions, worldfile
 from .atlas import GROUPS, from_story
 from .images import ImageQueue, read_picture, write_card_prompt
-from .roles import Roles
+from .roles import Roles, StructuredError
 from .rules import ask_for_everything
 from .store import Invalid, NotFound, Store
 from .world import World, world_of
@@ -70,6 +70,10 @@ class OutlineBody(BaseModel):
     idea: str = ""
     near: str = ""  # id of a card to suggest neighbours of
     count: int = Field(8, ge=1, le=40)
+
+
+class FactsWish(BaseModel):
+    card: dict
 
 
 class Planned(BaseModel):
@@ -474,6 +478,22 @@ def add_worlds(app: FastAPI, store: Store, roles: Roles, generator, view, pictur
         filled.setdefault("name", " ".join(body.idea.split())[:80] or f"New {body.type}")
         filled.setdefault("summary", " ".join((filled.get("description") or filled["name"]).split())[:290])
         return worldfile.tidy(filled)
+
+    @app.post("/api/worlds/{world_id}/facts")
+    async def facts(world_id: str, body: FactsWish):
+        """The facts of a quest, for the player to look at. Nothing is saved."""
+        atlas, card = store.atlas(world_id), worldfile.tidy(body.card)
+        if card.get("type") != "quest":
+            raise Invalid("Only quests have facts to work out.")
+        near = [r for r in dict.fromkeys(worldfile.refs(card)) if r in atlas.cards and r != card.get("id")][:12]
+        told = json.dumps({k: v for k, v in card.items() if k in ("name", "summary", "description", "secrets")} | {k: v for k, v in card.get("data", {}).items() if k not in ("matter", "truth")}, ensure_ascii=False)
+        about = f"World: {atlas.heading()}\n{(atlas.cards.get('lore.setting') or {}).get('description', '')[:2500]}\n\nThe card of the quest: {told}" + (
+            "\n\nWhat it is linked to:\n" + "\n".join(f"- {atlas.text(r, 600)}" for r in near) if near else "") + "\n\nThe player's character isn't known yet, so say nothing about who they are."
+        at = matter.fresh()
+        await matter.work_out(roles, None, matter.writer(matter.QUEST_WRITER, roles.values()), matter.QuestFacts, about, f'Settle the facts of the quest "{card.get("name", "")}".', at)
+        if not at["text"][0]:
+            raise StructuredError("Your model wrote nothing usable. Try again.")
+        return {"matter": at["text"][0], "truth": at["text"][1]}
 
     async def plan(system_note: str, count: int, existing) -> dict:
         answer = await roles.ask(None, PLANNER, f"{system_note}\n\nPlan {count} cards.", Outline, 300 + 60 * count)
