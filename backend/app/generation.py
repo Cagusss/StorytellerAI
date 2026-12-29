@@ -82,6 +82,7 @@ class Generator:
         # Set by the image queue: makes a running image give the graphics card back to the story.
         self.before_reply: Callable[[], Awaitable[None]] | None = None
         self.after_reply: Callable[[str], None] | None = None
+        self.before_start: Callable[[str], Awaitable] | None = None  # ends a question about the rules: the story comes first
         self.sizing = lambda: False  # is fit.py loading a model with one size after another?
         self.idle = asyncio.Event()
         self.idle.set()
@@ -113,6 +114,8 @@ class Generator:
         try:
             story = self.store.get_story(story_id)
             now_known = story["state"]
+            if self.before_start:
+                await self.before_start(story_id)
             await self.cards.pause(story_id)
             # Checked before saving anything, so a failed start leaves the player's text in the input box.
             model, profile = await self.roles.pick("narrator", story_id)

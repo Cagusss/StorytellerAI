@@ -18,6 +18,7 @@ class Table:
         self.fighting, self.round, self.first, self.relaxed, self.injuries = fighting, round_, first, relaxed, injuries
         self.start, self.shaken = max(start, len(self.foes)), shaken  # foes at the beginning; whether their morale was tested
         self.events: list[dict] = []
+        self.sums: list[str] = []
         self.main: dict | None = None
         self.initiative: dict | None = None
         self.failed = self.beaten = False
@@ -36,6 +37,8 @@ class Table:
 
     def say(self, text: str, body: Body, roll: dict | None = None, **more) -> None:
         more |= blows.weight(self, more)
+        if self.sums:  # how it was reckoned: for the player's questions, never for the narrator
+            more["sums"], self.sums = " ".join(self.sums), []
         self.events.append({"text": text, "side": body.side, **({"roll": roll} if roll else {}), **{k: v for k, v in more.items() if v not in (None, 0, "")}})
 
     def fail(self, text: str) -> None:
@@ -373,17 +376,22 @@ class Table:
             elif not w.ranged:
                 self.shock(by, w, at)
             return roll
-        amount = self.sum(w.damage) + by.adds(w) + more
+        thrown = self.sum(w.damage)
+        amount = thrown + by.adds(w) + more
+        said = f"Damage: {w.name} {w.damage} rolled {thrown}{f', {by.adds(w) + more:+d}' if by.adds(w) + more else ''} = {max(1, amount)}."
         trauma = 0
         if w.lethal and not spare and not getattr(at, "machine", False):
             trauma = self.sum(w.trauma_die) + by.trauma_extra + at.summed("open")
         cruel = trauma >= at.trauma_target and trauma > 0
         amount = max(1, amount) * (w.trauma if cruel else 1)
+        if trauma:
+            said += f" Trauma Die {w.trauma_die}: {trauma} against {at.trauma_target}, {f'so the damage counts {w.trauma} times: {amount}' if cruel else 'so nothing more'}."
         if self.shocks(by, w, at):
             amount = max(amount, w.shock + by.adds(w, shock=True))
         if cruel and by.is_hero:
             roll["outcome"] = "critical success"
         self.say(f"{by.name} hits {at.name} {with_}" + (", and it is a terrible wound" if cruel else ""), by, roll)
+        self.sums.append(said)
         self.hurt(at, amount, w.name, source=by, cruel=cruel, lethal=not spare and w.lethal)
         return roll
 
@@ -489,14 +497,17 @@ class Table:
         if guard:
             self.say(f"{guard.name} takes it in their place", guard)
             body = guard
+        self.sums.append(f"{amount} damage from {what if what.startswith('the ') else what.lower()} to {body.name}.")
         if self.relaxed and body.side == "party":
             amount = (amount + 1) // 2
+            self.sums.append(f"The gentle setting halves it to {amount}.")
         if cruel:
             body.used["fight:trauma"] = 1
         kept = min(body.soak, amount) if self.fighting else 0
         if kept:
             body.used["fight:soak"] = body.used.get("fight:soak", 0) + kept
             amount -= kept
+            self.sums.append(f"Armor takes {kept}, {amount} is left.")
         if body.temp_hp and amount:
             numb = min(body.temp_hp, amount)
             body.temp_hp -= numb
@@ -510,6 +521,7 @@ class Table:
                 self.say(f"By sheer fortune it doesn't touch {body.name} after all", body)
                 return 0
         body.hp = max(0, body.hp - amount)
+        self.sums.append(f"{body.name} has {body.hp} of {body.max_hp} hit points left.")
         if body.is_hero:
             self.taken += amount
         self.say(f"{body.name} is hurt for {amount}{by}{', through the armor' if kept else ''}" if body.up else f"{body.name} goes down", body, damage=amount, down=None if body.up else body.id, target=body.id)

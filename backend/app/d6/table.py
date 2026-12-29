@@ -28,6 +28,8 @@ class Table:
         self.points = 0  # Character Points earned
         self.spent_items: list[str] = []
         self.picks: dict = {}
+        self.sums: list[str] = []
+        self.blow = ""  # what the dice of the newest damage are made of
 
     foes = property(lambda self: [b for b in self.bodies if b.side == "foes"])
     party = property(lambda self: [b for b in self.bodies if b.side == "party"])
@@ -37,6 +39,8 @@ class Table:
 
     def say(self, text: str, body: Body, roll: dict | None = None, **more) -> None:
         more |= blows.weight(self, more)
+        if self.sums:  # how it was reckoned: for the player's questions, never for the narrator
+            more["sums"], self.sums = " ".join(self.sums), []
         self.events.append({"text": text, "side": body.side, **({"roll": roll} if roll else {}), **{k: v for k, v in more.items() if v not in (None, 0, "")}})
 
     # --- rolling ---
@@ -47,7 +51,9 @@ class Table:
         if body.fate and own:
             n *= 2
         penalty = 3 * (body.hindered + body.actions - 1)
-        n = max(3, n + change - penalty) if body.total(skill) > 0 else max(0, n + change - penalty)
+        whole = n + change - penalty
+        n = max(3, whole) if body.total(skill) > 0 else max(0, whole)
+        made = self.made_of(body, skill, change, own)
         extras = [e for e in [*body.bonuses(skill), *extras] if e["value"]]
         thrown = throw(self.tape, n, self.pay(body, points))
         total = thrown["total"] + sum(e["value"] for e in extras)
@@ -59,7 +65,37 @@ class Table:
         ok = total >= target
         faces = [*thrown["dice"], *thrown["wild"], *thrown.get("bought", [])]
         outcome = "critical failure" if thrown["slip"] and not ok else "critical success" if ok and total >= target + 15 else "success" if ok else "failure"
-        return {"skill": name, "code": thrown["code"], "dice": faces, "plain": thrown["dice"], "wild": thrown["wild"], "bought": thrown.get("bought", []), "slip": thrown["slip"], "die": total - sum(e["value"] for e in extras), "edge": "none", "bonuses": extras, "total": total, "target": target, "outcome": outcome, "ok": ok}
+        return {"skill": name, "code": thrown["code"], "dice": faces, "plain": thrown["dice"], "wild": thrown["wild"], "bought": thrown.get("bought", []), "slip": thrown["slip"], "made": made, "die": total - sum(e["value"] for e in extras), "edge": "none", "bonuses": extras, "total": total, "target": target, "outcome": outcome, "ok": ok}
+
+    def made_of(self, body: Body, skill: str, change=0, own=True) -> str:
+        """Where the dice of a roll come from: "Agility 2D, Swift Body +1D, 3 actions in this round -2D = 1D"."""
+        signed = lambda n: ("+" if n > 0 else "-") + code(abs(n)) if abs(n) >= 3 else f"{n:+d}"  # noqa: E731
+        home = skill if skill in self.pack.attributes else self.pack.skills[skill]["attribute"]
+        start, name = (body.totals[skill], self.name_of(skill)) if skill in body.totals else (body.attributes.get(home, 0), self.name_of(home))
+        parts, n = [f"{name} {code(start)}"], start
+        for e in body.effects:
+            if more := (e.get("attribute") or {}).get(home, 0):
+                parts.append(f"{e['name']} {signed(more)}")
+                n += more
+        if other := body.total(skill) - n:  # lent by a power, or taken by heavy armor
+            lent = next((e["name"] for e in body.effects if (e.get("skill") or {}).get(skill)), "") if other > 0 else "heavy armor"
+            parts.append(f"{lent or 'other'} {signed(other)}")
+            n += other
+        if body.fate and own:
+            parts.append(f"Fate Point +{code(n)}")
+            n *= 2
+        if change:
+            parts.append(f"{'aim or circumstances' if change > 0 else 'circumstances'} {signed(change)}")
+        if pain := body.hindered - bool(body.has("stunned")):
+            parts.append(f"{WOUNDS[body.wound]} -{pain}D")
+        if body.has("stunned"):
+            parts.append("stunned -1D")
+        if body.actions > 1:
+            parts.append(f"{body.actions} actions in this round -{body.actions - 1}D")
+        n += change - 3 * (body.hindered + body.actions - 1)
+        if len(parts) == 1:
+            return parts[0]
+        return f"{', '.join(parts)} = {code(n) if n >= 3 else '1D, as no roll goes below that' if body.total(skill) > 0 else code(n)}"
 
     def pay(self, body: Body, points: int) -> int:
         """Takes Character Points, as far as there are any. Returns how many."""
@@ -291,10 +327,13 @@ class Table:
 
     def damage_of(self, by: Body, w: Weapon, at: Body) -> int:
         muscle = by.strength_damage * (2 if by.fate else 1) if w.strength else 0
-        return w.damage + muscle + max(0, by.scale - at.scale) // 3 * 3
+        big = max(0, by.scale - at.scale) // 3 * 3
+        self.blow = " + ".join([f"{w.name} {code(w.damage)}", *([f"strength damage {code(muscle)}"] if muscle else []), *([f"size {code(big)}"] if big else [])])
+        return w.damage + muscle + big
 
     def hurt(self, body: Body, damage: int, what: str, *, source: Body | None = None, stun=False, ion=False, ranged=False, resist="armor") -> int:
         """Damage against what they can take. Returns how much came through."""
+        blow, self.blow = self.blow or f"{what} {code(damage)}", ""
         if not body.up or damage < 1:
             return 0
         guard = next((b for b in self.standing(body.side) if (e := b.has("guarding")) and e["who"] == body.id and b is not body), None)
@@ -313,14 +352,23 @@ class Table:
         total = self.sum(damage)
         held = self.sum(soak + shield + 3 * (body.resist // 3)) + body.resist % 3 + (max(0, body.scale - source.scale) if source else 0)
         through = total - held
+        holds = [f"Strength {code(soak)}" if resist != "mind" else f"will {code(soak)}"] if soak else []
+        holds += [f"{(getattr(body, 'armored', None) or ['armor'])[0]} {code(body.worn)}"] if shield and body.worn else []
+        holds += [f"{e['name']} {code(e['armor'])}" for e in body.effects if e.get("armor")] if shield else []
+        holds += [f"against shots {code(n)}"] if shield and ranged and (n := body.summed("bolts")) else []
+        holds += [f"natural toughness {code(body.resist)}"] if body.resist else []
+        self.sums.append(f"Damage: {blow}, rolled {total}. {body.name}'s roll to withstand it: {held} ({' + '.join(holds) or 'nothing to hold it with'}).")
         if self.relaxed and body.side == "party":
             through = through - 3 if not body.body_points else (through + 1) // 2
+            self.sums.append("The gentle setting makes it less.")
         if body.is_hero and "last-stand" not in body.sheet.auto_off:
             for _ in range(2):
                 if not (through >= body.hp if body.body_points else through >= 9 or through >= 4 and body.wound >= 3) or stun or not self.pay(body, 1):
                     break
                 through -= throw(self.tape, 0, 1)["total"]
+                self.sums.append(f"After the Character Point {max(0, through)} is left.")
                 self.say(f"{body.name} spends a Character Point to withstand it", body)
+        self.sums.append(f"{through} above what was held gets through." if through > 0 else "Nothing gets through.")
         if through <= 0:
             numbers = f" ({total} damage against {held})" if total <= held else ""  # for the player; the narrator never sees them
             self.say(self.what_held(body, what, shield, resist, stun, source) + numbers, body, held=True)

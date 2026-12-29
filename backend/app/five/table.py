@@ -19,6 +19,7 @@ class Table(Ops, Things):
         self.pack, self.hero, self.bodies, self.tape = pack, hero, bodies, tape
         self.fighting, self.round, self.first, self.now, self.dark, self.relaxed = fighting, round_, first, now, dark, relaxed
         self.events: list[dict] = []
+        self.sums: list[str] = []
         self.main: dict | None = None  # the hero's first roll, for the short summary
         self.reacted: set[str] = set()
         self.had_turn: set[str] = set()  # in this round
@@ -42,6 +43,8 @@ class Table(Ops, Things):
 
     def say(self, text: str, who: Body | None = None, roll: dict | None = None, **more) -> None:
         more |= blows.weight(self, more)
+        if self.sums:  # how it was reckoned: for the player's questions, never for the narrator
+            more["sums"], self.sums = " ".join(self.sums), []
         self.events.append({k: v for k, v in {"text": text, "who": who.id if who else "", "side": who.side if who else "", "roll": roll, **more}.items() if v not in ("", None)})
 
     # --- who is who ---
@@ -415,15 +418,19 @@ class Table(Ops, Things):
         weak |= {t for m in target.mods("vulnerable") for t in m["types"]}
         pierce = {t for m in by.mods("pierce") for t in m["types"]} if by else set()
         total, self.held = 0, ""
+        self.sums.append(f"Damage to {target.name}: {' + '.join(f'{max(0, int(n))} {t}' for n, t in parts) or 0}{', dice doubled by the critical hit' if crit else ''}.")
         for amount, type_ in parts:
             amount = max(0, int(amount))
             if type_ in immune:
+                self.sums.append(f"Immune to {type_}.")
                 self.held = f"{target.name} is immune to it"
                 continue
             if type_ in resist and type_ not in pierce:
                 amount //= 2
+                self.sums.append(f"Resistance to {type_} halves it to {amount}.")
             if type_ in weak:
                 amount *= 2
+                self.sums.append(f"Vulnerable to {type_}: doubled to {amount}.")
             total += amount
         if total:
             self.held = f"{target.name} takes it without harm"
@@ -436,6 +443,7 @@ class Table(Ops, Things):
             self.once(target, m)
         if target.is_hero and self.relaxed and total:
             total = max(1, total // 2)
+            self.sums.append(f"The gentle setting halves it to {total}.")
         if not total:
             return 0
         for e in list(target.effects):
@@ -450,6 +458,7 @@ class Table(Ops, Things):
             target.sheet.death_failures = min(3, target.sheet.death_failures + (2 if crit else 1))
             return total
         target.hp = was - rest
+        self.sums.append((f"{soaked} of it taken by temporary hit points. " if soaked else "") + f"{target.name} has {max(0, target.hp)} of {target.max_hp} hit points left.")
         if target.is_hero:
             self.taken += total
         if target.hp == 0 and was > 0:

@@ -14,6 +14,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response, StreamingRes
 from pydantic import BaseModel, Field, StringConstraints, ValidationError, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .ask import Asker
 from .cards import CardMaker, card_of
 from .config import Config
 from .facts import TO_SETTLE, Fact, Kind, State
@@ -326,6 +327,16 @@ def decoded(text: str) -> bytes:
         raise Invalid("The picture in that file is damaged.") from exc
 
 
+class Asked(BaseModel):
+    question: Annotated[str, Field(max_length=1000)]
+    answer: Annotated[str, Field(max_length=8000)]
+
+
+class QuestionBody(BaseModel):
+    question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
+    earlier: Annotated[list[Asked], Field(max_length=20)] = []
+
+
 class CopyBody(BaseModel):
     until: int | None = None  # the last entry it has; None: all of them
 
@@ -374,6 +385,7 @@ def create_app(
         await backups.close()
         await storage.close()
         await queue.close()
+        await asker.stop_all()
         await generator.stop_all()
         await fit.stop()
         await llm.close()
@@ -421,6 +433,18 @@ def create_app(
             "generating": generator.is_running(story["id"]),
             "narrator": roles.values(story["id"])["models.narrator"],
         }
+
+    asker = Asker(store, roles, generator)
+    generator.before_start = asker.stop
+
+    @app.post("/api/stories/{story_id}/ask")
+    async def ask_about_rules(story_id: str, body: QuestionBody):
+        """A question of the player about rules and rolls. Nothing of it is saved."""
+        return await asker.ask(story_id, body.question, [(e.question, e.answer) for e in body.earlier])
+
+    @app.post("/api/stories/{story_id}/ask/stop")
+    async def stop_asking(story_id: str):
+        return {"stopped": await asker.stop(story_id)}
 
     add_worlds(app, store, roles, generator, view, queue)
     add_makers(app, store, roles, luck)

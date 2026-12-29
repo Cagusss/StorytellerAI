@@ -830,6 +830,8 @@ class Ops:
             what = ctx.get("label") or "it"
             text = (f"{what} deals {dealt} {kinds} damage to {t.name}" if dealt else f"{t.name} avoids {what}" if spec and not failed else f"{what} does nothing to {t.name}" + (f": {self.held}" if mine and self.held else ""))
             entry = {"text": text, "who": by.id, "side": by.side, "target": t.id, "damage": dealt, "damage_dice": rolled, **blows.weight(self, {"target": t.id, "damage": dealt})}
+            if self.sums:
+                entry["sums"], self.sums = " ".join(self.sums), []
             if r and "die" in r:
                 entry["roll"] = r
             self.events.insert(before, entry)

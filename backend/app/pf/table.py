@@ -56,6 +56,7 @@ class Table:
         self.pack, self.hero, self.bodies, self.tape = pack, hero, bodies, tape
         self.fighting, self.round, self.first, self.now, self.dark, self.relaxed = fighting, round_, first, now, dark, relaxed
         self.events: list[dict] = []
+        self.sums: list[str] = []
         self.main: dict | None = None
         self.active: Body = hero
         self.left = 3  # actions left in this turn
@@ -78,6 +79,8 @@ class Table:
 
     def say(self, text: str, who: Body | None = None, roll: dict | None = None, **more) -> None:
         more |= blows.weight(self, more)
+        if self.sums:  # how it was reckoned: for the player's questions, never for the narrator
+            more["sums"], self.sums = " ".join(self.sums), []
         self.events.append({k: v for k, v in {"text": text, "who": who.id if who else "", "side": who.side if who else "", "roll": roll, **more}.items() if v not in ("", None)})
 
     def alive(self, side: str) -> list[Body]:
@@ -230,13 +233,22 @@ class Table:
     def hurt(self, target: Body, parts: list[list], by: Body | None, *, crit=False, facts=frozenset(), blockable=False) -> int:
         """`parts`: [amount, type, precision]. Returns the hit points lost."""
         self.held = f"{target.name} isn't harmed by that"
+        rolled = {}
+        for n, kind, *_ in parts:
+            rolled[kind] = rolled.get(kind, 0) + max(0, n)
+        self.sums.append(f"Damage to {target.name}: {' + '.join(f'{n} {k}' for k, n in rolled.items()) or 0}{', doubled by the critical result' if crit else ''}.")
         parts = self.weigh(target, [p for p in parts if p[0] > 0], facts)
         if (total := sum(p[0] for p in parts)):
             self.held = f"{target.name} takes it without harm"
+        if total != sum(rolled.values()):
+            self.sums.append(f"Immunities, resistances and weaknesses make it {total}.")
         if by and by.side == "foes" and target.side == "party" and not target.is_hero:
             total = self.shielded_by_hero(target, by, total)
         if blockable and total and isinstance(target, Hero):
+            before_block = total
             total = self.block(target, total)
+            if total != before_block:
+                self.sums.append(f"The shield takes {before_block - total}.")
             self.held = f"{target.name}'s shield takes it all" if not total else self.held
         if target.temp and total:
             soaked = min(target.temp, total)
@@ -246,6 +258,7 @@ class Table:
             return 0
         before = target.hp
         target.hp = max(0, target.hp - total)
+        self.sums.append(f"{target.name} has {target.hp} of {target.max_hp} hit points left.")
         if target.is_hero:
             self.taken += min(total, before)
         for e in list(target.effects):  # sleep ends with pain
