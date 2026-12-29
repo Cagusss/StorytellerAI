@@ -82,7 +82,7 @@ class Setting:
 
 S = Setting
 PANELS = (("scene", "Scene"), ("actions", "Actions"), ("character", "Character"), ("quests", "Quests"), ("world", "World"),
-          ("log", "Log"), ("pictures", "Pictures"))
+          ("log", "Log"), ("pictures", "Media"))
 ALL = (
     # --- models ---
     S("models.narrator", "Narrator", "live", None, "Writes the story.", source="models", empty="Not chosen yet"),
