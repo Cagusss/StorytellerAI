@@ -29,6 +29,7 @@ RULES = """
 - Short, literal sentences. Somebody who has never heard of this must understand each of them at first reading: who, what, where, why. No wit, no hints, no figures of speech, no word such as "the list" before it is said what it is.
 - Every number says what it counts, and the numbers add up. If one number is smaller than another, say why.
 - If something is only pretended, such as a death, a grave or a name, say so in the same sentence.
+- What only some of them know, such as what a letter, a message on a phone or a whisper said, is told together with who knows it: "Only Ada and Ben know that ...". Being in the same room is not knowing it. Somebody who opens a letter or a message reads it silently, unless the story says that they read it aloud.
 - Decide. Never write "or", "perhaps" or "some say", and never that something is unknown, unless the people concerned don't know it; then say that.
 - Everybody has an ordinary reason for what they do. If they could get what they want more simply without the player's character, say what stands against it.
 - Never decide what the player's character does, says, thinks or feels, and give them no past the story doesn't give them.
@@ -103,8 +104,9 @@ class ReadAsStranger(BaseModel):
     faults: list[Stumble] = []
 
 
-async def work_out(roles, story_id: str, prompt: str, shape: type[Facts], about: str, task: str, at: dict) -> None:
-    """Writes the facts, has them read by somebody who knows nothing, and puts them right. `at` keeps what was reached when the player goes on meanwhile."""
+async def work_out(roles, story_id: str, prompt: str, shape: type[Facts], about: str, task: str, at: dict, slips=lambda text: []) -> None:
+    """Writes the facts, has them read by somebody who knows nothing, and puts them right. `at` keeps what was reached when the player goes on meanwhile.
+    `slips` finds the sentences that give a secret to somebody who can't know it."""
     at["tries"] += 1
     if at["tries"] > 8:  # interrupted again and again
         at["over"] = True
@@ -117,7 +119,7 @@ async def work_out(roles, story_id: str, prompt: str, shape: type[Facts], about:
             if at["faults"] is None:
                 found = await roles.ask(story_id, READER, f"The text:\n{text}", ReadAsStranger, 600)
                 simpler = [Stumble(words=found.simpler, wrong="This would be simpler. Say what stands against it, or change what they want.")] if found.simpler.strip() else []
-                at["faults"] = [*undecided(at["text"][0]), *simpler, *(f for f in found.faults if f.wrong.strip())][:8]
+                at["faults"] = [*slips(" ".join(at["text"])), *undecided(at["text"][0]), *simpler, *(f for f in found.faults if f.wrong.strip())][:8]
             if not at["faults"]:
                 break
             listed = "\n".join(f"- “{f.words}”: {f.wrong}" for f in at["faults"])
@@ -125,9 +127,19 @@ async def work_out(roles, story_id: str, prompt: str, shape: type[Facts], about:
                 story_id, prompt, f"{about}\n\nYour text:\n{text}\n\nSomebody who had never heard of it read this and stumbled here:\n{listed}\n\n{task} Write the text again: settle each of these, and keep everything else as it is.", shape, 1100))
             at["text"] = better if better[0] else at["text"]
             at["faults"], at["round"] = None, at["round"] + 1
+        at["text"] = without(at["text"], slips)
         at["over"] = True
     except StructuredError:
         at["over"] = True  # a text nobody has checked is better than a new reason in every reply
+
+
+def without(text: tuple[str, str], slips) -> tuple[str, str]:
+    """What still gives a secret away after being put right is left out. Better a gap than somebody who knows everything."""
+    def clean(part: str) -> str:
+        bad = {f.words for f in slips(part)}
+        return " ".join(s for s in sentences(part) if s not in bad) if bad else part
+    matter, truth = map(clean, text)
+    return (matter, truth) if matter else text
 
 
 def fresh() -> dict:
@@ -346,6 +358,7 @@ def for_narrator(rows: list) -> str:
     """In place of the teaser."""
     lines = [f"- {m.name or 'The situation'}: {m.matter}" + (f"\n  SECRET, and just as true. The player hasn't found it out yet; never state it outright, and let nothing contradict it: {m.truth}" if m.truth else "") for m in rows]
     return ("What is really going on. This is how it was when it was settled, and only what the story has told since has changed it. Whoever explains it says this, in their own voice, and adds no other cause, number, name or step. "
+            "Only somebody who can know it explains it: what is said to be known to a few, or reached the player's character in private, stays unsaid and unhinted by everyone else until they are told. "
             "What it doesn't say, they don't know, and they say so plainly:\n" + "\n".join(lines)) if lines else ""
 
 

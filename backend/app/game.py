@@ -6,7 +6,7 @@ import re
 from pydantic import BaseModel, Field, create_model
 
 from .cards import brief, clothes_now, looks_now, setting, story_brief
-from . import bonds, chance, facts, offers, party, referee, restrictions
+from . import bonds, chance, facts, offers, party, referee, restrictions, unshared, whereabouts
 from .llm import LLMError
 from .memory import in_play
 from .roles import Roles
@@ -383,16 +383,19 @@ class Game:
         known = in_play(world, f"{player_text}\n{passage}") if values["memory.facts"] else None
         if known is not None:
             learns = values["memory.knowers"] and known
-            form = create_model(f"{form.__name__}Facts", __base__=(*([facts.Learning] if learns else []), facts.Lasting, form))
+            form = create_model(f"{form.__name__}Facts", __base__=(*([facts.Learning] if learns else []), *([facts.Unshared] if values["memory.knowers"] else []), facts.Lasting, form))
         unlucky = chance.told_of_failure(roll, passage)
+        opening = "" if any(t["kind"] == "narrator" and t.get("id") != entry for t in story["turns"]) else story.get("opening") or ""  # for the first reply only
+        began = opening[-2500:] if known is not None and values["memory.knowers"] and not any(f.kind == "private" for f in world.facts.values()) else ""  # on record already, from before the first reply
         record = brief(world, name, player_text, passage, values["world.card_budget"], limits(values), min(1200, values["world.lore_budget"])).text
         try:
             update = await self.roles.ask(
-                story["id"], (UPDATER.replace(WOUNDS_COUNTED, WOUNDS_TOLD) if told_only else UPDATER) + (LIVING if world._atlas else "") + (bonds.REPORT if bonded else "") + (bonds.REPORT_DAY if daily else "") + (facts.REPORT + (facts.REPORT_TOLD if learns else "") if known is not None else ""),
+                story["id"], (UPDATER.replace(WOUNDS_COUNTED, WOUNDS_TOLD) if told_only else UPDATER) + (LIVING if world._atlas else "") + (bonds.REPORT if bonded else "") + (bonds.REPORT_DAY if daily else "") + (facts.REPORT + (facts.REPORT_PRIVATE if values["memory.knowers"] else "") + (facts.REPORT_TOLD if learns else "") if known is not None else ""),
                 f"The player's character is {name}.\n\nOn record:\n{record}\n"
                 + clothes_now(world, name) + looks_now(world, name, record) +
                 f"Known places: {', '.join(p.name for p in world.locations.values()) or 'none'}\n"
                 f"Conditions: {', '.join(world.current_sheet.conditions) or 'none'}\n\n"
+                + (f"{facts.BEGAN}{began}\n\n" if began else "")
                 + (f"Facts on record:\n{facts.listed([world.facts[k] for k in known])}\n\n" if known is not None else "")
                 + (f"What the player told as story. It happened just before the newest passage and counts exactly like it, so report what it changed too, and who dealt with the player's character in it:\n{told}\n\n" if told
                    else f"The player's action: {player_text}\n\n" if player_text else "")
@@ -406,10 +409,13 @@ class Game:
             return {"note": "The helper model couldn't record what changed, so the world stays as it was."}
         if update.quests:
             await offers.check_answers(self.roles, story, world, update.quests, player_text, passage)
+        went = await whereabouts.check(self.roles, story["id"], world, update, player_text, passage, told, opening)
+        if known is not None and values["memory.knowers"]:
+            update.private = update.private or await unshared.check(self.roles, story["id"], world, name, update, player_text, passage, began)
         settled = roll if roll and roll["kind"] == "turn" else None
         if settled:
             referee.leave_settled(update, settled, world)
-        changes, refused = apply_update(world, update, f"{player_text}\n{passage}", name, hurt, struck, values["world.cards"], limits(values), told, asked, minds, roll, known, entry, unlucky)
+        changes, refused = apply_update(world, update, f"{player_text}\n{passage}", name, hurt, struck, values["world.cards"], limits(values), told, asked, minds, roll, known, entry, unlucky, went=went, began=began)
         if mortal and update.player_died and DEATH.search(passage):
             world.dead = True
             changes.append(change(f"{name} died", character="player"))

@@ -7,7 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 from . import bonds, clothes, looks, party
 from .chance import RandomEvent
-from .facts import A_REPLY, EVERYONE, TO_SETTLE, Fact, Lasting, lasts, sentence
+from .facts import A_REPLY, EVERYONE, TO_SETTLE, Fact, Lasting, is_empty, lasts, sentence
 from .party import Order, Terms
 from .plan import ScenePlan, StoryPlan
 from .reversal import belongs, edits
@@ -713,7 +713,7 @@ UPDATER = """You keep the records of a role-playing game. Read the newest passag
 - Coins are money, not items; report an amount only when the passage states it.
 - Quests: a goal the player took on or finished. Not every small action. When someone asks the player for help with something that takes effort, or offers a task, and the player hasn't agreed yet, report it with the status available, what has to be done, who gives it and the promised reward. Keep the recorded name when it is about something already asked. It becomes active only when the player agrees, and declined when the player refuses.
 - done: of a quest on record, only those steps of its objective that this passage shows finished, copied from the record. Talking about a step, planning it or setting out for it finishes nothing. The objective of a quest on record never changes.
-- Location: a short name for the place where the player is at the end. Keep the recorded name if the player is still there.
+- Location: a short name for the place where the player is at the end: the very spot, such as an alley, an inn or a room, not the whole city or region around it, which goes into inside. Keep the recorded name if the player is still there.
 - For the place, fill in weather, temperature, light, hazards and terrain only when the passage states or clearly shows them; otherwise leave them empty.
 - Wounds and hit points are counted elsewhere; don't report them.
 - Someone who dies in this passage gets an entry with alive false.
@@ -862,7 +862,7 @@ def take_to_heart(world: World, minds: dict) -> list[dict]:
 def apply_update(
     world: World, update: WorldUpdate, passage: str, player_name: str, hurt: bool, struck: tuple[str, ...] = (), new_cards: bool = True,
     limits: tuple[int, int] = (50, 4), told: str = "", asked: bool = False, minds: dict | None = None, roll: dict | None = None,
-    known: list[str] | None = None, entry: int = 0, unlucky: str = "",
+    known: list[str] | None = None, entry: int = 0, unlucky: str = "", went: str = "", began: str = "",
 ) -> tuple[list[dict], list[str]]:
     """Change `world` in place. Returns (what changed, what was refused).
 
@@ -873,6 +873,7 @@ def apply_update(
     `minds`: party members who already took the player's deed badly this turn, so it doesn't count twice.
     `roll`: how this turn's dice fell, which says how well something was said. Only bonds ask for it.
     `known`: ids of the lasting facts the helper was shown, in that order. `entry`: the turn this passage is.
+    `went`: what whereabouts.py found out about the place.
     """
     changes: list[dict] = []
     refused: list[str] = []
@@ -889,7 +890,7 @@ def apply_update(
     if bonded := bonds.on(world):
         world.life = world.life or (bonds.Life() if bonds.everyday(world) else None)
         bonds.pass_days(world, today)
-    _apply_place(world, update, text, note, refused)
+    _apply_place(world, update, text, note, refused, went)
     ready = {k for k, p in world.characters.items() if party.willing(p, limits[0])}
     met = {_bare(i.name): i for i in update.dealt_with_player}
     listed = {_bare(p.name) for p in update.people} | {_bare(p.same_as) for p in update.people}
@@ -1022,7 +1023,7 @@ def apply_update(
     if world._atlas and isinstance(update, LivingUpdate):
         _apply_facts(world, update, quoted, note, refused, passage)
     if known is not None and isinstance(update, Lasting):
-        apply_lasting(world, update, known, passage, player_name, entry, note, refused, unlucky=unlucky)
+        apply_lasting(world, update, known, passage, player_name, entry, note, refused, unlucky=unlucky, began=began)
 
     conditions = world.current_sheet.conditions
     for name in update.conditions_gained:
@@ -1096,19 +1097,20 @@ def awake_here(world: World) -> list[str]:
     return [p.name for p in world.characters.values() if p.here and p.alive and p.health != "down" and not any(re.search(r"asleep|sleeping|unconscious", c, re.I) for c in p.conditions)]
 
 
-def apply_lasting(world: World, update, known: list[str], passage: str, player_name: str, entry: int, note, refused: list[str], at: int | None = None, there: list[str] | None = None, most: int = A_REPLY, unlucky: str = "") -> None:
-    """Checks what the helper found and saves it. `at` and `there`, for an old part of the story: when it was, and who was with the player."""
+def apply_lasting(world: World, update, known: list[str], passage: str, player_name: str, entry: int, note, refused: list[str], at: int | None = None, there: list[str] | None = None, most: int = A_REPLY, unlucky: str = "", began: str = "") -> None:
+    """Checks what the helper found and saves it. `at` and `there`, for an old part of the story: when it was, and who was with the player.
+    `began`: how the story began, for its first reply. Only something private is taken from it."""
     from .memory import words  # it needs the world itself
-    text, at = plain(passage), world.now if at is None else at
     from .chance import rests_on
     from .matter import gives_away
+    text, start, at = plain(passage), plain(began), world.now if at is None else at
     # Models shorten long quotes with dots; one real piece is enough.
-    quoted = lambda q: any(len(p := plain(part)) >= 6 and p in text for part in re.split(r"\.\.\.|…", q))  # noqa: E731
+    quoted = lambda q, source=text: any(len(p := plain(part)) >= 6 and p in source for part in re.split(r"\.\.\.|…", q))  # noqa: E731
     present = awake_here(world) if there is None else there
 
-    def add(kind: str, told: str, **more) -> str:
+    def add(kind: str, told: str, known_by: list[str] | None = None, **more) -> str:
         id_ = new_id()
-        world.facts[id_] = Fact(kind=kind, text=sentence(_short(told, 300)), at=at, known_by=present, state="open" if kind in TO_SETTLE else "true", source=entry, **more)
+        world.facts[id_] = Fact(kind=kind, text=sentence(_short(told, 300)), at=at, known_by=present if known_by is None else known_by, state="open" if kind in TO_SETTLE else "true", source=entry, **more)
         return id_
 
     for change_ in update.facts_changed:
@@ -1133,6 +1135,20 @@ def apply_lasting(world: World, update, known: list[str], passage: str, player_n
         if fact and key and quoted(told_.quote) and world.characters[key].name not in fact.known_by and EVERYONE not in fact.known_by:
             fact.known_by.append(world.characters[key].name)
             note(f"{world.characters[key].name} now knows: {fact.text}")
+    apart = []  # what passed the others by: (its words, who knows it, what the helper said)
+    for secret in getattr(update, "private", [])[:A_REPLY]:
+        if len(about := words(secret.what) - words(player_name)) < 2 or is_empty(secret.what):
+            continue
+        first = find_person(world, secret.what.split()[0].removesuffix("'s"))
+        if first and world.characters[first].here and world.characters[first].name in (world.characters[k].name for n in secret.known_to if (k := find_person(world, n))) and not mentioned(player_name, secret.what):
+            continue  # what somebody else keeps to themself is not known to the player
+        if gives_away(world, secret.what, f"{passage}\n{began}"):
+            continue  # not even listed as refused, because the player reads that list
+        if not (quoted(secret.quote) and about & words(passage) or start and quoted(secret.quote, start) and about & words(began)):
+            refused.append(f"“{_short(secret.what, 120)}” isn't in the passage")
+            continue
+        knows = [world.characters[k].name if (k := find_person(world, n)) else _short(n, 60) if mentioned(n, f"{passage}\n{began}") else "" for n in secret.known_to]  # somebody may have no card yet
+        apart.append((about, [n for n in dict.fromkeys(knows) if n and plain(n) != plain(player_name)], secret))
     added = 0
     for new in update.facts_new:
         told = " ".join(new.fact.split())
@@ -1158,9 +1174,17 @@ def apply_lasting(world: World, update, known: list[str], passage: str, player_n
             continue
         place = world.locations[k].name if (k := _find(world.locations, new.where)) else _known(_short(new.where, 80))
         spare = [w for x in new.other_words[:8] if (w := " ".join(x.split()).strip(".,")[:30])]
-        id_ = add(new.kind, told, who=who[:6], where=place, reason=_known(_short(new.reason, 120)), other_words=spare, quote=_short(new.quote, 160))
+        same = next((a for a in apart if len(about & a[0]) >= 0.5 * min(len(about), len(a[0])) or plain(new.quote) == plain(a[2].quote)), None)
+        if same:  # a promise made in a message is a promise, but only those two know it
+            apart.remove(same)
+        id_ = add(new.kind, told, same and same[1], who=who[:6], where=place, reason=_known(_short(new.reason, 120)), other_words=spare, quote=_short(new.quote, 160))
         added += 1
         note(f"To remember: {world.facts[id_].text}")
+    for about, knows, secret in apart:
+        if any(len(about & (words(f.text) - words(player_name))) > 0.7 * len(about) for f in world.facts.values()):
+            continue
+        id_ = add("private", " ".join(secret.what.split()), knows, who=knows[:6], quote=_short(secret.quote, 160))
+        note(f"Only {' and '.join([*knows, player_name])} know{'' if knows else 's'}: {world.facts[id_].text}")
 
 
 def _names_told(world: World, update: WorldUpdate, passage: str, player_name: str) -> dict[str, str]:
@@ -1209,25 +1233,48 @@ def _unpack(world: World, opened: Unpacked, update: WorldUpdate, text: str, note
     note(f"Unpacked {whole.name}: {', '.join(t.name.strip() for t in inside)}", character="player")
 
 
-def _apply_place(world: World, update: WorldUpdate, text: str, note, refused: list[str]) -> None:
+def same_place(one: str, other: str) -> bool:
+    return _bare(one) == _bare(other)
+
+
+def _only_near(world: World, key: str, text: str) -> bool:
+    """A place of the world where nobody has been, and which the text doesn't name either."""
+    there = world.locations[key]
+    if there is world.place or not there.world_card or there.seen is not None:
+        return False
+    known = {*plain(world.place.name).split()}
+    return not _backed(" ".join(w for w in plain(there.name).split() if w not in known), text)
+
+
+def stays_put(world: World, update: WorldUpdate, text: str) -> bool:
+    """Would this update leave the player where they are?"""
+    if not update.location or not _known(update.location.name):
+        return True
+    after = world.model_copy(deep=True)
+    _apply_place(after, update.model_copy(deep=True), plain(text), lambda *_, **__: None, [])
+    return after.location == world.location
+
+
+def _apply_place(world: World, update: WorldUpdate, text: str, note, refused: list[str], went: str = "") -> None:
+    """`went`: "went" or "narrowed", see whereabouts.py. Then it is certain that they are in another place or in one spot of this one, so a name that only looks like the old place is a new one."""
     proposal = update.location
     if not proposal or not _known(proposal.name):
         return
     proposal.name = re.sub(r"\s*\(.*?\)", "", proposal.name).strip() or proposal.name.strip()
     key = _find(world.locations, proposal.name)
+    if went and key and world.locations[key] is world.place and not same_place(proposal.name, world.place.name):
+        key = None  # "Harbor office" is not "Harbor"
     if key is None and world._atlas and (id_ := world._atlas.find("location", proposal.name, world._atlas.here(world))):
         key = world._atlas.bring(world, id_)
-    if key and world.place and (there := world.locations[key]) is not world.place and there.world_card and there.seen is None:
+    if key and world.place and not went and _only_near(world, key, text):
         # The list of what is near also tempts models to name a place nobody has gone to.
-        known = {*plain(world.place.name).split()}
-        if not _backed(" ".join(w for w in plain(there.name).split() if w not in known), text):
-            refused.append(f"being at {there.name} isn't in the passage")
-            key = next(k for k, p in world.locations.items() if p is world.place)
+        refused.append(f"being at {world.locations[key].name} isn't in the passage")
+        key = next(k for k, p in world.locations.items() if p is world.place)
     if key is None:
         key = new_id()
         around = _find(world.locations, proposal.inside)
         known = world._atlas.find("location", proposal.inside, world._atlas.here(world)) if world._atlas and not around else None
-        inside = world.locations[around].name if around else world._atlas.name(known) if known else world.place.inside or world.place.name if world.place else ""
+        inside = world.locations[around].name if around else world._atlas.name(known) if known else world.place.inside or ("" if went == "went" else world.place.name) if world.place else ""
         world.locations[key] = Place(name=proposal.name.strip(), inside="" if plain(inside) == plain(proposal.name) else inside)
         note(f"New place: {proposal.name.strip()}", location=key)
     place = world.locations[key]
@@ -1237,6 +1284,9 @@ def _apply_place(world: World, update: WorldUpdate, text: str, note, refused: li
             place.weather = place.temperature = place.light = place.happening = ""
         before, world.location = world.location, place.name
         for person in world.characters.values():
+            if went == "narrowed":  # nobody went anywhere, so whoever is there stays
+                person.location = place.name if person.here else person.location
+                continue
             # Others who came along are listed in this same update; so are companions who stayed behind.
             waiting = person.order.kind == "wait"
             person.here = person.companion and person.alive and (not waiting or (person.location or before or place.name) == place.name)

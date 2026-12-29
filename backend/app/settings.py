@@ -213,9 +213,9 @@ ALL = (
       "You find them under Log, Memory, where you can change, pin or remove them."),
     S("memory.facts_room", "Room for lasting facts (tokens)", "int", 400, min=100, max=2000, step=50, help=
       "Pinned ones come first, then open promises and debts of the people in the scene, then what fits your words."),
-    S("memory.knowers", "Keep track of who knows what", "bool", False,
-      "For lasting facts: the narrator is told who in the scene knows a fact, and which ones only your character knows, so that people don't talk about what they never learned. "
-      "Whoever was there when it came up knows it, and whoever is told later. Still being tried out, so it is off at first."),
+    S("memory.knowers", "Keep track of who knows what", "bool", True,
+      "The narrator is told who in the scene knows a lasting fact, and which ones only your character knows, so that people don't talk about what they never learned. "
+      "Whoever was there when it came up knows it, and whoever is told later. What reached only you, such as a message, a letter or a whisper, is written down too, and those who were just near don't know it."),
     S("memory.share", "Share out the context by itself", "bool", True,
       "The rooms for cards, world knowledge and memories are starting points. In a crowded scene the cards get more when there is space, and what isn't used goes to the story. "
       "When space is short, world knowledge gives way first, then looked-up memories, details of people who aren't there, and old summaries. "

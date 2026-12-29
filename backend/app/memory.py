@@ -219,6 +219,7 @@ def in_play(world: World, text: str, most: int = 14) -> list[str]:
     """Ids of the facts the helper needs to see to tell whether a passage adds or changes one, newest first."""
     near, about = {p.name for p in world.characters.values() if p.here}, words(text)
     out = [k for k, f in reversed(world.facts.items()) if f.live and (
+        f.kind == "private" and near - {*f.known_by} or
         near & {*f.who} or any(mentioned(n, text) for n in f.who) or f.where and f.where == world.location or len(words(f.text) & about) > 1)]
     return sorted(out, key=lambda k: world.facts[k].state != "open")[:most]
 
@@ -242,6 +243,9 @@ def fact_line(world: World, fact: Fact) -> str:
     return f"- {told}" + (f" ({'; '.join(more)})." if more else "" if told[-1] in "!?…\"”" else ".")
 
 
+UNAWARE = 4  # how many of the newest private things the narrator is reminded of while somebody is there who doesn't know them
+
+
 def lasting(world: World, said: str, cap: int, player: str = "", before: str = "", telling: bool = False, knowers: bool = False) -> tuple[str, list[dict]]:
     """The facts the narrator must get right now, and for the player why each was chosen: pinned ones, open promises and debts of those present,
     and what fits the player's words. Settled ones only when they are asked about.
@@ -251,6 +255,10 @@ def lasting(world: World, said: str, cap: int, player: str = "", before: str = "
     for key, fact in reversed(world.facts.items()):
         if fact.state == "open" and fact.kind in TO_SETTLE and (there := near & {*fact.who}):
             picked.setdefault(key, f"open, and {' and '.join(sorted(there))} {'is' if len(there) == 1 else 'are'} here")
+    awake = awake_here(world) if knowers else []
+    unaware = [k for k, f in reversed(world.facts.items()) if f.kind == "private" and f.live and EVERYONE not in f.known_by and {*awake} - {*f.known_by}]
+    for key in unaware[:UNAWARE]:
+        picked.setdefault(key, "somebody here doesn't know it")
     keys = list(world.facts)
     entries = [fact_words(world.facts[k]) for k in keys]
     for _, i, hit in find(world, entries, said, player, before, telling, strict=0.5):
@@ -258,7 +266,6 @@ def lasting(world: World, said: str, cap: int, player: str = "", before: str = "
         if fact.live or not telling and BACK.search(said):
             picked.setdefault(keys[i], f"fits your words: {', '.join(shown_words(said, hit))}")
     lines, own, sent, used = [], [], [], 0
-    awake = awake_here(world) if knowers else []
     for key, why in picked.items():
         line, group = fact_line(world, world.facts[key]), lines
         if awake and EVERYONE not in (known := world.facts[key].known_by):
@@ -272,7 +279,7 @@ def lasting(world: World, said: str, cap: int, player: str = "", before: str = "
         sent.append({"id": key, "kind": "fact", "name": world.facts[key].text, "why": why, "form": "full"})
         used += tokens(line)
     if own:
-        lines += [f"Only {player or 'the player'} knows these; nobody else here has learned them:", *own]
+        lines += [f"Only {player or 'the player'} knows these; nobody else here has learned them, so nobody else mentions or hints at them:", *own]
     return "\n".join(lines), sent
 
 

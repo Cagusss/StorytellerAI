@@ -13,7 +13,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from . import bonds, clothes, matter, party, restrictions
+from . import bonds, clothes, matter, party, restrictions, unshared
 from .llm import LLMError
 from .memory import Memory, words
 from .roles import Roles, StructuredError
@@ -562,6 +562,8 @@ def fact_sources(story: dict, world: World, quest, key: str) -> str:
     others = [m for m in matter.settled(world) if m is not quest and not (key == "situation" and not world.left_behind and m is matter.current(world))][:4]
     if others:
         lines.append("Settled already. It stays true, and yours has to fit it:\n" + "\n".join(f"- {m.name or 'The situation'}: {matter.as_read(m.matter, m.truth)}" for m in others))
+    if apart := unshared.for_facts(world):
+        lines.append(apart)
     if key == "brought_up":
         lines.append("The new matter was told as it stands in the story. Keep every word of that, and explain only what is behind it.")
     elif world.left_behind and not quest:
@@ -589,6 +591,7 @@ class CardMaker:
         self._voices: dict[tuple[str, str], str] = {}  # empty: asked for once without an answer
         self._matters: dict[tuple[str, str], dict] = {}  # the facts of a quest or a situation: how far the text has come. Over without a text: asked for without an answer
         self._reminders: dict[tuple[str, str], list[str]] = {}  # by the mark of the text
+        self._private: dict[str, list] = {}  # what reached only the player's character in the opening
         self._first: dict[str, asyncio.Task] = {}  # the facts of a story that has no reply yet
         self.memory = Memory(store, roles)
         self.resting = False  # the player unloaded the models: nothing starts by itself until they go on
@@ -866,7 +869,7 @@ class CardMaker:
             at = self._matters.setdefault((story_id, key), matter.fresh())
             about, prompt, shape = fact_sources(story, world, quest, key), matter.QUEST_WRITER if quest else matter.SITUATION_WRITER, matter.QuestFacts if quest else matter.SituationFacts
             task = f'Settle the facts of the quest "{quest.name}".' if quest else f"Settle the facts behind this, which the story has just brought up: {world.brought_up[0]}" if key == "brought_up" else "Settle the facts of the situation the story is in now."
-            await matter.work_out(self.roles, story_id, matter.writer(prompt, self.roles.values(story_id)), shape, about, task, at)
+            await matter.work_out(self.roles, story_id, matter.writer(prompt, self.roles.values(story_id)), shape, about, task, at, lambda text: unshared.let_slip(world, "\n".join(t["text"] for t in story["turns"]), text))
             if not at["text"][0]:
                 if key == "brought_up":  # not asked for again after every reply
                     now = world_of(self.store.get_story(story_id))
@@ -891,6 +894,7 @@ class CardMaker:
 
     def forget_facts(self, story_id: str) -> None:
         self._matters.pop((story_id, "situation"), None)
+        self._private.pop(story_id, None)
 
     def unready(self, story: dict) -> bool:
         """Does the first reply have to wait for the facts? One without them spoils everything after it."""
@@ -902,9 +906,30 @@ class CardMaker:
             await asyncio.wait_for(asyncio.shield(self._first_facts(story_id)), LONGEST_WAIT)
         except (LLMError, NotFound, TimeoutError) as exc:
             log.warning("Working out the story failed: %s", exc)
+        self._keep_private(story_id, world)
         self.finish(story_id, world)
 
+    def _keep_private(self, story_id: str, world: World) -> None:
+        if found := self._private.get(story_id):
+            story = self.store.get_story(story_id)
+            unshared.keep(world, found, story.get("opening") or "", story["player"]["name"])
+
+    async def _find_private(self, story_id: str) -> None:
+        """First of all, because the facts and the first reply go by it."""
+        story, values = self.store.get_story(story_id), self.roles.values(story_id)
+        if story_id in self._private or not values["memory.facts"] or not values["memory.knowers"] or any(t["kind"] == "narrator" for t in story["turns"]):
+            return
+        self._private[story_id] = await unshared.ask(self.roles, story_id, world_of(story), story["player"]["name"], (story.get("opening") or "")[-2500:])
+
+        def change(state: dict) -> dict | None:
+            world = World(**state)
+            before = len(world.facts)
+            self._keep_private(story_id, world)
+            return world.model_dump() if len(world.facts) > before else None
+        self.store.map_states(story_id, change)
+
     async def _begin(self, story_id: str) -> None:
+        await self._find_private(story_id)
         await self._work_out(story_id, self._unexplained(self.store.get_story(story_id)))
         await self._remind(story_id)
 

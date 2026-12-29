@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
-Kind = Literal["promise", "debt", "secret_word", "relation", "hiding_place", "deal", "injury", "gift", "death", "rule", "other"]
+Kind = Literal["promise", "debt", "secret_word", "relation", "hiding_place", "deal", "injury", "gift", "death", "rule", "private", "other"]
 State = Literal["open", "settled", "replaced", "true"]
 TO_SETTLE = ("promise", "debt", "deal")  # these are open until somebody keeps, pays or breaks them
 A_REPLY = 2  # facts one reply may add
@@ -15,7 +15,7 @@ A_REPLY = 2  # facts one reply may add
 # A player who asks about a debt may not use any other word of it.
 ASKED_AS = {
     "promise": "promise swear word", "debt": "debt owe", "secret_word": "password secret", "relation": "", "hiding_place": "hide", "deal": "deal",
-    "injury": "hurt wound", "gift": "gift give", "death": "die kill", "rule": "rule allow forbid", "other": "",
+    "injury": "hurt wound", "gift": "gift give", "death": "die kill", "rule": "rule allow forbid", "private": "message letter whisper", "other": "",
 }
 
 
@@ -72,8 +72,20 @@ class FactTold(BaseModel):
     quote: str = Field("", description="At most twelve words, copied exactly from the passage, that show it")
 
 
-class Learning(BaseModel):
+class Private(BaseModel):
+    what: str = Field("", description="One sentence with names, never he or she: from whom it came and exactly what it says, such as Ada wrote to Ben on his phone that she is leaving the city. At most 30 words")
+    known_to: list[str] = Field([], description="Names of everyone besides the player's character who knows it: who wrote or said it, and whoever read or heard it too. Not those who were only near")
+    quote: str = Field("", description="At most twelve words, copied exactly from the passage, that show it")
+
+
+class Unshared(BaseModel):
     """Added when the app keeps track of who knows what."""
+
+    private: list[Private] = Field([], description="Usually empty")
+
+
+class Learning(BaseModel):
+    """The same, once there is something on record that somebody can learn."""
 
     facts_told: list[FactTold] = Field([], description="Usually empty")
 
@@ -93,7 +105,25 @@ REPORT = f"""
 - facts_changed: a fact on record that this passage settles or makes untrue, by its number. Talking about it changes nothing."""
 
 REPORT_TOLD = """
-- facts_told: somebody other than the player's character learned a fact on record in this passage, because it was said to them, they overheard it or they saw it. One entry for each person and fact."""
+- facts_told: somebody other than the player's character learned a fact on record in this passage, because it was said to them, they overheard it or they saw it. One entry for each person and fact. \
+Only what they really learned: whoever hears one part of a secret hasn't learned the other facts about it."""
+REPORT_PRIVATE = f"""
+- private: usually empty, at most {A_REPLY}. Something the player's character learned, sent or said that others who are there didn't notice: a message or a call on a phone, a letter, a whisper, a talk apart, a thought put in words, something only they saw. \
+Write down the secret itself, with its names, places and things: not that a message came, but what it says. Only what the player's character has learned by now: nothing that stands only in the record, least of all a SECRET of it. If the text doesn't tell what it says, leave it out, and so with a look, a gesture or a silence. \
+A wish that nobody is told is an entry of its own, because somebody can learn the secret without learning that it is one. \
+What is said aloud in front of the others is not private. Being in the same room as a phone or a letter is not knowing what it says."""
+# Only for the first reply: what stands in the opening was never a newest passage, so a secret in it would be on nobody's record.
+BEGAN = "How the story began, before that. Everything in it is on record except what is private, so take only entries for private from it, with quotes from it. Whoever has been told since then, in the newest passage, belongs to known_to:\n"
+EMPTY = re.compile(r"\b(?:unread|without (?:telling|saying|revealing|showing|explaining)|not (?:telling|saying|revealing|showing)|(?:did|could|does|can)(?: not|n['’]t) (?:make out|hear|say|tell|reveal|read|understand))\b", re.I)  # says that something was kept back, but not what
+SAYS = re.compile(r"\b(?:that|says?|said|wrote|writes|told)\b", re.I)
+
+
+def is_empty(what: str) -> bool:
+    """Does it only say that something was kept back? "She wrote that she is leaving, but did not say when" does say something."""
+    kept = EMPTY.search(what)
+    return bool(kept and not SAYS.search(what[:kept.start()]))
+
+
 EVERYONE = "everyone"
 
 COLLECTOR = f"""You go through an older part of an interactive story and collect the lasting facts in it, so that the narrator gets them right much later.

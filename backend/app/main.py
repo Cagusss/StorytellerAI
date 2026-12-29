@@ -1366,7 +1366,8 @@ def create_app(
         after = store.edit_turn(story_id, turn_id, body.text)
         if len(memory.words(old) - memory.words(body.text)) + len(memory.words(body.text) - memory.words(old)) > 3 and old and all(t["kind"] != "narrator" for t in after["turns"]):
             await cards.pause(story_id)
-            store.save_state(story_id, {**after["state"], "situations": []})  # another opening has other facts
+            facts = {k: f for k, f in (after["state"].get("facts") or {}).items() if f["kind"] != "private" or f["source"] or f["own"] or f["edited"]}
+            store.save_state(story_id, {**after["state"], "situations": [], "facts": facts})  # another opening has other facts, and other secrets
             cards.forget_facts(story_id)
             generator.resume_cards(story_id)
             after = store.get_story(story_id)

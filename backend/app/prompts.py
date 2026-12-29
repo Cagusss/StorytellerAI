@@ -21,7 +21,8 @@ How to write:
 - What the player does works the way they say, unless something already told or noted stands against it. Only what is risky or opposed can fail or have a price.
 - If the player names an ordinary thing that wasn't told yet and that this world could have here, such as a stream, a wall, stairs or berries, it is there. If it can't be right here, they go on until they reach it. \
 Never tell the player that it doesn't exist. Only what would be a clear advantage, such as money, a weapon, a helper or a way past an obstacle, has to be known already.
-- Characters have their own goals and remember what happened.
+- Characters have their own goals and remember what happened to them.
+- Each character knows only what they saw, heard or were told themselves. What the player's character thinks, reads or gets in private, such as a message on a phone, a letter or a whisper, is unknown to everyone else, also to those beside them: they don't mention it, hint at it or act on it until somebody tells them. They may notice that a message came, and ask.
 - Stay consistent with the setup and earlier events.
 - Output only story text: no headings, notes, option lists or comments about these instructions."""
 
@@ -247,6 +248,27 @@ REMEMBER = (
     "Nobody else answers in their place, denies it or corrects it. Whoever is near may react afterwards, but only from what they were there for or were told. "
     "If neither the notes nor the story tell it, whoever was spoken to says what they can know, or openly that they don't know, and nothing about the past is made up. Don't mention these rules.)"
 )
+# The last of the notes, right before the player's words: the rule at the top is far away by then, and after those words other rules follow, which would bury them.
+APART = (
+    "\nWho knows what: What {name} read, thought or got in private is known only to {name} and whoever it came from. {others} did not read or hear it: nobody else brings it up, hints at it or guesses whom it came from until it is said aloud or shown to them. "
+    "What {name} says aloud is heard, and they answer it from what they know themselves. Whoever was told a part knows only that part. If the notes say that one of them knows more, they keep it back as the notes say."
+)
+APART_SIGNS = re.compile(r"\b(?:letters?|notes?|messages?|messaged|texts?|texted|phones?|e-?mails?|writes|wrote|whisper\w*|earpiece|headset|earbuds?|telepath\w*|diary|journal|scrolls?|telegrams?|comlink|in private|privately|under (?:his|her|their|my|your) breath|in(?:to)? (?:my|your) (?:ear|head|mind)|to (?:myself|yourself)|secret\w*|secretly|I (?:think|wonder))\b", re.I)
+
+
+def kept_apart(world: World, name: str, turns: list[dict]) -> str:
+    """The reminder that the others don't know what only the player's character does, when it may matter: the last pages tell of a letter, a whisper
+    or the like, or something private is on record that somebody here doesn't know."""
+    here = memory.awake_here(world)
+    if not here or not turns or turns[-1]["kind"] not in ("do", "say", "story"):
+        return ""
+    hidden = any(f.kind == "private" and f.live and memory.EVERYONE not in f.known_by and {*here} - {*f.known_by} for f in world.facts.values())
+    if not hidden and not any(APART_SIGNS.search(t["text"]) for t in turns[-4:]):
+        return ""
+    others = "all who are there" if len(here) > 3 else " and ".join(here)
+    return APART.replace("{name}", name).replace("{others}", others)
+
+
 _OWN = re.compile(r"\b(?:I|me|my|mine|myself|we|us|our|ours)\b", re.I)
 _OTHERS = re.compile(r"\b(?:you|your|yours|ye|thee|thou)\b", re.I)
 _ASKS = re.compile(r"^(?:\W|\b(?:and|so|but|well|h+m+|wait|now|then|again|oh|tell me|to|from|for|with|in|at)\b)*(?:who|whom|whose|what|where|when|why|how|which|do|did|have|had|is|was|were)\b", re.I)  # "So we are there?" is said to somebody
@@ -353,7 +375,7 @@ def _build(story: dict, values: Values, turns: list[dict], num_ctx: int, reserve
     messages = [_as_message(t) for t in turns]
     # A "continue" line may have to go in front of a reply.
     costs = [estimate_tokens(m["content"]) + (filler if m["role"] == "assistant" else 0) for m in messages]
-    setup = estimate_tokens(system_prompt(story, values)) + estimate_tokens(NOTES + LENGTH[values["writing.reply_length"]] + max(let_it, ANSWER, REMEMBER, key=len) + OWN_WORDS + state.text + behind + (for_now := now_note(values))) + estimate_tokens(TRIMMED) + filler
+    setup = estimate_tokens(system_prompt(story, values)) + estimate_tokens(NOTES + LENGTH[values["writing.reply_length"]] + max(let_it, ANSWER, REMEMBER, key=len) + OWN_WORDS + (apart := kept_apart(world, name, turns) if values["memory.knowers"] else "") + state.text + behind + (for_now := now_note(values))) + estimate_tokens(TRIMMED) + filler
     budget = num_ctx - reserve
     if setup > budget:
         raise SetupTooLong(
@@ -412,7 +434,7 @@ def _build(story: dict, values: Values, turns: list[dict], num_ctx: int, reserve
     if turns and turns[-1]["kind"] in ("do", "say") and values["writing.sense"] and not own:
         out[-1]["content"] += OWN_WORDS
     out[-1]["content"] += for_now
-    out[-1] = {"role": "user", "content": NOTES.format(state=state.text + behind, facts=facts, recalled=recalled, length=LENGTH[values["writing.reply_length"]]) + out[-1]["content"]}
+    out[-1] = {"role": "user", "content": NOTES.format(state=state.text + behind, facts=facts, recalled=recalled + apart, length=LENGTH[values["writing.reply_length"]]) + out[-1]["content"]}
     used = setup + taken + sum(costs[start:]) + (estimate_tokens(earlier) if earlier else 0) + (estimate_tokens(recalled) if recalled else 0)
     setting = sum(estimate_tokens(f"## {label}\n{value.strip()}") - 8 for label, value in setting_parts(story) if value.strip())
     kinds = {"world": setting + state.lore, "cards": memory.tokens(state.text + behind) - state.lore, "memories": taken + sum(estimate_tokens(x) for x in (earlier, recalled) if x), "story": sum(costs[start:])}
