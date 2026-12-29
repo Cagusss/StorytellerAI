@@ -507,7 +507,7 @@ class Table:
         if kept:
             body.used["fight:soak"] = body.used.get("fight:soak", 0) + kept
             amount -= kept
-            self.sums.append(f"Armor takes {kept}, {amount} is left.")
+            self.sums.append(f"Armor takes {kept} of it, {f'{amount} goes through' if amount else 'nothing goes through'}.")
         if body.temp_hp and amount:
             numb = min(body.temp_hp, amount)
             body.temp_hp -= numb

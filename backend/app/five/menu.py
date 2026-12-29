@@ -11,7 +11,7 @@ COSTS = ("action", "bonus", "reaction", "free")
 BASIC = (("dodge", "Dodge", "Attacks against you have disadvantage until your next turn, and you have advantage on Dexterity saves.", "self"),
          ("dash", "Dash", "Move up to your speed again.", "self"), ("disengage", "Disengage", "Move away without giving enemies an opening.", "self"),
          ("help", "Help", "A companion has advantage on their next attack or check.", "ally"), ("hide", "Hide", "A Stealth check against 15 or the enemies' watchfulness. Unseen, you attack with advantage.", "self"),
-         ("grapple", "Grapple", "Grab a creature: it can't move away. Takes one attack.", "enemy"), ("shove", "Shove", "Knock a creature down. Takes one attack.", "enemy"))
+         ("grapple", "Grapple", "Grab a creature: it can't move away. Takes one attack, and the creature makes a save instead of you rolling to hit.", "enemy"), ("shove", "Shove", "Knock a creature down. Takes one attack, and the creature makes a save instead of you rolling to hit.", "enemy"))
 
 
 def menu(table: Table) -> dict:

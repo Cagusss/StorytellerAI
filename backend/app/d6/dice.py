@@ -1,5 +1,6 @@
 """Dice codes such as 3D+1, kept as pips: three pips are one die. One die of every roll is wild."""
 import re
+from functools import lru_cache
 
 from ..five.dice import Tape
 
@@ -37,6 +38,35 @@ def throw(tape: Tape, n: int, extra: int = 0) -> dict:
     if slip:  # the wild die and the best other one don't count
         total -= 1 + max(plain, default=0)
     return {"dice": plain, "wild": wild, "bought": [sum(b) for b in bought], "total": max(0, total), "slip": slip, "code": code(n)}
+
+
+@lru_cache(maxsize=2000)
+def chance(n: int, target: int) -> float:
+    """How likely a roll of `n` pips reaches the number, with everything the wild die does."""
+    count, rest = n // 3, max(0, n) % 3
+    if count < 1:
+        return float(rest >= target)
+    # by total and best die of the plain ones
+    plain = {(0, 0): 1.0}
+    for _ in range(count - 1):
+        new: dict = {}
+        for (total, best), p in plain.items():
+            for face in range(1, 7):
+                key = (total + face, max(best, face))
+                new[key] = new.get(key, 0) + p / 6
+        plain = new
+    out = 0.0
+    for (total, best), p in plain.items():
+        if max(0, total - best + rest) >= target:  # the slip
+            out += p / 6
+        need = target - total - rest
+        out += p * sum(1 / 6 for face in range(2, 6) if face >= need)
+        add, part = 6, 1 / 6
+        for _ in range(11):
+            out += p * sum(part / 6 for face in range(1, 6) if add + face >= need)
+            add, part = add + 6, part / 6
+        out += p * part * (add >= need)
+    return min(1.0, out)
 
 
 def explode(tape: Tape) -> list[int]:

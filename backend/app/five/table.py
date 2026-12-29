@@ -1046,6 +1046,8 @@ class Table(Ops, Things):
         r = self.d20(by, "attack", ability, guard, bonuses, f"{w.name}", other=target, attack=w, spell=spell, spell_id=base["spell_id"], adv=adv, dis=dis)
         base["net"], base["die"] = r["net"], r["die"]
         hit, crit = r["ok"], r["crit"]
+        if crit and r["die"] < 20:
+            self.sums.append(f"For {by.name} a {r['die']} on the die is already a critical hit.")
         if brutal:
             by.effect("reckless")["mods"].insert(0, {"k": "adv", "on": "attack", "ability": ["str"]})
         if hit and not w.ranged and target.conditions & {"paralyzed", "unconscious"}:
@@ -1217,6 +1219,7 @@ class Table(Ops, Things):
     def _missed(self, by, w, target, r, base, ctx) -> bool:
         dealt = 0
         if w.mastery == "graze" and by.mod(w.ability) > 0:
+            self.sums.append("The weapon's mastery Graze does the ability modifier as damage even on a miss.")
             dealt = self.deal(target, [[by.mod(w.ability), w.type]], by)
         if w.kind == "spell" and by.has("potent_cantrip") and (base["spell"] or {}).get("level") == 0:
             dealt = self.deal(target, [[self.throw(w.dice, {**by.env(ability=ctx.get("cast_ability"))}) // 2, w.type]], by)
@@ -1301,6 +1304,7 @@ class Table(Ops, Things):
                 self._react(target, t, paid)
                 if not t.get("one"):
                     self.add_effect(target, {"id": "shield", "name": name, "by": target.id, "rounds": 1, "mods": [{"k": "ac", "value": t["value"]}], "hidden": True})
+                self.sums.append(f"{name} raises the armor class from {r['target']} to {r['target'] + t['value']}, and that is what this attack had to reach.")
                 self.say(f"{target.name} {'casts' if paid else 'uses'} {name}; the attack glances off", target)
                 return False
         return True

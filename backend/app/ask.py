@@ -4,7 +4,8 @@ import random
 import re
 from functools import lru_cache
 
-from .d6.dice import code
+from .d6.dice import chance, code
+from .d6.draft import prices
 from .five.dice import Tape
 from .llm import ChatRequest, LLMError
 from .prompts import estimate_tokens
@@ -15,8 +16,9 @@ from .thinkfilter import ThinkFilter
 from .world import plain, world_of
 
 TASK = """You explain the rules of a game to its player, in a window beside the story. You are not the narrator: tell no story and invent nothing.
-Answer only from the rules and numbers below. The app has done all the sums: use its numbers as they are and don't reckon again. Name the numbers that matter and show the sum. If the answer isn't in them, say that you don't know it.
-Say whose numbers they are: those of the player's character or of somebody else. If the player is wrong about something, say so kindly. Answer the question in the first sentence, then explain. At most 120 words, plain words, no headings. Answer in the language of the question."""
+Answer only from the rules and numbers below. The app has done all the sums, and everything that still counts is in them already: use its numbers as they are, never add or take off anything, and never work out a number that isn't there. Name the numbers that matter and show the app's sum. If the answer isn't there, say that you don't know it.
+What happened is over. For what the player can do now, only the parts after it count.
+Say whose numbers they are: those of the player's character or of somebody else. If the player is wrong about something, say so kindly. Answer the question in the first sentence, then explain, and stay with what was asked. At most 120 words, plain words, no headings. Answer in the language of the question."""
 THINKING, ANSWER = 3000, 500  # tokens
 KEPT = 3  # earlier questions of the window that go along
 ROLLS = 6  # replies with dice that are looked at
@@ -35,13 +37,13 @@ RULES = {
 - In a round everyone has one action, one bonus action, one reaction and a move. The Attack action can hold more than one attack from some class levels on.
 - Damage is rolled only after a hit: the dice of the weapon plus the ability modifier. Resistance halves it, vulnerability doubles it, immunity cancels it. Temporary hit points are lost first.
 - A saving throw is a d20 plus the bonus of the save against the difficulty of the spell or effect. Often a success halves the damage.
-- Spells above cantrips use a spell slot of their level or higher. Only one spell that needs concentration can last at a time, and damage can end it.
+- Spells above cantrips use a spell slot of their level or higher. In one turn only one spell can use a slot; cantrips, and reactions such as Shield in somebody else's turn, come on top. Only one spell that needs concentration can last at a time, and damage can end it.
 - At 0 hit points a character falls and rolls a d20 each turn: 10 or more is a success. Three successes mean stable, three failures death.
 - A short rest lets hit dice be spent to heal. A long rest gives back all hit points and spell slots.""",
     "pf2e": """- A check is a d20 plus the bonus, against a difficulty. An attack goes against armor class. Reaching it is a success, 10 or more above it a critical success, 10 or more below it a critical failure. A 20 on the die moves the result one step up, a 1 one step down.
 - A critical hit doubles the damage. Damage is rolled only after a hit. Resistance takes a fixed number off, weakness adds one.
 - A turn has three actions, and one reaction outside it. An attack takes one action, most spells two.
-- The second attack in a turn is 5 worse and every later one 10 worse; with an agile weapon 4 and 8. This starts anew each turn.
+- The second attack in a turn is 5 worse and every later one 10 worse; with an agile weapon 4 and 8. This starts anew each turn. Trip, Grapple, Shove, Disarm and Reposition count as attacks here too.
 - Bonuses of the same kind (circumstance, status, item) don't add up: only the best counts.
 - Frightened, sickened and similar conditions take their number off checks. Frightened falls by 1 each turn. Off guard means 2 less armor class.
 - A raised shield gives armor class until the next turn and can take part of a blow.
@@ -50,10 +52,11 @@ RULES = {
 - To attack, roll the skill of the weapon. Without training in the skill its attribute is rolled{unskilled}. A hit needs 10, or more if the target dodges, parries or takes cover.
 - One die of every roll is wild: a 6 is rolled again and added; a 1 is a slip, and it and the best other die don't count.
 - Up to 4 actions fit in one round. They are chosen before the round begins. Every action after the first takes one die from all actions of that round, the first one included. No roll goes below 1D. Using a Force power is an action, and so is parrying, dodging or aiming.
-- Only after a hit the damage is rolled: the weapon's dice, and for blades and fists the strength damage too. The target rolls Strength plus armor against it. {wounds}
+- Only after a hit the damage is rolled: the weapon's dice, and with muscle weapons and fists the strength damage too. Where the app names no strength damage, a weapon gets none. The target rolls Strength plus armor against it. {wounds}
+- Aiming is an action and gives one die more for the next shot, up to three when you keep aiming. Aiming and shooting in the same round cancel out, because the second action costs a die.
 - A wound takes 1D from everything, a severe wound 2D, being nearly out 3D. Being stunned takes 1D.
-- Character Points: 1 or 2 can be added to one action, never more, and each is one die more on its roll. {points} Outside a fight they also raise a skill or attribute for good. A finished quest brings 6 points, a won fight 1 to 3. Spent points are gone.
-- A Fate Point doubles all of the character's own dice for one round.
+- Character Points: 1 or 2 can be added to one action, never more, and each is one die more on its roll. {points} Outside a fight they also raise a skill or attribute for good, a pip at a time, and each only once between two finished quests. A finished quest brings 6 points, a won fight 1 to 3. Spent points are gone.
+- A Fate Point doubles all of the character's own dice for one round, before anything is taken off.
 - Force powers need their number and give nothing more for a higher roll, except a hard push. Targets of skill rolls: easy 8, medium 13, hard 18, very hard 23.""",
     "cwn": """- An attack is a d20 plus the bonus to hit, against armor class: one for shots and one for melee. A 20 always hits and a 1 always misses.
 - A skill check is 2d6 plus the skill and the attribute modifier: easy 6, medium 8, hard 10, very hard 12. Untrained is 1 less.
@@ -74,9 +77,10 @@ def rules_for(world, difficulty: str) -> str:
         less, off = str(world.house("rules.d6_unskilled", "3")), world.current_sheet.auto_off
         text = text.format(
             unskilled=f" and {less} is taken off the total" if less != "0" else ", without a penalty",
-            wounds="What is above that comes off the body points." if world.house("rules.d6_damage", "wounds") == "body" else "Only damage above that hurts: 1 to 3 above stuns, 4 to 8 wounds, more is worse. Otherwise the hit does nothing.",
+            wounds="What is above that comes off the body points." if world.house("rules.d6_damage", "wounds") == "body" else "Only damage above that hurts: 1 to 3 above stuns, 4 to 8 wounds, 9 to 12 takes out of the fight, 13 to 15 is a mortal wound, 16 or more kills. A second wound makes it a severe wound. Otherwise the hit does nothing. Enemies without a name go down at the first wound. One blow never kills the player's character or a companion outright: a mortal wound is the worst it can do.",
             points=" ".join(("The app is set not to spend one by itself on a near miss." if "character-points" in off else "The app spends one by itself when a roll misses by 4 or less.",
                              "It is set not to spend any against being taken down." if "last-stand" in off else "It spends up to two when a blow would take the character down.")))
+    text += "\n- Where an ability of the character says something else, the ability counts."
     return "\n".join(x for x in (text, HOUSE.get(difficulty, "")) if x)
 
 
@@ -176,11 +180,11 @@ def _d6_next(table, shown: dict) -> list[str]:
     if dodges:
         out.append("“Always dodge as well” is on, so in a fight the dodge is one of these actions.")
 
-    def dice(skill: str, extra: int = 0) -> str:
+    def dice(skill: str, extra: int = 0, target: int = 0, flat: int = 0) -> str:
         each = []
         for n in range(1, 5):
-            whole = hero.total(skill) + extra - 3 * (hero.hindered + n - 1)
-            each.append(f"{n} action{'s' if n > 1 else ''} {code(max(3, whole))}")
+            whole = max(3, hero.total(skill) + extra - 3 * (hero.hindered + n - 1))
+            each.append(f"{n} action{'s' if n > 1 else ''} {code(whole)}" + (f" ({100 * chance(whole, target - flat):.0f}% to reach {target})" if target else ""))
         return ", ".join(each)
 
     def made(skill: str, extra: int = 0) -> str:
@@ -191,16 +195,20 @@ def _d6_next(table, shown: dict) -> list[str]:
         flat = [(b["name"], b["value"]) for b in hero.bonuses(w.skill)] + ([("untrained", -table.unskilled)] if w.skill not in hero.trained and table.unskilled else [])
         total = sum(v for _, v in flat)
         after = f"; then {', '.join(f'{n} {v:+d}' for n, v in flat)}, together {total:+d} on the total" if flat else ""
-        hurt = f"{code(w.damage)} + strength damage {code(hero.strength_damage)} = {hero.shown(w)}" if w.strength else hero.shown(w)
-        out.append(f"Attack with {w.name} ({table.name_of(w.skill)}: {made(w.skill, extra)}): {dice(w.skill, extra)}{after}. Needed 10, or more if the target defends. Damage after a hit: {hurt}")
+        hurt = f"{code(w.damage)} + strength damage {code(hero.strength_damage)} = {hero.shown(w)}" if w.strength else f"{hero.shown(w)}, without strength damage"
+        out.append(f"Attack with {w.name} ({table.name_of(w.skill)}: {made(w.skill, extra)}): {dice(w.skill, extra, 10, total)}{after}. Needed 10, or more if the target defends. Damage after a hit: {hurt}")
     for name, skill in (("Dodge", "dodge"), ("Parry", "melee combat")):
         out.append(f"{name} ({made(skill)}): {dice(skill)}")
     powers: dict[str, list[str]] = {}
+    alone = lambda p: 100 * chance(max(3, hero.total(p["skill"]) - 3 * hero.hindered), p["difficulty"])  # noqa: E731
     for id_, p in table.pack.powers.items():
         if hero.total(p["skill"]) >= 3 and any(a["id"] == f"power:{id_}" and a["ready"] for a in shown["actions"]):
-            powers.setdefault(p["skill"], []).append(f"{p['name']} {p['difficulty']}")
+            powers.setdefault(p["skill"], []).append(f"{p['name']} {p['difficulty']} ({alone(p):.0f}%)")
+    if hero.sheet.fate_points and not hero.fate:
+        doubled = {table.name_of(s): code(max(3, 2 * hero.total(s) - 3 * hero.hindered)) for s in dict.fromkeys([*(w.skill for w in list(hero.weapons().values())[:6]), "dodge", *powers])}
+        out.append("With a Fate Point, as the only action: " + ", ".join(f"{n} {c}" for n, c in doubled.items()) + "; each further action takes 1D off")
     for skill, some in powers.items():
-        out.append(f"Force powers with {table.name_of(skill)} ({made(skill)}): {dice(skill)}. Needed for each: {', '.join(some)}")
+        out.append(f"Force powers with {table.name_of(skill)} ({made(skill)}): {dice(skill)}. Needed for each, with the chance as the only action: {', '.join(some)}")
     return out
 
 
@@ -226,6 +234,10 @@ def _d20_next(world, table, shown: dict) -> list[str]:
     return out[:14]
 
 
+def _number(s: dict) -> str:
+    return s.get("code") or (f"needs {s['needs']}" if "needs" in s else f"{s['bonus']:+d}")
+
+
 def standing(world, name: str) -> tuple[list[dict], dict | None]:
     """The character and what the next round could be, as the app reckons it. Also what the actions window shows."""
     sheet = world.current_sheet
@@ -233,42 +245,75 @@ def standing(world, name: str) -> tuple[list[dict], dict | None]:
     if not built(world):
         lines = [sheet.summary(), *([f"Carries: {carried}"] if carried else [])]
         if world.rules_mode == "simple_d20":
-            lines.append("Bonus of each check: " + ", ".join(f"{s} {n + sheet.level // 2:+d}" for s, n in sheet.skills.items()))
+            lines.append(f"A short rest gives back up to {max(1, sheet.max_hp // 2)} hit points, a long rest all")
+            lines.append(f"Level {sheet.level}. Bonus of each check, with half the level in it: " + ", ".join(f"{s} {n + sheet.level // 2:+d}" for s, n in sheet.skills.items()))
         return [{"title": f"{name}, the player's character", "lines": lines}], None
     system = engine(world)
     table = system.seat(world, name, Tape(random.Random(0)))
     shown, d6 = system.menu(table), world.rules_mode == "opend6"
-    number = lambda s: s.get("code") or (f"needs {s['needs']}" if "needs" in s else f"{s['bonus']:+d}")  # noqa: E731
     who = [f"{sheet.class_name or 'No class'}, level {sheet.level}" if not d6 else sheet.class_name, system.health_of(table.hero) if d6 else f"{sheet.hp} of {sheet.max_hp} hit points" + (f", {shown['temp_hp']} temporary" if shown.get("temp_hp") else "")]
     if not d6 and (ac := getattr(sheet, "armor_class", None)):
-        who.append(f"armor class {ac}")
+        melee = getattr(sheet, "melee_ac", None)
+        who.append(f"armor class {ac}" + (f" against shots and {melee} in melee" if melee else ""))
     lines = [", ".join(x for x in who if x)]
-    lines.append(("Attributes: " if d6 else "Saves: ") + ", ".join(f"{s['name']} {number(s)}" for s in shown["saves"]))
+    lines.append(("Attributes: " if d6 else "Saves: ") + ", ".join(f"{s['name']} {_number(s)}" for s in shown["saves"]))
+    lines.append("Every number here has all its bonuses in it.")
     trained = [s for s in shown["skills"] if s["trained"]]
-    lines.append("Trained: " + (", ".join(f"{s['name']} {number(s)}" for s in trained) or "nothing"))
+    lines.append("Trained: " + (", ".join(f"{s['name']} {_number(s)}" for s in trained) or "nothing"))
     if not d6:
-        lines.append("Not trained: " + ", ".join(f"{s['name']} {number(s)}" for s in shown["skills"] if not s["trained"]))
+        lines.append("Not trained: " + ", ".join(f"{s['name']} {_number(s)}" for s in shown["skills"] if not s["trained"]))
     if shown.get("resist"):
-        lines.append(("Holds " if d6 else "Resists ") + ", ".join(shown["resist"]))
+        hero = table.hero
+        worn = [f"{(getattr(hero, 'armored', None) or ['armor'])[0]} {code(hero.worn)}"] if d6 and hero.worn else []
+        lines.append(("Holds " if d6 else "Resists ") + ", ".join(shown["resist"]) + (f" ({' + '.join([*([] if hero.body_points else [f'Strength {code(hero.total('strength'))}']), *worn])}{'' if worn else '; wears no armor'})" if d6 else ""))
     for p in shown["pools"]:
-        lines.append(f"{p['name']}: {p['left']} left" + (f" of {p['max']}" if not p.get("points") and p["max"] else "") + ("; at most 2 on one action" if d6 and p["id"] == "character" else "") + (f"; comes back: {p['back']}" if p.get("back") else ""))
+        lines.append(f"{p['name']}: {p['left']}{f' of {p['max']}' if not p.get('points') and p['max'] else ''} left{', so nothing of it is used up' if p['left'] == p['max'] and not p.get('points') else ''}" + ("; at most 2 on one action" if d6 and p["id"] == "character" else "") + (f"; comes back: {p['back']}" if p.get("back") else ""))
     if shown["slots"]:
+        lines.append("Spells ready to cast: " + ", ".join(a["name"] for a in shown["actions"] if a["kind"] == "spell"))
         lines.append("Spell slots left: " + ", ".join(f"level {s['level']}: {s['left']} of {s['max']}" for s in shown["slots"]))
     if carried:
         lines.append(f"Carries: {carried}")
+    if d6 and (open_ := [p for p in prices(sheet) if not p["done"] and (p["cost"] <= sheet.character_points or p["id"] in table.hero.trained)]):
+        lines.append("Character Points for one pip more, without what is only going on for now: " + ", ".join(f"{p['name']} {p['now']} to {p['next']} costs {p['cost']}" for p in sorted(open_, key=lambda p: (p["id"] not in table.hero.trained, p["cost"]))[:20]))
+    if able := _abilities(shown):
+        lines.append(f"Abilities: {' '.join(able)}")
     on = [a["name"] for a in shown["automatic"] if not a.get("off")]
     off = [a["name"] for a in shown["automatic"] if a.get("off")]
     if on:
         lines.append(f"The app does by itself: {'; '.join(on)}")
     if off:
         lines.append(f"Turned off, so the app doesn't do it: {'; '.join(off)}")
+    extra = {}
+    if world.rules_mode == "dnd5e":
+        best = max(sheet.modifier("strength"), sheet.modifier("dexterity") if table.hero.is_monk else -9)
+        extra = dict.fromkeys(("Grapple", "Shove"), f" The creature has to reach {8 + sheet.proficiency + best} with its save.")
+    ways = [f"{a['name']}: {a['text']}{extra.get(a['name'], '')}" + (f" (d20 {a['hit']:+d})" if isinstance(a.get("hit"), int) else "") for a in shown["actions"] if a["kind"] not in ("attack", "offhand", "spell", "power") and a.get("text")]
     out = [{"title": "The next round" if shown["fighting"] else "If it came to a fight", "lines": _d6_next(table, shown) if d6 else _d20_next(world, table, shown)}]
-    if effects := _effects(shown, table.hero if d6 else None):
+    hidden = [e for e in getattr(sheet, "effects", []) if e.get("hidden") and not d6]  # such as the spell Shield: on for a moment
+    effects = _effects(shown, table.hero if d6 else None)
+    for e in hidden:
+        armor = sum(m["value"] for m in e.get("mods") or [] if m.get("k") == "ac" and isinstance(m.get("value"), int))
+        effects.append(e["name"] + (f" ({armor:+d} armor class)" if armor else "") + (": only until the character's next turn begins" if e.get("rounds") == 1 else ""))
+    if ways:
+        out.append({"title": "What else can be done in a round", "lines": [w if len(w) <= 260 else w[:260] + "…" for w in ways[:30]]})
+    if effects:
         out.append({"title": f"Going on for {name}, already counted above", "lines": effects})
+    else:
+        out.append({"title": f"Going on for {name}", "lines": ["Nothing. Whatever helped or hindered in earlier rounds is over."]})
     out.append({"title": f"{name}, the player's character", "lines": lines})
     if shown["foes"]:
         out.append({"title": "Enemies", "lines": [f"{f['name']}: {_hurt(f, d6)}{', ' + ', '.join(f['conditions']) if f['conditions'] else ''}{', ' + f['facts'] if f.get('facts') else ''}" for f in shown["foes"]]})
     return out, shown
+
+
+def _abilities(shown: dict) -> list[str]:
+    """What the character is good at besides numbers, each in its first sentences."""
+    out = {}
+    for f in shown["features"]:
+        text = " ".join(re.sub(r"\*+", "", f.get("text") or "").split())
+        short = text if len(text) <= 260 else text[:260].rpartition(". ")[0] + "." if ". " in text[:260] else text[:260] + "…"
+        out[f["name"]] = f"{f['name']}: {short}" if short else f"{f['name']}."
+    return list(out.values())[:30]
 
 
 def _hurt(f: dict, d6: bool) -> str:
@@ -296,16 +341,25 @@ def book(mode: str) -> dict[str, tuple[str, str]]:
     return out
 
 
+def _stem(word: str) -> str:
+    """ "grappling" is "grapple"."""
+    return re.sub(r"(?:ing|ed|es|s|e)$", "", word) if len(word) > 4 else word
+
+
 def named(world, shown: dict | None, question: str) -> list[str]:
     """What the player asks about by name: first as it is for this character, then as the rules have it."""
     if not shown:
         return []
     asked, found = f" {plain(question)} ", {}
     asked += re.sub(r"s(?= )", "", asked)  # "blaster rifles"
-    here = lambda n: len(n) > 2 and f" {n} " in asked  # noqa: E731
+    words = {_stem(w) for w in plain(question).split()}
+    here = lambda n: len(n) > 2 and (f" {n} " in asked or {_stem(w) for w in n.split() if w not in ("a", "an", "the", "of", "to")} <= words)  # noqa: E731
     for a in shown["actions"]:
         if here(key := plain(a["name"])) and a.get("text"):
             found[key] = f"{a['name']}: {a['text']}"
+    for word, skill in (shown.get("alike") or {}).items():
+        if here(word) and plain(skill) != word and (s := next((s for s in shown["skills"] if s["name"] == skill), None)):
+            found[word] = f"{word.capitalize()} is rolled with {skill}: {_number(s)} for this character, every bonus included{'' if s['trained'] else ', untrained'}"
     for f in shown["features"]:
         if here(key := plain(re.sub(r" \(.*\)$|:.*$", "", f["name"]))) and f.get("text"):
             found.setdefault(key, f"{f['name']}: {f['text']}")
@@ -324,12 +378,14 @@ def facts(story: dict, question: str, room: int, difficulty: str = "normal") -> 
     about = named(world, shown, question)
     write = lambda s: f"{s['title'].upper()}\n" + "\n".join(f"- {x}" for x in s["lines"])  # noqa: E731
     parts = [f"RULES ({NAMES[world.rules_mode]})\n{rules_for(world, difficulty)}", *(["FROM THE RULES\n" + "\n".join(f"- {x}" for x in about)] if about else []), *map(write, now)]
+    before = len(parts) - len(now)
     rounds, room = [], room - estimate_tokens("\n\n".join(parts))
     for r in happened(story):
         if (room := room - estimate_tokens(write(r))) < 0:
             break
         rounds.append(r)
-    text = "\n\n".join([*parts, "WHAT HAPPENED, WITH ALL ROLLS\n" + ("\n\n".join(map(write, rounds)) if rounds else "No dice were rolled in the newest replies.")])
+    past = "WHAT HAPPENED, WITH ALL ROLLS\n" + ("\n\n".join(map(write, rounds)) if rounds else "No dice were rolled in the newest replies.")
+    text = "\n\n".join([*parts[:before], past, "HOW IT IS NOW", *parts[before:]])
     aside = [*([{"title": "From the rules", "lines": about}] if about else []), *rounds[:2], *now]
     return text, aside
 
