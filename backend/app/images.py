@@ -869,7 +869,7 @@ class ImageQueue:
         self.on_player: Callable[[str, Path], None] | None = None  # a portrait of the player's character was made
         self.videos = None  # set by videos.py, which shares this queue
         generator.before_reply = self.yield_card
-        generator.after_reply = self.picture_new_place
+        generator.after_reply = self.after_reply
 
     def start(self) -> None:
         self.store.requeue_unfinished_images()
@@ -979,6 +979,26 @@ class ImageQueue:
         if "krea" in guide.option and not params["guide"]["krea"]:
             params["guide_note"] += " This Forge lacks the add-on “Krea 2 Edit V2”, so they may look less alike."
         return [file.read_bytes() for _, file in known]
+
+    def after_reply(self, story_id: str) -> None:
+        self.picture_new_place(story_id)
+        self.picture_world_people(story_id)
+
+    def picture_world_people(self, story_id: str) -> None:
+        """People of a world come with a finished card, so no card of theirs is ever finished in play. They get a portrait when they first turn up.
+        Only then: whoever had one taken away isn't given another after every reply."""
+        values = self.roles.values(story_id)
+        if not values["images.auto_portrait"] or not self._auto_allowed(values):
+            return
+        try:
+            story = self.store.get_story(story_id)
+            told = [t["seq"] for t in story["turns"] if t["kind"] == "narrator"]
+            before = self.store.state_before(story_id, told[-1]).get("characters") or {} if len(told) > 1 else {}
+        except NotFound:
+            return
+        for key, person in (story["state"].get("characters") or {}).items():
+            if person.get("here") and person.get("world_card") and not person.get("card") and not (before.get(key) or {}).get("here"):
+                self.picture_new_character(story_id, key)
 
     def picture_new_place(self, story_id: str) -> None:
         """After a turn: a place seen for the first time gets a picture by itself."""

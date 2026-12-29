@@ -270,8 +270,8 @@ ALL = (
       "The first time you are at a place, a picture of it is made for the background and its card. With “take turns” on the "
       "graphics card, the story model leaves it for that long, so a reply you ask for right then starts later."),
     S("images.auto_portrait", "Portrait for every new character", "bool", True,
-      "Made in the background when a new character card is finished, after pictures of places and those you asked for. "
-      "Cards that already exist get one only when you ask."),
+      "Made in the background when a new character card is finished, or when someone from your world first turns up in the story, after pictures of places and those you asked for. "
+      "Others get one only when you ask. If images “take turns” on the graphics card, “Let automatic portraits use the graphics card” has to be on too."),
     S("images.portrait_framing", "What a portrait shows", "choice", "shoulders", options=(
         ("face", "The face only"), ("shoulders", "Head and shoulders"), ("three_quarter", "Three-quarter: down to the thighs"), ("whole", "The whole character")),
       help="For portraits made by themselves, and what the button on a card begins with."),
@@ -280,7 +280,7 @@ ALL = (
       "Other models, larger groups, and pictures made on the processor, follow the text only. Pictures take about half as long again."),
     S("images.auto_in_turns", "Let automatic portraits use the graphics card", "bool", False,
       "Only for “take turns”: the story model is unloaded for each picture, so the next reply starts later. "
-      "Off: in that mode only your own character gets one by itself, others when you ask.", per_story=False),
+      "Off: in that mode only your own character gets one by itself, others when you ask."),
     S("images.location_size", "Size of place pictures", "choice", "1216x704", options=(
         ("1024x576", "1024 × 576 (fastest)"), ("1216x704", "1216 × 704"), ("1344x768", "1344 × 768"),
         ("1536x896", "1536 × 896 (slowest)"))),
