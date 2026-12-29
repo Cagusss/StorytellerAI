@@ -111,6 +111,18 @@ def give(world, person) -> NpcStats:
     return person.stats.pf2e
 
 
+def weapon_names() -> dict[str, str]:
+    pack = load()
+    plain = {i["name"].casefold(): k for k, i in pack.items.items() if i.get("weapon") and i.get("level", 0) <= 0 and not {"magical", "alchemical"} & set(i.get("traits", [])) and "(" not in i["name"]}
+    return plain | {n: plain[known] for n, known in {"sword": "longsword", "axe": "battle axe", "bow": "shortbow", "knife": "dagger", "hammer": "warhammer", "pistol": "flintlock pistol", "musket": "flintlock musket"}.items() if known in plain}
+
+
+def armed(world, person) -> bool:
+    """Do their own numbers say what they fight with?"""
+    stats = give(world, person)
+    return bool(stats.damage or stats.monster)
+
+
 def stats_for(name: str, role: str, threat: str) -> NpcStats:
     pack = load()
     if key := pack.find_monster(name, role):

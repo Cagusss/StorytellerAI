@@ -115,6 +115,15 @@ def give(world, person) -> NpcStats:
     return person.stats.opend6
 
 
+def weapon_names() -> dict[str, str]:
+    pack = load()
+    return {n: k for n, k in pack.item_names.items() if (i := pack.items[k]).get("kind") == "Weapon" and i.get("damage") and i.get("skill") in ("firearms", "melee combat", "missile weapons")}
+
+
+def armed(world, person) -> bool:
+    return Npc("", person.name, give(world, person), load(), person.threat, person, "foes", world._atlas).armed
+
+
 def stats_for(name: str, role: str, threat: str) -> NpcStats:
     return NpcStats.for_threat(MODE, threat)
 

@@ -134,6 +134,17 @@ def give(world, person) -> NpcStats:
     return person.stats.dnd5e
 
 
+def weapon_names() -> dict[str, str]:
+    pack = load()
+    return {n: k for n, k in pack.by_name.items() if pack.equipment[k].get("weapon")}
+
+
+def armed(world, person) -> bool:
+    """Do their own numbers say what they fight with?"""
+    stats = give(world, person)
+    return bool(stats.damage or stats.monster)
+
+
 def stats_for(name: str, role: str, threat: str) -> NpcStats:
     pack = load()
     if key := pack.find_monster(name, role):

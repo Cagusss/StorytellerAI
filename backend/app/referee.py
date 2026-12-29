@@ -5,6 +5,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .arms import arm, hand_out
+from .blows import how_bad, state
 from .five.dice import Tape
 from .rules import Danger, Difficulty, Edge, Surroundings, ask_for_everything
 from .systems import engine
@@ -324,24 +326,36 @@ def leave_settled(update, roll: dict, world) -> None:
 
 # --- telling the narrator ---
 
-NUMBERS = re.compile(r" for \d+(?= \w)| for \d+(?=[,.]|$)|: \d+ hit points|(?<=regains )\d+ (?=hit points)|(?<=gains )\d+ (?=temporary)|(?<=deals )\d+ ")
+NUMBERS = re.compile(r" for \d+(?= \w)| for \d+(?=[,.]|$)|: \d+ hit points|(?<=regains )\d+ (?=hit points)|(?<=gains )\d+ (?=temporary)|(?<=deals )\d+ |: \d+ body points| \(\d+ of \d+\)| \(\d+ damage against \d+\)")
+# Without its number, "hits Rowan with the mace for 0 damage" would read like any other hit.
+TYPED = re.compile(r" for \d+ ([a-z][a-z, ]*) damage")
+NO_HARM = re.compile(r" for 0(?: [a-z, ]*?damage)?(?=[,.:;]|$)")
 
 
 def health(b: dict) -> str:
-    share = b["hp"] / max(1, b["max_hp"])
-    return "down" if share <= 0 else "unhurt" if share >= 1 else "hurt but steady" if share > 0.5 else "badly hurt" if share > 0.2 else "barely standing"
+    return state(b["hp"] / max(1, b["max_hp"]))
 
 
 def tell(roll: dict, name: str) -> str:
-    lines = []
+    lines, held = [], False
     for e in roll["events"][:40]:
-        line = NUMBERS.sub("", e["text"]) if not e.get("story") else e["text"]
+        line = e["text"]
+        if not e.get("story"):
+            line, none = NO_HARM.subn(", but it does no harm", line)
+            line = TYPED.sub(r" and does \1 damage", line)
+            line, held = NUMBERS.sub("", line), held or bool(none or e.get("held"))
+        if e.get("share"):
+            line += f" ({how_bad(e['share'])}" + (f"; {e['who_hit']} is now {state(e['left'])})" if e.get("left") and e.get("who_hit") else ")")
         if e.get("roll") and "helped" in e["roll"]:
             line += f" (helped by {', '.join(e['roll']['helped']).lower()})"
         lines.append(line.strip().rstrip("."))
     parts = ["In this order: " + "; ".join(lines) + "." if lines else "Nothing changes."]
     if any("can't do that" in e["text"] for e in roll["events"]):
         parts.append("What can't be done didn't happen and touches nobody: tell that the attempt comes to nothing, without a hit or a miss.")
+    if any("roll" in e and re.search(r"\b(?:attacks|hits|misses|strikes)\b", e["text"]) for e in roll["events"]):
+        parts.append("Let the reader see for every attack whether it lands, what stops it or lets it through, and what it does to them, just as given here.")
+    if held:
+        parts.append("A hit that was stopped or does no harm leaves no wound, burn or blood: tell what stopped it, not how it goes into the flesh.")
     if roll.get("damage_taken"):
         parts.append(f"{name} is now {health(roll)}.")
     elif roll["hp"]:

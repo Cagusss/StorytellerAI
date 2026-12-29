@@ -196,7 +196,8 @@ class Game:
         name = story["player"]["name"]
         fighting = bool(world.fight)
         shown = referee.view(world, name)
-        turn = lambda plan: {"kind": "turn", "plan": plan}  # noqa: E731
+        recent = "\n".join(t["text"] for t in story["turns"][-3:-1])[-2500:]
+        turn = lambda plan: {"kind": "turn", "plan": referee.arm(world, plan, "\n".join(t["text"] for t in story["turns"][-7:] if t["kind"] == "narrator"))}  # noqa: E731
         if world.current_sheet.hp == 0:
             return turn({"uses": [], "foes": []}), ""
         hint = next((referee.skill_name(shown, str(u.get("skill", ""))) for u in uses or [] if u.get("id") == "hint"), "")
@@ -207,7 +208,6 @@ class Game:
             return turn(plan), ""
         if values["rules.rolls"] == "off" and not plan:
             return None, ""
-        recent = "\n".join(t["text"] for t in story["turns"][-3:-1])[-2500:]
         try:
             ruling = await self.roles.ask(
                 story["id"],
@@ -240,6 +240,7 @@ class Game:
     def _play_built(self, world: World, roll: dict, values: Values, name: str) -> list[dict]:
         changes = [change(f"New character: {n}", character=key) for key, n in referee.bring_in(world, roll["plan"])]
         self._take_orders(world, roll["plan"].get("orders"))
+        referee.hand_out(world, roll["plan"])
         fought = bool(world.fight or roll["plan"]["foes"])
         changes += engine(world).play(world, name, roll, values["rules.difficulty"] == "relaxed", self.dice)
         roll.pop("defeat", None)

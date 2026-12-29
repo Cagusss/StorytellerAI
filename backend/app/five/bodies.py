@@ -1,6 +1,7 @@
 """Everyone who can take part: the player's character, and people, monsters and summoned creatures with simpler numbers."""
 from dataclasses import dataclass, field
 
+from ..blows import called
 from . import items as things
 from .build import SHORT, SKILLS, Build
 from .dice import most, value
@@ -425,6 +426,9 @@ class Creature(Body):
         if self.info and not self.stats.damage:
             return []
         dice = self.stats.damage or THREAT_DAMAGE[self.threat][0]
+        if not self.stats.damage and (known := self.pack.equipment.get(self.stats.dice.get("wields", ""), {}).get("weapon")):  # as the story tells it
+            own = f"{known['dice']}+{max(1, self.mod('dex' if known.get('ranged') else 'str'))}"  # someone dangerous hits at least as hard as before
+            return [Weapon("hit", called(self.pack.equipment[self.stats.dice["wields"]]["name"]), "str", max(own, dice, key=lambda d: most(d, {}) + value(d, {}, lambda n, s: n)), known["type"], ranged=bool(known.get("ranged")), kind="monster", bonus=self.stats.attack)]
         return [Weapon("hit", "attack", "str", dice, self.stats.damage_type, kind="monster", bonus=self.stats.attack)]
 
     @property

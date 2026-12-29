@@ -2,6 +2,7 @@
 Two things are simpler than the book: distances aren't tracked, and whoever shoots in a fight also has cover."""
 import re
 
+from .. import blows
 from ..five.dice import value
 from .people import INJURIES, Body, Hero, Npc, Weapon
 
@@ -34,6 +35,7 @@ class Table:
         return [b for b in self.bodies if b.side == side and b.up]
 
     def say(self, text: str, body: Body, roll: dict | None = None, **more) -> None:
+        more |= blows.weight(self, more)
         self.events.append({"text": text, "side": body.side, **({"roll": roll} if roll else {}), **{k: v for k, v in more.items() if v not in (None, 0, "")}})
 
     def fail(self, text: str) -> None:
@@ -338,6 +340,7 @@ class Table:
             extras.append({"name": "cover", "value": -2 * COVER if at.defending else -COVER})
             if by.is_hero and "gunlink" in by.implants:
                 extras.append({"name": "gunlink", "value": COVER})
+        cover = sum(COVER * (2 if at.defending else 1) for e in extras if e["name"] == "cover")
         helped: list[str] = []
         bonus = sum(e["value"] for e in extras)
         die, dice = self.tape.d(20), []
@@ -364,7 +367,7 @@ class Table:
             self.say(f"{by.name} would have hit {at.name} {with_}, but {dodge}", by, roll)
             return roll
         if not hit:
-            self.say(f"{by.name} attacks {at.name} {with_} and misses", by, roll)
+            self.say(f"{by.name} attacks {at.name} {with_} and misses{self.why_missed(roll, at, w, cover)}", by, roll)
             if by.is_hero and "unarmed" in w.tags and by.foci.get("unarmed-combatant") == 2:
                 self.hurt(at, self.sum("1d6"), w.name, source=by, lethal=not spare)
             elif not w.ranged:
@@ -383,6 +386,15 @@ class Table:
         self.say(f"{by.name} hits {at.name} {with_}" + (", and it is a terrible wound" if cruel else ""), by, roll)
         self.hurt(at, amount, w.name, source=by, cruel=cruel, lethal=not spare and w.lethal)
         return roll
+
+    def why_missed(self, roll: dict, at: Body, w: Weapon, cover: int) -> str:
+        told = {**roll, "natural": roll["die"]}
+        if cover and roll["die"] > 1 and roll["total"] >= roll["target"] - cover:
+            return f": it hits what {at.name} hides behind"
+        if not at.is_hero:
+            return blows.dodged(at, 0, told, w.ranged)
+        armor = at.armor(w.ranged) - 10 - at.mod("dex")
+        return blows.missed(told, at, w.ranged, [(armor, f"{at.name}'s armor turns it aside")])
 
     def covered(self, b: Body) -> bool:
         """Whoever shoots, or only defends, keeps behind something."""
@@ -490,7 +502,7 @@ class Table:
             body.temp_hp -= numb
             amount -= numb
         if amount < 1:
-            self.say(f"{body.name}'s armor takes all of {what if by else 'it'}", body)
+            self.say(f"{body.name}'s armor takes all of {what if by else 'it'}" if kept else f"{body.name} is too numbed to be hurt by {what if by else 'it'}", body, held=True)
             return 0
         if body.is_hero and amount >= body.hp and "operators-fortune" in body.edges and self.ready("day:fortune"):
             self.spend("day:fortune")
@@ -500,7 +512,7 @@ class Table:
         body.hp = max(0, body.hp - amount)
         if body.is_hero:
             self.taken += amount
-        self.say(f"{body.name} is hurt for {amount}{by}" if body.up else f"{body.name} goes down", body, damage=amount, down=None if body.up else body.id, target=body.id)
+        self.say(f"{body.name} is hurt for {amount}{by}{', through the armor' if kept else ''}" if body.up else f"{body.name} goes down", body, damage=amount, down=None if body.up else body.id, target=body.id)
         if not body.up and body.is_hero:
             self.fall(body, lethal, cruel)
         return amount

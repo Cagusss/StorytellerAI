@@ -2,6 +2,7 @@
 import re
 from copy import deepcopy
 
+from .. import blows
 from .bodies import Body, Creature, Hero, Weapon
 from . import items as things
 from .build import SHORT, Known
@@ -827,8 +828,8 @@ class Ops:
             dealt = self.deal(t, mine, by)
             kinds = ", ".join(dict.fromkeys(k for n, k in mine if n))
             what = ctx.get("label") or "it"
-            text = (f"{what} deals {dealt} {kinds} damage to {t.name}" if dealt else f"{t.name} avoids {what}" if spec and not failed else f"{what} does nothing to {t.name}")
-            entry = {"text": text, "who": by.id, "side": by.side, "target": t.id, "damage": dealt, "damage_dice": rolled}
+            text = (f"{what} deals {dealt} {kinds} damage to {t.name}" if dealt else f"{t.name} avoids {what}" if spec and not failed else f"{what} does nothing to {t.name}" + (f": {self.held}" if mine and self.held else ""))
+            entry = {"text": text, "who": by.id, "side": by.side, "target": t.id, "damage": dealt, "damage_dice": rolled, **blows.weight(self, {"target": t.id, "damage": dealt})}
             if r and "die" in r:
                 entry["roll"] = r
             self.events.insert(before, entry)

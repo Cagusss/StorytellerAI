@@ -1,6 +1,7 @@
 """One round of OpenD6, played out: attacks, defences, wounds, the Force, and what everyone else does."""
 import re
 
+from .. import blows
 from .dice import code, passive, pips, throw
 from .people import WHOLE, WOUNDS, Body, Hero, Npc, Weapon
 
@@ -35,6 +36,7 @@ class Table:
         return next((b for b in self.bodies if b.id == id_), None)
 
     def say(self, text: str, body: Body, roll: dict | None = None, **more) -> None:
+        more |= blows.weight(self, more)
         self.events.append({"text": text, "side": body.side, **({"roll": roll} if roll else {}), **{k: v for k, v in more.items() if v not in (None, 0, "")}})
 
     # --- rolling ---
@@ -234,6 +236,7 @@ class Table:
         if how == "parry" and not any(w.skill == "melee combat" for w in body.weapons().values()):
             skill = "brawling"
         roll = self.roll(body, self.name_of(skill), skill, BASE, points=points, extras=[{"name": "nothing but defence", "value": 10}] if full else [])
+        body.guard_with = {"parry": "parries", "block": "blocks"}.get(how, "dodges")
         body.defending = max(roll["total"], BASE)  # kinder than the book, where a bad roll is worse than standing still
         if body.is_hero:
             self.guard = roll
@@ -252,6 +255,7 @@ class Table:
 
     def attack(self, by: Body, w: Weapon, at: Body, points=0) -> dict:
         extras, target = [], at.defending if at.defending is not None else BASE
+        saved_by = [(at.cover if w.ranged else 0, f"it hits what {at.name} hides behind"), (target - BASE, f"{at.name} {at.guard_with} it")]
         if at.has("prone") or not at.up:
             target = min(target, 5 if not w.ranged else BASE)
         if w.ranged and at.cover:
@@ -269,7 +273,7 @@ class Table:
         if w.eaten and by.is_hero:
             self.spent_items.append(w.item)
         if not roll["ok"]:
-            self.say(f"{by.name} attacks {at.name} {with_} and misses", by, roll)
+            self.say(f"{by.name} attacks {at.name} {with_} and misses{blows.missed(roll, at, w.ranged, saved_by, min(target, BASE))}", by, roll)
             if w.energy and roll["total"] <= target - 10:
                 self.say(f"{by.name} loses control of the blade", by)
                 self.hurt(by, w.damage // 2, "their own blade")
@@ -318,9 +322,12 @@ class Table:
                 through -= throw(self.tape, 0, 1)["total"]
                 self.say(f"{body.name} spends a Character Point to withstand it", body)
         if through <= 0:
-            self.say(f"{body.name} shrugs it off", body)
+            numbers = f" ({total} damage against {held})" if total <= held else ""  # for the player; the narrator never sees them
+            self.say(self.what_held(body, what, shield, resist, stun, source) + numbers, body, held=True)
             return 0
         before = body.wound
+        if shield and body.worn and not stun:
+            self.say(f"It gets through {self.armor_of(body)}", body)
         if body.body_points:
             self.lose(body, through, stun)
         else:
@@ -328,6 +335,26 @@ class Table:
         if body.is_hero:
             self.taken += through if body.body_points else max(1, body.wound - before)
         return through
+
+    def armor_of(self, body: Body) -> str:
+        worn = getattr(body, "armored", None)
+        return f"{body.name}'s {worn[0].lower() if worn else 'armor'}"
+
+    def what_held(self, body: Body, what: str, shield: int, resist: str, stun: bool, source: Body | None) -> str:
+        """Why a hit did nothing. Without a reason, a story tells of a bolt in the flesh and of somebody unhurt in the same breath."""
+        if resist == "mind":
+            return f"{body.name}'s will holds against it"
+        if what in ("the fall", "the mishap"):
+            return f"{body.name} comes away from it unhurt"
+        if source and body.scale > source.scale:
+            return f"It glances off {body.name}, who is too big for it"
+        if shield and body.worn:
+            return f"{self.armor_of(body)} stops it"
+        if shield:
+            return f"{body.name} is shielded, and it doesn't get through"
+        if stun:
+            return f"{body.name} stays on their feet, only dazed for a moment"
+        return f"It only grazes {body.name}, without a wound"
 
     def machine(self, body: Body) -> bool:
         who = f"{body.name} {body.person.role if body.person else ''} {body.person.description if body.person and hasattr(body.person, 'description') else ''}".casefold()

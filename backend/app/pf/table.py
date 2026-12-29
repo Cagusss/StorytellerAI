@@ -4,6 +4,7 @@ There is no map. Everyone in the fight can reach everyone else; distances and mo
 """
 import re
 
+from .. import blows
 from ..five.dice import Tape
 from .bodies import HELPLESS, PHYSICAL, VALUED, Body, Creature, Hero, Weapon, by_level, known, together
 from .build import slug
@@ -60,6 +61,7 @@ class Table:
         self.left = 3  # actions left in this turn
         self.struck = 0  # attacks this turn, for the multiple attack penalty
         self.reacted: set[str] = set()
+        self.held = ""  # why the last damage came to nothing
         self.marks: set[str] = set()  # what happened this turn
         self.engaged: dict[str, set[str]] = {}  # who fights whom at arm's length
         self.taken = self.xp = 0
@@ -75,6 +77,7 @@ class Table:
     # --- telling and who is who ---
 
     def say(self, text: str, who: Body | None = None, roll: dict | None = None, **more) -> None:
+        more |= blows.weight(self, more)
         self.events.append({k: v for k, v in {"text": text, "who": who.id if who else "", "side": who.side if who else "", "roll": roll, **more}.items() if v not in ("", None)})
 
     def alive(self, side: str) -> list[Body]:
@@ -226,12 +229,15 @@ class Table:
 
     def hurt(self, target: Body, parts: list[list], by: Body | None, *, crit=False, facts=frozenset(), blockable=False) -> int:
         """`parts`: [amount, type, precision]. Returns the hit points lost."""
+        self.held = f"{target.name} isn't harmed by that"
         parts = self.weigh(target, [p for p in parts if p[0] > 0], facts)
-        total = sum(p[0] for p in parts)
+        if (total := sum(p[0] for p in parts)):
+            self.held = f"{target.name} takes it without harm"
         if by and by.side == "foes" and target.side == "party" and not target.is_hero:
             total = self.shielded_by_hero(target, by, total)
         if blockable and total and isinstance(target, Hero):
             total = self.block(target, total)
+            self.held = f"{target.name}'s shield takes it all" if not total else self.held
         if target.temp and total:
             soaked = min(target.temp, total)
             target.temp -= soaked
@@ -478,7 +484,8 @@ class Table:
             lost = self.hurt(target, amounts, by, crit=roll["crit"], facts=facts, blockable=any(k in PHYSICAL for _, k, _ in amounts))
             roll["lost"] = lost
             down = target.id if target.hp == 0 else None
-            self.say(f"{verb} for {lost}{', who goes down' if down and not target.is_hero else ''}", by, roll, damage=lost, target=target.id, down=down)
+            nothing = "" if lost else f", but {self.held}"
+            self.say(f"{verb}{nothing or f' for {lost}'}{', who goes down' if down and not target.is_hero else ''}", by, roll, damage=lost, target=target.id, down=down, held=bool(nothing) or None)
             if target.hp > 0:
                 for formula, kind in lasting:
                     self.lasting(target, formula, kind, by)
@@ -487,9 +494,19 @@ class Table:
             half = 0
             if halves and roll["outcome"] == "failure":
                 half = self.hurt(target, [[halves // 2, w.type, True]], by, facts=facts)
-            self.say(verb + (f", but still grazes for {half}" if half else ""), by, roll, target=target.id, damage=half or None, down=target.id if target.hp == 0 else None)
+            self.say(verb + (f", but still grazes for {half}" if half else self.why_missed(target, w, roll)), by, roll, target=target.id, damage=half or None, down=target.id if target.hp == 0 else None)
         self.after_attack(by)
         return roll
+
+    def why_missed(self, target: Body, w: Weapon, roll: dict) -> str:
+        """The numbers grow with the level, so what counts is how far it was from a hit."""
+        if roll["total"] <= roll["target"] - 10 or roll.get("die") == 1:
+            return f": the {'shot' if w.ranged else 'blow'} goes wide"
+        if not isinstance(target, Hero):
+            return blows.dodged(target, 0, {**roll, "total": 10 + roll["total"], "target": 10 + roll["target"]}, w.ranged)
+        shield = target.shield[1]["shield"]["ac"] if target.has("raised-shield") and target.shield and target.shield_left else 0
+        armor = target.armor[1]["armor"]["ac"] if target.armor else 0
+        return blows.missed(roll, target, w.ranged, [(shield, f"{target.name}'s shield catches it"), (armor, f"{target.name}'s armor turns it aside")], plain=-99)
 
     def after_attack(self, by: Body) -> None:
         by.effects[:] = [e for e in by.effects if e["id"] != "hidden"]

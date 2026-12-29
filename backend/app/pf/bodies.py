@@ -2,8 +2,9 @@
 import re
 from dataclasses import dataclass, field
 
+from ..blows import called
 from .build import SAVES, SHORT, SKILLS, Build, aslist
-from .values import holds, show
+from .values import holds, number, show
 
 CONDITIONS = ("blinded", "clumsy", "concealed", "confused", "controlled", "dazzled", "deafened", "doomed", "drained", "dying", "enfeebled", "fascinated", "fatigued", "fleeing", "frightened", "grabbed", "hidden", "immobilized",
               "invisible", "off-guard", "paralyzed", "petrified", "prone", "quickened", "restrained", "sickened", "slowed", "stunned", "stupefied", "unconscious", "wounded")
@@ -572,7 +573,12 @@ class Creature(Body):
         out = {}
         for i, s in enumerate(self.info.get("strikes", [])):
             out[f"strike{i}"] = Weapon(f"strike{i}", s["name"].lower(), traits=s.get("traits", []), ranged=bool(s.get("ranged")), bonus=s["bonus"], damage=s["damage"], then=s.get("effects", []), text=s.get("text", ""), type=s["damage"][0][1] if s["damage"] else "bludgeoning")
-        if not out:
+        if not out and not self.stats.damage and (item := self.pack.items.get(self.stats.dice.get("wields", ""))):  # as the story tells it
+            known, usual = item["weapon"], by_level(HURT, self.level)
+            own = f"{known['dice']}{known['die']}+{max(0, self.level)}"  # someone dangerous hits at least as hard as before
+            worth = lambda f: number(f, lambda p: 0, lambda n, s: n * (s + 1) / 2)  # noqa: E731
+            out["strike0"] = Weapon("strike0", called(item["name"]), bonus=self.stats.attack, damage=[[max(own, usual, key=worth), known["type"]]], type=known["type"], ranged=bool(known.get("range")))
+        elif not out:
             out["strike0"] = Weapon("strike0", "attack", bonus=self.stats.attack, damage=[[self.stats.damage or by_level(HURT, self.level), self.stats.damage_type]], type=self.stats.damage_type)
         elif self.stats.attack != max(s["bonus"] for s in self.info["strikes"]) and self.person:  # changed by hand on the card
             shift = self.stats.attack - max(s["bonus"] for s in self.info["strikes"])

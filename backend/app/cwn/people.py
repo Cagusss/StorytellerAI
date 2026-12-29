@@ -1,7 +1,8 @@
 """Those who take part: their numbers, weapons, armor and implants."""
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
+from ..blows import called
 from ..five.dice import value
 from ..rules import CWN_SKILLS, cwn_modifier
 from .build import SHORT, Build
@@ -303,6 +304,8 @@ class Npc(Body):
             tags = r.get("tags") or []
             if r.get("kind") == "Weapon" and r.get("damage") and "grenade" not in tags and "unarmed" not in tags and "trap" not in tags:
                 out.append(weapon_from(key, item.name, r))
+        if not out and not self.stats.damage and (r := self.pack.items.get(b.get("wields", ""))):  # as the story tells it
+            out.append(replace(weapon_from("own", called(r["name"]), r), item=""))
         if not out or self.stats.damage:
             melee = bool(b.get("shock")) or b["weapon"].casefold() in ("bite", "unarmed", "claws")
             shock = b.get("shock") or {}

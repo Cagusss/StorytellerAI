@@ -2,6 +2,7 @@
 
 There is no map. Everyone in the fight can reach everyone else; distances, pushes and speeds are told to the narrator.
 """
+from .. import blows
 from .bodies import CONDITIONS, HELPLESS, Body, Creature, Hero, Weapon
 from .build import SHORT
 from .dice import Tape, most, value
@@ -21,6 +22,7 @@ class Table(Ops, Things):
         self.main: dict | None = None  # the hero's first roll, for the short summary
         self.reacted: set[str] = set()
         self.had_turn: set[str] = set()  # in this round
+        self.held = ""  # why the last damage came to nothing
         self.marks: set[str] = set()  # what was already used this turn
         self.round_marks: set[str] = set()
         self.active: Body = hero
@@ -39,6 +41,7 @@ class Table(Ops, Things):
     # --- telling ---
 
     def say(self, text: str, who: Body | None = None, roll: dict | None = None, **more) -> None:
+        more |= blows.weight(self, more)
         self.events.append({k: v for k, v in {"text": text, "who": who.id if who else "", "side": who.side if who else "", "roll": roll, **more}.items() if v not in ("", None)})
 
     # --- who is who ---
@@ -411,16 +414,19 @@ class Table(Ops, Things):
         weak = set(target.body.get("vulnerable", [])) if isinstance(target, Creature) else set()
         weak |= {t for m in target.mods("vulnerable") for t in m["types"]}
         pierce = {t for m in by.mods("pierce") for t in m["types"]} if by else set()
-        total = 0
+        total, self.held = 0, ""
         for amount, type_ in parts:
             amount = max(0, int(amount))
             if type_ in immune:
+                self.held = f"{target.name} is immune to it"
                 continue
             if type_ in resist and type_ not in pierce:
                 amount //= 2
             if type_ in weak:
                 amount *= 2
             total += amount
+        if total:
+            self.held = f"{target.name} takes it without harm"
         for m in list(target.mods("resist_die")):
             if total and "resistance" not in self.marks:
                 total = max(0, total - self.throw(m["value"], {}))
@@ -1077,10 +1083,11 @@ class Table(Ops, Things):
         parts = self._soften(target, parts, by, w) if reacts else parts
         dealt = self.deal(target, parts, by, crit=crit)
         kinds = ", ".join(dict.fromkeys(t for n, t in parts if n and t))
-        text = f"{by.name} {'critically ' if crit else ''}hits {target.name} with {w.name.lower() if w.kind != 'weapon' else 'the ' + w.name.lower()} for {dealt} {kinds} damage".replace("  ", " ")
+        nothing = f", but {self.held}" if not dealt and self.held else ""
+        text = f"{by.name} {'critically ' if crit else ''}hits {target.name} with {w.name.lower() if w.kind != 'weapon' else 'the ' + w.name.lower()}{nothing or f' for {dealt} {kinds} damage'}".replace("  ", " ")
         if w.kind == "spell" and w.dice == "0":  # it holds or hinders, without hurting
             text = text.removesuffix(" for 0 damage")
-        self.say(text, by, {**r, "damage_dice": rolled}, target=target.id, damage=dealt)
+        self.say(text, by, {**r, "damage_dice": rolled}, target=target.id, damage=dealt, held=bool(nothing) or None)
         # Told in the order it happens: the blow, then who went down.
         self._sort_down()
         self.break_on(by, "attack")
@@ -1190,6 +1197,14 @@ class Table(Ops, Things):
             parts.append([self.throw("1d10 if level<17 else 2d10", env, rolled, crit=crit), type_])
         return parts
 
+    def why_missed(self, target: Body, w: Weapon, r: dict) -> str:
+        r = {**r, "natural": r["die"]}
+        if not isinstance(target, Hero) or target.form:
+            return blows.dodged(target, target.mod("dex"), r, w.ranged)
+        shield = 2 if target.shield else 0
+        armor = target.ac() - 10 - target.mod("dex") - shield
+        return blows.missed(r, target, w.ranged, [(shield, f"{target.name}'s shield catches it"), (armor, f"{target.name}'s {'armor' if target.armor else 'protection'} turns it aside")])
+
     def _missed(self, by, w, target, r, base, ctx) -> bool:
         dealt = 0
         if w.mastery == "graze" and by.mod(w.ability) > 0:
@@ -1198,7 +1213,7 @@ class Table(Ops, Things):
             dealt = self.deal(target, [[self.throw(w.dice, {**by.env(ability=ctx.get("cast_ability"))}) // 2, w.type]], by)
         if ctx.get("miss_half"):
             dealt = self.deal(target, [[self.throw(w.dice, {**by.env(ability=ctx.get("cast_ability")), "slot": ctx.get("slot", 0), "up": ctx.get("up", 0)}) // 2, w.type]], by)
-        self.say(f"{by.name} misses {target.name} with {w.name.lower() if w.kind != 'weapon' else 'the ' + w.name.lower()}" + (f", but still deals {dealt} damage" if dealt else ""), by, r, target=target.id)
+        self.say(f"{by.name} misses {target.name} with {w.name.lower() if w.kind != 'weapon' else 'the ' + w.name.lower()}" + ("" if dealt else self.why_missed(target, w, r)) + (f", but still deals {dealt} damage" if dealt else ""), by, r, target=target.id)
         self.break_on(by, "attack")
         if isinstance(by, Hero):
             self.trigger(by, "miss", target)

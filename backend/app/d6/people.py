@@ -1,7 +1,8 @@
 """Those who take part: their dice, weapons, armor and wounds. Numbers are pips (see dice.py)."""
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
+from ..blows import called
 from .dice import CODE, code, pips
 from .pack import Pack, bare
 
@@ -94,6 +95,7 @@ class Body:
         self.fate = False  # a Fate Point doubles their own dice this round
         self.actions = 1
         self.defending: int | None = None  # the roll that replaces 10
+        self.guard_with = "dodges"
         self.cover = 0
 
     # hit points
@@ -266,6 +268,11 @@ class Npc(Body):
         return self.own_strength_damage or super().strength_damage
 
     @property
+    def armed(self) -> bool:
+        """Do their own numbers or belongings say what they fight with?"""
+        return bool(self.attack or self.person and any(weapons_from(self.pack, k, i.name, item_rules(self.pack, i, self.atlas)) for k, i in self.person.inventory.items()))
+
+    @property
     def mook(self) -> bool:
         """Nameless ones go down at the first real wound."""
         return self.side == "foes" and self.person is None and self.threat in ("", "ordinary") and not self.stats.dice.get("attributes")
@@ -277,6 +284,8 @@ class Npc(Body):
         elif self.person:
             for key, item in self.person.inventory.items():
                 out += weapons_from(self.pack, key, item.name, item_rules(self.pack, item, self.atlas))
+        if not out and (rules := self.pack.items.get(d.get("wields", ""))):  # as the story tells it
+            out += [replace(w, name=called(w.name), item="") for w in weapons_from(self.pack, "own", rules["name"], rules)]
         if not out:
             skill = max(("firearms", "melee combat", "brawling", "missile weapons"), key=self.total)
             if skill in ("firearms", "missile weapons"):

@@ -108,6 +108,17 @@ def give(world, person) -> NpcStats:
     return person.stats.cwn
 
 
+def weapon_names() -> dict[str, str]:
+    pack, not_held = load(), {"grenade", "trap", "unarmed", "vehicle", "mounted"}
+    return {n: k for n, k in pack.item_names.items() if (i := pack.items[k]).get("kind") == "Weapon" and i.get("damage") and i.get("skill") in ("shoot", "stab") and not not_held & set(i.get("tags") or [])}
+
+
+def armed(world, person) -> bool:
+    """Do their own numbers or belongings say what they fight with?"""
+    npc = Npc("", person.name, give(world, person), load(), person.threat, person, "foes", world._atlas)
+    return bool(person.world_card or npc.stats.damage or any(k != "own" for k in npc.weapons()))
+
+
 def stats_for(name: str, role: str, threat: str) -> NpcStats:
     return from_block(block_for(load(), name, role, threat))
 
