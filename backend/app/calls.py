@@ -48,11 +48,27 @@ class Calls:
 current: ContextVar[Calls | None] = ContextVar("calls", default=None)
 
 
+def named(purpose: str) -> str:
+    return PURPOSES.get(purpose) or PURPOSES.get(purpose.removesuffix("Facts").removesuffix("Fate").removesuffix("Day"), "")
+
+
+# As the player reads it while it runs, where the name for the log is a role or a question.
+RUNNING = {
+    "Narrator": "Writing the reply", "Judge": "Weighing your action", "Record keeper": "Noting what changed", "Did the place change?": "Noting what changed", "Did something reach only you?": "Noting what changed",
+    "What the party thinks": "Weighing your action", "Is it a moment for a request?": "Getting the reply ready", "Answers to requests": "Noting what changed", "Three ways to go on": "Thinking of three ways to go on",
+    "Companions in a fight": "Deciding what your companions do",
+}
+
+
+def running(purpose: str) -> str:
+    return RUNNING.get(name := named(purpose), name) or "Working for the story"
+
+
 def shown(row: dict) -> dict:
     """One saved call as the page gets it."""
     sent = json.loads(row["sent"])
     return {
-        "id": row["id"], "purpose": PURPOSES.get(row["purpose"]) or PURPOSES.get(row["purpose"].removesuffix("Facts").removesuffix("Fate").removesuffix("Day"), row["purpose"] or "Other"), "narrator": row["purpose"] == "narrator", "version": row["version"],
+        "id": row["id"], "purpose": named(row["purpose"]) or row["purpose"] or "Other", "narrator": row["purpose"] == "narrator", "version": row["version"],
         "model": sent.get("model", ""), "messages": sent.get("messages", []), "rest": {k: v for k, v in sent.items() if k not in ("model", "messages")},
         "raw": row["sent"], "answer": row["answer"], "thinking": row["thinking"], "stats": row["stats"], "seconds": row["seconds"], "error": row["error"],
     }

@@ -28,7 +28,7 @@ from . import options as ways
 from .fit import Fit
 from .generation import Busy, Generator
 from .game import SIMPLE_MOVES, Game, suggest_sheet
-from . import bonds, calls, clothes, library, party, referee, restrictions
+from . import bonds, calls, clothes, library, party, referee, resources, restrictions
 from .comfy import ComfyHost
 from .images import ForgeHost, ImageError, ImageQueue, read_picture, write_prompt
 from .llm import ChatRequest, LLMClient, LLMError
@@ -449,6 +449,15 @@ def create_app(
                 "customized": saved["profile"] is not None, "test": saved["test"],
             })
         return found
+
+    @app.get("/api/resources")
+    async def what_runs():
+        """For the bar with the resources, which asks only while it is open."""
+        doing = [calls.running(p) for p in llm.doing]
+        if image := queue.making():
+            doing.append("Making a video" if image["media"] == "video" else "Making a picture")
+        models, pc = await asyncio.gather(llm.in_memory(), asyncio.to_thread(resources.look))
+        return {**pc, "models": models, "doing": list(dict.fromkeys(doing))}
 
     fit = app.state.fit = Fit(roles, llm, lambda: generator.idle.is_set() and not cards.busy and not llm.card.drawing)
     generator.sizing = lambda: fit.running

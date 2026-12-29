@@ -57,6 +57,7 @@ class Chunk:
 
 class LLMClient(Protocol):
     card: Card
+    doing: list[str]
 
     async def list_models(self) -> list[ModelInfo]: ...
 
@@ -67,6 +68,8 @@ class LLMClient(Protocol):
     async def loaded(self) -> list[str]: ...
 
     async def placement(self, name: str) -> tuple[int, int]: ...
+
+    async def in_memory(self) -> list[dict] | None: ...
 
     async def embed(self, name: str, texts: list[str], timeout: float) -> list[list[float]]: ...
 

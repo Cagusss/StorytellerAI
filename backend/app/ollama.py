@@ -32,6 +32,7 @@ class OllamaClient:
         self.card = Card()
         self.used: set[str] = set()  # the models the app has asked for something since it started
         self._embedders: set[str] = set()
+        self.doing: list[str] = []  # what it is being asked right now, by purpose
         self._details: dict[tuple[str, str], ModelInfo] = {}
         self._show_limit = asyncio.Semaphore(4)
         self._quiet: dict[str, bool] = {}  # models that think though Ollama doesn't list it: can they be told not to?
@@ -146,6 +147,14 @@ class OllamaClient:
         except (httpx.TransportError, ValueError) as exc:
             raise self._down() from exc
 
+    async def in_memory(self) -> list[dict] | None:
+        """Every model that is loaded, with its bytes and how many of them are on the graphics card. None when Ollama doesn't answer. Loads nothing."""
+        try:
+            response = await self._http.get("/api/ps", timeout=3)
+            return [{"name": e["name"], "size": e.get("size") or 0, "on_card": e.get("size_vram") or 0} for e in response.json().get("models") or []]
+        except (httpx.TransportError, ValueError):
+            return None
+
     async def embed(self, name: str, texts: list[str], timeout: float) -> list[list[float]]:
         """What texts mean, as numbers. On the processor, so that nothing leaves the graphics card for it."""
         self._embedders.add(name)
@@ -197,6 +206,7 @@ class OllamaClient:
             body["think"] = False
         kept = calls.current.get()
         call = kept and kept.begin(request.purpose, json.dumps(body, ensure_ascii=False))
+        self.doing.append(request.purpose)
         told = refused = False  # has any text come; did it fail when told not to think?
         try:
             while True:
@@ -242,6 +252,7 @@ class OllamaClient:
         except LLMError as exc:
             raise self._noted(call, exc)
         finally:
+            self.doing.remove(request.purpose)
             if call:
                 kept.end(call)
 

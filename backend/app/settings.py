@@ -393,6 +393,7 @@ ALL = (
     S("interface.show_shortcuts", "Show the shortcut keys on the buttons", "bool", True, per_story=False),
     S("interface.bar_buttons", "Buttons in the top bar", "many", [v for v, _ in PANELS],
       "A panel without a button stays closed.", options=PANELS, per_story=False),
+    S("interface.resources", "Button for the resources of this PC", "bool", True, "In the top bar, or under Info when there is no room. It shows the loaded models, the processor, the graphics card and the memory, and asks for them only while it is open.", per_story=False),
     S("interface.bar_info", "Show rules and model in the top bar", "bool", False, "They are always behind the Info button.", per_story=False),
     S("interface.so_far", "Show the story so far when you come back", "bool", True, "After six hours or more without a new reply. The Info button shows it at any time.", per_story=False),
     S("interface.read_new", "Read new replies aloud", "bool", False, "With the voices installed in Windows, so nothing leaves this PC. Every reply also has a button for it.", per_story=False),
