@@ -144,6 +144,12 @@ def planned(world, story_name: str, shown: dict, ruling: Ruling, text: str, *, c
         named = [Enemy(name=n) for u in hostile for n in u["names"] if _words(n) not in ("me", _words(story_name))]
         foes = newcomers(world, story_name, named, text, cards=cards)
     who = everyone(world, story_name, foes)
+    if hostile and foes and not world.fight:  # the model listed one guard as an enemy, and the shot goes at the other
+        kinds = {w for f in foes for w in re.sub(r" \d+$", "", _words(f["name"])).split()[-1:]}
+        missing = [n for u in hostile for n in u["names"] if not pick(who, n) and _words(n) and re.sub(r"s$", "", _words(n).split()[-1]) not in kinds]
+        if missing:
+            foes = [*foes, *newcomers(world, story_name, [Enemy(name=n) for n in dict.fromkeys(missing)], text, cards=cards)]
+            who = everyone(world, story_name, foes)
     if hostile and world.fight:  # "the second ganger" stood by until now, and shooting at them brings them in
         late = [n for u in hostile for n in u["names"] if not pick(who, n) and (OTHER.match(_words(n)) or find_person(world, n))]
         if joined := newcomers(world, story_name, [Enemy(name=n) for n in late], text, cards=cards):
@@ -356,7 +362,11 @@ def tell(roll: dict, name: str) -> str:
         parts.append("Let the reader see for every attack whether it lands, what stops it or lets it through, and what it does to them, just as given here.")
     if held:
         parts.append("A hit that was stopped or does no harm leaves no wound, burn or blood: tell what stopped it, not how it goes into the flesh.")
-    if roll.get("damage_taken"):
+    if any(e["text"].startswith("There is nobody left to attack") for e in roll["events"]):
+        parts.append("That attack finds nobody: no shot or blow of it lands on anyone.")
+    if roll.get("damage_taken") and roll["hp"] >= roll["max_hp"]:
+        parts.append(f"{name} is shaken, but has no lasting wound.")
+    elif roll.get("damage_taken"):
         parts.append(f"{name} is now {health(roll)}.")
     elif roll["hp"]:
         parts.append(f"{name} takes no injury.")

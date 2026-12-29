@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, create_model
 from .cards import brief, clothes_now, looks_now, setting, story_brief
 from . import bonds, chance, facts, offers, party, referee, restrictions, unshared, whereabouts
 from .llm import LLMError
+from .matter import as_read, in_use, settled
 from .memory import in_play
 from .roles import Roles
 from .rules import ABILITIES, D6_FOR, D6_SKILLS, INFLUENCE, RULE_SETS, SIMPLE_SKILLS, SKILL_NAMES, CwnSheet, D6Sheet, FiveSheet, Judgement, PfSheet, Rules, SimpleSheet, bring_back
@@ -197,7 +198,8 @@ class Game:
         fighting = bool(world.fight)
         shown = referee.view(world, name)
         recent = "\n".join(t["text"] for t in story["turns"][-3:-1])[-2500:]
-        turn = lambda plan: {"kind": "turn", "plan": referee.arm(world, plan, "\n".join(t["text"] for t in story["turns"][-7:] if t["kind"] == "narrator"))}  # noqa: E731
+        behind = "\n".join(as_read(m.matter, m.truth) for m in settled(world)[:4]) if in_use(world) else ""  # they may name somebody the story only calls a guard
+        turn = lambda plan: {"kind": "turn", "plan": referee.arm(world, plan, behind + "\n" + "\n".join(t["text"] for t in story["turns"][-7:] if t["kind"] in ("narrator", "opening")))}  # noqa: E731
         if world.current_sheet.hp == 0:
             return turn({"uses": [], "foes": []}), ""
         hint = next((referee.skill_name(shown, str(u.get("skill", ""))) for u in uses or [] if u.get("id") == "hint"), "")
@@ -223,7 +225,7 @@ class Game:
             if fighting or plan:
                 return turn(plan or {"uses": [], "foes": []}), "The helper model couldn't judge this action, so only what was picked counts."
             return None, "The helper model couldn't judge this action, so nothing was rolled."
-        made = referee.planned(world, name, shown, ruling, plain(f"{recent} {text}"), cards=values["world.cards"], said=text, only_talk=only_talk(kind, text))
+        made = referee.planned(world, name, shown, ruling, plain(f"{recent} {text} {behind}"), cards=values["world.cards"], said=text, only_talk=only_talk(kind, text))
         if not hint and asks(kind, text):  # nobody fails to ask
             made["uses"] = [u for u in made["uses"] if u["id"] != "check" or u["skill"].casefold() in INFLUENCE]
         for use in made["uses"]:

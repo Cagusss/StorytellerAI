@@ -573,7 +573,10 @@ def fact_sources(story: dict, world: World, quest, key: str) -> str:
     if people:
         lines.append("People:\n" + "\n".join("- " + ". ".join(x.rstrip(".") for x in (p.name, p.role, p.about[:400], p.goals and f"Wants: {p.goals[:200]}", p.secrets and f"Secret: {p.secrets[:300]}") if x) for p in people))
     lines.append(f"Place: {world.location or 'not said'}. Other places: {', '.join(p.name for p in list(world.locations.values())[-10:]) or 'none'}")
-    lines.append("The story so far:\n" + "\n\n".join(t["text"] for t in story["turns"][-8:])[-5000:])
+    told = story["turns"][-8:]
+    if told and told[-1]["kind"] == "do" and any(t["kind"] in ("narrator", "opening") for t in told):
+        told = told[:-1]  # they are only about to try it, and the dice haven't said yet what becomes of it
+    lines.append("The story so far:\n" + "\n\n".join(t["text"] for t in told)[-5000:])
     return "\n\n".join(lines)
 
 
