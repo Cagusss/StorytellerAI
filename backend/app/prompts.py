@@ -250,7 +250,7 @@ REMEMBER = (
 )
 # The last of the notes, right before the player's words: the rule at the top is far away by then, and after those words other rules follow, which would bury them.
 APART = (
-    "\nWho knows what: What {name} read, thought or got in private is known only to {name} and whoever it came from. {others} did not read or hear it: nobody else brings it up, hints at it or guesses whom it came from until it is said aloud or shown to them. "
+    "\nWho knows what: What {name} read, thought, got in private or keeps secret is known only to {name} and whoever it came from. {others} did not read or hear it: nobody else brings it up, hints at it or guesses whom it came from until it is said aloud or shown to them. "
     "What {name} says aloud is heard, and they answer it from what they know themselves. Whoever was told a part knows only that part. If the notes say that one of them knows more, they keep it back as the notes say."
 )
 APART_SIGNS = re.compile(r"\b(?:letters?|notes?|messages?|messaged|texts?|texted|phones?|e-?mails?|writes|wrote|whisper\w*|earpiece|headset|earbuds?|telepath\w*|diary|journal|scrolls?|telegrams?|comlink|in private|privately|under (?:his|her|their|my|your) breath|in(?:to)? (?:my|your) (?:ear|head|mind)|to (?:myself|yourself)|secret\w*|secretly|I (?:think|wonder))\b", re.I)
@@ -258,12 +258,12 @@ APART_SIGNS = re.compile(r"\b(?:letters?|notes?|messages?|messaged|texts?|texted
 
 def kept_apart(world: World, name: str, turns: list[dict]) -> str:
     """The reminder that the others don't know what only the player's character does, when it may matter: the last pages tell of a letter, a whisper
-    or the like, or something private is on record that somebody here doesn't know."""
+    or the like, something private is on record that somebody here doesn't know, or the player's character has a secret on their own card."""
     here = memory.awake_here(world)
     if not here or not turns or turns[-1]["kind"] not in ("do", "say", "story"):
         return ""
     hidden = any(f.kind == "private" and f.live and memory.EVERYONE not in f.known_by and {*here} - {*f.known_by} for f in world.facts.values())
-    if not hidden and not any(APART_SIGNS.search(t["text"]) for t in turns[-4:]):
+    if not hidden and not world.player.secrets.strip() and not any(APART_SIGNS.search(t["text"]) for t in turns[-4:]):
         return ""
     others = "all who are there" if len(here) > 3 else " and ".join(here)
     return APART.replace("{name}", name).replace("{others}", others)
