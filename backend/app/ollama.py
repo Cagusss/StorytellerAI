@@ -5,7 +5,7 @@ import os
 import re
 import time
 from contextlib import aclosing
-from typing import AsyncIterator
+from typing import AsyncIterator, Callable
 
 import httpx
 
@@ -53,10 +53,13 @@ class OllamaClient:
     def _down(self) -> LLMUnavailable:
         return LLMUnavailable(OWN_DOWN if self.base_url.endswith(":11435") else DOWN.format(url=self.base_url))
 
-    async def pull(self, name: str) -> AsyncIterator[dict]:
+    def pull(self, name: str) -> AsyncIterator[dict]:
         """Ollama gets a model and says how far it is. If this is broken off, the next time goes on from there."""
+        return self._told("/api/pull", {"model": name}, name)
+
+    async def _told(self, path: str, body: dict, name: str) -> AsyncIterator[dict]:
         try:
-            async with self._http.stream("POST", "/api/pull", json={"model": name, "stream": True}) as response:
+            async with self._http.stream("POST", path, json={**body, "stream": True}) as response:
                 if not response.is_success:
                     raise LLMError(f"Ollama reported an error: {(await response.aread()).decode('utf-8', 'replace')[:300]}")
                 async for line in response.aiter_lines():
@@ -69,6 +72,30 @@ class OllamaClient:
             self._quiet.pop(name, None)
         except httpx.ConnectError as exc:
             raise self._down() from exc
+
+    async def add_file(self, path, sha256: str, step: Callable[[int], None]) -> None:
+        """Gives Ollama a file for a model that is put together afterwards. `step` hears of every block."""
+        where, size = f"/api/blobs/sha256:{sha256}", os.path.getsize(path)
+
+        async def blocks():
+            with open(path, "rb") as file:
+                while block := await asyncio.to_thread(file.read, 1 << 20):
+                    step(len(block))
+                    yield block
+        try:
+            if (await self._http.head(where)).is_success:
+                return step(size)
+            response = await self._http.post(where, content=blocks(), headers={"Content-Length": str(size)})
+        except httpx.ConnectError as exc:
+            raise self._down() from exc
+        except httpx.TransportError as exc:
+            raise LLMError("Ollama broke off while it took the file") from exc
+        if not response.is_success:
+            raise LLMError(f"Ollama didn't take the file: {response.text[:300]}")
+
+    def create(self, name: str, files: dict[str, str], more: dict) -> AsyncIterator[dict]:
+        """Puts a model together from files it was given. `files`: name -> checksum."""
+        return self._told("/api/create", {"model": name, "files": {n: f"sha256:{s}" for n, s in files.items()}, **more}, name)
 
     async def delete(self, name: str) -> None:
         try:

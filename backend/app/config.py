@@ -20,6 +20,7 @@ class Config:
         default_factory=lambda: os.environ.get("STORYTELLER_OLLAMA_URL", "http://127.0.0.1:11434")
     )
     dist_dir: Path = ROOT / "frontend" / "dist"
+    worlds: Path = ROOT / "worlds"  # ready-made ones that came with the app
     choice_file: Path = ROOT / "storage.json"  # not in the database, because that is found with it
     home: Path = ROOT / "data"
     work: Path | None = None  # what the app itself needs: logs, and the files of its own Forge and ComfyUI

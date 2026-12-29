@@ -1,5 +1,6 @@
 """Worlds over HTTP: the list, the editor, import with its checks, and help from the local model."""
 import json
+import logging
 import re
 import tempfile
 from pathlib import Path
@@ -17,6 +18,8 @@ from .roles import Roles, StructuredError
 from .rules import ask_for_everything
 from .store import Invalid, NotFound, Store
 from .world import World, world_of
+
+log = logging.getLogger("storyteller.worlds")
 
 OPEN_LIST = 120  # ids of existing cards a model gets to link to
 
@@ -181,6 +184,22 @@ def one_card(state: dict, keep: str, gone: str) -> dict | None:
     elif group == "quests" and records[there].get("status") == "available":
         records[there]["status"] = old.get("status", "active")
     return state
+
+
+def ready_made(store: Store, folder: Path) -> int:
+    """The worlds that came with the app, for a start where there is nothing yet. Later they are only imported by hand."""
+    if not folder.is_dir() or store.worlds() or store.list_stories():
+        return 0
+    there: set[str] = set()
+    for file in sorted(folder.glob("*.world.json"), reverse=True):  # the newest is on top of the list, so they stand from A to Z
+        try:
+            head, cards, starts, problems = worldfile.join([json.loads(file.read_text(encoding="utf-8-sig"))])
+            if problems or worldfile.check(head, cards, starts)[0] or head["id"] in there:
+                continue
+            there.add(store.create_world(head, cards, starts))
+        except (OSError, ValueError, KeyError, TypeError):
+            log.warning("The world %s couldn't be read", file.name)
+    return len(there)
 
 
 def add_worlds(app: FastAPI, store: Store, roles: Roles, generator, view, pictures: ImageQueue) -> None:

@@ -1,6 +1,6 @@
 {
  "format": 1,
- "made": "2026-12-25",
+ "made": "2026-12-29",
  "for": {
   "os": "Windows 10 22H2 or newer, 64-bit",
   "graphics": "NVIDIA, 24 GB, driver 551.61 or newer"
@@ -88,10 +88,126 @@
    "checked": "2026-12-25"
   },
   {
-   "id": "story-model",
-   "name": "Qwen 4 35B abliterated, the story model",
+   "id": "narrator-model",
+   "name": "Shimmer Pro 31B, uncensored: tells the story",
    "group": "story",
    "default": true,
+   "kind": "ollama",
+   "version": "i1-Q4_K_M",
+   "url": "ollama:hf.co/mradermacher/Gemma-4-31B-StyleTune-heretic-ara-i1-GGUF:i1-Q4_K_M",
+   "bytes": 19479787136,
+   "license": "Apache-2.0",
+   "page": "https://huggingface.co/mradermacher/Gemma-4-31B-StyleTune-heretic-ara-i1-GGUF",
+   "folder": "models/ollama",
+   "min_vram_gb": 24,
+   "sets": {
+    "models.narrator": "hf.co/mradermacher/Gemma-4-31B-StyleTune-heretic-ara-i1-GGUF:i1-Q4_K_M"
+   },
+   "checked": "2026-12-29",
+   "note": "Made the fewest mistakes in our tests. Writes short replies, repeats itself at times and leaves out details."
+  },
+  {
+   "id": "helper-model",
+   "name": "Qwen 4 35B Heretic v3, uncensored: works in the background",
+   "group": "story",
+   "default": true,
+   "kind": "ollama",
+   "version": "v3 UD-Q3_K_XL",
+   "url": "ollama:qwen4-heretic-v3:35b-a3b-q3_K_XL",
+   "bytes": 30881001760,
+   "license": "Apache-2.0",
+   "page": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF",
+   "folder": "models/ollama",
+   "min_vram_gb": 24,
+   "files": [
+    {
+     "url": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF/resolve/a31d2884817f3a887bf3df014d9ac4106a287b18/Qwen4-35B-A3B-Uncensored-Heretic-v3-UD-Q3_K_XL-00001-of-00002.gguf",
+     "bytes": 19360743520,
+     "sha256": "cfbe987f4de9604b8b970f8c1675d7604ebbece45b6302b08d15c289ccb8fe4c"
+    },
+    {
+     "url": "https://huggingface.co/OS-Software/Qwen4-35B-A3B-Uncensored-Heretic-v3-GGUF/resolve/a31d2884817f3a887bf3df014d9ac4106a287b18/Qwen4-35B-A3B-Uncensored-Heretic-v3-UD-Q3_K_XL-00002-of-00002.gguf",
+     "bytes": 11520258240,
+     "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+    }
+   ],
+   "build": {
+    "renderer": "qwen4",
+    "parser": "qwen4",
+    "parameters": {
+     "temperature": 1,
+     "top_k": 20,
+     "top_p": 0.95,
+     "min_p": 0,
+     "repeat_penalty": 1,
+     "presence_penalty": 0,
+     "draft_num_predict": 4
+    }
+   },
+   "sets": {
+    "models.helper": "qwen4-heretic-v3:35b-a3b-q3_K_XL"
+   },
+   "note": "Judges what you do and keeps the cards. Can tell the story too: lively and long, but with more mistakes per reply. Part of it stays in normal memory. Ollama loads it and the storyteller in turns if they don't fit on the graphics card together.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "embedding-model",
+   "name": "Qwen 3 Embedding 0.6B, finds memories by meaning",
+   "group": "story",
+   "default": true,
+   "kind": "ollama",
+   "version": "0.6b",
+   "url": "ollama:qwen3-embedding:0.6b",
+   "bytes": 639150600,
+   "license": "Apache-2.0",
+   "page": "https://ollama.com/library/qwen3-embedding",
+   "folder": "models/ollama",
+   "note": "Finds old passages and cards that say the same in other words. Runs on the processor, not on the graphics card.",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "narrator-equinox",
+   "name": "Equinox 31B, by the makers of AI Dungeon: another storyteller",
+   "group": "story",
+   "default": false,
+   "kind": "ollama",
+   "version": "Q4_K_M",
+   "url": "ollama:hf.co/LatitudeGames/Equinox-31B-GGUF:Q4_K_M",
+   "bytes": 18687062400,
+   "license": "Apache-2.0",
+   "page": "https://huggingface.co/LatitudeGames/Equinox-31B-GGUF",
+   "folder": "models/ollama",
+   "min_vram_gb": 24,
+   "sets": {
+    "models.narrator": "hf.co/LatitudeGames/Equinox-31B-GGUF:Q4_K_M"
+   },
+   "note": "Longer replies than Shimmer Pro and a few more mistakes. Not an uncensored version.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "narrator-epigon",
+   "name": "Epigon Delphinus Beta 30B, uncensored: another storyteller",
+   "group": "story",
+   "default": false,
+   "kind": "ollama",
+   "version": "Q4_K_M",
+   "url": "ollama:hf.co/Provider/Muse-Glimmer-1.5-30B-Uncensored-Epigon-Delphinus-Beta-RPG-GameMaster-GGUF:Q4_K_M",
+   "bytes": 16935316096,
+   "license": "Apache-2.0",
+   "page": "https://huggingface.co/Provider/Muse-Glimmer-1.5-30B-Uncensored-Epigon-Delphinus-Beta-RPG-GameMaster-GGUF",
+   "folder": "models/ollama",
+   "min_vram_gb": 24,
+   "sets": {
+    "models.narrator": "hf.co/Provider/Muse-Glimmer-1.5-30B-Uncensored-Epigon-Delphinus-Beta-RPG-GameMaster-GGUF:Q4_K_M"
+   },
+   "note": "Made for role-playing games, and the smallest one for a 24 GB card. Only tested in short scenes. Don't pick it as the helper: 4 of 29 background answers were broken.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "story-model",
+   "name": "Qwen 4 35B abliterated, uncensored: another storyteller",
+   "group": "story",
+   "default": false,
    "kind": "ollama",
    "version": "35b-a3b-UD-Q3_K_XL",
    "url": "ollama:huihui_ai/Qwen4-abliterated:35b-a3b-UD-Q3_K_XL",
@@ -100,26 +216,49 @@
    "page": "https://ollama.com/huihui_ai/Qwen4-abliterated",
    "folder": "models/ollama",
    "min_vram_gb": 24,
+   "note": "As good as Heretic v3 in our tests. Part of it stays in normal memory.",
+   "checked": "2026-12-25",
    "sets": {
     "models.narrator": "huihui_ai/Qwen4-abliterated:35b-a3b-UD-Q3_K_XL"
-   },
-   "note": "Used about 20 GB of graphics memory at 16K context on an RTX 4090. Smaller cards: use the update prompt to find one that fits.",
-   "checked": "2026-12-25"
+   }
   },
   {
-   "id": "embedding-model",
-   "name": "Qwen 3 Embedding 0.6B",
+   "id": "narrator-shimmer",
+   "name": "Shimmer 26B, by the makers of AI Dungeon: for a 16 GB card",
    "group": "story",
    "default": false,
    "kind": "ollama",
-   "version": "0.6b",
-   "url": "ollama:qwen3-embedding:0.6b",
-   "bytes": 639150600,
+   "version": "Q3_K_M",
+   "url": "ollama:hf.co/LatitudeGames/Shimmer-26B-A4B-GGUF:Q3_K_M",
+   "bytes": 13603940736,
    "license": "Apache-2.0",
-   "page": "https://ollama.com/library/qwen3-embedding",
+   "page": "https://huggingface.co/LatitudeGames/Shimmer-26B-A4B-GGUF",
    "folder": "models/ollama",
-   "note": "For searching long stories. The setting still says it isn't used yet.",
-   "checked": "2026-12-25"
+   "min_vram_gb": 16,
+   "sets": {
+    "models.narrator": "hf.co/LatitudeGames/Shimmer-26B-A4B-GGUF:Q3_K_M"
+   },
+   "note": "The smaller sister of Shimmer Pro, trained to use fewer worn-out phrases. Not an uncensored version. Not tested in this app.",
+   "checked": "2026-12-29"
+  },
+  {
+   "id": "narrator-wayfarer",
+   "name": "Wayfarer 2 12B, by the makers of AI Dungeon: for a 12 GB card",
+   "group": "story",
+   "default": false,
+   "kind": "ollama",
+   "version": "Q4_K_M",
+   "url": "ollama:hf.co/LatitudeGames/Wayfarer-2-12B-GGUF:Q4_K_M",
+   "bytes": 7477218176,
+   "license": "Apache-2.0",
+   "page": "https://huggingface.co/LatitudeGames/Wayfarer-2-12B-GGUF",
+   "folder": "models/ollama",
+   "min_vram_gb": 12,
+   "sets": {
+    "models.narrator": "hf.co/LatitudeGames/Wayfarer-2-12B-GGUF:Q4_K_M"
+   },
+   "note": "Made for text adventures in the second person, where characters can fail and die. Small, so expect more mistakes. Not tested in this app.",
+   "checked": "2026-12-29"
   },
   {
    "id": "forge",

@@ -30,7 +30,9 @@ DATA = "{data}"  # in a setting: the folder with the tools, wherever it is moved
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,40}")
 FILE_NAME = re.compile(r"[A-Za-z0-9_][\w.+() -]{0,150}")
 FOLDER = re.compile(r"(?:tools|models)/[a-z0-9][a-z0-9_-]{0,40}")
-OLLAMA = re.compile(r"ollama:((?:[\w-]+/)?[\w-][\w.-]*:[\w][\w.-]*)")
+OLLAMA = re.compile(r"ollama:((?:hf\.co/[\w-][\w.-]*/|[\w-]+/)?[\w-][\w.-]*:[\w][\w.-]*)")  # hf.co: Ollama gets it from Hugging Face
+MODEL_SETTINGS = ("models.narrator", "models.helper")
+BUILD = re.compile(r"[a-z][a-z0-9_.-]{0,40}")  # names of a renderer, a parser or a parameter
 RESERVED = re.compile(r"(con|prn|aux|nul|com\d|lpt\d)(\..*)?", re.I)
 
 
@@ -57,6 +59,11 @@ def file_of(part: dict) -> str:
     return urlsplit(part["url"]).path.rsplit("/", 1)[-1]
 
 
+def files_of(part: dict) -> list[dict]:
+    """The files the app gets by itself for a model that Ollama can't download, each like a part of its own."""
+    return [{**f, "id": part["id"]} for f in part.get("files", [])]
+
+
 def web(url) -> str:
     """What is wrong with an address, or nothing."""
     if not isinstance(url, str) or len(url) > 500 or not url.isascii() or re.search(r"[\s\\]", url):
@@ -69,6 +76,38 @@ def web(url) -> str:
     if at.scheme != "https" or not at.hostname or at.username or at.password or port or at.query or at.fragment:
         return "must be a plain https address"
     return ""
+
+
+def _files(id_: str, c: dict, out: dict) -> list[str]:
+    """A model in several files, and what Ollama is told when it puts them together. Only names and numbers."""
+    files, build = c["files"], c.get("build", {})
+    if not isinstance(files, list) or not 0 < len(files) <= 20 or not all(isinstance(f, dict) for f in files):
+        return [f"{id_}: files isn't a list of files"]
+    kept = []
+    for f in files:
+        size, sha = f.get("bytes"), f.get("sha256")
+        if why := web(f.get("url")):
+            return [f"{id_}: url of a file {why}"]
+        if not (name := file_of(f)).endswith(".gguf") or not FILE_NAME.fullmatch(name) or RESERVED.fullmatch(name):
+            return [f"{id_}: the files must be .gguf files"]
+        if not isinstance(size, int) or isinstance(size, bool) or size <= 0:
+            return [f"{id_}: bytes of a file isn't a size"]
+        if sha is not None and not (isinstance(sha, str) and re.fullmatch(r"[0-9a-fA-F]{64}", sha)):
+            return [f"{id_}: sha256 of a file isn't a checksum"]
+        kept.append({"url": f["url"], "bytes": size, **({"sha256": sha.lower()} if sha else {})})
+    if len({file_of(f).lower() for f in kept}) < len(kept):
+        return [f"{id_}: two files have the same name"]
+    if len({_place(f["url"]).lower() for f in kept}) > 1:
+        return [f"{id_}: the files come from different places"]
+    if sum(f["bytes"] for f in kept) != out["bytes"]:
+        return [f"{id_}: bytes isn't the size of all files together"]
+    said = isinstance(build, dict) and build.get("parameters", {})
+    if (not isinstance(build, dict) or not isinstance(said, dict) or len(said) > 30
+            or not all(isinstance(build.get(k, "x"), str) and BUILD.fullmatch(build.get(k, "x")) for k in ("renderer", "parser"))
+            or not all(BUILD.fullmatch(k) and isinstance(v, (int, float)) for k, v in said.items())):
+        return [f"{id_}: build isn't something the app knows"]
+    out |= {"files": kept, "build": {**{k: build[k] for k in ("renderer", "parser") if k in build}, "parameters": dict(said)}}
+    return []
 
 
 def _one(c, known: dict | None) -> tuple[dict, list[str]]:
@@ -122,6 +161,8 @@ def _one(c, known: dict | None) -> tuple[dict, list[str]]:
             wrong.append(f"{id_}: a model of Ollama is written as ollama:name:tag")
         if out["folder"] != "models/ollama":
             wrong.append(f"{id_}: models of Ollama go into models/ollama")
+        if c.get("files") is not None and not wrong:
+            wrong += _files(id_, c, out)
     elif why := web(out["url"]):
         wrong.append(f"{id_}: url {why}")
     elif known and not known["folder"].startswith("models/"):
@@ -146,7 +187,7 @@ def _one(c, known: dict | None) -> tuple[dict, list[str]]:
             wrong.append(f"{id_}: sets isn't a list of settings")
         else:
             for key, value in sets.items():
-                right = model_of(out) if key == "models.narrator" and out["kind"] == "ollama" else SHIPPED.get(id_, {}).get("sets", {}).get(key)
+                right = model_of(out) if key in MODEL_SETTINGS and out["kind"] == "ollama" else SHIPPED.get(id_, {}).get("sets", {}).get(key)
                 if key not in SETS or value != right:
                     wrong.append(f"{id_}: may not change the setting {str(key)[:60]}")
             out["sets"] = dict(sets)
@@ -227,17 +268,26 @@ def found_in(text: str) -> dict:
 
 def owner(part: dict) -> str:
     """Who offers it: the place and the account there."""
+    if part.get("files"):
+        return _place(part["files"][0]["url"])
     if part["kind"] == "ollama":
         name = model_of(part)
+        if name.startswith("hf.co/"):
+            return "huggingface.co/" + name.split("/")[1]
         return "ollama:" + (name.split("/")[0] if "/" in name else "library")
-    at = urlsplit(part["url"])
+    return _place(part["url"])
+
+
+def _place(url: str) -> str:
+    at = urlsplit(url)
     return f"{at.hostname}/{at.path.split('/')[1]}" if at.hostname in ("github.com", "huggingface.co") else at.hostname
 
 
 def strange(part: dict, before: dict | None) -> str:
     """Why this source needs a tick of its own, or nothing."""
-    if part["kind"] != "ollama" and urlsplit(part["url"]).hostname not in HOSTS:
-        return f"Comes from {urlsplit(part['url']).hostname}, which the app doesn't know."
+    url = part["files"][0]["url"] if part.get("files") else part["url"]
+    if (part["kind"] != "ollama" or part.get("files")) and urlsplit(url).hostname not in HOSTS:
+        return f"Comes from {urlsplit(url).hostname}, which the app doesn't know."
     if before is None:
         return f"New in the list, from {owner(part)}."
     if owner(part).lower() != owner(before).lower():
@@ -249,7 +299,7 @@ def differences(old: dict, new: dict) -> list[dict]:
     before, after, out = by_id(old), by_id(new), []
     for id_ in dict.fromkeys([*before, *after]):
         a, b = before.get(id_), after.get(id_)
-        changed = [k for k in ("name", "version", "url", "bytes", "sha256", "license", "notice", "folder", "needs", "sets", "default", "group", "min_vram_gb", "page") if (a or {}).get(k) != (b or {}).get(k)]
+        changed = [k for k in ("name", "version", "url", "bytes", "sha256", "license", "notice", "folder", "needs", "sets", "default", "group", "min_vram_gb", "page", "files", "build") if (a or {}).get(k) != (b or {}).get(k)]
         if changed:
             show = lambda c: c and {k: c.get(k) for k in ("name", "version", "url", "bytes", "license", "notice")}  # noqa: E731
             out.append({"id": id_, "old": show(a), "new": show(b), "changed": changed, "strange": strange(b, a) if b else ""})

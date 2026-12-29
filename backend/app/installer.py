@@ -20,11 +20,12 @@ from .config import ROOT, Config
 from .fetch import NO_WINDOW, Failed, Refused, Stopped, Work, aside
 from .images import ImageError
 from .llm import ChatRequest, LLMError
-from .parts import (KINDS_OF_FOLDER, LIST, OWN_ONLY, BadList, Places, by_id, checked, differences, file_of, files_in, folder_size, forge_python, found_in, long,
+from .parts import (KINDS_OF_FOLDER, LIST, MODEL_SETTINGS, OWN_ONLY, BadList, Places, by_id, checked, differences, file_of, files_in, files_of, folder_size, forge_python, found_in, long,
                     model_of, needs, ollama_app, on_this_pc, ordered, pick_file)
 from .power import own_page
 from .storage import remote
 from .store import Invalid
+from .worlds import ready_made
 
 log = logging.getLogger("storyteller.install")
 
@@ -154,17 +155,40 @@ class Installer:
             return "installed" if record["version"] == part["version"] else "update"
         return "found" if part["id"] in (self._found or {}) and part["id"] not in OWN_ONLY else "missing"  # of these the app needs its own
 
+    def too_big(self, part: dict) -> str:
+        """Why a model wouldn't run well on this PC, or nothing."""
+        needed, card, ram = part.get("min_vram_gb"), (self._card or {}).get("gb", 0), ram_gb()
+        if not needed:
+            return ""
+        if not card:
+            return f"Too big for this PC: it has no NVIDIA graphics card that the app can see, and this was made for one with {needed:g} GB of memory."
+        if card < needed:
+            return f"Too big for this PC: its graphics card has {card} GB of memory. This was only tried with {needed:g} GB, so expect it to be very slow or to fail."
+        if part["kind"] == "ollama" and ram and part["bytes"] / 1024**3 + 8 > card + ram:  # Windows and the app need room too
+            return f"Too big for this PC: it has {ram} GB of memory and {card} GB on the graphics card."
+        return ""
+
+    def ticked(self, parts: list[dict]) -> set[str]:
+        """What is recommended for this PC: the list's choice, or the largest storyteller that fits where that one is too big."""
+        out = {p["id"] for p in parts if p["default"] and not self.too_big(p)}
+        tells = [p for p in parts if p["group"] == "story" and "models.narrator" in p.get("sets", {})]
+        if any(p["default"] for p in tells) and not any(p["id"] in out for p in tells):
+            if fits := [p for p in tells if not self.too_big(p)]:
+                out.add(max(fits, key=lambda p: p.get("min_vram_gb", 0))["id"])
+        return out
+
     async def view(self) -> dict:
         await self.look()
         notes, listed, here = self.places.read(), self.places.current(), self.installed()
         waiting = [item["id"] for item in notes["queue"]]
-        rows = []
+        rows, ticked = [], self.ticked(listed["components"])
         for part in listed["components"]:
             id_, record = part["id"], here.get(part["id"], {})
             rows.append({
                 **{k: part.get(k) for k in ("id", "name", "group", "kind", "version", "bytes", "license", "page", "note", "notice", "default", "min_vram_gb")},
+                "default": id_ in ticked,
                 **({"default": False, "note": "Not needed: this copy of the app brings the finished interface."} if id_ == "node" and not (ROOT / "frontend" / "src").is_dir() else {}),
-                "needs": self._missing_needs(part, here), "state": self.state(part, here), "where": (self._found or {}).get(id_, ""), "job": self._job(id_, waiting),
+                "too_big": self.too_big(part), "needs": self._missing_needs(part, here), "state": self.state(part, here), "where": (self._found or {}).get(id_, ""), "job": self._job(id_, waiting),
                 "installed": record.get("version", ""), "checked_by": record.get("hash", ""), "test": record.get("test"), "old": (record.get("old") or {}).get("version", ""), "offer": record.get("offer") or {},
                 "removable": bool(record) and id_ in notes["installed"] and self._own(record),
             })
@@ -224,7 +248,7 @@ class Installer:
         total = biggest = 0
         for part in (parts[i] for i in ids):
             packed = part["kind"] not in ("file", "ollama")
-            total += part["bytes"] * (4 if packed else 1) + (PACKAGES if part.get("after") else 0)
+            total += part["bytes"] * (4 if packed else 2 if part.get("files") else 1) + (PACKAGES if part.get("after") else 0)
             biggest = max(biggest, part["bytes"] if packed else 0)
         return total + biggest
 
@@ -246,7 +270,8 @@ class Installer:
         if plan["why"]:
             raise Invalid(plan["why"])
         self._read(plan["ids"], wanted.read)
-        self._add([{"id": i} for i in plan["ids"]])
+        parts = self.parts()
+        self._add([{"id": i} for i in sorted(plan["ids"], key=lambda i: parts[i]["group"] != "story")])  # so that one can play while pictures still load
 
     def _read(self, ids: list[str], read: list[str]) -> None:
         parts = self.parts()
@@ -280,7 +305,10 @@ class Installer:
             self._task = asyncio.create_task(self._run())
 
     async def start(self) -> None:
-        """With the app: what was being installed when it was closed goes on."""
+        """With the app: what was being installed when it was closed goes on. The very first time, the ready-made worlds come in."""
+        if self.config.worlds.is_dir() and not (notes := self.places.read()).get("worlds"):
+            await asyncio.to_thread(ready_made, self.store, self.config.worlds)
+            self.places.write({**notes, "worlds": True})  # who deletes them all doesn't get them again
         if not self.places.read()["paused"]:
             self.go()
 
@@ -314,7 +342,8 @@ class Installer:
         notes["queue"] = [i for i in notes["queue"] if i["id"] != id_]
         self.places.write(notes)
         if part := self.parts().get(id_):
-            fetch.remove(fetch.part_file(self.places, part))
+            for file in files_of(part) or [part]:
+                fetch.remove(fetch.part_file(self.places, file))
         if running:
             self.go()
 
@@ -341,6 +370,10 @@ class Installer:
                 notes["queue"] = [i for i in notes["queue"] if i["id"] != item["id"]]
                 self.places.write(notes)
                 await self.look(again=True)
+                left = [self.parts().get(i["id"], {}).get("group") for i in notes["queue"]]
+                if left and "story" not in left and self.parts().get(item["id"], {}).get("group") == "story":
+                    self.current, self.work = "", Work()
+                    await self.test("story")
             self.current, self.work = "", Work()  # so that a pause also ends the tests
             groups = {self.parts().get(i, {}).get("group") for i, r in self.installed().items() if r.get("test") is None}
             for group in ("story", "pictures", "videos"):
@@ -457,6 +490,8 @@ class Installer:
             if not own:
                 raise Failed("The app uses the Ollama of this PC, and doesn't put files into its folder")
             await asyncio.to_thread(self._copy_model, Path(given), name, work)
+        elif part.get("files"):
+            await self._build(part, name, work)
         else:
             for wait in (*fetch.WAITS, None):
                 work.begin("downloading", part["bytes"], work.done)
@@ -483,6 +518,31 @@ class Installer:
         old = {k: before.get(k) for k in ("version", "path")} if before and before["path"].lower() != part["url"].lower() else None
         self._note(part, {"path": part["url"], "hash": "ollama", "own": own, "old": old})
 
+    async def _build(self, part: dict, name: str, work: Work) -> None:
+        """For a model that Ollama can't get by itself, because it is in several files. They stay until the model is there, so a break costs no new download."""
+        files = files_of(part)
+
+        def get() -> list[str]:
+            with self._client() as client:
+                out = []
+                for file in files:
+                    fetch.download(client, file, fetch.part_file(self.places, file), work)
+                    out.append(fetch.verify(client, file, fetch.part_file(self.places, file), work)[0])
+                return out
+        sums = await asyncio.to_thread(get)
+        await self._wait_for_quiet(work)
+        work.begin("copying", part["bytes"])
+        for file, sha in zip(files, sums):
+            await self.llm.add_file(long(fetch.part_file(self.places, file)), sha, work.step)
+        work.begin("building")
+        build = part.get("build", {})
+        more = {**build, "license": part.get("license", ""), **({"template": "{{ .Prompt }}"} if build.get("renderer") else {})}  # a renderer writes the whole prompt
+        async for said in self.llm.create(name, {file_of(f): s for f, s in zip(files, sums)}, more):
+            work.detail = str(said.get("status") or "")[:120]
+            work.step()
+        for file in files:
+            fetch.remove(fetch.part_file(self.places, file))
+
     # --- copying from another folder or drive ---
 
     def _copy(self, source: Path, target: Path, work: Work) -> None:
@@ -508,6 +568,8 @@ class Installer:
 
     def _manifest(self, folder: Path, name: str) -> Path:
         name, tag = name.rsplit(":", 1)
+        if name.startswith("hf.co/"):
+            return folder / "manifests" / name / tag
         return folder / "manifests" / "registry.ollama.ai" / (name if "/" in name else f"library/{name}") / tag
 
     def _copy_model(self, folder: Path, name: str, work: Work) -> None:
@@ -597,7 +659,7 @@ class Installer:
     async def test(self, group: str) -> None:
         """Only what really works counts as installed."""
         work, here, parts = self.work or Work(), self.installed(), self.parts()
-        mine = [i for i, r in here.items() if parts.get(i, {}).get("group") == group]
+        mine = [i for i, p in parts.items() if i in here and p["group"] == group]  # in the order of the list: the recommended one comes first
         self.testing = group
         try:
             await self._wait_for_quiet(work)
@@ -613,7 +675,7 @@ class Installer:
             if id_ not in notes["installed"]:
                 continue
             record = notes["installed"][id_]
-            record["test"] = why or "ok"
+            first, record["test"] = record["test"] != "ok", why or "ok"
             if why is None:
                 record["test"] = None  # nothing to try yet, such as Forge without a model
                 continue
@@ -621,6 +683,8 @@ class Installer:
                 continue
             record["offer"] = {}
             for key, value in parts[id_].get("sets", {}).items():
+                if key == "models.helper" and not first and not self.roles.values()[key]:
+                    continue  # the player went back to one model for both
                 if self._should(key, value):
                     self.store.change_settings({key: value})
                 elif self.roles.values()[key] != value:
@@ -632,20 +696,25 @@ class Installer:
         now = self.roles.values()[key]
         if not now or now == value:
             return True
-        if key == "models.narrator":
+        if key in MODEL_SETTINGS:
             return now.lower() not in {m.lower() for m in self._models}
         folder = Path(self.places.fill(now))
         return not (forge_python(folder) and (folder / "launch.py").is_file() if key == "images.forge_folder" else (folder / "ComfyUI" / "main.py").is_file())
 
     async def _try_story(self, values, here: dict, work: Work) -> str | None:
-        name = next((r["path"][7:] for i, r in here.items() if r["path"].startswith("ollama:") and "models.narrator" in self.parts()[i].get("sets", {})), None)
-        if not name:
-            return None
+        """Each model that tells or helps says a word."""
+        names = [here[i]["path"][7:] for i, p in self.parts().items() if i in here and here[i]["path"].startswith("ollama:") and any(k in p.get("sets", {}) for k in MODEL_SETTINGS)]
+        for name in names:
+            if why := await self._speaks(name, work):
+                return why
+        return "" if names else None
+
+    async def _speaks(self, name: str, work: Work) -> str:
         text = ""
         async for chunk in self.llm.chat(ChatRequest(model=name, messages=[{"role": "user", "content": "Say in one short sentence that you are ready."}], max_tokens=60, options={"num_ctx": 4096}, purpose="installtest")):
             text += "" if chunk.thinking else chunk.text
             work.step()
-        return "" if text.strip() else "The model answered with nothing."
+        return "" if text.strip() else f"The model {name} answered with nothing."
 
     async def _try_picture(self, values, here: dict, work: Work) -> str | None:
         if not any(p["group"] == "pictures" and p["folder"] == "models/diffusion_models" and (i in here or i in (self._found or {})) for i, p in self.parts().items()):
@@ -743,8 +812,9 @@ class Installer:
                 fetch.rename(aside(before), before)
             await asyncio.to_thread(turn)
         else:
-            if self.roles.values()["models.narrator"] == record["path"][7:]:
-                self.store.change_settings({"models.narrator": old["path"][7:]})
+            for key in MODEL_SETTINGS:
+                if self.roles.values()[key] == record["path"][7:]:
+                    self.store.change_settings({key: old["path"][7:]})
         notes["installed"][id_] = {**record, **old, "test": "ok", "offer": {}, "old": {k: record.get(k) for k in ("version", "path", "sha256", "hash")}}
         self.places.write(notes)
         await self.ollama.settle()

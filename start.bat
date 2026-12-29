@@ -22,9 +22,9 @@ if exist "%OWN%" goto own
 
 echo Python 3.11 or newer is needed.
 echo The app can download a private copy (49 MB) into its own folder. Nothing else on this PC is changed.
-set "YES="
-set /p "YES=Download it now? Y/N "
-if /i not "%YES%"=="Y" goto without
+set "YES=Y"
+set /p "YES=Press Enter to download it now, or type N and press Enter to stop: "
+if /i not "%YES:~0,1%"=="Y" goto without
 
 set "FILE=%HERE%\python.tar.gz"
 if not exist "%HERE%" mkdir "%HERE%"

@@ -8,9 +8,10 @@ You need Windows, a graphics card and the internet for the setup. It was tried o
 Start
 -----
 1. Copy this folder to where the app may stay, because your stories will be saved in it.
-2. Double-click start.bat. The first start gets a few small packages. If Python is missing, it offers a private copy.
+2. Double-click start.bat. If Windows warns about an unknown app, choose "More info" and "Run anyway". If Python is missing, press Enter and the app gets a private copy. The first start also gets a few small packages.
 3. The app opens in your browser at http://127.0.0.1:8765. Keep the black window open while you play.
-4. Open Settings, Install. It finds what is already on the PC and downloads what you tick: Ollama and a story model, and if you want them the parts for pictures and videos.
+4. Press "Install the recommended setup" there: Ollama, the models for the story, and the parts for pictures. "Choose what to install" lets you pick instead. It is a large download, so it can take hours; you may close the page, but not the black window. If the models are too big for the PC, the page says so.
+5. When the page says that the story is ready to play, press "New story". The pictures may still be loading then.
 
 Your stories
 ------------
@@ -18,7 +19,7 @@ Stories, characters, worlds, settings, pictures and videos are saved in the fold
 
 Worlds
 ------
-The folder "worlds" holds ready-made worlds. Open Worlds in the app and drop one of the files on the page, or use its Import button. The two Rebellion files are the same world, one short and one fuller.
+The ready-made worlds in the folder "worlds" are in the app from the first start. To get one again later, open Worlds in the app and drop its file on the page, or use its Import button. The two Rebellion files are the same world, one short and one fuller; the short one is in the app.
 
 Credits
 -------
@@ -32,4 +33,4 @@ It is based on the Pathfinder Second Edition Remaster books by Paizo Inc., among
 
 The folder "licenses" has the licence texts of the rules and the fonts.
 
-Version 2026-12-29, d442e0e
+Version 2026-12-29, 177c7bd
