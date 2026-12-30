@@ -1475,7 +1475,7 @@ class ImageQueue:
             before = now
 
     async def _story_pause(self) -> None:
-        while not self.generator.idle.is_set():
+        while not self.generator.idle.is_set() or self.generator.cards.choosing():
             if self._stop_reason:
                 raise Stopped
             await asyncio.sleep(0.2)

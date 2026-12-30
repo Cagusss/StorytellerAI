@@ -1,11 +1,13 @@
-"""Three ways to go on, asked for with a button. Nothing here changes the story."""
+"""Three ways to go on, asked for with a button or prepared after each reply. Nothing here changes the story."""
 from pydantic import BaseModel, Field
 
+from . import calls, restrictions
 from .facts import TO_SETTLE
 from .matter import known, steps
 from .memory import told
+from .rules import SKILL_NAMES
 from .speech import QUOTE
-from .world import World
+from .world import World, world_of
 
 WRITER = """You help the player of a story who doesn't know what to do next. You get only what their character knows. Suggest exactly three clearly different things the character could do now: one careful, one bold, one unexpected.
 
@@ -66,3 +68,22 @@ def checked(options: Options, skills: list[str]) -> dict:
         said = QUOTE.fullmatch(text)
         out.append({"kind": "say" if said else "do", "text": text[1:-1].strip() if said else text, "skill": named.get(option.skill.strip().casefold(), "")})
     return {"options": out}
+
+
+async def suggest(store, roles, story_id: str, before: list[str] = ()) -> dict:
+    """The same question for the button and for what is prepared while the player reads."""
+    story, values = store.get_story(story_id), roles.values(story_id)
+    info, profile = await roles.pick("narrator", story_id)
+    world = world_of(story)
+    skills = list(SKILL_NAMES[world.rules_mode])
+    messages = ask(story, world, skills, list(before)[-9:], f"{restrictions.content(values)}\n{restrictions.ADULTS_ONLY}")
+    newest, keep = next((t for t in reversed(story["turns"]) if t["kind"] == "narrator"), None), values["interface.keep_prompts"]
+    kept = None
+    if newest and keep != "none":  # listed in the log with the reply it was asked after
+        kept = calls.Calls(store, story_id, None if keep == "all" else int(keep))
+        kept.belongs_to(newest["id"], newest["active_version"])
+    token = calls.current.set(kept)
+    try:
+        return checked(await roles.suggest(info, profile, messages, Options, 400), skills)
+    finally:
+        calls.current.reset(token)

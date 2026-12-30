@@ -603,7 +603,7 @@ def create_app(
 
     @app.patch("/api/stories/{story_id}/settings")
     async def change_story_settings(story_id: str, body: SettingsBody):
-        if any(not key.startswith(("interface.", "images.style")) for key in (*body.values, *body.reset)):  # looks can change while the narrator writes
+        if any(not key.startswith(("interface.", "images.style", "writing.auto_options")) for key in (*body.values, *body.reset)):  # looks can change while the narrator writes
             generator.require_idle(story_id)
         store.change_settings(checked(body.values, for_story=True), body.reset, story_id)
         return view(store.get_story(story_id))
@@ -757,10 +757,16 @@ def create_app(
         data["settings"] = checked(data["settings"], for_story=True)
         return view(store.get_story(store.import_story(data)))
 
+    opened: dict[str, str] = {}  # stories that have only their opening, and what it said when the options were prepared
+
     @app.get("/api/stories/{story_id}")
     async def get_story(story_id: str):
+        story = store.get_story(story_id)
+        if [t["kind"] for t in story["turns"]] == ["opening"] and opened.get(story_id) != story["turns"][0]["text"]:
+            opened[story_id] = story["turns"][0]["text"]  # once: a question that failed isn't asked again with every look
+            await prepare(story_id)
         generator.resume_cards(story_id)  # any left over from the last time the app ran
-        return view(store.get_story(story_id))
+        return view(story)
 
     @app.patch("/api/stories/{story_id}")
     async def update_story(story_id: str, body: StoryPatch):
@@ -829,23 +835,39 @@ def create_app(
             lines(), media_type="application/x-ndjson", headers={"Cache-Control": "no-store"}
         )
 
+    async def prepare(story_id: str) -> None:
+        await cards.pause(story_id)  # it comes before what is being done now
+        generator.ahead.ask_ways(story_id)
+        generator.resume_cards(story_id)
+
     @app.post("/api/stories/{story_id}/options")
     async def options(story_id: str, body: OptionsBody):
         """Three ways to go on. The story stays as it is."""
         generator.require_idle(story_id)
+        if not body.before and (ready := await generator.ahead.prepared(story_id)):
+            return {"options": ready}
+        generator.require_idle(story_id)  # the player may have gone on while this waited
         await cards.pause(story_id)
         try:
-            story, values = store.get_story(story_id), roles.values(story_id)
-            info, profile = await roles.pick("narrator", story_id)
-            skills = list(SKILL_NAMES[world_of(story).rules_mode])
-            messages = ways.ask(story, world_of(story), skills, body.before[-9:], f"{restrictions.content(values)}\n{restrictions.ADULTS_ONLY}")
-            newest, keep = next((t for t in reversed(story["turns"]) if t["kind"] == "narrator"), None), values["interface.keep_prompts"]
-            if newest and keep != "none":  # listed in the log with the reply it was asked after
-                calls.current.set(kept := calls.Calls(store, story_id, None if keep == "all" else int(keep)))
-                kept.belongs_to(newest["id"], newest["active_version"])
-            return ways.checked(await roles.suggest(info, profile, messages, ways.Options, 400), skills)
+            story = store.get_story(story_id)
+            found = await ways.suggest(store, roles, story_id, body.before)
+            if not body.before and roles.values(story_id)["writing.auto_options"]:
+                generator.ahead.keep_ways(story, found["options"])
+            return found
         finally:
             generator.resume_cards(story_id)
+
+    @app.get("/api/stories/{story_id}/options")
+    async def options_coming(story_id: str):
+        """Are three being prepared? Asked every second, so it reads nothing."""
+        return {"making": generator.ahead.wants_ways(story_id)}
+
+    @app.post("/api/stories/{story_id}/options/prepare")
+    async def prepare_options(story_id: str):
+        """The player has just asked to have them after every reply: also after the one that stands there."""
+        if not generator.is_running(story_id):
+            await prepare(story_id)
+        return {"making": generator.ahead.wants_ways(story_id)}
 
     # --- what is remembered of earlier parts ---
 
@@ -1394,7 +1416,7 @@ def create_app(
         if state is not story["state"]:
             store.save_state(story_id, state)
             story = store.get_story(story_id)
-        generator.resume_cards(story_id)
+        await prepare(story_id)
         return view(story)
 
     @app.post("/api/stories/{story_id}/redo")
@@ -1414,6 +1436,8 @@ def create_app(
             cards.forget_facts(story_id)
             generator.resume_cards(story_id)
             after = store.get_story(story_id)
+        if after["turns"][-1]["id"] == turn_id:
+            await prepare(story_id)
         return view(after)
 
     @app.get("/api/stories/{story_id}/turns/{turn_id}/calls")
@@ -1441,7 +1465,10 @@ def create_app(
     @app.put("/api/stories/{story_id}/turns/{turn_id}/version")
     async def select_version(story_id: str, turn_id: int, body: VersionBody):
         generator.require_idle(story_id)
-        return view(store.select_version(story_id, turn_id, body.index))
+        await cards.pause(story_id)
+        store.select_version(story_id, turn_id, body.index)
+        await prepare(story_id)
+        return view(store.get_story(story_id))
 
     if config.dist_dir.is_dir():
         app.mount("/", Pages(directory=config.dist_dir, html=True), name="frontend")

@@ -323,7 +323,7 @@ class Generator:
             error = LLMError(f"The reply could not be saved: {exc}")
         finally:
             self._finish(story_id)
-            self._work_ahead(story_id, recorded and not error)
+            self._work_ahead(story_id, recorded and not error, bool(text) and not stopped and not error)
             self.resume_cards(story_id)
             if self.after_reply and not error:
                 self.after_reply(story_id)
@@ -432,8 +432,10 @@ class Generator:
         """Kept free for what is added to the last message after the prompt was built."""
         return (ROUND_ROOM if built(world_of(story)) else RESULT_ROOM) + max(offers.ROOM if values["world.offers"] != "off" else 0, chance.ROOM if values["world.random_events"] else 0) + matter.room(story["state"])
 
-    def _work_ahead(self, story_id: str, recorded: bool) -> None:
+    def _work_ahead(self, story_id: str, recorded: bool, told: bool) -> None:
         try:
+            if told:
+                self.ahead.ask_ways(story_id)
             self.ahead.follow_up(story_id, recorded)
         except NotFound:
             pass

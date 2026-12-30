@@ -1077,6 +1077,9 @@ class Store:
             if meta and (meta.get("lines") or meta.get("uses")) and text != turn["text"]:  # who each row is meant for, and what was picked, may no longer fit
                 meta = {k: v for k, v in meta.items() if k not in ("lines", "uses")}
                 db.execute("UPDATE turn_versions SET meta = ? WHERE turn_id = ? AND idx = ?", (json.dumps(meta) if meta else None, turn_id, turn["active_version"]))
+            if meta and meta.get("ways") and text != turn["text"]:  # made for the old words
+                meta = {k: v for k, v in meta.items() if k != "ways"}
+                db.execute("UPDATE turn_versions SET meta = ? WHERE turn_id = ? AND idx = ?", (json.dumps(meta) if meta else None, turn_id, turn["active_version"]))
             if meta and meta.get("aside"):  # rewritten by the player, so it is story now
                 meta = {k: v for k, v in meta.items() if k not in ("aside", "note")}
                 db.execute("UPDATE turn_versions SET meta = ? WHERE turn_id = ? AND idx = ?", (json.dumps(meta), turn_id, turn["active_version"]))
@@ -1090,6 +1093,13 @@ class Store:
             self.restore_state(db, story_id)
             self._touch(db, story_id)
             return self._load(db, story_id)
+
+    def keep_ways(self, story_id: str, turn_id: int, idx: int, text: str, ways: list[dict]) -> None:
+        """Three ways to go on belong to the text they were made for. They are no change of the story."""
+        with self._db() as db:
+            row = db.execute("SELECT v.text, v.meta FROM turn_versions v JOIN turns t ON t.id = v.turn_id WHERE t.story_id = ? AND t.id = ? AND v.idx = ?", (story_id, turn_id, idx)).fetchone()
+            if row and row["text"] == text:
+                db.execute("UPDATE turn_versions SET meta = ? WHERE turn_id = ? AND idx = ?", (json.dumps({**json.loads(row["meta"] or "{}"), "ways": ways}), turn_id, idx))
 
     def select_version(self, story_id: str, turn_id: int, idx: int) -> dict:
         with self._db() as db:

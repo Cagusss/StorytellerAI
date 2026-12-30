@@ -2,6 +2,7 @@
 
 Every job is one small question to the helper model. The next action stops it at once, and the reply goes on with the plan there is.
 """
+import asyncio
 import logging
 import random
 import re
@@ -9,7 +10,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from . import chance, offers, restrictions
+from . import chance, offers, options, restrictions
 from .cards import brief, fact_sources, setting
 from .game import tell
 from .facts import TO_SETTLE
@@ -19,6 +20,7 @@ from .matter import for_planner, still_to_do
 from .memory import words
 from .plan import RIDDLES, THREADS, Force, ScenePlan, StoryPlan, Thread, went_after
 from .rules import ask_for_everything
+from .store import NotFound
 from .world import Already, Situation, World, new_id, plain, world_of
 
 log = logging.getLogger(__name__)
@@ -378,12 +380,70 @@ class Ahead:
         self.dice: random.Random = random.SystemRandom()
         self._after: dict[str, tuple[tuple, set[Job]]] = {}  # story id: the reply they follow, and the jobs still to do
         self._coming: dict[str, tuple[str, dict]] = {}
+        self._asked: dict[str, tuple] = {}  # story id: the reply for which three ways to go on are to be prepared
+        self._choosing: dict[str, asyncio.Event] = {}  # set once the question about them is over
         self._quiet: dict[str, tuple] = {}  # story id: the reply after which nobody has a reason to ask for help
 
     @staticmethod
     def _reply(story: dict) -> tuple | None:
         last = story["turns"][-1] if story["turns"] else None
         return (last["id"], last["active_version"]) if last and last["kind"] == "narrator" else None
+
+    # --- three ways to go on, for whoever wants them after every reply ---
+
+    @staticmethod
+    def _told(story: dict) -> tuple | None:
+        """The newest entry, if it is told and not the player's own."""
+        last = story["turns"][-1] if story["turns"] else None
+        return (last["id"], last["active_version"]) if last and last["kind"] in ("narrator", "opening") and last["versions"] else None
+
+    def _kept(self, story: dict) -> list | None:
+        return (story["turns"][-1]["versions"][story["turns"][-1]["active_version"]]["meta"] or {}).get("ways") if self._told(story) else None
+
+    def ask_ways(self, story_id: str) -> None:
+        """Prepare them for the newest entry, unless they are there. The cards' task does it before anything else."""
+        self._asked.pop(story_id, None)
+        if self.roles.values(story_id)["writing.auto_options"]:
+            story = self.store.get_story(story_id)
+            if (reply := self._told(story)) and not self._kept(story) and not world_of(story).dead:
+                self._asked[story_id] = reply
+
+    def wants_ways(self, story_id: str) -> bool:
+        return story_id in self._asked
+
+    async def ways(self, story_id: str) -> None:
+        if not (reply := self._asked.get(story_id)):
+            return
+        over = self._choosing[story_id] = asyncio.Event()
+        try:
+            story = self.store.get_story(story_id)
+            if self._told(story) == reply and self.roles.values(story_id)["writing.auto_options"]:
+                found = await options.suggest(self.store, self.roles, story_id)
+                self.keep_ways(story, found["options"])
+        except NotFound:
+            pass
+        except Exception as exc:  # the button asks anew
+            log.warning("Preparing three ways to go on failed: %s", exc)
+        finally:  # stopped by the player, it stays asked for: whoever undoes comes back to this reply
+            over.set()
+            self._choosing.pop(story_id, None)
+        if self._asked.get(story_id) == reply:
+            del self._asked[story_id]
+
+    def keep_ways(self, story: dict, found: list[dict]) -> None:
+        """With the version they were made for, if it still says the same."""
+        if reply := self._told(story):
+            self.store.keep_ways(story["id"], *reply, story["turns"][-1]["text"], found)
+            if self._asked.get(story["id"]) == reply:
+                del self._asked[story["id"]]
+
+    async def prepared(self, story_id: str) -> list | None:
+        """Those that are there, or being made just now."""
+        if not self.roles.values(story_id)["writing.auto_options"]:
+            return None
+        if over := self._choosing.get(story_id):
+            await over.wait()
+        return self._kept(self.store.get_story(story_id))
 
     def follow_up(self, story_id: str, recorded: bool) -> None:
         """A reply is finished. `recorded`: it was told to its end, and what changed is on record."""

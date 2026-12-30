@@ -612,7 +612,7 @@ class CardMaker:
         growing = [k for k, p in (story["state"].get("characters") or {}).items() if due(p)] if self.roles.values(story_id)["world.cards_grow"] else []
         old = [k for k, p in sorted((story["state"].get("characters") or {}).items(), key=lambda c: not c[1].get("here")) if splits_itself(p)][:SPLIT_AT_ONCE]
         quiet = self._voiceless(story)
-        if (waiting or growing or old or quiet or self._unexplained(story) or self._unreminded(story) or self.memory.wanted(story) or self.memory.unread(story) or self._collects(story_id) or (self.ahead and self.ahead.wanted(story))) and story_id not in self._tasks:
+        if (waiting or growing or old or quiet or (self.ahead and self.ahead.wants_ways(story_id)) or self._unexplained(story) or self._unreminded(story) or self.memory.wanted(story) or self.memory.unread(story) or self._collects(story_id) or (self.ahead and self.ahead.wanted(story))) and story_id not in self._tasks:
             task = asyncio.create_task(self._run(story_id, waiting, growing, old))
             self._tasks[story_id] = task
             task.add_done_callback(lambda t: self._tasks.pop(story_id, None) if self._tasks.get(story_id) is t else None)
@@ -647,6 +647,10 @@ class CardMaker:
     def _collects(self, story_id: str) -> bool:
         job = self.memory.collecting.get(story_id)
         return bool(job) and not job.get("over") and not job["error"]
+
+    def choosing(self) -> bool:
+        """Are three ways to go on being prepared? A picture waits for these."""
+        return bool(self.ahead) and any(not t.done() and self.ahead.wants_ways(s) for s, t in self._tasks.items())
 
     @property
     def busy(self) -> bool:
@@ -767,6 +771,8 @@ class CardMaker:
             log.info("The looks of a card couldn't be split without losing words")
 
     async def _run(self, story_id: str, waiting: list[str], growing: list[str], old: list[str] = ()) -> None:
+        if self.ahead:
+            await self.ahead.ways(story_id)  # first, so that they are there once the reply is read
         for key in waiting:
             try:
                 story = self.store.get_story(story_id)

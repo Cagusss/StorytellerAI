@@ -408,6 +408,9 @@ class Voices:
                 queue.card.take()
             try:
                 if turns:
+                    for story in list(self.generator.cards._tasks):  # what is prepared while the player reads waits for the reading, not the other way round
+                        await self.generator.cards.pause(story)
+                        self.generator.resume_cards(story)
                     await queue.card.quiet()
                     away = bool(await self.llm.loaded())
                     await self._forge_leaves(values)

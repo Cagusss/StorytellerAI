@@ -114,6 +114,8 @@ ALL = (
       "Tells the narrator that each reply has to change something, that every event needs a cause, and to give clear answers instead of vague hints."),
     S("writing.fresh", "Avoid details used too often", "bool", True,
       "The app counts what came up in most of the last replies, such as mist or an aching hand, and asks the narrator to leave it out."),
+    S("writing.auto_options", "Prepare the options after every reply", "bool", False,
+      "Three ways to go on are ready by the time you have read the reply, as if you had pressed Options. They stop at once when you go on. The checkbox beside Options is the same setting."),
     S("writing.avoid", "Topics to avoid", "text", "", restrictions.AVOID_HELP),
     # --- rules ---
     S("rules.default_mode", "Rules for new stories", "choice", "simple_d20",
