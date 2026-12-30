@@ -78,7 +78,7 @@ class FastLoop:
             logits = logits.masked_fill(logits < logits.topk(self.top_k).values[..., -1:], -torch.inf)
         ordered, index = logits.sort(descending=False)
         gone = ordered.softmax(-1).cumsum(-1) <= 1 - self.top_p
-        gone[..., -1] = False
+        gone[..., -1:].fill_(False)  # an assignment would copy from the processor, which a recording can't hold
         return logits.masked_fill(torch.zeros_like(gone).scatter(-1, index, gone), -torch.inf)
 
     def _choose(self, logits):
@@ -177,13 +177,17 @@ def _install(module) -> None:
                                temperature=more.get("temperature", 1.0), top_p=more.get("top_p", 1.0), penalty=more.get("repetition_penalty", 1.0))
                 return torch.cat([inputs, new[None].to(inputs.dtype)], 1)
             except Exception as exc:
+                print(f"[fast_voice] Going the old way for this line: {type(exc).__name__}: {exc}", flush=True)
                 loops.clear()
-                print(f"[fast_voice] Going the old way for this line: {type(exc).__name__}: {exc}")
         return old_generate(self, inputs, *args, **more)
 
     def _apply(self, fn, recurse=True):
-        loops.clear()  # the model moves, for example off the card: what was recorded must not hold it there
-        return old_apply(self, fn, recurse=recurse)
+        at = lambda: next(self.parameters()).data_ptr()  # noqa: E731
+        before = at()
+        done = old_apply(self, fn, recurse=recurse)
+        if at() != before:  # it moved, for example off the card: what was recorded must not hold it there. Often it is only told to stay.
+            loops.clear()
+        return done
 
     Model.generate, Voice._apply = generate, _apply
     print("[fast_voice] Ready.")

@@ -320,6 +320,8 @@ def command(folder: Path, data: Path, port: int = PORT, more: list[str] = ()) ->
 def start(folder: str, data: Path, output, port: int = PORT, more: list[str] = (), page: str = "Videos", patient: bool = True) -> subprocess.Popen:
     """A second, private copy. It shares the models, keeps its own files in the app's folder, and downloads nothing."""
     root = Path(folder)
+    if root.is_dir() and not (root / "ComfyUI" / "main.py").is_file():  # the folder around the portable version means it too
+        root = next((r for r in sorted(root.iterdir()) if (r / "ComfyUI" / "main.py").is_file()), root)
     if not (root / "ComfyUI" / "main.py").is_file() or not (root / "python_embeded" / "python.exe").is_file():
         raise FileNotFoundError(f"ComfyUI was not found in {root}. Set its folder under Settings, {page}.")
     for name in ("user", "input", "output", "temp"):

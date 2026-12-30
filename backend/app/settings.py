@@ -412,10 +412,10 @@ ALL = (
     S("voices.strength", "How strong the feelings are", "float", 0.8, "Above 0.8 a voice can sound distorted.", min=0, max=1, step=0.1),
     S("interface.read_speed", "Reading speed", "int", 100, "In percent.", min=50, max=200, step=5, page="voices", heading="How it sounds"),
     S("interface.read_volume", "Reading volume", "int", 100, "In percent.", min=5, max=100, step=5, page="voices"),
-    S("voices.care", "How sentences are made", "choice", "quick", options=(("quick", "Quickly"), ("careful", "Carefully: takes about a fifth longer"))),
+    S("voices.care", "How sentences are made", "choice", "quick", options=(("quick", "Quickly"), ("careful", "Carefully: takes about three times as long"))),
     S("voices.card", "Voice model and story model", "choice", "turns", options=(("turns", "Take turns on the graphics card"), ("both", "Keep both loaded"))
       , help="Taking turns, both run at full speed, but the story model needs 12 to 14 seconds to come back after reading. Kept loaded, nothing switches, but part of the story model works in RAM: on an RTX 4090, replies took about three times as long.", per_story=False, heading="The graphics card"),
-    S("voices.two", "Make two sentences at a time", "bool", True, "Only when they take turns, and only with 16 GB of the card free. With one at a time there are pauses between sentences.", per_story=False),
+    S("voices.two", "Make two sentences at a time", "bool", True, "Only for careful reading while they take turns, and only with 16 GB of the card free. One at a time, careful reading has pauses between sentences; quick reading has none on an RTX 4090.", per_story=False),
     S("voices.comfy_folder", "ComfyUI folder for voices", "line", "",
       "One with TTS-Audio-Suite and the model IndexTTS-2. The app starts its own copy from here with separate settings and changes nothing in it. It ends after 30 minutes without reading.", per_story=False, heading="ComfyUI"),
     S("voices.comfy_url", "Use a ComfyUI that is already running", "line", "", "Its address on this PC, such as http://127.0.0.1:8190. Leave empty to let the app start its own copy.", per_story=False),

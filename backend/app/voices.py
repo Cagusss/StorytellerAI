@@ -143,7 +143,7 @@ class VoiceHost(comfy.ComfyHost):
     IDLE = 1800  # it takes half a minute to start, and a minute with its first sentence
     PART, PAGE, PORT, PATIENT, FILES = "voices", "Voices", 7863, False, "comfy-voices"  # one processor core sets the speed, so it isn't held back
     NONE = "Natural voices need a ComfyUI with TTS-Audio-Suite and IndexTTS-2. Give its folder under Settings, Voices, or read with the Windows voices."
-    FAST = False  # voice_addon makes the slow part faster; off until it was tried with the real model
+    FAST = True  # voice_addon: 0.6 seconds of work for a second of quick speech instead of 1.7 (measured 2026-12-30)
 
     def more(self) -> list[str]:
         if not self.FAST:
@@ -151,11 +151,11 @@ class VoiceHost(comfy.ComfyHost):
         paths = self.data / "paths.yaml"
         self.data.mkdir(parents=True, exist_ok=True)
         paths.write_text(f"storyteller:\n  custom_nodes: {(Path(__file__).parent / 'voice_addon').as_posix()}\n", encoding="utf-8")
-        return ["--whitelist-custom-nodes", "TTS-Audio-Suite", "fast_voice", "--extra-model-paths-config", str(paths.resolve())]
+        return ["--whitelist-custom-nodes", "TTS-Audio-Suite", "fast_voice", "--disable-cuda-malloc", "--extra-model-paths-config", str(paths.resolve())]
 
 
 class SecondHost(VoiceHost):
-    """Makes every other sentence. One copy needs about 1.6 seconds for a second of speech and leaves the card mostly idle (measured 2026-12-30)."""
+    """Makes every other sentence when they are made carefully. One copy needs about 1.7 seconds for a second of such speech and leaves the card mostly idle."""
 
     PORT, FILES = 7864, "comfy-voices-2"
 
@@ -265,7 +265,7 @@ class Voices:
             speaks = values["interface.read_people"] and part["who"] in own
             voice = self.voice_of(story["id"], part["who"], *own[part["who"]], voices, narrator) if speaks else narrator
             strength = values["voices.strength"] if part["mood"] else 0.0
-            key = hashlib.sha256(json.dumps([part["text"], voice["id"], part["mood"], strength]).encode()).hexdigest()[:32]
+            key = hashlib.sha256(json.dumps([part["text"], voice["id"], part["mood"], strength, *(["careful"] if values["voices.care"] == "careful" else [])]).encode()).hexdigest()[:32]
             out.append({**part, "voice": voice["id"], "strength": strength, "key": key})
         return out
 
@@ -305,6 +305,11 @@ class Voices:
         if reading:
             reading.over = True
             await reading.tell()
+
+    @staticmethod
+    def _two(values) -> bool:
+        """Quick sentences come faster than they are heard, so one copy is enough for them."""
+        return values["voices.two"] and values["voices.care"] == "careful"
 
     async def _read(self, reading: Reading) -> None:
         try:
@@ -391,7 +396,7 @@ class Voices:
                 raise ImageError("Your ComfyUI is busy with something else. Try again when it is done.")
             self._sent.clear()  # it may have been started anew
             makers = [maker]
-            if pair and turns and values["voices.two"] and self.host.owns(maker):
+            if pair and turns and self._two(values) and self.host.owns(maker):
                 try:
                     makers.append(await self.second.ready(values, lambda: False))
                 except ImageError as exc:
@@ -506,7 +511,7 @@ class Voices:
 
         async def both() -> None:
             await start(self.host)
-            if values["voices.card"] == "turns" and values["voices.two"] and self.host.running:
+            if values["voices.card"] == "turns" and self._two(values) and self.host.running:
                 await start(self.second)
         self._warming = asyncio.create_task(both())
 
