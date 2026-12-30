@@ -1,9 +1,11 @@
 """Decides which model does what, with which options, and gets structured answers out of any of them."""
 import json
+from functools import lru_cache
 from typing import Annotated, Literal, TypeVar
 
 from pydantic import BaseModel, Field, ValidationError
 
+from . import resources
 from .config import DEFAULT_MAX_TOKENS, DEFAULT_NUM_CTX
 from .llm import ChatRequest, LLMClient, LLMError, ModelInfo
 from .settings import Values
@@ -68,6 +70,17 @@ def field_guide(schema: dict) -> str:
     return "\n".join(lines)
 
 
+@lru_cache(maxsize=1)
+def _card_size() -> int:
+    return (resources.graphics() or {}).get("total") or 24 * 10**9
+
+
+def beside_voices(info: ModelInfo) -> int:
+    """How many layers leave room for the voice model, which takes about 7 GB, and 4 GB for Windows. Ollama alone would fill the card and slow both down."""
+    room = _card_size() - 11.2 * 10**9 - 1.5 * 10**9
+    return max(0, min(info.layers, int(room / (info.size / info.layers)))) if info.size else info.layers
+
+
 class Roles:
     def __init__(self, store: Store, client: LLMClient):
         self.store = store
@@ -94,7 +107,10 @@ class Roles:
 
     async def pick(self, role: str, story_id: str | None) -> tuple[ModelInfo, Profile]:
         info = await self.client.require_model(self.model_name(role, story_id))
-        return info, self.profile(info)
+        profile, values = self.profile(info), self.values(story_id)
+        if profile.num_gpu is None and info.layers and values["voices.engine"] == "natural" and values["voices.card"] == "both":
+            profile = profile.model_copy(update={"num_gpu": beside_voices(info)})
+        return info, profile
 
     # --- structured answers ---
 

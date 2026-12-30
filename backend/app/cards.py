@@ -181,7 +181,7 @@ def brief(world: World, player_name: str, said: str, told: str, budget: int, lim
     label, on = clothes.told(world.player)
     own = [f"{label}: {on}"] if on else []
     hidden = f"SECRET of {player_name}. The others don't know it, don't hint at it and don't act on it, except whoever it says knows it or the story shows learning it"
-    own += [f"{clothes.looks_label(world.player) if k == 'looks' else hidden if k == 'secrets' else k}: {v}" for k, v in world.player.model_dump(exclude={"hue", "earlier", "usual_clothes", "wears", "clothes_apart"}).items() if v]
+    own += [f"{clothes.looks_label(world.player) if k == 'looks' else hidden if k == 'secrets' else k}: {v}" for k, v in world.player.model_dump(exclude={"hue", "voice", "earlier", "usual_clothes", "wears", "clothes_apart"}).items() if v]
     lines.append(f"{player_name}, the player's character: {sheet.summary()}" + (" " + ". ".join(own) if own else ""))
     if world.fight_round:
         foes = [f"{f['name']} ({_wounds(world, f)})" for f in world.fight.get("foes", [])]

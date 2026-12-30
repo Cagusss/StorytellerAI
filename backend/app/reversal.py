@@ -9,7 +9,7 @@ from .rules import RULE_SETS
 
 MISSING = {"missing": True}
 # Follow from other things, or are filled in by the card writer.
-FOLLOWS = {"health", "hue", "card", "seen", "past", "looks", "looks_gone", "usual_clothes", "clothes_apart", "split_from", "seed", "race", "sex", "about", "dealings", "developed", "faction", "edited", "here", "location", "own", "earlier"}
+FOLLOWS = {"health", "hue", "voice", "card", "seen", "past", "looks", "looks_gone", "usual_clothes", "clothes_apart", "split_from", "seed", "race", "sex", "about", "dealings", "developed", "faction", "edited", "here", "location", "own", "earlier"}
 
 
 class CantUndo(Exception):

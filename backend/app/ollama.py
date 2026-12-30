@@ -135,6 +135,7 @@ class OllamaClient:
                 (v for k, v in (shown.get("model_info") or {}).items() if k.endswith(".context_length")),
                 None,
             )
+            info.layers = next((v for k, v in (shown.get("model_info") or {}).items() if k.endswith(".block_count")), None)
             info.capabilities = shown.get("capabilities") or ["completion"]
             info.own_options = _own_options(shown.get("parameters") or "")
             self._details[key] = info

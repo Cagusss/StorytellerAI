@@ -41,6 +41,7 @@ from . import picture_styles, retell, styles
 from .settings import check_changes, describe
 from .store import EXPORT_FORMAT, EXPORT_VERSION, Invalid, NotFound, Store
 from .systems import DRAFTS, ENGINES, built, engine
+from .voices import SecondHost, VoiceHost, Voices, add_voices
 from .videos import VideoBody, Videos
 from .world import Item, Person, Situation, World, awake_here, keep_edited, new_id, sheet_under, time_told, world_of
 from .makers import add_makers
@@ -350,7 +351,7 @@ def quiet_hang_up(loop, context: dict) -> None:
 
 def create_app(
     config: Config | None = None, client: LLMClient | None = None, host: ForgeHost | None = None,
-    dice: random.Random | None = None, video_host: ComfyHost | None = None, web=None,
+    dice: random.Random | None = None, video_host: ComfyHost | None = None, web=None, voice_hosts: tuple[VoiceHost, VoiceHost] | None = None,
 ) -> FastAPI:
     config = config or Config()
     if config.problem:
@@ -367,9 +368,10 @@ def create_app(
     host = host or ForgeHost(config)
     queue = ImageQueue(store, roles, llm, generator, host, config.db_path.parent / "images")
     videos = Videos(queue, video_host or ComfyHost(config))
+    voices = Voices(store, roles, llm, generator, queue, *(voice_hosts or (VoiceHost(config), SecondHost(config))), config.db_path.parent / "voices", config.work / "speech")
     own_ollama = OwnOllama(Places(config.db_path.parent, config.work), llm, roles, config.ollama_url, bool(client) or "STORYTELLER_OLLAMA_URL" in os.environ)
     installer = Installer(config, store, roles, llm, generator, queue, videos, own_ollama, web)
-    cards.on_finished = queue.picture_new_character
+    cards.on_finished = queue.on_new_card
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -435,7 +437,13 @@ def create_app(
         }
 
     asker = Asker(store, roles, generator)
-    generator.before_start = asker.stop
+
+    async def before_start(story_id: str) -> None:
+        await asker.stop(story_id)
+        voices.warm_up(story_id)
+
+    generator.before_start = before_start
+    add_voices(app, voices)
 
     @app.post("/api/stories/{story_id}/ask")
     async def ask_about_rules(story_id: str, body: QuestionBody):
@@ -480,6 +488,8 @@ def create_app(
         doing = [calls.running(p) for p in llm.doing]
         if image := queue.making():
             doing.append("Making a video" if image["media"] == "video" else "Making a picture")
+        if working := voices.doing():
+            doing.append(working)
         models, pc = await asyncio.gather(llm.in_memory(), asyncio.to_thread(resources.look))
         return {**pc, "models": models, "doing": list(dict.fromkeys(doing))}
 

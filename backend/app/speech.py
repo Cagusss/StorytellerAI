@@ -1,5 +1,6 @@
 """Who says what: finds the quoted words of a passage, so each can be shown in its speaker's colour."""
 import re
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
@@ -7,9 +8,18 @@ from pydantic import BaseModel, Field
 QUOTE = re.compile(r'“[^“”]+”|„[^„“”]+[“”]|»[^»«]+«|«[^«»]+»|"[^"\n]+"')
 
 
+MOODS = ("happy", "angry", "sad", "surprised", "afraid", "disgusted", "calm", "melancholic")  # those the voice model knows
+
+
 class Speaker(BaseModel):
     quote: int = Field(description="The number of the quote")
     who: str = Field("", description="Recorded name of the one who says it; empty when it isn't clear or isn't speech")
+
+
+class Heard(Speaker):
+    """For reading aloud with feeling."""
+
+    mood: Literal["", "happy", "angry", "sad", "surprised", "afraid", "disgusted", "calm", "melancholic"] = Field("", description="How the voice sounds while saying it, judged from the passage; empty when it is an ordinary voice")
 
 
 # "I ask Nyra if she knows him": a question, though it was typed as a deed. Whatever follows another "and" may be a deed of its own.
@@ -58,6 +68,12 @@ def speakers(answers: list[Speaker], text: str, find) -> dict[str, str]:
             unclear.add(number)
         out[number] = key
     return {k: v for k, v in out.items() if k not in unclear}
+
+
+def moods(answers: list[Speaker], text: str) -> dict[str, str]:
+    """{"1": "angry"}, only for quotes said with feeling."""
+    count = len(quotes(text))
+    return {str(a.quote): a.mood for a in answers if getattr(a, "mood", "") and 1 <= a.quote <= count}
 
 
 def carry_over(old: str, new: str, said: dict[str, str]) -> dict[str, str]:

@@ -867,6 +867,7 @@ class ImageQueue:
         self._sent_away = False  # did a picture make the story model leave the graphics card?
         self._last_story: str | None = None
         self.on_player: Callable[[str, Path], None] | None = None  # a portrait of the player's character was made
+        self.voices = None  # set by voices.py
         self.videos = None  # set by videos.py, which shares this queue
         generator.before_reply = self.yield_card
         generator.after_reply = self.after_reply
@@ -891,6 +892,8 @@ class ImageQueue:
         await self.host.shut_down()
         if self.videos:
             await self.videos.host.shut_down()
+        if self.voices:
+            await self.voices.close()
 
     def path(self, image_id: str, media: str = "picture") -> Path:
         return self.folder / f"{image_id}.{'mp4' if media == 'video' else 'png'}"
@@ -983,6 +986,13 @@ class ImageQueue:
     def after_reply(self, story_id: str) -> None:
         self.picture_new_place(story_id)
         self.picture_world_people(story_id)
+        if self.voices:
+            self.voices.after_reply(story_id)
+
+    def on_new_card(self, story_id: str, *more) -> None:
+        self.picture_new_character(story_id, *more)
+        if self.voices:
+            self.voices.after_reply(story_id)  # now it is known how they sound
 
     def picture_world_people(self, story_id: str) -> None:
         """People of a world come with a finished card, so no card of theirs is ever finished in play. They get a portrait when they first turn up.
@@ -1274,9 +1284,13 @@ class ImageQueue:
             if self._current == image["id"]:
                 self._stop_reason = "cancel"
             self._remove_files(image["id"])
+        if self.voices:
+            self.voices.forget_story(story_id)
 
     async def yield_card(self) -> None:
         """The narrator wants to write. If an image is on the graphics card, it goes back in the queue."""
+        if self.voices:
+            await self.voices.give_way()
         if self.card.drawing:
             if self._holds():
                 await self.card.free()  # the player chose to let videos finish first
@@ -1445,6 +1459,8 @@ class ImageQueue:
 
     async def _clear_card(self, maker: ImageMaker) -> None:
         """The story model leaves, and its memory is really free, before the image maker loads."""
+        if self.voices:
+            await self.voices.leave()
         await self.card.quiet()
         self._sent_away = self._sent_away or bool(await self.llm.loaded())
         await self.llm.unload_all()

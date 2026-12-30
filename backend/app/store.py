@@ -1072,7 +1072,7 @@ class Store:
             turn = self._turn(self._load(db, story_id), turn_id)
             meta = turn["versions"][turn["active_version"]]["meta"] if turn["versions"] else None
             if meta and meta.get("speakers"):
-                meta = {**meta, "speakers": carry_over(turn["text"], text, meta["speakers"])}
+                meta = {**meta, "speakers": carry_over(turn["text"], text, meta["speakers"]), **({"moods": carry_over(turn["text"], text, meta["moods"])} if meta.get("moods") else {})}
                 db.execute("UPDATE turn_versions SET meta = ? WHERE turn_id = ? AND idx = ?", (json.dumps(meta), turn_id, turn["active_version"]))
             if meta and (meta.get("lines") or meta.get("uses")) and text != turn["text"]:  # who each row is meant for, and what was picked, may no longer fit
                 meta = {k: v for k, v in meta.items() if k not in ("lines", "uses")}

@@ -217,34 +217,41 @@ class ComfyUI:
         answer = await self._json("POST", "/upload/image", files={"image": (name, data, "image/png")})
         return "/".join(x for x in (answer.get("subfolder"), answer["name"]) if x)
 
-    async def run(self, job: dict, job_id: str) -> tuple[bytes, dict]:
-        """Starts the job and waits for it. Returns the video, and where ComfyUI put it."""
+    async def outputs(self, job: dict, job_id: str, what: str = "video", every: float = 0.5) -> dict:
+        """Starts the job and waits for it."""
         try:
             response = await self._http.post("/prompt", json={"prompt": job, "prompt_id": job_id})
         except httpx.TransportError as exc:
             raise ImageError("The connection to ComfyUI broke.") from exc
         if not response.is_success:
-            raise ImageError(f"ComfyUI refused the video: {refusal(response)}")
+            raise ImageError(f"ComfyUI refused the {what}: {refusal(response)}")
         while True:
             try:
                 done = (await self._http.get(f"/history/{job_id}")).json().get(job_id)
             except httpx.TimeoutException:
                 done = None  # busy; the next look tells
             except (httpx.TransportError, ValueError) as exc:
-                raise ImageError("ComfyUI stopped while it made the video. It may have run out of memory; a smaller size or a shorter video needs less.") from exc
+                raise ImageError(f"ComfyUI stopped while it made the {what}. It may have run out of memory" + ("; a smaller size or a shorter video needs less." if what == "video" else ".")) from exc
             if done:
                 break
-            await asyncio.sleep(0.5)
+            await asyncio.sleep(every)
         status = done.get("status") or {}
         if status.get("status_str") != "success":
-            raise ImageError(failure(status))
-        files = ((done.get("outputs") or {}).get("save") or {}).get("images") or []
-        if not files:
-            raise ImageError("ComfyUI returned no video.")
+            raise ImageError(failure(status, what))
+        return done.get("outputs") or {}
+
+    async def fetch(self, file: dict) -> httpx.Response:
         try:
-            response = await self._http.get("/view", params={k: files[0].get(k) or "" for k in ("filename", "subfolder", "type")}, timeout=120)
+            return await self._http.get("/view", params={k: file.get(k) or "" for k in ("filename", "subfolder", "type")}, timeout=120)
         except httpx.TransportError as exc:
             raise ImageError("The connection to ComfyUI broke.") from exc
+
+    async def run(self, job: dict, job_id: str) -> tuple[bytes, dict]:
+        """Returns the video, and where ComfyUI put it."""
+        files = ((await self.outputs(job, job_id)).get("save") or {}).get("images") or []
+        if not files:
+            raise ImageError("ComfyUI returned no video.")
+        response = await self.fetch(files[0])
         if not response.is_success or response.content[4:8] != b"ftyp":
             raise ImageError("ComfyUI returned something that isn't a video.")
         return response.content, files[0]
@@ -287,41 +294,42 @@ def refusal(response: httpx.Response) -> str:
         return response.text[:300]
 
 
-def failure(status: dict) -> str:
+def failure(status: dict, what: str = "video") -> str:
     for kind, detail in status.get("messages") or []:
         if kind == "execution_error":
             text = " ".join(str(detail.get("exception_message") or "").split())[:300]
             if re.search(r"out of memory|OutOfMemory", f"{text} {detail.get('exception_type')}", re.IGNORECASE):
-                return "The graphics card ran out of memory. A smaller size or a shorter video needs less."
+                return "The graphics card ran out of memory." + (" A smaller size or a shorter video needs less." if what == "video" else "")
             return f"ComfyUI reported an error: {text}"
-    return "ComfyUI stopped the video."
+    return f"ComfyUI stopped the {what}."
 
 
 # --- the program ---
 
 
-def command(folder: Path, data: Path) -> list[str]:
+def command(folder: Path, data: Path, port: int = PORT, more: list[str] = ()) -> list[str]:
     return [
         str(folder / "python_embeded" / "python.exe"), "-s", str(Path("ComfyUI") / "main.py"),
-        "--listen", "127.0.0.1", "--port", str(PORT), "--disable-auto-launch", "--disable-all-custom-nodes", "--offline",
+        "--listen", "127.0.0.1", "--port", str(port), "--disable-auto-launch", "--disable-all-custom-nodes",
+        *more, "--offline",
         *(x for name in ("user", "input", "output", "temp") for x in (f"--{name}-directory", str(data / name))),
         "--database-url", "sqlite:///:memory:",
     ]
 
 
-def start(folder: str, data: Path, output) -> subprocess.Popen:
+def start(folder: str, data: Path, output, port: int = PORT, more: list[str] = (), page: str = "Videos", patient: bool = True) -> subprocess.Popen:
     """A second, private copy. It shares the models, keeps its own files in the app's folder, and downloads nothing."""
     root = Path(folder)
     if not (root / "ComfyUI" / "main.py").is_file() or not (root / "python_embeded" / "python.exe").is_file():
-        raise FileNotFoundError(f"ComfyUI was not found in {root}. Set its folder under Settings, Videos.")
+        raise FileNotFoundError(f"ComfyUI was not found in {root}. Set its folder under Settings, {page}.")
     for name in ("user", "input", "output", "temp"):
         (data / name).mkdir(parents=True, exist_ok=True)
     return subprocess.Popen(
-        command(root, data), cwd=root,
+        command(root, data, port, more), cwd=root,
         env={**os.environ, "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "PYTHONDONTWRITEBYTECODE": "1"},
         stdin=subprocess.DEVNULL, stdout=output, stderr=subprocess.STDOUT,
         # Below normal priority: the story and the desktop come first.
-        creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0),
+        creationflags=getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0) if patient else 0,
     )
 
 
@@ -329,24 +337,28 @@ class ComfyHost:
     """Finds the ComfyUI to use, starting the app's own copy when needed."""
 
     IDLE = 600  # seconds without a video after which the own copy ends; it holds many GB of RAM
+    PART, PAGE, PORT, PATIENT = "videos", "Videos", PORT, True  # whose settings count, where they stand, and whether everything else on the PC comes first
+    NONE = "Videos need ComfyUI. Get it under Settings, Install, or give the folder of yours under Settings, Videos."
+    FILES = "comfy"
 
     def __init__(self, config: Config, transport: httpx.AsyncBaseTransport | None = None):
         self.places = Places(config.db_path.parent, config.work)
-        self.data = config.work / "comfy"
-        self._log_path = config.work / "comfy.log"
+        self.data = config.work / self.FILES
+        self._log_path = config.work / f"{self.FILES}.log"
         self._transport = transport
         self._process: subprocess.Popen | None = None
         self._maker: ComfyUI | None = None
         self._ending: asyncio.Task | None = None
 
     def _for(self, values: Values) -> ComfyUI:
-        url = checked_url(values["videos.comfy_url"], "ComfyUI", 8188) if values["videos.comfy_url"] else f"http://127.0.0.1:{PORT}"
+        given = values[f"{self.PART}.comfy_url"]
+        url = checked_url(given, "ComfyUI", 8188) if given else f"http://127.0.0.1:{self.PORT}"
         if self._maker is None or self._maker.url != url:
             self._maker = ComfyUI(url, self._transport)
         return self._maker
 
     def owns(self, maker: ComfyUI) -> bool:
-        return maker.url == f"http://127.0.0.1:{PORT}"
+        return maker.url == f"http://127.0.0.1:{self.PORT}"
 
     async def current(self, values: Values) -> ComfyUI | None:
         """The running one, or None. Never starts anything."""
@@ -359,17 +371,17 @@ class ComfyHost:
         if await maker.is_up():
             return maker
         if not self.owns(maker):
-            raise ImageError(f"No ComfyUI is running at {maker.url}. Start it, or clear that address under Settings, Videos.")
+            raise ImageError(f"No ComfyUI is running at {maker.url}. Start it, or clear that address under Settings, {self.PAGE}.")
         if self._process is None or self._process.poll() is not None:
-            if not values["videos.comfy_folder"]:
-                raise ImageError("Videos need ComfyUI. Get it under Settings, Install, or give the folder of yours under Settings, Videos.")
+            if not values[f"{self.PART}.comfy_folder"]:
+                raise ImageError(self.NONE)
             self._log_path.parent.mkdir(parents=True, exist_ok=True)
-            folder, root = Path(self.places.fill(values["videos.comfy_folder"])), self.places.root
+            folder, root = Path(self.places.fill(values[f"{self.PART}.comfy_folder"])), self.places.root
             try:
                 if folder.resolve().is_relative_to(root / "tools") and (folder / "ComfyUI").is_dir():
                     comfy_models(folder, root / "models")
                 with open(self._log_path, "wb") as output:
-                    self._process = start(str(folder), self.data.resolve(), output)
+                    self._process = start(str(folder), self.data.resolve(), output, self.PORT, self.more(), self.PAGE, self.PATIENT)
             except OSError as exc:
                 raise ImageError(str(exc)) from exc
         deadline = time.monotonic() + 300
@@ -382,6 +394,15 @@ class ComfyHost:
                 raise ImageError(f"ComfyUI took too long to start. Details are in {self._log_path}.")
             await asyncio.sleep(1)
         return maker
+
+    def more(self) -> list[str]:
+        """What the own copy is started with besides."""
+        return []
+
+    @property
+    def running(self) -> bool:
+        """Is the app's own copy there?"""
+        return bool(self._process and self._process.poll() is None)
 
     def keep(self) -> None:
         if self._ending:

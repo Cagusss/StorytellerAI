@@ -100,6 +100,7 @@ class Person(Linked):
     relationship_reasons: str = ""  # one per line, newest last
     threat: Threat = ""
     hue: Annotated[int, Field(ge=0, lt=360)] | None = None  # colour of their speech and card border; lightness follows the theme
+    voice: Annotated[str, Field(max_length=300)] = ""  # chosen for reading aloud; empty, or one that is gone: the app picks one
     companion: bool = False  # in the player's party: travels along and helps in fights
     loyalty: Annotated[int, Field(ge=0, le=100)] | None = None  # to the party's leader; None: never joined
     loyalty_reasons: str = ""  # one per line, newest last
@@ -128,6 +129,7 @@ class PlayerDetails(BaseModel):
     secrets: str = ""
     faction: str = ""
     hue: Annotated[int, Field(ge=0, lt=360)] = 80
+    voice: Annotated[str, Field(max_length=300)] = ""
 
 
 class Place(Linked):

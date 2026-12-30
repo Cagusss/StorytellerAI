@@ -13,7 +13,7 @@ from .memory import in_play
 from .roles import Roles
 from .rules import ABILITIES, D6_FOR, D6_SKILLS, INFLUENCE, RULE_SETS, SIMPLE_SKILLS, SKILL_NAMES, CwnSheet, D6Sheet, FiveSheet, Judgement, PfSheet, Rules, SimpleSheet, bring_back
 from .settings import Values
-from .speech import asks, numbered, only_talk, speakers
+from .speech import Heard, asks, moods, numbered, only_talk, speakers
 from .systems import built, engine
 from .world import DEATH, LIVING, UPDATER, WOUNDS_COUNTED, WOUNDS_TOLD, BondUpdate, Fate, LivingBondUpdate, LivingUpdate, Person, World, WorldUpdate, apply_update, change, find_person, meet, new_id, plain, world_of
 
@@ -387,6 +387,8 @@ class Game:
         if known is not None:
             learns = values["memory.knowers"] and known
             form = create_model(f"{form.__name__}Facts", __base__=(*([facts.Learning] if learns else []), *([facts.Unshared] if values["memory.knowers"] else []), facts.Lasting, form))
+        if values["voices.engine"] == "natural" and values["voices.emotion"]:
+            form = create_model(f"{form.__name__}Heard", __base__=form, speakers=(list[Heard], Field([], description="One entry for each numbered quote")))
         unlucky = chance.told_of_failure(roll, passage)
         opening = "" if any(t["kind"] == "narrator" and t.get("id") != entry for t in story["turns"]) else story.get("opening") or ""  # for the first reply only
         began = opening[-2500:] if known is not None and values["memory.knowers"] and not any(f.kind == "private" for f in world.facts.values()) else ""  # on record already, from before the first reply
@@ -427,7 +429,8 @@ class Game:
         if built(world):
             changes += [change(f"{name} has run out", character="player") for name in engine(world).after_story(world)]
         said = speakers(update.speakers, passage, lambda who: "player" if plain(who) in (plain(name), *plain(name).split()[:1], "you", "player") else find_person(world, who))
-        return {"changes": changes, "refused": refused, **({"speakers": said} if said else {})}
+        felt = moods(update.speakers, passage)
+        return {"changes": changes, "refused": refused, **({"speakers": said} if said else {}), **({"moods": felt} if felt else {})}
 
 
 class SheetIdea(BaseModel):

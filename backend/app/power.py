@@ -135,5 +135,5 @@ def add_power(app: FastAPI, store, roles, llm, cards, generator, queue, videos, 
 
         values = roles.values()
         # At the same time, because Windows takes seconds to say that a program isn't there.
-        await asyncio.gather(attempt("Ollama", story_models), attempt("Forge Neo", lambda: queue.host.unload(values)), attempt("ComfyUI", lambda: videos.host.unload(values)))
+        await asyncio.gather(attempt("Ollama", story_models), attempt("Forge Neo", lambda: queue.host.unload(values)), attempt("ComfyUI", lambda: videos.host.unload(values)), attempt("ComfyUI for voices", lambda: queue.voices.unload(values)))
         return {"gone": gone, "kept": kept}

@@ -30,6 +30,7 @@ class ModelInfo:
     quantization: str = ""
     family: str = ""
     context_length: int | None = None
+    layers: int | None = None
     capabilities: list[str] = field(default_factory=list)
     # The sampling values the model itself was packaged with, shown where a profile leaves them unset.
     own_options: dict = field(default_factory=dict)

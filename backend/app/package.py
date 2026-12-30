@@ -12,7 +12,7 @@ from .storage import files, nearest
 from .store import Invalid
 
 # Folders and addresses of this PC.
-PRIVATE = ("images.forge_folder", "images.extra_model_folder", "images.forge_url", "videos.comfy_folder", "videos.comfy_url", "models.ollama")
+PRIVATE = ("images.forge_folder", "images.extra_model_folder", "images.forge_url", "videos.comfy_folder", "videos.comfy_url", "voices.comfy_folder", "voices.comfy_url", "models.ollama")
 SETTINGS = "package-settings.json"
 TOP = "StorytellerAI"
 THIS_PC = "this-pc.json"  # folders of this PC for settings that nobody set. Never part of a package or a release
@@ -30,7 +30,7 @@ def app_files(root: Path) -> list[Path]:
 
 def sizes(config: Config) -> dict:
     folder = config.db_path.parent
-    return {"app": sum(p.stat().st_size for p in app_files(ROOT)), "stories": config.db_path.stat().st_size + sum((folder / n).stat().st_size for n in files(folder) if n.parts[0] == "images")}
+    return {"app": sum(p.stat().st_size for p in app_files(ROOT)), "stories": config.db_path.stat().st_size + sum((folder / n).stat().st_size for n in files(folder) if n.parts[0] in ("images", "voices"))}
 
 
 def make(config: Config, store, stories: bool, root: Path = ROOT) -> Path:
@@ -58,7 +58,7 @@ def make(config: Config, store, stories: bool, root: Path = ROOT) -> Path:
                     there.execute("VACUUM")
                 z.write(copy, f"{TOP}/data/{DB_NAME}")
                 for name in files(folder):
-                    if name.parts[0] == "images":
+                    if name.parts[0] in ("images", "voices"):
                         z.write(folder / name, f"{TOP}/data/{name.as_posix()}", zipfile.ZIP_STORED)
             else:
                 values = {k: v for k, v in store.get_settings().items() if k not in PRIVATE}

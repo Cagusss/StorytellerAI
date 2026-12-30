@@ -88,7 +88,7 @@ def in_it(db: Path) -> dict | None:
 
 def files(folder: Path) -> list[Path]:
     """Everything of the app in a folder except the database, relative to it."""
-    found = [p for name in ("images", "backups") for p in (folder / name).rglob("*") if p.is_file()]
+    found = [p for name in ("images", "voices", "backups") for p in (folder / name).rglob("*") if p.is_file()]
     found += [p for p in folder.glob("*-lists.json") if p.is_file()]
     # Packed for a download that was cut off; nothing the player has.
     return sorted(p.relative_to(folder) for p in found if not p.name.startswith("export-"))
@@ -96,12 +96,12 @@ def files(folder: Path) -> list[Path]:
 
 def sizes(db: Path) -> dict:
     folder = db.parent
-    out = {"stories": 0, "pictures": 0, "videos": 0, "backups": 0}
+    out = {"stories": 0, "pictures": 0, "videos": 0, "voices": 0, "backups": 0}
     for name in ("", "-wal", "-journal"):
         if (p := db.with_name(db.name + name)).is_file():
             out["stories"] += p.stat().st_size
     for p in files(folder):
-        kind = "backups" if p.parts[0] == "backups" else "videos" if p.suffix == ".mp4" else "pictures"
+        kind = p.parts[0] if p.parts[0] in ("backups", "voices") else "videos" if p.suffix == ".mp4" else "pictures"
         out[kind] += (folder / p).stat().st_size
     return out
 
