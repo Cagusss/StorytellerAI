@@ -170,7 +170,7 @@ class Roles:
         try:
             return _parse(await self._complete(info, profile, messages, max_tokens, None, 0.5, getattr(shape, "__name__", "Card")), shape)
         except ValueError as exc:
-            raise StructuredError(f"{info.name} didn't give three usable suggestions. Try again.") from exc
+            raise StructuredError(f"{info.name} didn't give usable ideas. Try again.") from exc
 
     async def _complete(self, info, profile: Profile, messages, max_tokens: int, schema=None, temperature=0.3, purpose: str = "") -> str:
         # Same num_ctx and GPU layers as the narrator's calls, so sharing one model never reloads it.

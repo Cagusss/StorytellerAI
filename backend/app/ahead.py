@@ -380,7 +380,7 @@ class Ahead:
         self.dice: random.Random = random.SystemRandom()
         self._after: dict[str, tuple[tuple, set[Job]]] = {}  # story id: the reply they follow, and the jobs still to do
         self._coming: dict[str, tuple[str, dict]] = {}
-        self._asked: dict[str, tuple] = {}  # story id: the reply for which three ways to go on are to be prepared
+        self._asked: dict[str, tuple] = {}  # story id: the reply for which choices are to be prepared
         self._choosing: dict[str, asyncio.Event] = {}  # set once the question about them is over
         self._quiet: dict[str, tuple] = {}  # story id: the reply after which nobody has a reason to ask for help
 
@@ -389,7 +389,7 @@ class Ahead:
         last = story["turns"][-1] if story["turns"] else None
         return (last["id"], last["active_version"]) if last and last["kind"] == "narrator" else None
 
-    # --- three ways to go on, for whoever wants them after every reply ---
+    # --- choices for what to do next, for whoever wants them after every reply ---
 
     @staticmethod
     def _told(story: dict) -> tuple | None:
@@ -423,16 +423,18 @@ class Ahead:
         except NotFound:
             pass
         except Exception as exc:  # the button asks anew
-            log.warning("Preparing three ways to go on failed: %s", exc)
+            log.warning("Preparing choices failed: %s", exc)
         finally:  # stopped by the player, it stays asked for: whoever undoes comes back to this reply
             over.set()
             self._choosing.pop(story_id, None)
         if self._asked.get(story_id) == reply:
             del self._asked[story_id]
 
-    def keep_ways(self, story: dict, found: list[dict]) -> None:
-        """With the version they were made for, if it still says the same."""
+    def keep_ways(self, story: dict, found: list[dict], more: bool = False) -> None:
+        """With the version they were made for, if it still says the same. `more`: beside those that were there."""
         if reply := self._told(story):
+            if more:
+                found = [*(self._kept(story) or []), *found]
             self.store.keep_ways(story["id"], *reply, story["turns"][-1]["text"], found)
             if self._asked.get(story["id"]) == reply:
                 del self._asked[story["id"]]

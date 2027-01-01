@@ -1095,7 +1095,7 @@ class Store:
             return self._load(db, story_id)
 
     def keep_ways(self, story_id: str, turn_id: int, idx: int, text: str, ways: list[dict]) -> None:
-        """Three ways to go on belong to the text they were made for. They are no change of the story."""
+        """Choices belong to the text they were made for. They are no change of the story."""
         with self._db() as db:
             row = db.execute("SELECT v.text, v.meta FROM turn_versions v JOIN turns t ON t.id = v.turn_id WHERE t.story_id = ? AND t.id = ? AND v.idx = ?", (story_id, turn_id, idx)).fetchone()
             if row and row["text"] == text:

@@ -173,6 +173,7 @@ class RollBody(BaseModel):
 
 class OptionsBody(BaseModel):
     before: list[str] = []  # already shown, so that new ones differ
+    more: bool = False  # to stand with those, not in their place
 
 
 class BuildBody(BaseModel):
@@ -603,7 +604,7 @@ def create_app(
 
     @app.patch("/api/stories/{story_id}/settings")
     async def change_story_settings(story_id: str, body: SettingsBody):
-        if any(not key.startswith(("interface.", "images.style", "writing.auto_options")) for key in (*body.values, *body.reset)):  # looks can change while the narrator writes
+        if any(not key.startswith(("interface.", "images.style", "writing.auto_options", "writing.choices")) for key in (*body.values, *body.reset)):  # looks can change while the narrator writes
             generator.require_idle(story_id)
         store.change_settings(checked(body.values, for_story=True), body.reset, story_id)
         return view(store.get_story(story_id))
@@ -842,7 +843,7 @@ def create_app(
 
     @app.post("/api/stories/{story_id}/options")
     async def options(story_id: str, body: OptionsBody):
-        """Three ways to go on. The story stays as it is."""
+        """Choices for what to do next. The story stays as it is."""
         generator.require_idle(story_id)
         if not body.before and (ready := await generator.ahead.prepared(story_id)):
             return {"options": ready}
@@ -851,15 +852,15 @@ def create_app(
         try:
             story = store.get_story(story_id)
             found = await ways.suggest(store, roles, story_id, body.before)
-            if not body.before and roles.values(story_id)["writing.auto_options"]:
-                generator.ahead.keep_ways(story, found["options"])
+            if roles.values(story_id)["writing.auto_options"]:
+                generator.ahead.keep_ways(story, found["options"], body.more)
             return found
         finally:
             generator.resume_cards(story_id)
 
     @app.get("/api/stories/{story_id}/options")
     async def options_coming(story_id: str):
-        """Are three being prepared? Asked every second, so it reads nothing."""
+        """Are choices being prepared? Asked every second, so it reads nothing."""
         return {"making": generator.ahead.wants_ways(story_id)}
 
     @app.post("/api/stories/{story_id}/options/prepare")

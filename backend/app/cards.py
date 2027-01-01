@@ -649,7 +649,7 @@ class CardMaker:
         return bool(job) and not job.get("over") and not job["error"]
 
     def choosing(self) -> bool:
-        """Are three ways to go on being prepared? A picture waits for these."""
+        """Are choices being prepared? A picture waits for these."""
         return bool(self.ahead) and any(not t.done() and self.ahead.wants_ways(s) for s, t in self._tasks.items())
 
     @property

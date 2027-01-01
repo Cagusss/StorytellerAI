@@ -43,6 +43,7 @@ class Setting:
     page: str = ""  # where it is shown, when the key doesn't say it
     heading: str = ""  # stands above it, when a new part of the page begins
     system: bool = False  # means nothing in a story without a game system
+    added: tuple[str, ...] = ()  # options that came later: a list saved before shows them too
     was: dict | None = field(default=None, hash=False)  # it was a switch once: what the saved on and off count as now
 
     @property
@@ -68,8 +69,8 @@ class Setting:
             return value  # whether it exists is for the caller to look up
         if self.type in ("text", "line", "live", "voice") and isinstance(value, str) and len(value) <= (self.max or 20000):
             return value.strip()
-        if self.type == "many" and isinstance(value, list) and set(value) <= {v for v, _ in self.options}:
-            return [v for v, _ in self.options if v in value]
+        if self.type == "many" and isinstance(value, list) and set(value) <= {v for v, _ in self.options} | {f"no-{v}" for v in self.added}:
+            return [v for v, _ in self.options if v in value] + [f"no-{v}" for v in self.added if v not in value]
         if self.type == "picture_style" and isinstance(value, str) and re.fullmatch(r"[a-z0-9-]{1,40}", value):
             return value  # one that no longer exists counts as Basic
         if self.type == "picture_styles":
@@ -82,7 +83,7 @@ class Setting:
 
 
 S = Setting
-PANELS = (("scene", "Scene"), ("actions", "Actions"), ("character", "Character"), ("quests", "Quests"), ("world", "World"),
+PANELS = (("scene", "Scene"), ("actions", "Actions"), ("choices", "Ideas"), ("character", "Character"), ("quests", "Quests"), ("world", "World"),
           ("log", "Log"), ("pictures", "Media"))
 ALL = (
     # --- models ---
@@ -114,8 +115,9 @@ ALL = (
       "Tells the narrator that each reply has to change something, that every event needs a cause, and to give clear answers instead of vague hints."),
     S("writing.fresh", "Avoid details used too often", "bool", True,
       "The app counts what came up in most of the last replies, such as mist or an aching hand, and asks the narrator to leave it out."),
-    S("writing.auto_options", "Prepare the options after every reply", "bool", False,
-      "Three ways to go on are ready by the time you have read the reply, as if you had pressed Options. They stop at once when you go on. The checkbox beside Options is the same setting."),
+    S("writing.choices", "How many ideas", "int", 3, "The button Ideas suggests what you could do next. Ten take longer to make than three.", min=1, max=10),
+    S("writing.auto_options", "Get ideas after every reply", "bool", False,
+      "They are ready by the time you have read the reply, as if you had pressed Ideas. They stop at once when you go on. The checkbox beside Ideas is the same setting."),
     S("writing.avoid", "Topics to avoid", "text", "", restrictions.AVOID_HELP),
     # --- rules ---
     S("rules.default_mode", "Rules for new stories", "choice", "simple_d20",
@@ -348,27 +350,32 @@ ALL = (
       options=(*((s["id"], s["name"]) for s in READY if s.get("plain")), ("system", "Same as Windows"), *((s["id"], s["name"]) for s in READY if not s.get("plain"))), page="style"),
     S("interface.font", "Story font", "choice", "style", options=(
         ("style", "From the style"), ("book", "Book"), ("clean", "Clean"), ("typewriter", "Typewriter")), per_story=False, page="style"),
-    S("interface.text_size", "Story text size", "int", 19, min=14, max=32, step=1, per_story=False, page="style"),
-    S("interface.width", "Story column", "choice", "medium", options=(
+    S("interface.text_size", "Story text", "int", 19, "In pixels.", min=14, max=32, step=1, page="style", heading="Text sizes"),
+    S("interface.own_size", "Your own words in the story", "int", 16, "In pixels.", min=10, max=32, step=1, page="style"),
+    S("interface.panel_size", "Panels beside the story", "int", 15, "In pixels.", min=10, max=26, step=1, page="style"),
+    S("interface.app_size", "Everything else", "int", 15, "In pixels. Buttons, menus, the message box, settings and the other pages.", min=10, max=26, step=1, page="style"),
+    S("interface.heading_size", "Headings", "int", 100, "In percent of their usual size.", min=60, max=180, step=5, page="style"),
+    S("interface.width", "Story column", "choice", "medium", heading="Story text", options=(
         ("narrow", "Narrow"), ("medium", "Medium"), ("wide", "Wide"), ("full", "Full: all the room between the panels"), ("exact", "An exact width")),
       help="The width of the middle section. It gets narrower when the panels leave too little room.", page="style"),
     S("interface.width_px", "Exact width", "int", 720, "In pixels.", min=300, max=4000, step=10, page="style"),
     S("interface.justify", "Align the story text on both sides", "bool", True, "Justified text. Long words are hyphenated where the browser can, so that no wide gaps open.", page="style"),
     S("interface.indent", "Indent paragraphs", "bool", True, "Every paragraph of the story starts with a small space.", page="style"),
-    S("interface.portraits", "Portraits in the story text", "choice", "card", options=(
+    S("interface.portraits", "Portraits in the story text", "choice", "card", heading="Cards and portraits", options=(
         ("card", "One card in the text"), ("strip", "Beside every speaker"), ("off", "Off")), was={True: "card", False: "off"},
       help="A reply in which somebody speaks shows the card of the speaker in the text, or a small portrait left of the paragraph wherever the speaker changes.", page="style"),
+    S("interface.card_size", "Size of the cards in the Scene panel", "int", 116, "Their width in pixels. The height follows. They are never wider than the panel.", min=70, max=400, step=4, page="style"),
     S("interface.portrait_side", "Side of the card", "choice", "left", options=(
         ("left", "Left"), ("random", "Random"), ("right", "Right"), ("alternating", "Alternating")), page="style"),
     S("interface.portrait_wrap", "Text around the card", "choice", "wraps", options=(
         ("wraps", "Wraps around it"), ("beside", "Stays beside it")), page="style"),
-    S("interface.portrait_width", "Width of the card", "int", 116, "In pixels. The height follows. The card gets smaller where little room would be left for the text.", min=80, max=320, step=4, page="style"),
+    S("interface.portrait_width", "Size of the card in the text", "int", 116, "Its width in pixels. The height follows. The card gets smaller where little room would be left for the text.", min=80, max=320, step=4, page="style"),
     S("interface.portrait_count", "How many cards", "choice", "one", options=(
         ("one", "One in each reply"), ("each", "Each speaker once in a reply")), page="style"),
     S("interface.portrait_opens", "A click on the card opens it", "bool", True, page="style"),
     S("interface.portrait_caption", "Show name and hit points on the card", "bool", True, page="style"),
-    S("interface.portrait_size", "Size of the portraits", "int", 52, "In pixels.", min=28, max=120, step=4, page="style"),
-    S("interface.background", "Show the current place as the background", "bool", True, per_story=False, page="style"),
+    S("interface.portrait_size", "Size of the portraits beside speakers", "int", 52, "In pixels.", min=28, max=120, step=4, page="style"),
+    S("interface.background", "Show the current place as the background", "bool", True, heading="Background", per_story=False, page="style"),
     S("interface.background_dim", "Dim the background", "int", 40, "In percent.", min=0, max=90, step=5, per_story=False, page="style"),
     S("interface.panel_opacity", "Shade behind the text", "int", 25,
       "In percent. 0 shows the background fully. From 94 on, text is easy to read over any picture. Buttons and fields you write in are always solid.",
@@ -382,7 +389,7 @@ ALL = (
     S("interface.key_say", "Shortcut for Say", "key", "alt+KeyX", per_story=False),
     S("interface.key_story", "Shortcut for Story", "key", "alt+KeyC", per_story=False),
     S("interface.key_continue", "Shortcut for Continue", "key", "alt+Space", "The narrator goes on by itself. What you have typed stays in the box.", per_story=False),
-    S("interface.key_options", "Shortcut for Options", "key", "alt+KeyS", "Three ways to go on.", per_story=False),
+    S("interface.key_options", "Shortcut for Ideas", "key", "alt+KeyS", "Suggestions for what to do next.", per_story=False),
     S("interface.key_speak", "Shortcut for Speak to @", "key", "alt+KeyA", "Offers the people in the scene to speak to.", per_story=False),
     S("interface.key_retry", "Shortcut for Retry", "key", "alt+KeyQ", per_story=False),
     S("interface.key_undo", "Shortcut for Undo", "key", "alt+KeyW", per_story=False),
@@ -395,7 +402,7 @@ ALL = (
     S("interface.key_next", "Go to the next reply", "key", "PageDown", "With Shift, both scroll by one screen.", per_story=False),
     S("interface.show_shortcuts", "Show the shortcut keys on the buttons", "bool", True, per_story=False),
     S("interface.bar_buttons", "Buttons in the top bar", "many", [v for v, _ in PANELS],
-      "A panel without a button stays closed.", options=PANELS, per_story=False),
+      "A panel without a button stays closed.", options=PANELS, per_story=False, added=("choices",)),
     S("interface.resources", "Button for the resources of this PC", "bool", True, "In the top bar, or under Info when there is no room. It shows the loaded models, the processor, the graphics card and the memory, and asks for them only while it is open.", per_story=False),
     S("interface.bar_info", "Show rules and model in the top bar", "bool", False, "They are always behind the Info button.", per_story=False),
     S("interface.so_far", "Show the story so far when you come back", "bool", True, "After six hours or more without a new reply. The Info button shows it at any time.", per_story=False),
@@ -404,15 +411,16 @@ ALL = (
       help="Nothing leaves this PC. Natural voices need a ComfyUI with TTS-Audio-Suite; its folder is set below."),
     S("interface.read_new", "Read new replies aloud", "bool", False, "Every reply also has a button for it.", page="voices"),
     S("voices.what", "What is read", "choice", "all", options=(("all", "Everything"), ("speech", "Only what people say"), ("narration", "Only the narration"))),
+    S("interface.read_speed", "Reading speed", "int", 100, "How fast the voices speak, in percent. Their pitch stays the same. Above 130 they can sound artificial, and natural voices may have to pause for the next sentence.", min=50, max=200, step=5, page="voices",
+      options=(("50", "Very slow"), ("70", "Slow"), ("90", "A little slow"), ("100", "Usual"), ("105", "A little faster"), ("120", "Fast"), ("150", "Very fast"))),
+    S("interface.read_volume", "Reading volume", "int", 100, "In percent.", min=5, max=100, step=5, page="voices"),
     S("interface.read_voice", "Narrator", "voice", "", "Reads everything that nobody says.", page="voices", heading="Who reads"),
     S("voices.narrator", "Narrator", "voice", "", "Reads everything that nobody says.", heading="Who reads"),
     S("interface.read_people", "Characters speak with their own voices", "bool", True, "Direct speech is read in the voice of whoever says it, and it stays theirs. You can choose another when you edit their card. Switched off, the narrator reads everything.", page="voices"),
     S("voices.make", "Make voices for new characters", "bool", True, "From what their card says, once they have spoken and nothing is being read. Until then they borrow a ready voice. Only while new replies are read aloud."),
     S("voices.emotion", "Speak with feeling", "bool", True, "The helper model notes for each quote whether it is said happily, angrily, sadly and so on."),
     S("voices.strength", "How strong the feelings are", "float", 0.8, "Above 0.8 a voice can sound distorted.", min=0, max=1, step=0.1),
-    S("interface.read_speed", "Reading speed", "int", 100, "In percent.", min=50, max=200, step=5, page="voices", heading="How it sounds"),
-    S("interface.read_volume", "Reading volume", "int", 100, "In percent.", min=5, max=100, step=5, page="voices"),
-    S("voices.care", "How sentences are made", "choice", "quick", options=(("quick", "Quickly"), ("careful", "Carefully: takes about three times as long"))),
+    S("voices.care", "How sentences are made", "choice", "quick", heading="How they are made", options=(("quick", "Quickly"), ("careful", "Carefully: takes about three times as long"))),
     S("voices.card", "Voice model and story model", "choice", "turns", options=(("turns", "Take turns on the graphics card"), ("both", "Keep both loaded"))
       , help="Taking turns, both run at full speed, but the story model needs 12 to 14 seconds to come back after reading. Kept loaded, nothing switches, but part of the story model works in RAM: on an RTX 4090, replies took about three times as long.", per_story=False, heading="The graphics card"),
     S("voices.two", "Make two sentences at a time", "bool", True, "Only for careful reading while they take turns, and only with 16 GB of the card free. One at a time, careful reading has pauses between sentences; quick reading has none on an RTX 4090.", per_story=False),
@@ -451,13 +459,21 @@ HOUSE = ("bonds.on", "bonds.pace", "bonds.romance", "bonds.events", "bonds.show"
 def describe() -> dict:
     return {
         "groups": [{"id": k, "label": v} for k, v in GROUPS.items() if any(s.group == k for s in ALL)],
-        "settings": [{**{k: v for k, v in asdict(s).items() if k != "was"}, "group": s.group} for s in ALL],
+        "settings": [{**{k: v for k, v in asdict(s).items() if k not in ("was", "added")}, "group": s.group} for s in ALL],
     }
 
 
 def renewed(values: dict[str, Any]) -> dict[str, Any]:
-    """Saved values, where a switch from an older version has become a choice."""
-    return {k: s.was[v] if isinstance(v, bool) and (s := BY_KEY.get(k)) and s.was else v for k, v in values.items()}
+    """Saved values, where a switch from an older version has become a choice, and a list from before a new option has it too."""
+    out = {}
+    for key, value in values.items():
+        setting = BY_KEY.get(key)
+        if setting and setting.was and isinstance(value, bool):
+            value = setting.was[value]
+        elif setting and setting.added and isinstance(value, list):
+            value = [v for v, _ in setting.options if v in value or (v in setting.added and f"no-{v}" not in value)]
+        out[key] = value
+    return out
 
 
 def check_changes(changes: dict[str, Any], for_story: bool) -> dict[str, Any]:
