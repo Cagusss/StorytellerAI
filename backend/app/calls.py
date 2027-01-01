@@ -55,7 +55,7 @@ def named(purpose: str) -> str:
 # As the player reads it while it runs, where the name for the log is a role or a question.
 RUNNING = {
     "Narrator": "Writing the reply", "Judge": "Weighing your action", "Record keeper": "Noting what changed", "Did the place change?": "Noting what changed", "Did something reach only you?": "Noting what changed",
-    "What the party thinks": "Weighing your action", "Is it a moment for a request?": "Getting the reply ready", "Answers to requests": "Noting what changed", "Three ways to go on": "Thinking of three ways to go on",
+    "What the party thinks": "Weighing your action", "Is it a moment for a request?": "Getting the reply ready", "Answers to requests": "Noting what changed", "Three ways to go on": "Thinking of ideas for what to do next",
     "Companions in a fight": "Deciding what your companions do",
 }
 

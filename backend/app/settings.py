@@ -89,8 +89,8 @@ ALL = (
     # --- models ---
     S("models.narrator", "Narrator", "live", None, "Writes the story.", source="models", empty="Not chosen yet"),
     S("models.helper", "Helper", "live", None,
-      "Does the background work: image prompts, judging actions, updating the world. A second model means "
-      "loading and unloading unless both fit on the graphics card.",
+      "Does the background work while you read: updating the world, planning, image prompts. While you wait for a reply only the narrator works, "
+      "which also judges your actions, so that no time is lost to loading the other model.",
       source="models", empty="Same as narrator"),
     S("models.ollama", "Which Ollama", "choice", "auto", options=(
         ("auto", "The one of this PC, else the app's own"), ("pc", "The one of this PC"), ("own", "The app's own, from the Install page")), per_story=False),

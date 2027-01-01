@@ -15,7 +15,7 @@ from .game import Game, tell
 from .llm import ChatRequest, LLMClient, LLMError
 from .plan import THREADS, Thread
 from .prompts import SetupTooLong, build_prompt
-from .roles import THINKING_ALLOWANCE, Roles
+from .roles import THINKING_ALLOWANCE, Roles, waiting
 from .settings import Values
 from .store import Invalid, NotFound, Store
 from .systems import built
@@ -210,6 +210,7 @@ class Generator:
                         request.messages[:] = build_prompt(story, values, story["turns"], generation.context["size"], generation.context["reply"] + self._room(story, values), request.model).messages
                     except SetupTooLong:
                         pass  # better a reply that doesn't know them than none
+                waiting.set(True)  # not before: the facts of a new story are the helper's work, and go on by themselves
                 fighting = world.fight_round
                 minds = await self._weigh(story, world, values, action, target, emit, uses)
                 hearts = [] if minds is None else take_to_heart(world, minds)
@@ -258,6 +259,7 @@ class Generator:
             except Exception as exc:  # a bug or odd reply must not leave the page waiting
                 log.exception("Generation failed")
                 error = LLMError(f"Something went wrong while writing: {exc}")
+            waiting.set(False)
             text = text.strip()
             whole = in_english(text, "".join(m["content"] for m in request.messages))
             if action and not aside and (action["kind"] == "say" or SPOKE.search(action["text"])):
@@ -302,7 +304,16 @@ class Generator:
                     entry = (self.store.add_turn(story_id, "narrator", text, **saved), 0)
                 if sent:
                     sent.belongs_to(*entry)
-                if not cut and values["world.update"]:
+                unstopped = True
+                if not cut and not aside and values["world.update"] and self.roles.two_models(story_id):
+                    emit({"type": "stage", "stage": "recording"})
+                    try:
+                        if ways := await self.ahead.ways_first(story_id):
+                            saved["meta"]["ways"] = ways
+                            emit({"type": "ways", "ways": ways})  # the page needn't wait for the records
+                    except asyncio.CancelledError:
+                        unstopped = False  # as when the player stops the bookkeeping
+                if not cut and values["world.update"] and unstopped:
                     if not aside:
                         emit({"type": "stage", "stage": "recording"})
                         recorded = await self._record(story, world, values, text, action, roll, saved["meta"], entry[0])
@@ -450,9 +461,11 @@ class Generator:
             self._ready = asyncio.create_task(self._load(story_id))
 
     async def read_again(self, story_id: str) -> None:
-        """The last job while the player reads: the story model reads the story with its newest reply. In a long story that is a second or two
+        """The last job while the player reads: the story model takes the helper's place, if they are two, and reads the story with its newest reply. In a long story that is a second or two
         the next reply needn't wait for. Models such as Qwen can't go on from the middle of a text they read before, so without this they start over."""
         await self._load(story_id, again=True)
+        if self.roles.two_models(story_id):
+            await self._load(story_id)  # only if it isn't loaded
 
     async def _load(self, story_id: str, again: bool = False) -> None:
         """Without `again`, only a model that isn't loaded gets the story to read; with it, only one that is."""

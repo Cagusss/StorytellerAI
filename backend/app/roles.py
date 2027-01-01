@@ -1,5 +1,6 @@
 """Decides which model does what, with which options, and gets structured answers out of any of them."""
 import json
+from contextvars import ContextVar
 from functools import lru_cache
 from typing import Annotated, Literal, TypeVar
 
@@ -13,6 +14,10 @@ from .store import Store
 from .thinkfilter import ThinkFilter
 
 T = TypeVar("T", bound=BaseModel)
+
+# True while the player waits for a reply. What is asked then goes to the narrator, because changing to the helper
+# and back takes longer than any of these questions.
+waiting: ContextVar[bool] = ContextVar("waiting", default=False)
 
 # Reasoning counts against the reply limit in Ollama, so give it its own room.
 THINKING_ALLOWANCE = 2048
@@ -98,6 +103,11 @@ class Roles:
             raise NoModel("No narrator model is chosen yet. Pick one in the settings.")
         return name
 
+    def two_models(self, story_id: str | None) -> bool:
+        """Does changing between narrator and helper mean loading another model?"""
+        values = self.values(story_id)
+        return bool(values["models.helper"]) and values["models.helper"] != values["models.narrator"]
+
     def profile(self, info: ModelInfo) -> Profile:
         saved = self.store.get_profile(info.name)
         if saved["profile"]:
@@ -115,7 +125,7 @@ class Roles:
     # --- structured answers ---
 
     async def ask(self, story_id: str | None, system: str, user: str, shape: type[T], max_tokens: int = 700) -> T:
-        info, profile = await self.pick("helper", story_id)
+        info, profile = await self.pick("narrator" if waiting.get() else "helper", story_id)
         test = self.store.get_profile(info.name)["test"] or {}
         return await self.ask_model(info, profile, system, user, shape, max_tokens, test.get("json") != "prompt")
 

@@ -430,6 +430,14 @@ class Ahead:
         if self._asked.get(story_id) == reply:
             del self._asked[story_id]
 
+    async def ways_first(self, story_id: str) -> list | None:
+        """Right after a reply, while the narrator is still loaded, when the work after it needs another model."""
+        self.ask_ways(story_id)
+        if not self.wants_ways(story_id):
+            return None
+        await self.ways(story_id)
+        return self._kept(self.store.get_story(story_id))
+
     def keep_ways(self, story: dict, found: list[dict], more: bool = False) -> None:
         """With the version they were made for, if it still says the same. `more`: beside those that were there."""
         if reply := self._told(story):

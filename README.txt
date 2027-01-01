@@ -33,4 +33,4 @@ It is based on the Pathfinder Second Edition Remaster books by Paizo Inc., among
 
 The folder "licenses" has the licence texts of the rules and the fonts.
 
-Version 2027-01-01, ec9d61f
+Version 2027-01-01, d3b29cf
