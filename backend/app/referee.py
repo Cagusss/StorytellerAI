@@ -8,7 +8,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from .arms import arm, hand_out
 from .blows import how_bad, state
 from .five.dice import Tape
-from .rules import Danger, Difficulty, Edge, Surroundings, ask_for_everything
+from .rules import Danger, Difficulty, Edge, Surroundings, NpcStats, ask_for_everything
+from .speech import QUOTE
 from .systems import engine
 from .world import Person, find_person, meet, new_id, plain
 
@@ -328,6 +329,47 @@ def leave_settled(update, roll: dict, world) -> None:
     update.items_lost = [i for i in update.items_lost if not any(plain(i.name) in s or s in plain(i.name) for s in spent)]
     made = {w[:5] for n in roll.get("made", []) for w in plain(n).split() if len(w) > 3}  # "Goodberry", "goodberries"
     update.items_gained = [i for i in update.items_gained if not made & {w[:5] for w in plain(i.name).split()}]
+
+
+INWARD = r"(?:in|into|inside|through|from|around|down|up|over|out)"
+COMING = rf"(?:arriv(?:es?|ed|ing)|reinforc\w+|join(?:s|ed|ing)? (?:the|them|him|her|his|in)|(?:burst|storm|r[au]n|rush|charg|c[oa]m|step|strid|strod|hurr|emerg)\w*(?: \w+)? {INWARD})\b"
+
+
+def arrives(name: str, kind: str, text: str) -> bool:
+    """Does the story say that this is somebody who wasn't there yet? "Sergeant Voss arrives", "Another guard runs in. It is Voss."
+    Only what it says plainly: whoever fights already also steps forward or comes closer."""
+    parts = re.split(r"(?<=[.!?])\s+|\n+", QUOTE.sub(" ", text))
+    called = "|".join(re.escape(w) for w in re.findall(r"[\w'’-]{3,}", name))
+    if not called:
+        return False
+    between = r"(?:,? (?!as |when |while |until |before |after |and |to )[a-z'’-]+){0,3}?,? "
+    himself = re.compile(rf"\b(?:{called})\b{between}(?:arriv(?:es?|ed|ing)|join(?:s|ed|ing)? (?:the fight|them|the others|his|her))\b")
+    one_more = re.compile(rf"\b(?:another|a new|a fresh|one more|an extra|a further) (?:[\w'’-]+ ){{0,3}}{re.escape(kind)}\b[^.!?]*?\b{COMING}", re.I)
+    for i, part in enumerate(parts):
+        if himself.search(part) or one_more.search(part) and re.search(rf"\b(?:{called})\b", " ".join(parts[i:i + 2])):
+            return True
+    return False
+
+
+def recognise(world, before: set[str], text: str = "") -> None:
+    """The story gave one of the nameless enemies a name: "Imperial guard 2" is Sergeant Krell. Without this he would join the fight a second time.
+    `before`: who was on record when the reply began. `text`: what was told since; whoever arrives in it is somebody else."""
+    foes = world.fight.get("foes", [])
+    for key, person in world.characters.items():
+        if key in before or not person.here or not person.alive or person.companion or person.relationship > 0 or any(f["id"] == key for f in foes):
+            continue
+        about = _words(f"{person.name} {person.role} {person.about}").split()
+        for f in foes:
+            kind = re.sub(r" \d+$", "", _words(f["name"])).split()[-1:]
+            if f.get("person") or not kind or not {kind[0], re.sub(r"s$", "", kind[0])} & set(about):
+                continue
+            if arrives(person.name, re.sub(r"s$", "", kind[0]), text):
+                break
+            person.stats = person.stats.model_copy(update={world.rules_mode: NpcStats(**f["stats"])})
+            person.threat = f.get("threat") or person.threat
+            f.pop("stats")
+            f.update(id=key, person=key, name=person.name)
+            break
 
 
 # --- telling the narrator ---

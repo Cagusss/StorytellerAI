@@ -420,7 +420,10 @@ class Game:
         settled = roll if roll and roll["kind"] == "turn" else None
         if settled:
             referee.leave_settled(update, settled, world)
+        before = set(world.characters)
         changes, refused = apply_update(world, update, f"{player_text}\n{passage}", name, hurt, struck, values["world.cards"], limits(values), told, asked, minds, roll, known, entry, unlucky, went=went, began=began)
+        if world.fight:
+            referee.recognise(world, before, f"{told}\n{passage}")
         if mortal and update.player_died and DEATH.search(passage):
             world.dead = True
             changes.append(change(f"{name} died", character="player"))
